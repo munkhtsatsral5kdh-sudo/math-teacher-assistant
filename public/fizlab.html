@@ -231,7 +231,8 @@ const LABS = [
   {id:'g8-solar', grade:8, unit:'Ф8.4', title:'Малчин айлын нарны станц', codes:'Ф8.4в', ready:true, build:()=>Lab8Solar},
   {id:'g9-solar', grade:9, unit:'Ф9.1', date:'11.16', title:'Нарны халаагуур: цацаргагч ба шингээгч', codes:'Ф9.1к', ready:true, build:()=>Lab9Solar},
   {id:'g9-heat', grade:9, unit:'Ф9.1', date:'11.23', title:'Дулаан дамжуулал: гэрийн дулаалга', codes:'Ф9.1з–к', ready:true, build:()=>Lab9Heat},
-  {id:'g9-magnet', grade:9, unit:'Ф9.2', date:'11.30–12.14', title:'Гүйдлийн соронзон орон', codes:'Ф9.2а–в', ready:true, build:()=>Lab9Magnet},
+  {id:'g9-magnet', grade:9, unit:'Ф9.2', date:'11.30–12.07', title:'Гүйдлийн соронзон орон', codes:'Ф9.2а–в', ready:true, build:()=>Lab9Magnet},
+  {id:'g9-force', grade:9, unit:'Ф9.2', date:'12.14', title:'Гүйдэлд үйлчлэх хүч ба бодисын соронзон бүтэц', codes:'Ф9.2в, г', ready:true, build:()=>Lab9Force},
   {id:'g9-ohm', grade:9, unit:'Ф9.3', title:'Омын хууль ба цахилгаан чадал', codes:'Ф9.3в–и', ready:true, build:()=>Lab9Ohm},
   {id:'g9-lens', grade:9, unit:'Ф9.4', title:'Толь, линзэд дүрс байгуулах', codes:'Ф9.4в–е', ready:true, build:()=>Lab9Lens},
 ];
@@ -3426,6 +3427,145 @@ Lab9Lens.script = async (bot, lab, bus) => {
   await bot.ask('Бүрэн дотоод ойлт хэзээ үүсдэг вэ?', ['Гэрэл нягт орчноос сийрэг рүү, хязгаар өнцгөөс их өнцгөөр тусахад', 'Гэрэл агаараас шил рүү ороход', 'Үргэлж'], 0, 'Зөв! Шилний хязгаар өнцөг ≈ **41.8°** (sin α₀ = 1/n). Түүнээс их үед гэрэл бүхэлдээ ойно.', 'Ямар орчноос ямар орчин руу явж байна?');
   await bot.ask('Бүрэн дотоод ойлтыг юунд ашигладаг вэ?', ['Оптик шилэн кабелиар интернэт дамжуулах', 'Цахилгаан халаагуур', 'Соронз'], 0, 'Зөв! Гэрэл шилэн утсан дотор ойсоор, хол зайд бараг алдагдалгүй хүрдэг. Сумын интернэт ч ийм кабелиар ирдэг! 🌐', 'Гэрлийг утсан дотор "барьж" явуулах…'); bot.step();
   await bot.say('Баяр хүргэе, {name}! 🎉 Чи өнөөдөр **үндсэн цацрагаар дүрс байгуулах**, **линзийн томьёо**, **оптик хүч**, **хотгор ба гүдгэр толь**, **бүрэн дотоод ойлт**-ыг судаллаа.');
+};
+
+/* ================= 9-Р АНГИ: ГҮЙДЭЛД ҮЙЛЧЛЭХ ХҮЧ, БОДИСЫН СОРОНЗОН БҮТЭЦ (12.14) ================= */
+const FB = .2, FL = .05, FM = .005; /* B = 0.2 Тл, утасны соронзон оронд байгаа урт 5 см, масс 5 г */
+class Lab9Force extends SimLab{
+  init(){ this.scene = 'swing'; this.I = 0; this.mag = 1; this.th = 0;
+    const R = mulberry(7); this.dom = {iron:[], steel:[]}; ['iron', 'steel'].forEach(k => { for (let i = 0; i < 40; i++){ const a0 = (R() * 2 - 1) * Math.PI; this.dom[k].push({a0, a:a0, mem:a0}); } });
+    this.field = false; this.heatT = 0; }
+  get aspect(){ return .62; }
+  setScene(k){ this.scene = k; this.buildCtrl(); this.renderTable(); this.setMode(this.mode); this.emit({type:'scene', s:k}); }
+  get F(){ return FB * Math.abs(this.I) * FL; } /* Н */
+  get dirF(){ return Math.sign(this.I) * this.mag; } /* +1 баруун, −1 зүүн (I>0 = ⊙, mag 1 = N дээр) */
+  M(k){ const d = this.dom[k]; return Math.max(0, d.reduce((s, x) => s + Math.cos(x.a), 0) / d.length); }
+  swEv(){ this.renderTable(); this.emit({type:'sw', I:this.I, mag:this.mag, F:this.F, dir:this.dirF}); }
+  domEv(t){ this.emit({type:'dom', act:t, on:this.field}); }
+  buildCtrl(){
+    let h = '';
+    if (this.scene === 'swing') h = `<div class="panel"><div class="ptitle">Гүйдэл</div><div id="sI"></div></div><div class="panel acts"><button id="bFlip">🧲 Соронзыг эргүүлэх</button><button class="main" id="bRec">📋 Тэмдэглэх</button></div>`;
+    else h = `<div class="panel acts"><button class="main" id="bFld">⚡ Ороомгоор гүйдэл явуулах</button><button id="bHeat">🔥 Хоёуланг халаах</button></div>`;
+    this.panels(sceneTabs(this) + h); fillSceneTabs(this, [['swing', '↔ Утсанд үйлчлэх хүч'], ['domain', '🧩 Соронзон бүтэц']]);
+    if (this.scene === 'swing'){
+      this.slider('sI', -5, 5, 1, this.I, v => 'I = <b>' + Math.abs(v) + ' А</b> ' + (v > 0 ? '⊙ (бидэн рүү)' : v < 0 ? '⊗ (хуудас руу)' : '(гүйдэлгүй)'), (v, d) => { this.I = v; this.renderTable(); if (d) this.swEv(); });
+      this.btn('bFlip', () => { this.mag = -this.mag; this.swEv(); });
+      this.btn('bRec', () => { if (!this.I){ this.toast('Эхлээд гүйдэл явуул'); return; } const r = {I:Math.abs(this.I), F:this.F, dir:this.dirF}; this.rows.unshift(r); if (this.rows.length > 8) this.rows.pop(); this.renderTable(); this.emit({type:'rec', ...r}); });
+    } else {
+      const sync = () => { const b = $('bFld'); if (b) b.textContent = this.field ? '⏻ Гүйдлийг таслах' : '⚡ Ороомгоор гүйдэл явуулах'; };
+      this.btn('bFld', () => { this.field = !this.field; sync(); this.domEv(this.field ? 'on' : 'off'); });
+      this.btn('bHeat', () => { this.field = false; sync(); this.heatT = 2; this.dom.steel.forEach(x => x.mem = x.a0); this.domEv('heat'); }); sync();
+    }
+  }
+  renderTable(){
+    if (this.scene === 'swing') this.table(this.rows.length ? 'F = B · I · L  (B = 0.2 Тл, L = 0.05 м)' : 'Гүйдэл тохируулаад "📋 Тэмдэглэх" дар', ['Гүйдэл I, А', 'Хүч F, Н', 'Чиглэл'],
+      this.rows.map(r => [r.I, '<b>' + r.F.toFixed(3) + '</b>', r.dir > 0 ? '→ баруун' : '← зүүн']));
+    else { const p = k => Math.round(this.M(k) * 100) + ' %'; this.table('Соронзон мужуудын эмх цэгц', ['Бие', 'Мужуудын эгнээ', 'Татсан хавчаар'], [['Зөөлөн төмөр', '<b>' + p('iron') + '</b>', this.clips('iron')], ['Ган', '<b>' + p('steel') + '</b>', this.clips('steel')]]); }
+  }
+  clips(k){ const m = this.M(k); return m < .2 ? 0 : Math.round(10 * m); }
+  update(dt){
+    const tgt = Math.atan(this.dirF * this.F / (FM * 9.8)); this.th += (tgt - this.th) * Math.min(1, dt * 4);
+    if (this.heatT > 0) this.heatT -= dt;
+    const st = this.dom.steel, ir = this.dom.iron, mv = (x, t, k) => { x.a += (t - x.a) * Math.min(1, dt * k); };
+    ir.forEach(x => mv(x, this.field ? x.a0 * .08 : x.a0, 3));
+    st.forEach(x => { if (this.field){ mv(x, x.a0 * .3, .8); x.mem = x.a; } else mv(x, x.mem, this.heatT > 0 ? 2 : 3); });
+    if (this.scene === 'domain'){ const key = this.clips('iron') + '/' + this.clips('steel'); if (key !== this._ck){ this._ck = key; this.renderTable(); } }
+  }
+  draw(c, W, H){ c.fillStyle = lin(c, 0, H, '#eef2f7', '#dfe6f0'); c.fillRect(0, 0, W, H); this.scene === 'swing' ? this.dSwing(c, W, H) : this.dDom(c, W, H); }
+  dSwing(c, W, H){
+    const cx = W * .36, gy = H * .5, pw = W * .26, ph = H * .14, gap = H * .17, top = this.mag > 0;
+    /* соронзны туйлууд (тах соронзны ар тал нь саарал) */
+    [[gy - gap - ph, top], [gy + gap, !top]].forEach(([y, isN]) => { c.fillStyle = isN ? '#dc2626' : '#2563eb'; roundRect(c, cx - pw / 2, y, pw, ph, 6); c.fill(); tx(c, isN ? 'N' : 'S', cx, y + ph / 2 + 8, 'bold 22px sans-serif', '#fff', 'center'); });
+    /* соронзон шугам */
+    c.strokeStyle = 'rgba(37,99,235,.45)'; c.lineWidth = 1.5;
+    for (let i = -2; i <= 2; i++){ const x = cx + i * pw * .2; arrow(c, x, top ? gy - gap + 4 : gy + gap - 4, x, top ? gy + gap - 6 : gy - gap + 6); }
+    /* дүүжин */
+    const Lp = H * .44, px = cx, py = gy - Lp, rx = px + Math.sin(this.th) * Lp, ry = py + Math.cos(this.th) * Lp;
+    c.strokeStyle = '#334155'; c.lineWidth = 2; c.beginPath(); c.moveTo(px, py); c.lineTo(rx, ry); c.stroke(); c.fillStyle = '#334155'; c.beginPath(); c.arc(px, py, 4, 0, 7); c.fill();
+    c.fillStyle = '#c26b3a'; c.beginPath(); c.arc(rx, ry, 13, 0, 7); c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 2.5;
+    if (this.I > 0){ c.fillStyle = '#fff'; c.beginPath(); c.arc(rx, ry, 3.5, 0, 7); c.fill(); }
+    else if (this.I < 0){ const d = 6; c.beginPath(); c.moveTo(rx - d, ry - d); c.lineTo(rx + d, ry + d); c.moveTo(rx + d, ry - d); c.lineTo(rx - d, ry + d); c.stroke(); }
+    if (this.I){ const len = 20 + this.F * 900; c.strokeStyle = '#15803d'; c.lineWidth = 4; arrow(c, rx + this.dirF * 16, ry, rx + this.dirF * (16 + len), ry); tag(c, 'F = ' + this.F.toFixed(3) + ' Н', rx + this.dirF * (30 + len / 2), ry - 18, '#15803d'); }
+    tx(c, 'Тах соронзны туйлууд · зэс савааг төгсгөлөөс нь харсан', cx, H - 8, '11px sans-serif', '#475569', 'center');
+    /* тайлбар */
+    const bx = W * .66; c.fillStyle = '#fff'; c.strokeStyle = '#cbd5e1'; roundRect(c, bx, H * .06, W * .32, H * .5, 10); c.fill(); c.stroke();
+    tx(c, 'F = B · I · L', bx + 12, H * .06 + 26, 'bold 15px sans-serif', '#1d2433');
+    tx(c, 'B = 0.2 Тл, L = 0.05 м', bx + 12, H * .06 + 48, '12px sans-serif', '#475569');
+    tx(c, 'I = ' + Math.abs(this.I) + ' А', bx + 12, H * .06 + 70, '12px sans-serif', '#475569');
+    tx(c, this.F.toFixed(3) + ' Н', bx + 12, H * .06 + 104, 'bold 22px sans-serif', '#15803d');
+    tx(c, '⊙ бидэн рүү · ⊗ хуудас руу', bx + 12, H * .06 + 130, '11px sans-serif', '#475569');
+    tx(c, '🖐 Зүүн гарын дүрэм', W * .82, H * .66, 'bold 12px sans-serif', '#1f3c9e', 'center');
+    ['Шугам алган дээр орно', '4 хуруу → гүйдлийн чиг', 'Эрхий хуруу → хүч'].forEach((t, i) => tx(c, t, W * .82, H * .66 + 18 + i * 16, '11px sans-serif', '#334155', 'center'));
+  }
+  dDom(c, W, H){
+    const bars = [['iron', 'Зөөлөн төмөр', H * .2], ['steel', 'Ган', H * .52]], x0 = W * .12, bw = W * .56, bh = H * .22, cols = 10, rows = 4;
+    /* ороомог */
+    c.strokeStyle = this.field ? '#d97706' : '#a8a29e'; c.lineWidth = 2.5;
+    for (let i = 0; i <= 14; i++){ const x = x0 - 8 + i * (bw + 16) / 14; c.beginPath(); c.ellipse(x, H * .47, 7, H * .38, 0, 0, 7); c.stroke(); }
+    if (this.field){ c.strokeStyle = 'rgba(37,99,235,.6)'; c.lineWidth = 3; arrow(c, x0, H * .06, x0 + bw, H * .06); tx(c, 'Ороомгийн соронзон орон', x0 + bw / 2, H * .045, 'bold 11px sans-serif', '#1d4ed8', 'center'); }
+    bars.forEach(([k, n, y]) => {
+      c.fillStyle = k === 'iron' ? '#9ca3af' : '#64748b'; roundRect(c, x0, y, bw, bh, 6); c.fill();
+      const cw = bw / cols, ch = bh / rows;
+      this.dom[k].forEach((d, i) => { const cx = x0 + (i % cols + .5) * cw, cy = y + (Math.floor(i / cols) + .5) * ch, a = d.a, L = Math.min(cw, ch) * .38;
+        c.strokeStyle = 'rgba(255,255,255,.25)'; c.lineWidth = 1; c.strokeRect(cx - cw / 2, cy - ch / 2, cw, ch);
+        c.strokeStyle = lerpCol('#e5e7eb', '#dc2626', Math.cos(a)); c.lineWidth = 2.5; arrow(c, cx - Math.cos(a) * L, cy - Math.sin(a) * L, cx + Math.cos(a) * L, cy + Math.sin(a) * L); });
+      tx(c, n, x0, y - 6, 'bold 13px sans-serif', '#1d2433'); tag(c, Math.round(this.M(k) * 100) + ' %', x0 + bw + W * .1, y + bh / 2 - 8, '#b91c1c');
+      const nc = this.clips(k); for (let i = 0; i < nc; i++) clip(c, x0 + bw + 10 + (i % 5) * 11, y + bh / 2 + 10 + Math.floor(i / 5) * 10, i);
+    });
+    if (this.heatT > 0) tx(c, '🔥🔥🔥', x0 + bw / 2, H * .97, '20px serif', '#000', 'center');
+    else tx(c, 'Сум бүр — нэг соронзон муж (домэн)', x0 + bw / 2, H * .97, '11px sans-serif', '#475569', 'center');
+  }
+}
+Lab9Force.steps = 10;
+Lab9Force.qs = ['Таамаглал: утас хөдлөх үү', 'Утас яагаад хөдлөв', 'Гүйдлийн чиглэл солиход', 'Хүчний чиглэл юунаас хамаарах', 'Зүүн гарын дүрэм', 'Гүйдэл 2 дахин', 'Хүч тооцох', 'Хаана хэрэглэдэг',
+  'Мужууд эгнэх', 'Соронзон шинжээ хадгалсан', 'Кран яагаад цахилгаан соронзтой', 'Халаахад', 'Давтлага: шулуун утасны орон', 'Давтлага: ороомгийг хүчтэй болгох'];
+Lab9Force.free = [
+  'Гүйдлийг 1-ээс 5 А хүртэл өөрчилж, хүчийг хүснэгтэд тэмдэглэ. F ба I-ийн хамаарал ямар вэ?',
+  'Гүйдлийн чиглэл ба соронзны туйлыг хоёуланг нь солиход хүчний чиглэл яах вэ? Яагаад?',
+  'Зүүн гарын дүрмийг 4 тохиолдол (⊙/⊗, N дээр/S дээр) бүрт шалгаж дэвтэртээ зур.',
+  'Зөөлөн төмрийг цахилгаан соронзонд, ганг тогтмол соронзонд яагаад хэрэглэдгийг мужуудаар тайлбарла.',
+];
+Lab9Force.script = async (bot, lab, bus) => {
+  await bot.say('Сайн уу, {name}! 👋 Би **Ухаана**. Өмнөх хичээлд **гүйдэл соронзон орон үүсгэдэг**-ийг үзсэн. Харин соронзон орон гүйдэлтэй утсанд **хүчээр үйлчлэх** үү? 🤔');
+  await bot.say('Дэлгэц дээр тах соронзны **N**, **S** туйлын хооронд нимгэн утсаар өлгөсөн **зэс саваа** байна. Бид савааг төгсгөлөөс нь харж байна.');
+  await bot.predict('Саваагаар гүйдэл явуулбал юу болох вэ?', ['Юу ч болохгүй', 'Саваа хажуу тийш түлхэгдэнэ', 'Саваа улайтал халина'], 1);
+  await bot.say('📋 Гүйдлийг **⊙ 3 А** болго (гулсуурыг баруун тийш).');
+  await bus.wait(e => e.type === 'sw' && e.I >= 2); await sleep(800); bot.task();
+  await bot.ask('Саваа яагаад хөдлөв?', ['Гүйдлийн соронзон орон соронзны оронтой харилцан үйлчилсэн', 'Саваа хөнгөн болсон', 'Агаар түлхсэн'], 0,
+    'Зөв! Соронзон оронд байгаа гүйдэлтэй дамжуулагчид **хүч** үйлчилдэг. Үүнийг **Амперын хүч** гэдэг.', 'Утас өөрөө ямар орон үүсгэдэг байсан бэ?');
+  await bot.say('📋 Одоо гүйдлийн **чиглэлийг** сольж **⊗ 3 А** болго.');
+  await bus.wait(e => e.type === 'sw' && e.I <= -2); await sleep(800); bot.task();
+  await bot.ask('Гүйдлийн чиглэл солиход саваа яасан бэ?', ['Эсрэг тийш хөдөлсөн', 'Ижил тийш хөдөлсөн', 'Зогссон'], 0, 'Зөв! Хүчний чиглэл гүйдлийн чиглэлээс хамаарна.', 'Ногоон сумыг хар.');
+  await bot.say('📋 **🧲 Соронзыг эргүүлэх** дарж N, S туйлыг соль.');
+  await bus.wait(e => e.type === 'sw' && e.mag < 0); await sleep(800); bot.task();
+  await bot.ask('Хүчний чиглэл юунаас хамаарах вэ?', ['Гүйдлийн чиглэл ба соронзон орны чиглэл хоёулангаас', 'Зөвхөн саваагийн массаас', 'Зөвхөн гүйдлийн хэмжээнээс'], 0,
+    'Зөв! Чиглэлийг **зүүн гарын дүрэм**-ээр олно: зүүн гараа соронзон шугам **алган дээр орохоор** барьж, **дөрвөн хурууг гүйдлийн чигт** чиглүүлбэл **90° тэнийлгэсэн эрхий хуруу хүчний чигийг** заана. 🖐', 'Юуг сольж үзэв?');
+  await bot.ask('N туйл дээр (шугам дээрээс доош), гүйдэл хуудас руу (⊗) бол саваа аль тийш түлхэгдэх вэ?', ['Зүүн тийш', 'Баруун тийш', 'Дээш'], 0,
+    'Зөв! Зүүн гарын алга дээшээ (шугам доороос алган дээр орно), хуруунууд хуудас руу — эрхий хуруу **зүүн** тийш заана.', 'Зүүн гараараа хийгээд үз, эсвэл лабораторид шалга.');
+  await bot.say('📋 Хүчний **хэмжээг** судалъя. Гүйдлийг **2 А**, дараа нь **4 А** болгож тус бүр **📋 Тэмдэглэх** дар.');
+  bus.mark(); const g = new Set(); while (!(g.has(2) && g.has(4))){ const e = await bus.wait(e => e.type === 'rec', true); g.add(e.I); } bot.task();
+  await bot.ask('Гүйдэл 2 дахин ихсэхэд хүч яасан бэ?', ['2 дахин ихэссэн', '4 дахин ихэссэн', 'Өөрчлөгдөөгүй'], 0, 'Зөв! 0.02 Н → 0.04 Н. **F = B · I · L**: хүч гүйдэл, соронзон орон, утасны уртад пропорциональ.', 'Хүснэгтийг хар.');
+  await bot.ask('B = 0.5 Тл оронд 0.1 м урт утсаар 2 А гүйдэл гүйвэл хүч хэд вэ? (Утас соронзон шугамд перпендикуляр)', ['0.1 Н', '1 Н', '10 Н'], 0, 'Зөв! F = 0.5 · 2 · 0.1 = **0.1 Н**.', 'B, I, L гурвыг үрж.');
+  await bot.ask('Энэ хүчийг юунд ашигладаг вэ?', ['Цахилгаан хөдөлгүүр (мотор), чанга яригч', 'Цахилгаан данх', 'Улайсах чийдэн'], 0, 'Зөв! Мотор доторх ороомогт хүч үйлчилж эргүүлдэг. Цахилгаан машин, сэнс, угаалгын машин бүгд ингэж ажилладаг. ⚙️', 'Юу эргэлддэг вэ?'); bot.step();
+  lab.setScene('domain');
+  await bot.say('**🧩 Бодисын соронзон бүтэц.** Төмөр, ган дотор **соронзон муж (домэн)** гэх маш жижиг хэсгүүд байдаг. Муж бүр бяцхан соронз шиг. Одоо тэд **замбараагүй** чиглэсэн тул бие соронзон шинжгүй.');
+  await bot.say('📋 **⚡ Ороомгоор гүйдэл явуулах** дар.');
+  await bus.wait(e => e.type === 'dom' && e.act === 'on'); await sleep(2500); bot.task();
+  await bot.ask('Соронзон оронд мужууд юу болов?', ['Нэг чиглэлд эгнэсэн — бие соронзлогдсон', 'Алга болсон', 'Улам замбараагүй болсон'], 0, 'Зөв! Мужууд эгнэх тусам бие хүчтэй соронз болж хавчаар татна.', 'Сумнуудыг хар.');
+  await bot.say('📋 Одоо **⏻ Гүйдлийг таслах** дар.');
+  await bus.wait(e => e.type === 'dom' && e.act === 'off'); await sleep(2000); bot.task();
+  await bot.ask('Гүйдлийг таслахад аль нь соронзон шинжээ хадгалсан бэ?', ['Ган', 'Зөөлөн төмөр', 'Хоёулаа'], 0,
+    'Зөв! **Зөөлөн төмөр** хурдан соронзлогдож, хурдан алддаг — **цахилгаан соронз**-нд тохиромжтой. **Ган** соронзон шинжээ хадгалдаг — **тогтмол соронз** хийдэг.', 'Хавчаарыг хар.');
+  await bot.ask('Хаягдал төмөр өргөдөг кранд яагаад **цахилгаан соронз** хэрэглэдэг вэ?', ['Гүйдлийг таслахад ачаагаа тавьдаг, гүйдлээр хүчийг нь тохируулж болдог', 'Цахилгаан огт зарцуулдаггүй', 'Ган хямд'], 0,
+    'Зөв! Энэ бол цахилгаан соронз ба тогтмол соронзны гол ялгаа: **асааж, унтрааж, хүчийг нь өөрчилж** болно.', 'Тогтмол соронзоор өргөсөн ачааг яаж тавих вэ?');
+  await bot.say('📋 **🔥 Хоёуланг халаах** дар.');
+  await bus.wait(e => e.type === 'dom' && e.act === 'heat'); await sleep(2000); bot.task();
+  await bot.ask('Халаахад ган яагаад соронзон шинжээ алдав?', ['Бөөмсийн дулааны хөдөлгөөн мужуудыг замбараагүй болгосон', 'Ган хайлсан', 'Ган төмөр болж хувирсан'], 0,
+    'Зөв! Төмөр, ган ≈ **770 °C**-аас дээш халахад соронзон шинжээ бүрэн алддаг. Соронзыг унагах, цохиход ч сулардаг.', 'Температур өсөхөд бөөмс яадаг вэ?'); bot.step();
+  await bot.say('**📝 Давтлага (явцын үнэлгээ).**');
+  await bot.ask('Гүйдэлтэй шулуун утасны соронзон шугам ямар хэлбэртэй вэ?', ['Утсыг тойрсон төвлөрсөн тойрог', 'Утастай параллель шулуун', 'Утаснаас гарсан цацраг'], 0, 'Зөв! Чиглэлийг **баруун гарын дүрэм**-ээр олно.', 'Луужингууд хэрхэн эгнэж байсныг сана.');
+  await bot.ask('Ороомгийн (соленоид) соронзон орныг хэрхэн хүчтэй болгох вэ?', ['Ороодос, гүйдлийг нэмж, төмөр гол хийнэ', 'Зэс гол хийнэ', 'Гүйдлийг багасгана'], 0, 'Зөв! Тиймээс цахилгаан соронз бүр төмөр голтой.', 'Хавчаар хамгийн их татсан үеийг сана.'); bot.step();
+  await bot.say('Баяр хүргэе, {name}! 🎉 Чи өнөөдөр **гүйдэлтэй дамжуулагчид үйлчлэх хүч F = BIL**, **зүүн гарын дүрэм**, **соронзон муж**, **цахилгаан соронз ба тогтмол соронзны ялгаа**-г судаллаа.');
 };
 
 /* ================= ТУСЛАХ ЗУРАГ ================= */
