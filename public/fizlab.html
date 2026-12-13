@@ -89,6 +89,11 @@ input[type=range]{width:100%;height:32px;accent-color:var(--pri);padding:0;borde
 .modal .card{max-width:420px;width:100%}
 footer{text-align:center;color:var(--muted);font-size:.8em;padding:1.5em 1em}
 </style>
+<script>
+if (/^https?:/.test(location.protocol)){
+  document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"><\/script><script src="/js/cloud.js"><\/script>');
+}
+</script>
 </head>
 <body>
 <header>
@@ -108,6 +113,8 @@ footer{text-align:center;color:var(--muted);font-size:.8em;padding:1.5em 1em}
       <p class="muted" style="margin:0 0 .8em">6–9-р ангийн физикийн хичээлийн агуулгаар · Утас, таблет, компьютер, ухаалаг самбарын аль дээр ч ажиллана · Интернэтгүй ч ажиллана. Нэрээ бичээд ангиа сонгоорой — виртуал багш <b>Ухаана</b> алхам бүрт тусална.</p>
       <label for="iName"><b>Миний нэр</b></label>
       <input id="iName" placeholder="Жишээ нь: Бат-Эрдэнэ" autocomplete="off">
+      <div id="teamPick" style="margin-top:.6em"><b>Миний баг</b> <span class="muted" style="font-size:.85em">(багш хэлсэн бол сонго)</span>
+        <div class="row" style="margin-top:.3em"><button class="tp" data-t="1">Баг 1</button><button class="tp" data-t="2">Баг 2</button><button class="tp" data-t="3">Баг 3</button><button class="tp" data-t="4">Баг 4</button><button class="tp" data-t="5">Баг 5</button><button class="tp" data-t="0">Баггүй</button></div></div>
     </div>
   </div>
   <div class="tabs" id="tabs"></div>
@@ -137,6 +144,17 @@ footer{text-align:center;color:var(--muted);font-size:.8em;padding:1.5em 1em}
 </section>
 
 <!-- TEACHER -->
+<section class="screen" id="sLive">
+  <div class="card">
+    <div class="row" style="justify-content:space-between;align-items:center">
+      <h2 style="margin:0">📺 Шууд дүн</h2>
+      <div class="row" style="align-items:center"><select id="bdLab" style="padding:.5em;border-radius:10px;border:1px solid var(--line)"></select><span id="bdMsg" class="muted" style="font-size:.85em"></span></div>
+    </div>
+    <div id="bdTeams" style="margin:.8em 0"></div>
+    <div id="bdList"></div>
+  </div>
+</section>
+
 <section class="screen" id="sTeacher">
   <div class="card">
     <div class="row" style="justify-content:space-between">
@@ -145,6 +163,7 @@ footer{text-align:center;color:var(--muted);font-size:.8em;padding:1.5em 1em}
     </div>
     
     <div class="card" style="background:var(--pri2);border:0;margin-bottom:1em">
+      <div class="row" style="margin-bottom:.8em;align-items:center"><button class="main" id="bLive">📺 Шууд дүнгийн самбар</button><span class="muted" style="font-size:.85em">Сайтаар хийсэн сурагчдын дүн QR-гүйгээр автоматаар энд ирнэ (интернэт хэрэгтэй).</span></div>
       <b>📷 Ангийн дүн цуглуулах (багшийн утас/таблет)</b>
       <p class="muted" style="margin:.3em 0 .6em">Сурагч бүрийн дэлгэц дээр лаборатори дуусахад QR код гарна. Камераа QR руу чиглүүлэхэд дүн энд автоматаар нэмэгдэнэ. Интернэт хэрэггүй.</p>
       <div class="row" id="teamRow" style="margin-bottom:.5em;align-items:center"><b style="margin-right:.3em">Аль багийг уншуулж байна?</b>
@@ -366,7 +385,7 @@ function stopLab(){ if (!cur) return; cur.bot.dead = true; cur.bus.kill(); cur.l
 function finish(){
   const {l, bot, t0} = cur; const pct = bot.max ? Math.round(100 * bot.score / bot.max) : 0; const lv = levelOf(pct);
   const rec = {name:bot.name, lab:l.id, labTitle:l.title, grade:l.grade, date:new Date().toLocaleString('mn-MN'), score:bot.score, max:bot.max, pct, level:lv,
-    mins:Math.round((Date.now() - t0) / 60000), wrong:bot.log.filter(x => !x.ok && !x.pred).map(x => x.q),
+    g:store.get('fl_myteam', 0) || 0, mins:Math.round((Date.now() - t0) / 60000), wrong:bot.log.filter(x => !x.ok && !x.pred).map(x => x.q),
     wi:bot.log.map((x, i) => (!x.ok && !x.pred) ? i : -1).filter(i => i >= 0), ts:Math.floor(Date.now() / 1000)};
   const all = store.get('fl_results', []); all.push(rec); store.set('fl_results', all);
   $('prog').style.width = '100%';
@@ -376,6 +395,8 @@ function finish(){
     <div class="muted" style="font-size:.9em;margin:.3em 0 .8em">📷 Энэ QR кодыг багшдаа уншуулаарай</div>
     <div class="row" style="justify-content:center"><button id="rAgain">↻ Дахин хийх</button><button class="main" id="rHome">⌂ Нүүр хуудас</button></div></div>`);
   try{ m.querySelector('#rQR').innerHTML = makeQR(packResult(rec)); }catch(e){ m.querySelector('#rQR').textContent = 'QR үүсгэж чадсангүй'; }
+  const sendEl = document.createElement('div'); sendEl.className = 'muted'; sendEl.style.cssText = 'text-align:center;font-size:.9em;margin-top:.4em';
+  m.querySelector('#rQR').after(sendEl); sendResult(rec, sendEl);
   m.querySelector('#rAgain').onclick = () => startLab(l);
   m.querySelector('#rHome').onclick = () => { stopLab(); renderHome(); show('sHome'); };
 }
@@ -4324,6 +4345,57 @@ function arrow(c, x1, y1, x2, y2){ c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2,
   c.beginPath(); c.moveTo(x2, y2); c.lineTo(x2 - 9 * Math.cos(a - .5), y2 - 9 * Math.sin(a - .5)); c.lineTo(x2 - 9 * Math.cos(a + .5), y2 - 9 * Math.sin(a + .5)); c.closePath(); c.fillStyle = c.strokeStyle; c.fill(); }
 
 /* ================= QR: ДҮН ДАМЖУУЛАХ ================= */
+/* ---------- онлайн дүн илгээх, шууд самбар ---------- */
+function ymd(){ const d = new Date(); return d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0'); }
+async function sbClient(){
+  try{ if (!window.Cloud || !window.supabase) return null; const r = await fetch('/api/public-config').then(x => x.json()); if (!r || !r.configured) return null;
+    return window.__sb || (window.__sb = window.supabase.createClient(r.url, r.anonKey)); }catch(e){ return null; }
+}
+async function sendResult(rec, el){
+  if (!/^https?:/.test(location.protocol)){ el.textContent = 'Интернэтгүй горим: QR-аа багшдаа уншуулна уу.'; return; }
+  el.textContent = '⏳ Дүнг багшид илгээж байна…';
+  const sb = await sbClient(); if (!sb){ el.textContent = '⚠️ Сүлжээ алга: QR-аа багшдаа уншуулна уу.'; return; }
+  const row = {n:rec.name, l:rec.lab, s:rec.score, m:rec.max, lv:rec.level, t:rec.mins, w:rec.wi, d:rec.ts, g:rec.g || 0};
+  const id = 'flr_' + ymd() + '_' + rec.ts + '_' + Math.random().toString(36).slice(2, 8);
+  for (let k = 0; k < 3; k++){
+    try{ const {error} = await sb.from('app_state').insert({id, data:row, updated_at:new Date().toISOString()}); if (!error){ el.innerHTML = '✅ <b>Дүн багшид илгээгдлээ!</b>'; return; } }catch(e){}
+    await new Promise(r => setTimeout(r, 1500));
+  }
+  el.textContent = '⚠️ Илгээж чадсангүй: QR-аа багшдаа уншуулна уу.';
+}
+function setMyTeam(t){ store.set('fl_myteam', t); document.querySelectorAll('#teamPick .tp').forEach(b => b.className = 'tp' + (+b.dataset.t === t ? ' main' : '')); }
+document.querySelectorAll('#teamPick .tp').forEach(b => b.onclick = () => setMyTeam(+b.dataset.t));
+setMyTeam(store.get('fl_myteam', 0));
+let bdTimer = null, bdRows = [];
+async function loadBoard(){
+  const sb = await sbClient();
+  if (!sb){ $('bdMsg').textContent = '⚠️ Интернэт/сайт хэрэгтэй (math-teacher-assistant.vercel.app/fizlab)'; return; }
+  const {data, error} = await sb.from('app_state').select('data').like('id', 'flr_' + ymd() + '_%').limit(1000);
+  if (error){ $('bdMsg').textContent = '⚠️ Дүн татаж чадсангүй'; return; }
+  bdRows = (data || []).map(x => x.data).filter(Boolean);
+  $('bdMsg').textContent = '🔄 ' + new Date().toLocaleTimeString('mn-MN') + ' · ' + bdRows.length + ' дүн';
+  renderBoard();
+}
+function renderBoard(){
+  const labs = {}; bdRows.forEach(r => labs[r.l] = (labs[r.l] || 0) + 1);
+  const sel = $('bdLab'); const curL = sel.value || Object.entries(labs).sort((a, b) => b[1] - a[1]).map(x => x[0])[0] || '';
+  sel.innerHTML = Object.keys(labs).map(id => { const L = labById(id); return `<option value="${esc(id)}"${id === curL ? ' selected' : ''}>${esc(L ? L.grade + '-р · ' + L.title : id)}</option>`; }).join('');
+  // нэг сурагчийн хамгийн сүүлийн дүн
+  const last = {}; bdRows.filter(r => r.l === curL).forEach(r => { const k = (r.g || 0) + '|' + r.n; if (!last[k] || r.d > last[k].d) last[k] = r; });
+  const rs = Object.values(last).sort((a, b) => pctOf(b) - pctOf(a) || (a.t || 0) - (b.t || 0) || a.n.localeCompare(b.n));
+  const MED = ['🥇', '🥈', '🥉'];
+  const tg = {}; rs.forEach(r => { if (r.g) (tg[r.g] = tg[r.g] || []).push(r); });
+  const ts = Object.entries(tg).map(([g, x]) => ({g, n:x.length, avg:Math.round(x.reduce((a, r) => a + pctOf(r), 0) / x.length)})).sort((a, b) => b.avg - a.avg || b.n - a.n);
+  const COL = ['#f6a609', '#9aa3b5', '#d0853f', '#2f5fd0', '#2e9d5b'];
+  $('bdTeams').innerHTML = ts.length ? '<h3 style="margin:.2em 0 .5em">🏆 Багуудын эрэмбэ</h3>' + ts.map((t, k) => `<div style="display:flex;align-items:center;gap:.7em;margin:.45em 0;font-size:1.25em">
+      <span style="width:1.8em;text-align:center;font-size:1.3em">${MED[k] || (k + 1)}</span><b style="width:4.5em">Баг ${esc(t.g)}</b>
+      <div style="flex:1;background:var(--pri2);border-radius:99px;height:1.5em;overflow:hidden"><div style="width:${t.avg}%;height:100%;background:${COL[k] || COL[3]};border-radius:99px"></div></div>
+      <b style="width:3.5em;text-align:right">${t.avg}%</b><span class="muted" style="font-size:.7em;width:5em">${t.n} сурагч</span></div>`).join('') : '<p class="muted">Багтай дүн хараахан ирээгүй байна.</p>';
+  $('bdList').innerHTML = rs.length ? `<table><tr><th>Байр</th><th>Баг</th><th>Нэр</th><th>Түвшин</th><th>Оноо</th><th>Мин</th></tr>${rs.map((r, k) => `<tr><td><b>${MED[k] || (k + 1)}</b></td><td style="white-space:nowrap">${r.g ? 'Баг ' + esc(r.g) : '—'}</td><td><b>${esc(r.n)}</b></td><td><b>${esc(r.lv)}</b></td><td>${r.s}/${r.m} (${pctOf(r)}%)</td><td>${r.t}</td></tr>`).join('')}</table>`
+    : '<p class="muted">Өнөөдөр илгээсэн дүн алга. Сурагчид лабораторийг сайтаар хийж дуусгахад энд гарна.</p>';
+}
+$('bLive').onclick = () => { stopScan && stopScan(); show('sLive'); loadBoard(); clearInterval(bdTimer); bdTimer = setInterval(() => { if ($('sLive').classList.contains('on')) loadBoard(); else clearInterval(bdTimer); }, 5000); };
+$('bdLab').onchange = renderBoard;
 function packResult(r){ return 'FL1' + JSON.stringify({n:r.name, l:r.lab, s:r.score, m:r.max, lv:r.level, t:r.mins, w:r.wi, d:r.ts}); }
 function makeQR(txt){ qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8']; const q = qrcode(0, 'M'); q.addData(txt, 'Byte'); q.make(); return q.createSvgTag({cellSize:4, margin:3, scalable:true}); }
 function decodeQR(imgData){
