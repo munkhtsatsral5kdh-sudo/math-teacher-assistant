@@ -147,6 +147,8 @@ footer{text-align:center;color:var(--muted);font-size:.8em;padding:1.5em 1em}
     <div class="card" style="background:var(--pri2);border:0;margin-bottom:1em">
       <b>📷 Ангийн дүн цуглуулах (багшийн утас/таблет)</b>
       <p class="muted" style="margin:.3em 0 .6em">Сурагч бүрийн дэлгэц дээр лаборатори дуусахад QR код гарна. Камераа QR руу чиглүүлэхэд дүн энд автоматаар нэмэгдэнэ. Интернэт хэрэггүй.</p>
+      <div class="row" id="teamRow" style="margin-bottom:.5em;align-items:center"><b style="margin-right:.3em">Аль багийг уншуулж байна?</b>
+        <button class="tm" data-t="1">Баг 1</button><button class="tm" data-t="2">Баг 2</button><button class="tm" data-t="3">Баг 3</button><button class="tm" data-t="4">Баг 4</button><button class="tm" data-t="5">Баг 5</button><button class="tm" data-t="0">Баггүй</button></div>
       <div class="row"><button class="main" id="bScan">📷 Камераар уншуулах</button>
         <label class="row" style="margin:0"><span style="display:inline-block;background:#fff;color:var(--pri);font-weight:600;border-radius:10px;padding:.6em 1em;cursor:pointer">🖼 Зургаас уншуулах</span>
         <input type="file" id="fImg" accept="image/*" capture="environment" style="display:none"></label></div>
@@ -4333,15 +4335,20 @@ function decodeQR(imgData){
 function addClass(o){
   const all = store.get('fl_class', []); const key = o.n + '|' + o.l + '|' + o.d;
   if (all.some(x => x.n + '|' + x.l + '|' + x.d === key)) return false;
+  const t = store.get('fl_team', 0); if (t) o.g = t;
   all.push(o); store.set('fl_class', all); return true;
 }
+function pctOf(r){ return r.m ? Math.round(100 * r.s / r.m) : 0; }
+function setTeam(t){ store.set('fl_team', t); document.querySelectorAll('#teamRow .tm').forEach(b => { const on = +b.dataset.t === t; b.className = 'tm' + (on ? ' main' : ''); }); }
+document.querySelectorAll('#teamRow .tm').forEach(b => b.onclick = () => setTeam(+b.dataset.t));
+setTeam(store.get('fl_team', 0));
 function labById(id){ return LABS.find(l => l.id === id); }
 function wrongNames(o){ const L = labById(o.l); const qs = L && L.ready ? (L.build().qs || []) : []; return (o.w || []).map(i => qs[i] || ('Асуулт ' + (i + 1))); }
 function onScanned(o, msgEl){
   if (!o) return false;
   if (o.bad){ msgEl.innerHTML = '⚠️ Энэ лабораторийн QR биш байна.'; return false; }
   const L = labById(o.l); const isNew = addClass(o);
-  $('scanRes').innerHTML = (isNew ? '✅ <b>' : 'ℹ️ Өмнө нь уншсан: <b>') + esc(o.n) + '</b> — ' + esc(L ? L.title : o.l) + ' · түвшин <b>' + esc(o.lv) + '</b>';
+  $('scanRes').innerHTML = (isNew ? '✅ ' + (o.g ? 'Баг ' + o.g + ' · ' : '') + '<b>' : 'ℹ️ Өмнө нь уншсан: <b>') + esc(o.n) + '</b> — ' + esc(L ? L.title : o.l) + ' · түвшин <b>' + esc(o.lv) + '</b>';
   if (isNew){ try{ navigator.vibrate && navigator.vibrate(120); }catch(e){} renderClass(); }
   return isNew;
 }
@@ -4353,8 +4360,16 @@ function renderClass(){
     const wc = {}; rs.forEach(r => wrongNames(r).forEach(w => wc[w] = (wc[w] || 0) + 1));
     const top = Object.entries(wc).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([w, c]) => esc(w) + ' (' + c + ')').join(', ');
     return `<div class="card" style="padding:.6em .8em"><b>${esc(L ? L.grade + '-р анги · ' + L.title : id)}</b><div class="muted" style="font-size:.85em">${rs.length} сурагч · дундаж ${avg}% · ${lv}${top ? '<br>Их алдсан: ' + top : ''}</div></div>`; }).join('');
-  $('cTable').innerHTML = all.length ? `<table><tr><th>Нэр</th><th>Лаборатори</th><th>Түвшин</th><th>Оноо</th><th>Мин</th><th>Алдсан асуулт</th></tr>${all.slice().sort((a, b) => a.l.localeCompare(b.l) || a.n.localeCompare(b.n)).map(r => { const L = labById(r.l);
-    return `<tr><td><b>${esc(r.n)}</b></td><td style="font-size:.85em">${esc(L ? L.grade + '-р · ' + L.title : r.l)}</td><td><b>${esc(r.lv)}</b></td><td>${r.s}/${r.m}</td><td>${r.t}</td><td style="font-size:.85em">${esc(wrongNames(r).join('; '))}</td></tr>`; }).join('')}</table>`
+  const MED = ['🥇', '🥈', '🥉'];
+  const teamHtml = Object.entries(by).map(([id, rs]) => { const tg = {}; rs.forEach(r => { if (r.g) (tg[r.g] = tg[r.g] || []).push(r); });
+    const ts = Object.entries(tg).map(([g, x]) => ({g, n:x.length, avg:Math.round(x.reduce((a, r) => a + pctOf(r), 0) / x.length)})).sort((a, b) => b.avg - a.avg || b.n - a.n);
+    if (!ts.length) return '';
+    const L = labById(id);
+    return `<div class="card" style="padding:.6em .8em;margin:.4em 0"><b>🏆 Багуудын эрэмбэ</b> <span class="muted" style="font-size:.85em">${esc(L ? L.title : id)}</span>` +
+      ts.map((t, k) => `<div style="display:flex;gap:.6em;align-items:center;padding:.25em 0;border-top:1px solid var(--line)"><span style="width:2em;text-align:center;font-size:1.2em">${MED[k] || (k + 1)}</span><b style="flex:1">Баг ${esc(t.g)}</b><span class="muted">${t.n} сурагч</span><b>${t.avg}%</b></div>`).join('') + '</div>'; }).join('');
+  const rows = []; Object.entries(by).forEach(([id, rs]) => { const L = labById(id);
+    rs.slice().sort((a, b) => pctOf(b) - pctOf(a) || (a.t || 0) - (b.t || 0) || a.n.localeCompare(b.n)).forEach((r, k) => rows.push(`<tr><td><b>${MED[k] || (k + 1)}</b></td><td style="white-space:nowrap">${r.g ? 'Баг ' + esc(r.g) : '—'}</td><td><b>${esc(r.n)}</b></td><td style="font-size:.85em">${esc(L ? L.grade + '-р · ' + L.title : r.l)}</td><td><b>${esc(r.lv)}</b></td><td>${r.s}/${r.m} (${pctOf(r)}%)</td><td>${r.t}</td><td style="font-size:.85em">${esc(wrongNames(r).join('; '))}</td></tr>`)); });
+  $('cTable').innerHTML = all.length ? teamHtml + `<table><tr><th>Байр</th><th>Баг</th><th>Нэр</th><th>Лаборатори</th><th>Түвшин</th><th>Оноо</th><th>Мин</th><th>Алдсан асуулт</th></tr>${rows.join('')}</table>`
     : '<p class="muted">Одоогоор цуглуулсан дүн алга. Дээрх товчоор сурагчдын QR-ыг уншуулна уу.</p>';
 }
 let scanStream = null, scanCv = document.createElement('canvas');
@@ -4381,8 +4396,8 @@ $('fImg').onchange = e => { const f = e.target.files[0]; if (!f) return; const i
     if (!o) $('scanRes').innerHTML = '⚠️ Зурган дээрээс QR олдсонгүй. QR-ыг томоор, тод авч дахин оролдоно уу.'; else onScanned(o, $('scanRes')); e.target.value = ''; };
   img.src = url; };
 $('bCopyC').onclick = async () => {
-  const all = store.get('fl_class', []); const txt = ['Нэр\tАнги\tЛаборатори\tТүвшин\tОноо\tДээд оноо\tХувь\tМинут\tАлдсан асуулт\tОгноо'].concat(all.map(r => { const L = labById(r.l);
-    return [r.n, L ? L.grade : '', L ? L.title : r.l, r.lv, r.s, r.m, r.m ? Math.round(100 * r.s / r.m) : 0, r.t, wrongNames(r).join('; '), new Date(r.d * 1000).toLocaleDateString('mn-MN')].join('\t'); })).join('\n');
+  const all = store.get('fl_class', []); const txt = ['Баг\tНэр\tАнги\tЛаборатори\tТүвшин\tОноо\tДээд оноо\tХувь\tМинут\tАлдсан асуулт\tОгноо'].concat(all.map(r => { const L = labById(r.l);
+    return [r.g || '', r.n, L ? L.grade : '', L ? L.title : r.l, r.lv, r.s, r.m, r.m ? Math.round(100 * r.s / r.m) : 0, r.t, wrongNames(r).join('; '), new Date(r.d * 1000).toLocaleDateString('mn-MN')].join('\t'); })).join('\n');
   try{ await navigator.clipboard.writeText(txt); $('copyMsgC').textContent = '✅ Хуулагдлаа. Excel-д нүд сонгоод буулгаарай.'; }
   catch(e){ $('copyMsgC').innerHTML = 'Гараар хуулна уу:<textarea style="width:100%;height:140px">' + esc(txt) + '</textarea>'; }
 };
