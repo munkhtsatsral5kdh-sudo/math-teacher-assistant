@@ -229,7 +229,8 @@ const LABS = [
   {id:'g8-motion', grade:8, unit:'Ф8.2', date:'12.11–12.18', title:'Жигд хөдөлгөөн ба график: морь уралдаан', codes:'Ф8.2а, в', ready:false},
   {id:'g8-circuit', grade:8, unit:'Ф8.3', title:'Цуваа ба зэрэгцээ хэлхээ', codes:'Ф8.3б–г', ready:false},
   {id:'g8-solar', grade:8, unit:'Ф8.4', title:'Малчин айлын нарны станц', codes:'Ф8.4в', ready:false},
-  {id:'g9-heat', grade:9, unit:'Ф9.1', date:'11.23', title:'Дулаан дамжуулал: гэрийн дулаалга', codes:'Ф9.1з–к', ready:false},
+  {id:'g9-solar', grade:9, unit:'Ф9.1', date:'11.16', title:'Нарны халаагуур: цацаргагч ба шингээгч', codes:'Ф9.1к', ready:true, build:()=>Lab9Solar},
+  {id:'g9-heat', grade:9, unit:'Ф9.1', date:'11.23', title:'Дулаан дамжуулал: гэрийн дулаалга', codes:'Ф9.1з, и', ready:false},
   {id:'g9-magnet', grade:9, unit:'Ф9.2', date:'11.30–12.14', title:'Гүйдлийн соронзон орон', codes:'Ф9.2а–в', ready:false},
   {id:'g9-ohm', grade:9, unit:'Ф9.3', title:'Омын хууль ба цахилгаан чадал', codes:'Ф9.3в–и', ready:false},
   {id:'g9-lens', grade:9, unit:'Ф9.4', title:'Толь, линзэд дүрс байгуулах', codes:'Ф9.4в–е', ready:false},
@@ -1225,6 +1226,243 @@ function drawPullHand(ctx, x, y, down, F, hint, t){
     ctx.fillStyle = '#1d2433'; ctx.font = '12px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(down ? '⬇ чирж тат' : '⬆ чирж тат', 0, down ? hy + 36 : hy - 28); }
   ctx.restore();
 }
+
+/* ================= 9-Р АНГИ: НАРНЫ ХАЛААГУУР (Ф9.1к) ================= */
+const SOL = {G:800, Aabs:0.02, Asurf:0.07, m:0.3, c:4200, sigma:5.67e-8, Tair:20, Tmax:60};
+const SURF = {black:{n:'Бүдэг хар', alpha:0.95, eps:0.95}, shiny:{n:'Гялгар мөнгөлөг', alpha:0.10, eps:0.05}};
+const CANS = ['A', 'B', 'C'];
+const GLOW = [[20,'#5b6270'],[480,'#5a5a5f'],[550,'#4a1410'],[650,'#8b1a10'],[750,'#c0281a'],[850,'#e04a1c'],[950,'#f2701e'],[1050,'#ff9a2e'],[1150,'#ffc04a'],[1300,'#ffe08a'],[1500,'#fff6d8']];
+function glowColor(T){
+  for (let i = 1; i < GLOW.length; i++) if (T <= GLOW[i][0]){ const [t0, c0] = GLOW[i - 1], [t1, c1] = GLOW[i], k = (T - t0) / (t1 - t0);
+    const p = h => [1, 3, 5].map(j => parseInt(h.substr(j, 2), 16)); const a = p(c0), b = p(c1);
+    return 'rgb(' + a.map((v, j) => Math.round(v + (b[j] - v) * k)).join(',') + ')'; }
+  return GLOW[GLOW.length - 1][1];
+}
+function glowName(T){ return T < 525 ? 'Гэрэлтэхгүй (зөвхөн дулааны цацраг)' : T < 700 ? 'Бараан улаан' : T < 850 ? 'Улаан' : T < 1000 ? 'Улбар улаан' : T < 1150 ? 'Улбар шар' : T < 1350 ? 'Шар' : 'Цайвар цагаан'; }
+
+class Lab9Solar{
+  constructor(bus, free){
+    this.bus = bus; this.free = free; this.mode = 'lab'; this.view = 'heater'; this.t = 0; this.anim = 0; this.toastT = 0;
+    this.sun = true; this.running = false; this.runStart = 'cold'; this.runRecords = 0; this.rows = []; this.lockAB = !free; this.lockC = !free;
+    this.cfg = {A:{surf:'black', glass:false, felt:false}, B:{surf:'shiny', glass:false, felt:false}, C:{surf:'black', glass:false, felt:false}};
+    this.smithT = 20; this.reset(true);
+    this.cv = $('cv'); this.ctx = this.cv.getContext('2d'); this.resize = () => this.size(); window.addEventListener('resize', this.resize); this.size();
+    this.buildCtrl(); this.renderTable(); this.alive = true; this.last = performance.now(); requestAnimationFrame(t => this.loop(t));
+  }
+  size(){ const r = window.devicePixelRatio || 1, w = this.cv.clientWidth || 600, h = Math.round(Math.max(380, Math.min(500, w * .66)));
+    this.cv.width = w * r; this.cv.height = h * r; this.cv.style.height = h + 'px'; this.ctx.setTransform(r, 0, 0, r, 0, 0); this.W = w; this.H = h; }
+  reset(silent){ this.t = 0; this.running = false; this.runStart = 'cold'; this.runRecords = 0; this.T = {A:SOL.Tair, B:SOL.Tair, C:SOL.Tair}; this.hist = []; this.lastMin = 0;
+    if (!silent){ this.syncCtrl(); this.bus.emit({type:'reset'}); } }
+  hot(){ this.reset(true); this.T = {A:60, B:60, C:60}; this.runStart = 'hot'; this.syncCtrl(); this.toast('🔥 Бүх саванд 60 °C ус хийлээ'); this.bus.emit({type:'hot'}); }
+  setSun(on){ this.sun = on; this.syncCtrl(); this.bus.emit({type:'sun', sun:on}); }
+  toggleRun(){ if (this.mode !== 'lab') return; if (this.t >= SOL.Tmax){ this.toast('60 минут дууслаа. ↺ эсвэл 🔥 дарж шинээр эхэл'); return; }
+    this.running = !this.running; this.syncCtrl(); this.bus.emit({type:'run', on:this.running}); }
+  power(k){ const c = this.cfg[k], s = SURF[c.surf], T = this.T[k];
+    const Pin = this.sun ? s.alpha * SOL.G * SOL.Aabs * (c.glass ? 0.85 : 1) : 0;
+    const h = c.glass ? 2 : 8, Ac = SOL.Asurf * (c.felt ? 0.6 : 1), Ar = SOL.Asurf * (c.felt ? 0.7 : 1), trap = c.glass ? 0.3 : 1;
+    const Pout = h * Ac * (T - SOL.Tair) + s.eps * SOL.sigma * Ar * trap * (Math.pow(T + 273, 4) - Math.pow(SOL.Tair + 273, 4));
+    return Pin - Pout; }
+  step(dtMin){ let left = dtMin * 60; while (left > 0){ const d = Math.min(5, left); CANS.forEach(k => { this.T[k] += this.power(k) * d / (SOL.m * SOL.c); }); left -= d; }
+    this.t = Math.min(SOL.Tmax, this.t + dtMin); }
+  record(){ if (this.mode !== 'lab') return;
+    const row = {t:Math.round(this.t), sun:this.sun, A:this.T.A, B:this.T.B, C:this.T.C, cfgC:{...this.cfg.C}}; this.rows.push(row); this.runRecords++; this.renderTable();
+    this.toast('✍ ' + row.t + ' мин: A ' + row.A.toFixed(1) + ' °C, B ' + row.B.toFixed(1) + ' °C'); this.bus.emit({type:'record', ...row}); }
+  setCfg(k, key, val){ if ((k !== 'C' && this.lockAB) || (k === 'C' && this.lockC)){ this.toast(k === 'C' ? 'C сав одоохондоо түгжээтэй, багшийн зааврыг хүлээ' : 'A, B савыг өөрчлөхгүй. Тэдгээрийг харьцуулж байна'); return; }
+    this.cfg[k][key] = val; this.syncCtrl(); this.bus.emit({type:'cfg', can:k}); }
+  setView(v){ this.view = v; this.running = false; this.syncCtrl(); this.bus.emit({type:'view', view:v}); }
+  setSmith(T){ this.smithT = T; $('smVal').textContent = Math.round(T) + ' °C'; this.bus.emit({type:'smith', T}); }
+  setMode(m){ this.mode = m; (this.ctrlBtns || []).forEach(b => b.disabled = m !== 'lab'); }
+  toast(t){ this.toastMsg = t; this.toastT = 2.4; }
+  destroy(){ this.alive = false; window.removeEventListener('resize', this.resize); $('ctrl').innerHTML = ''; $('dataTable').innerHTML = ''; }
+  buildCtrl(){
+    $('ctrl').innerHTML = `<div class="panels">
+      <div class="panel"><div class="ptitle">Туршилт</div><div class="row" id="vBtns"><button data-v="heater">☀️ Нарны халаагуур</button><button data-v="smith">🔥 Дарханы зуух</button></div></div>
+      <div class="panel" id="pHeat"><div class="ptitle">Нөхцөл</div><div class="row"><button id="bSun">☀️ Нартай</button><button id="bShade">☁️ Сүүдэр</button><button id="bCold">↺ 20 °C ус</button><button id="bHot">🔥 60 °C ус</button></div></div>
+      <div class="panel" id="pC"><div class="ptitle">C савыг зохион бүтээх</div><div class="row"><button id="cSurf"></button><button id="cGlass"></button><button id="cFelt"></button></div></div>
+      <div class="panel" id="pSmith" style="display:none"><div class="ptitle">Төмрийн температур</div><div class="slrow"><span>t = <b id="smVal">20 °C</b></span><input type="range" id="smSl" min="20" max="1500" step="10" value="20"></div></div>
+      <div class="panel acts" id="pActs"><button class="main" id="aRun">▶ Эхлүүлэх</button><button class="main" id="aRec" style="background:var(--ok)">✍ Тэмдэглэх</button></div></div>`;
+    document.querySelectorAll('#vBtns button').forEach(b => b.onclick = () => this.setView(b.dataset.v));
+    $('bSun').onclick = () => this.setSun(true); $('bShade').onclick = () => this.setSun(false);
+    $('bCold').onclick = () => { this.reset(); this.toast('↺ Бүх саванд 20 °C ус хийлээ'); }; $('bHot').onclick = () => this.hot();
+    $('cSurf').onclick = () => this.setCfg('C', 'surf', this.cfg.C.surf === 'black' ? 'shiny' : 'black');
+    $('cGlass').onclick = () => this.setCfg('C', 'glass', !this.cfg.C.glass); $('cFelt').onclick = () => this.setCfg('C', 'felt', !this.cfg.C.felt);
+    $('smSl').oninput = e => this.setSmith(+e.target.value);
+    $('aRun').onclick = () => this.toggleRun(); $('aRec').onclick = () => this.record();
+    this.ctrlBtns = [$('aRun'), $('aRec'), $('bSun'), $('bShade'), $('bCold'), $('bHot')]; this.syncCtrl();
+  }
+  syncCtrl(){
+    document.querySelectorAll('#vBtns button').forEach(b => b.className = b.dataset.v === this.view ? 'sel' : '');
+    const h = this.view === 'heater'; ['pHeat', 'pC', 'pActs'].forEach(id => $(id).style.display = h ? '' : 'none'); $('pSmith').style.display = h ? 'none' : '';
+    $('bSun').className = this.sun ? 'sel' : ''; $('bShade').className = this.sun ? '' : 'sel';
+    $('aRun').textContent = this.running ? '⏸ Зогсоох' : '▶ Эхлүүлэх';
+    const c = this.cfg.C; $('cSurf').textContent = 'Өнгө: ' + SURF[c.surf].n; $('cGlass').textContent = (c.glass ? '✅' : '⬜') + ' Шилэн бүрээс'; $('cFelt').textContent = (c.felt ? '✅' : '⬜') + ' Эсгий дулаалга';
+    ['cSurf', 'cGlass', 'cFelt'].forEach(id => $(id).disabled = this.lockC || this.mode !== 'lab');
+  }
+  renderTable(){
+    $('dataHint').textContent = this.rows.length ? this.rows.length + ' хэмжилт' : '"✍ Тэмдэглэх" дарж минут бүрийн температурыг бич';
+    const cn = r => (SURF[r.cfgC.surf].n.split(' ')[1] || SURF[r.cfgC.surf].n) + (r.cfgC.glass ? '+шил' : '') + (r.cfgC.felt ? '+эсгий' : '');
+    $('dataTable').innerHTML = this.rows.length ? `<table><tr><th>t, мин</th><th>Нөхцөл</th><th>A хар, °C</th><th>B гялгар, °C</th><th>C, °C</th></tr>${this.rows.map(r =>
+      `<tr><td>${r.t}</td><td>${r.sun ? '☀️' : '☁️'}</td><td><b>${r.A.toFixed(1)}</b></td><td><b>${r.B.toFixed(1)}</b></td><td>${r.C.toFixed(1)} <span class="muted" style="font-size:.8em">(${cn(r)})</span></td></tr>`).join('')}</table>` : '';
+  }
+  loop(now){
+    if (!this.alive) return; const dt = Math.min(.05, (now - this.last) / 1000); this.last = now; this.anim += dt; if (this.toastT > 0) this.toastT -= dt;
+    if (this.running && this.view === 'heater'){ this.step(dt * 1.0);
+      for (let m = this.lastMin + 1; m <= Math.floor(this.t); m++){ this.hist.push({t:m, ...this.T}); this.bus.emit({type:'time', t:m, sun:this.sun, A:this.T.A, B:this.T.B, C:this.T.C}); }
+      this.lastMin = Math.floor(this.t);
+      if (this.t >= SOL.Tmax){ this.running = false; this.syncCtrl(); this.toast('⏱ 60 минут боллоо'); this.bus.emit({type:'end'}); } }
+    this.draw(); requestAnimationFrame(t => this.loop(t));
+  }
+  draw(){
+    const {ctx, W, H} = this; ctx.clearRect(0, 0, W, H);
+    if (this.view === 'smith') return this.drawSmith();
+    const sx = W * .56, gy = H * .82;
+    ctx.fillStyle = this.sun ? lin(ctx, 0, gy, '#7cc4ff', '#e6f5ff') : lin(ctx, 0, gy, '#8a98a8', '#cfd8e2'); ctx.fillRect(0, 0, sx, H);
+    if (this.sun){ const cx = sx * .14, cy = H * .14; ctx.fillStyle = '#ffd54a'; ctx.beginPath(); ctx.arc(cx, cy, 26, 0, 7); ctx.fill();
+      ctx.strokeStyle = 'rgba(255,200,40,.55)'; ctx.lineWidth = 2; for (let i = 0; i < 5; i++){ const x = sx * (.3 + i * .15), o = (this.anim * 40 + i * 30) % 60;
+        ctx.setLineDash([10, 10]); ctx.lineDashOffset = -o; ctx.beginPath(); ctx.moveTo(cx + 20, cy + 20); ctx.lineTo(x, gy - 90); ctx.stroke(); } ctx.setLineDash([]); }
+    else { cloud(ctx, sx * .18, H * .14, 1.4); cloud(ctx, sx * .55, H * .1, 1.1); }
+    ctx.fillStyle = lin(ctx, gy, H, '#a3cf72', '#6c9a45'); ctx.fillRect(0, gy, sx, H - gy); ger(ctx, sx * .9, gy + 2, H * .07);
+    ctx.fillStyle = '#8b6b4a'; ctx.fillRect(sx * .04, gy - 8, sx * .82, 10);
+    CANS.forEach((k, i) => this.drawCan(k, sx * (.17 + i * .27), gy - 8, Math.min(70, sx * .14)));
+    ctx.fillStyle = 'rgba(17,24,39,.88)'; roundRect(ctx, sx * .58, 10, sx * .4, 40, 10); ctx.fill(); ctx.fillStyle = '#4ade80'; ctx.font = 'bold 18px monospace'; ctx.textAlign = 'center';
+    ctx.fillText('⏱ ' + Math.floor(this.t) + ' мин ' + (this.running ? '▶' : '⏸'), sx * .78, 37); ctx.textAlign = 'left';
+    this.drawGraph(sx + 12, 10, W - sx - 22, H - 20);
+    if (this.toastT > 0){ ctx.globalAlpha = Math.min(1, this.toastT * 2); ctx.font = 'bold 14px sans-serif'; const w2 = ctx.measureText(this.toastMsg).width;
+      ctx.fillStyle = 'rgba(29,36,51,.92)'; roundRect(ctx, W / 2 - w2 / 2 - 14, H - 46, w2 + 28, 32, 16); ctx.fill(); ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.fillText(this.toastMsg, W / 2, H - 25); ctx.textAlign = 'left'; ctx.globalAlpha = 1; }
+  }
+  drawCan(k, x, base, w){
+    const {ctx} = this, c = this.cfg[k], h = w * 1.35, top = base - h, T = this.T[k];
+    if (c.felt){ ctx.fillStyle = '#d9c7a3'; roundRect(ctx, x - w * .62, top - 6, w * 1.24, h + 6, 6); ctx.fill(); ctx.strokeStyle = '#b49b6c'; ctx.setLineDash([4, 4]); ctx.stroke(); ctx.setLineDash([]); }
+    const g = ctx.createLinearGradient(x - w / 2, 0, x + w / 2, 0);
+    if (c.surf === 'black'){ g.addColorStop(0, '#1f2328'); g.addColorStop(.4, '#3a3f46'); g.addColorStop(1, '#16191d'); }
+    else { g.addColorStop(0, '#9aa3ad'); g.addColorStop(.35, '#ffffff'); g.addColorStop(.55, '#cfd6de'); g.addColorStop(1, '#8a939d'); }
+    ctx.fillStyle = g; ctx.fillRect(x - w / 2, top, w, h); ctx.beginPath(); ctx.ellipse(x, top, w / 2, w * .13, 0, 0, 7); ctx.fillStyle = c.surf === 'black' ? '#2b3036' : '#e5e9ee'; ctx.fill();
+    ctx.beginPath(); ctx.ellipse(x, base, w / 2, w * .13, 0, 0, Math.PI); ctx.fill();
+    if (c.glass){ ctx.fillStyle = 'rgba(200,235,255,.28)'; ctx.strokeStyle = 'rgba(120,180,220,.9)'; ctx.lineWidth = 2; roundRect(ctx, x - w * .7, top - w * .35, w * 1.4, h + w * .35, 6); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.beginPath(); ctx.moveTo(x - w * .55, top - w * .2); ctx.lineTo(x - w * .35, top + h * .3); ctx.stroke(); }
+    ctx.fillStyle = '#1d2433'; ctx.font = 'bold 16px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(k, x, base + 26);
+    const tag = T.toFixed(1) + ' °C', col = T > 40 ? '#dc2626' : T > 28 ? '#ea580c' : '#2563eb';
+    ctx.font = 'bold 15px sans-serif'; const tw = ctx.measureText(tag).width; ctx.fillStyle = 'rgba(255,255,255,.95)'; roundRect(ctx, x - tw / 2 - 8, top - w * .6 - 24, tw + 16, 24, 8); ctx.fill();
+    ctx.fillStyle = col; ctx.fillText(tag, x, top - w * .6 - 7); ctx.textAlign = 'left';
+    if (this.running && this.view === 'heater'){ const p = this.power(k); if (Math.abs(p) > .3){ ctx.strokeStyle = p > 0 ? 'rgba(234,88,12,.8)' : 'rgba(37,99,235,.8)'; ctx.lineWidth = 2;
+      for (let j = -1; j <= 1; j++){ const ox = x + j * w * .25, o = (this.anim * 30) % 14; ctx.beginPath(); ctx.moveTo(ox, top - 6 - o); ctx.quadraticCurveTo(ox + 5, top - 14 - o, ox, top - 22 - o); ctx.stroke(); } } }
+  }
+  drawGraph(x, y, w, h){
+    const {ctx} = this; ctx.fillStyle = '#fff'; ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1.5; roundRect(ctx, x, y, w, h, 10); ctx.fill(); ctx.stroke();
+    const px = x + 44, py = y + 46, pw = w - 58, ph = h - 86, tMin = 15, tMax = 65, X = t => px + pw * t / SOL.Tmax, Y = T => py + ph * (1 - (T - tMin) / (tMax - tMin));
+    ctx.fillStyle = '#1d2433'; ctx.font = 'bold 13px sans-serif'; ctx.fillText('Температур–хугацааны график', x + 12, y + 20);
+    ctx.font = '11px sans-serif'; ctx.fillStyle = '#64748b'; ctx.strokeStyle = '#eef2f7';
+    for (let T = 20; T <= 60; T += 10){ const yy = Y(T); ctx.beginPath(); ctx.moveTo(px, yy); ctx.lineTo(px + pw, yy); ctx.stroke(); ctx.fillText(T + '°', x + 14, yy + 4); }
+    for (let t = 0; t <= 60; t += 10){ const xx = X(t); ctx.beginPath(); ctx.moveTo(xx, py); ctx.lineTo(xx, py + ph); ctx.stroke(); ctx.fillText(t, xx - 6, py + ph + 16); }
+    ctx.fillText('t, мин', px + pw - 34, py + ph + 32); ctx.fillText('T, °C', x + 12, py - 10);
+    const cols = {A:'#111827', B:'#94a3b8', C:'#ea580c'}, pts = [{t:0, ...(this.hist.length ? this.histStart() : this.T)}].concat(this.hist).concat(this.running || this.t > this.lastMin ? [{t:this.t, ...this.T}] : []);
+    CANS.forEach(k => { ctx.strokeStyle = cols[k]; ctx.lineWidth = k === 'B' ? 3.5 : 2.5; if (k === 'C') ctx.setLineDash([6, 4]); ctx.beginPath();
+      pts.forEach((p, i) => { const xx = X(p.t), yy = Y(Math.max(tMin, Math.min(tMax, p[k]))); i ? ctx.lineTo(xx, yy) : ctx.moveTo(xx, yy); }); ctx.stroke(); ctx.setLineDash([]); });
+    this.rows.filter(r => this.rowInRun(r)).forEach(r => CANS.forEach(k => { ctx.fillStyle = cols[k]; ctx.beginPath(); ctx.arc(X(r.t), Y(Math.max(tMin, Math.min(tMax, r[k]))), 4, 0, 7); ctx.fill(); }));
+    const ly = y + h - 18; [['A', 'A хар'], ['B', 'B гялгар'], ['C', 'C (таны загвар)']].forEach(([k, n], i) => { const lx = x + 12 + i * (w - 24) / 3;
+      ctx.strokeStyle = cols[k]; ctx.lineWidth = 3; if (k === 'C') ctx.setLineDash([6, 4]); ctx.beginPath(); ctx.moveTo(lx, ly - 4); ctx.lineTo(lx + 18, ly - 4); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = '#334155'; ctx.font = '11px sans-serif'; ctx.fillText(n, lx + 22, ly); });
+  }
+  histStart(){ return this.runStart === 'hot' ? {A:60, B:60, C:60} : {A:SOL.Tair, B:SOL.Tair, C:SOL.Tair}; }
+  rowInRun(r){ return this.rows.indexOf(r) >= this.rows.length - this.runRecords; }
+  drawSmith(){
+    const {ctx, W, H} = this, T = this.smithT; ctx.fillStyle = lin(ctx, 0, H, '#2a2320', '#120f0d'); ctx.fillRect(0, 0, W, H);
+    const fx = W * .08, fy = H * .5, fw = W * .5, fh = H * .3;
+    ctx.fillStyle = '#3b302a'; roundRect(ctx, fx, fy, fw, fh, 14); ctx.fill(); ctx.fillStyle = '#1a1411'; roundRect(ctx, fx + fw * .1, fy + fh * .25, fw * .8, fh * .5, 10); ctx.fill();
+    for (let i = 0; i < 9; i++){ const k = .6 + .4 * Math.sin(this.anim * 6 + i * 1.7); ctx.fillStyle = 'rgba(255,' + (90 + 60 * k | 0) + ',20,' + (.35 + .35 * k) + ')';
+      ctx.beginPath(); ctx.arc(fx + fw * (.16 + i * .085), fy + fh * .62, 10 + 6 * k, 0, 7); ctx.fill(); }
+    const col = glowColor(T), bx = fx + fw * .2, by = fy + fh * .32, bw = W * .62 - bx, bh = 22;
+    if (T >= 525){ ctx.save(); ctx.shadowColor = col; ctx.shadowBlur = 12 + 30 * Math.min(1, (T - 525) / 900); ctx.fillStyle = col; ctx.fillRect(bx, by, bw * .62, bh); ctx.restore(); }
+    ctx.fillStyle = col; ctx.fillRect(bx, by, bw * .62, bh); ctx.fillStyle = '#4b5563'; ctx.fillRect(bx + bw * .62, by + 4, bw * .38, bh - 8);
+    ctx.fillStyle = '#e5e7eb'; ctx.font = 'bold 18px sans-serif'; ctx.fillText('🔥 Дарханы зуух: төмөр халаах', 16, 30);
+    const px = W * .66, pw = W * .31; ctx.fillStyle = 'rgba(255,255,255,.95)'; roundRect(ctx, px, 50, pw, H - 70, 12); ctx.fill();
+    ctx.fillStyle = '#1d2433'; ctx.font = 'bold 14px sans-serif'; ctx.fillText('Төмрийн температур', px + 14, 78); ctx.font = 'bold 34px monospace'; ctx.fillStyle = '#b91c1c'; ctx.fillText(Math.round(T) + ' °C', px + 14, 120);
+    ctx.font = 'bold 14px sans-serif'; ctx.fillStyle = '#1d2433'; ctx.fillText('Харагдах өнгө:', px + 14, 156); ctx.fillStyle = col; roundRect(ctx, px + 14, 166, pw - 28, 30, 8); ctx.fill();
+    ctx.fillStyle = T > 1050 ? '#1d2433' : '#fff'; ctx.font = 'bold 13px sans-serif'; ctx.fillText(glowName(T), px + 22, 186);
+    const ratio = Math.pow((T + 273) / 293, 4); ctx.fillStyle = '#1d2433'; ctx.font = 'bold 14px sans-serif'; ctx.fillText('Цацруулж буй энерги:', px + 14, 228);
+    ctx.font = '13px sans-serif'; ctx.fillStyle = '#334155'; ctx.fillText('20 °C-тай харьцуулахад', px + 14, 247);
+    ctx.font = 'bold 26px monospace'; ctx.fillStyle = '#ea580c'; ctx.fillText((ratio < 10 ? ratio.toFixed(1) : Math.round(ratio)) + ' дахин их', px + 14, 282);
+    const sw = pw - 28, sy = 304; for (let i = 0; i < sw; i++){ ctx.fillStyle = glowColor(20 + 1480 * i / sw); ctx.fillRect(px + 14 + i, sy, 1, 16); }
+    ctx.fillStyle = '#1d2433'; ctx.beginPath(); const mx = px + 14 + sw * (T - 20) / 1480; ctx.moveTo(mx, sy + 20); ctx.lineTo(mx - 6, sy + 30); ctx.lineTo(mx + 6, sy + 30); ctx.fill();
+    ctx.font = '11px sans-serif'; ctx.fillStyle = '#64748b'; ctx.fillText('20 °C', px + 14, sy + 44); ctx.textAlign = 'right'; ctx.fillText('1500 °C', px + 14 + sw, sy + 44); ctx.textAlign = 'left';
+    ctx.fillStyle = '#9ca3af'; ctx.font = '13px sans-serif'; ctx.fillText('Доорх гулсуураар температурыг өөрчил', 16, H - 16);
+  }
+}
+Lab9Solar.steps = 9;
+Lab9Solar.qs = ['Таамаглал: халахад өнгө', 'Өнгө өөрчлөгдөх дараалал', 'Таамаглал: аль сав хурдан халах', 'Яагаад хар сав хурдан халсан',
+  'Таамаглал: аль сав хурдан хөрөх', 'Сайн шингээгч ба цацаргагч', 'Нарны энерги ирэх арга', 'Хамгийн сайн шингээгч гадарга', 'Термосын гялгар хана', 'Шилэн бүрээсийн үүрэг'];
+Lab9Solar.free = [
+  'Төмрийг халаахад **хэдэн градусаас** гэрэлтэж эхлэх вэ? Ямар өнгө хамгийн түрүүнд гарах вэ?',
+  '1000 °C-т төмөр 20 °C-тайгаасаа **хэд дахин их** энерги цацруулах вэ?',
+  'Нартай үед **A (хар)** ба **B (гялгар)** савны температур 30 минутад хэдэн градусаар ялгаатай болох вэ?',
+  '60 °C усыг сүүдэрт тавихад аль сав хурдан хөрөх вэ? Яагаад?',
+  '**C** савыг зохион бүтээгээд 60 минутад **45 °C**-аас дээш халааж чадах уу? Аль нэмэлт хамгийн их нөлөөтэй вэ?',
+  'Малчин айлын нарны ус халаагуурыг ямар өнгөтэй, ямар бүрээстэй хийх вэ? Тайлбарла.',
+];
+Lab9Solar.script = async (bot, lab, bus) => {
+  await bot.say('Сайн уу, {name}! 👋 Би **Ухаана**. Өнөөдөр бид **дулааны цацаргалт**-ыг судалж, малчин айлд зориулж **нарны ус халаагуур** зохион бүтээнэ. ☀️');
+  await bot.say('Эхлээд **🔥 Дарханы зуух** туршилт. Дархан төмрийг халаахад өнгө нь өөрчлөгддөгийг харсан уу?');
+  lab.setView('smith'); bus.mark();
+  await bot.predict('Төмрийг маш хүчтэй халаавал өнгө нь ямар дарааллаар өөрчлөгдөх вэ?', ['Улаан → улбар шар → шар → цагаан', 'Цагаан → шар → улаан', 'Цэнхэр → ногоон → улаан'], 0);
+  await bot.say('Шалгая! Доорх **гулсуураар** төмрийн температурыг **20 °C-аас 1500 °C** хүртэл аажмаар өсгө. Өнгө, цацруулж буй энергийг ажигла.');
+  if (lab.smithT < 1400) await bus.wait(e => e.type === 'smith' && e.T >= 1400); bot.task();
+  await bot.ask('Төмөр **ойролцоогоор хэдэн градусаас** гэрэлтэж эхэлсэн бэ, хамгийн түрүүнд ямар өнгө гарсан бэ?', ['500–550 °C орчимд бараан улаан', '100 °C-т цагаан', '1500 °C-т л ногоон'], 0,
+    'Зөв! ~525 °C хүртэл төмөр зөвхөн **үл үзэгдэх дулааны (хэт улаан) цацраг** цацруулна. Илүү халах тусам **улаан → улбар шар → шар → цагаан** болж, цацруулах энерги нь огцом өснө: 1000 °C-т 20 °C-тайгаас **~350 дахин** их. **Цацаргагч халах тусам өнгө нь өөрчлөгддөг.** Нар ~5500 °C тул цайвар шар өнгөтэй харагддаг.',
+    'Гулсуурыг аажмаар хөдөлгөж, өнгөний самбар хэзээ гэрэлтэхийг хар.');
+  bot.step();
+
+  await bot.say('Одоо **☀️ Нарны халаагуур** руу шилжье. Малчин айл түлээ, аргал хэмнэхийн тулд нарны дулаанаар ус халаавал ямар вэ?');
+  lab.setView('heater'); lab.reset(); lab.setSun(true);
+  await bot.say('Энд 3 сав байна. **A: бүдэг хар**, **B: гялгар мөнгөлөг**. Хоёуланд нь **20 °C, 0.3 л** ус байгаа. C савыг дараа нь өөрөө зохион бүтээнэ.');
+  await bot.predict('Хоёуланг нь **наранд** тавивал аль нь хурдан халах вэ?', ['A: бүдэг хар', 'B: гялгар мөнгөлөг', 'Адилхан'], 0);
+  await bot.say('Шалгая! **☀️ Нартай** байгааг шалгаад **▶ Эхлүүлэх** дар. **10, 20, 30-р минутад** **✍ Тэмдэглэх** дарж хүснэгтээ бөглө.');
+  bus.mark(); let nudged = false;
+  while (!(lab.runStart === 'cold' && lab.sun && lab.t >= 30 && lab.runRecords >= 3)){
+    const e = await bus.wait(e => ['time', 'record', 'reset', 'hot', 'sun'].includes(e.type), true);
+    if (e.type === 'hot') await bot.say('Одоохондоо **↺ 20 °C ус**-аар халаах туршилт хийнэ.', 'note');
+    if (e.type === 'sun' && !e.sun) await bot.say('Энэ туршилтыг **☀️ Нартай** үед хийнэ.', 'note');
+    if (e.type === 'time' && e.t >= 30 && lab.runRecords < 3 && !nudged){ nudged = true; lab.running = false; lab.syncCtrl(); await bot.say('30 минут боллоо, гэхдээ хэмжилт дутуу байна. **↺ 20 °C ус** дараад дахин эхлүүлж, 10, 20, 30-р минутад тэмдэглээрэй.', 'note'); }
+  }
+  lab.running = false; lab.syncCtrl(); bot.task();
+  const dA = lab.T.A - 20, dB = lab.T.B - 20;
+  await bot.say(`30 минутад **A хар сав ${dA.toFixed(1)} °C**, **B гялгар сав ердөө ${dB.toFixed(1)} °C**-аар халлаа! График дээр хар шугам эгц өгсөж байна.`, 'good');
+  await bot.ask('Яагаад хар сав хурдан халсан бэ?', ['Бүдэг хар гадарга нарны цацрагийг сайн шингээдэг', 'Хар өнгө дулааныг соронз шиг татдаг', 'Гялгар сав доторх усаа ууршуулдаг'], 0,
+    'Зөв! **Бүдэг хар гадарга бол сайн шингээгч**: нарны цацрагийн бараг бүгдийг шингээнэ. **Гялгар гадарга** цацрагийг **ойлгодог** тул муу шингээгч.', 'Гялгар гадарга дээр нарны гэрэл юу болж байна вэ? Толь шиг…'); bot.step();
+
+  await bot.predict('Одоо хоёуланд нь **60 °C халуун ус** хийгээд **сүүдэрт** тавья. Аль нь хурдан хөрөх вэ?', ['A: бүдэг хар', 'B: гялгар мөнгөлөг', 'Адилхан'], 0);
+  await bot.say('**🔥 60 °C ус** → **☁️ Сүүдэр** → **▶ Эхлүүлэх** дар. **10, 20-р минутад** тэмдэглэ.');
+  bus.mark();
+  while (!(lab.runStart === 'hot' && !lab.sun && lab.t >= 20 && lab.runRecords >= 2)){
+    const e = await bus.wait(e => ['time', 'record', 'reset', 'hot', 'sun'].includes(e.type), true);
+    if (e.type === 'run' || (e.type === 'time' && lab.sun && lab.runStart === 'hot' && e.t === 1)) await bot.say('**☁️ Сүүдэр** сонгоорой, нар байхгүй үед хөрөхийг харна.', 'note');
+  }
+  lab.running = false; lab.syncCtrl(); bot.task();
+  await bot.say(`20 минутад **A хар сав ${(60 - lab.T.A).toFixed(1)} °C**, **B гялгар сав ${(60 - lab.T.B).toFixed(1)} °C**-аар хөрлөө. Хар сав **хурдан** хөрлөө!`, 'good');
+  await bot.ask('Энэ хоёр туршилтаас ямар дүгнэлт гарах вэ?', ['Сайн шингээгч гадарга сайн цацаргагч бас байдаг', 'Хар гадарга зөвхөн шингээдэг, цацруулдаггүй', 'Өнгө дулаанд огт нөлөөлдөггүй'], 0,
+    '**Яг зөв!** 🎉 **Сайн шингээгч = сайн цацаргагч** (бүдэг хар). **Муу шингээгч = муу цацаргагч** (гялгар мөнгөлөг). Энэ бол өнөөдрийн хичээлийн гол санаа.',
+    'Хар сав наранд хурдан халсан, сүүдэрт яасан бэ?'); bot.step();
+
+  lab.lockC = false; lab.reset(); lab.setSun(true);
+  await bot.say('🛠 **Зохион бүтээгч болъё!** Доорх **"C савыг зохион бүтээх"** самбараас **өнгө**, **шилэн бүрээс**, **эсгий дулаалга**-г сонгоод **☀️ Нартай** үед **▶ Эхлүүл**. Зорилт: **60 минутад C савыг 40 °C-аас дээш** халаа!');
+  bus.mark();
+  const okC = () => lab.sun && lab.runStart === 'cold' && lab.T.C >= 40;
+  while (!okC()){ const e = await bus.wait(e => e.type === 'time' || e.type === 'end' || e.type === 'reset', true);
+    if (okC()) break;
+    if (e.type === 'end') await bot.say('Зорилтод хүрсэнгүй. **Шилэн бүрээс** эсвэл **эсгий** нэмээд **↺ 20 °C ус** дарж дахин оролдоорой. 💪', 'note'); }
+  bot.task();
+  const c = lab.cfg.C;
+  await bot.say(`Гайхалтай! C сав **${lab.T.C.toFixed(1)} °C** хүрлээ. 🎉 Таны загвар: **${SURF[c.surf].n}**${c.glass ? ' + **шилэн бүрээс**' : ''}${c.felt ? ' + **эсгий**' : ''}.`, 'good');
+  await bot.say('💡 **Шилэн бүрээс** нарны гэрлийг нэвтрүүлж, савнаас гарах **дулааны цацрагийг буцааж хорьдог** (хүлэмжийн нөлөө), мөн салхиар алдагдах **конвекц**ийг багасгана. **Эсгий** нь **дамжуулал**аар алдах дулааныг багасгана. Нэг төхөөрөмжид дулаан шилжих **гурван аргыг** бүгдийг нь удирдлаа!');
+  await bot.button('Шалгалт өгөхөд бэлэн ✔');
+
+  await bot.say('📝 Сүүлийн 4 асуулт!');
+  await bot.ask('Нарны энерги сансраар дамжин Дэлхийд **ямар аргаар** ирдэг вэ?', ['Цацаргалтаар', 'Дамжуулалаар', 'Конвекцоор'], 0, 'Зөв! Сансарт агаар, бодис бараг байхгүй тул дамжуулал, конвекц явагдахгүй. Зөвхөн **цацаргалт** хүрнэ.', 'Нар ба Дэлхийн хооронд агаар байна уу?');
+  await bot.ask('Аль гадарга нарны цацрагийг **хамгийн сайн шингээдэг** вэ?', ['Бүдэг хар', 'Гялгар мөнгөлөг', 'Гялгар цагаан'], 0, 'Зөв! Тиймээс нарны халаагуурын хоолойг **бүдэг хар** өнгөөр буддаг.', 'A сав ямар өнгөтэй байсан бэ?');
+  await bot.ask('Термос савны дотор хана яагаад **гялгар** байдаг вэ?', ['Цацаргалтаар дулаан алдахгүйн тулд', 'Гоё харагдуулахын тулд', 'Хөнгөн болгохын тулд'], 0, 'Зөв! Гялгар гадарга муу цацаргагч, сайн ойлгогч тул халуун цай удаан хөрнө. ☕', 'Гялгар B сав сүүдэрт хурдан хөрсөн үү, удаан уу?');
+  await bot.ask('Нарны халаагуурын **шилэн бүрээс** юуг багасгадаг вэ?', ['Конвекц ба цацаргалтаар алдах дулааныг', 'Савнаас орох нарны гэрлийг', 'Усны массыг'], 0, 'Зөв! Шил нарны гэрлийг нэвтрүүлж, дулааныг дотор нь хорьдог.', 'Шилтэй үед C сав илүү халсан уу?');
+  bot.step();
+  await bot.say('Баяр хүргэе, {name}! 🎉 Чи **цацаргагчийн өнгө өөрчлөгдөх**, **сайн шингээгч = сайн цацаргагч** гэдгийг туршилтаар нээж, **нарны халаагуур** зохион бүтээлээ.');
+};
 
 /* ================= ТУСЛАХ ЗУРАГ ================= */
 function roundRect(c, x, y, w, h, r){ c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
