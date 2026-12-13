@@ -212,23 +212,33 @@ const UNITS = [
   {g:9, c:'Ф9.1', t:'Дулааны физик'}, {g:9, c:'Ф9.2', t:'Соронзон орон ба цахилгаан орон'}, {g:9, c:'Ф9.3', t:'Цахилгаан хэлхээ'}, {g:9, c:'Ф9.4', t:'Гэрэл'},
 ];
 const LABS = [
-  {id:'g6-energy', grade:6, unit:'Ф6.1', title:'Энергийн хувирал: пүрш, нар, салхин тэргэнцэр', codes:'Ф6.1а–в', ready:true, build:()=>Lab6Energy},
+  {id:'g6-energy', grade:6, unit:'Ф6.1', date:'09.02–10.21', title:'Энергийн хувирал: пүрш, нар, салхин тэргэнцэр', codes:'Ф6.1а–в', ready:true, build:()=>Lab6Energy},
+  {id:'g6-force', grade:6, unit:'Ф6.2', date:'11.11–11.18', title:'Харилцан үйлчлэл ба хүч хэмжих', codes:'Ф6.2а', ready:true, build:()=>Lab6Force},
   {id:'g6-gravity', grade:6, unit:'Ф6.2', date:'11.25', title:'Дэлхийн татах хүч. Биеийн жин', codes:'Ф6.2б', ready:true, build:()=>Lab6Gravity},
   {id:'g6-air', grade:6, unit:'Ф6.2', date:'12.02', title:'Агаарын эсэргүүцэл: шүхэр', codes:'Ф6.2в', ready:true, build:()=>Lab6Air},
   {id:'g6-friction', grade:6, unit:'Ф6.2', date:'12.09', title:'Үрэлт: чарга цас, мөсөн дээр', codes:'Ф6.2в', ready:true, build:()=>Lab6Friction},
   {id:'g6-light', grade:6, unit:'Ф6.3', title:'Гэрлийн ойлт, хугарал, солонго', codes:'Ф6.3а–д', ready:true, build:()=>Lab6Light},
   {id:'g6-supply', grade:6, unit:'Ф6.4', title:'Манай сумын энерги хангамж', codes:'Ф6.4а', ready:true, build:()=>Lab6Supply},
+  {id:'g7-length', grade:7, unit:'Ф7.1', date:'09.04–09.11', title:'Урт хэмжих: шугам, штангенциркуль, микрометр', codes:'Ф7.1а, б', ready:true, build:()=>Lab7Length},
+  {id:'g7-volume', grade:7, unit:'Ф7.1', date:'09.18–10.09', title:'Эзлэхүүн ба масс хэмжих: мензурк, дэнс', codes:'Ф7.1в, д', ready:true, build:()=>Lab7Volume},
+  {id:'g7-density', grade:7, unit:'Ф7.1', date:'10.16–10.30', title:'Нягт: хөвөх ба живэх', codes:'Ф7.1е, ж', ready:true, build:()=>Lab7Density},
+  {id:'g7-buoy', grade:7, unit:'Ф7.1', date:'11.13–11.20', title:'Өргөх хүч (Архимедийн хүч)', codes:'Ф7.1ж', ready:true, build:()=>Lab7Buoy},
   {id:'g7-temp', grade:7, unit:'Ф7.1', date:'11.27', title:'Халуун, хүйтэн ба температур', codes:'Ф7.1з', ready:true, build:()=>Lab7Temp},
-  {id:'g7-density', grade:7, unit:'Ф7.1', title:'Нягт: хөвөх ба живэх', codes:'Ф7.1е, ж', ready:true, build:()=>Lab7Density},
   {id:'g7-speed', grade:7, unit:'Ф7.1', date:'12.04–12.18', title:'Хугацаа ба хурд: Наадмын морь уралдаан', codes:'Ф7.1г, и', ready:true, build:()=>Lab7Speed},
   {id:'g7-magnet', grade:7, unit:'Ф7.2', title:'Соронзон ба соронзон орны төрх', codes:'Ф7.2а, б', ready:true, build:()=>Lab7Magnet},
   {id:'g7-sound', grade:7, unit:'Ф7.3', title:'Дууны долгион: морин хуур', codes:'Ф7.3а–г', ready:true, build:()=>Lab7Sound},
   {id:'g7-moon', grade:7, unit:'Ф7.4', title:'Нар, Сар, Дэлхий: сарны хувирал', codes:'Ф7.4а, б', ready:true, build:()=>Lab7Moon},
-  {id:'g8-pressure', grade:8, unit:'Ф8.1', title:'Хатуу бие, шингэний даралт', codes:'Ф8.1а–д', ready:true, build:()=>Lab8Pressure},
+  {id:'g8-pressure', grade:8, unit:'Ф8.1', date:'09.04–10.09', title:'Хатуу бие, шингэний даралт', codes:'Ф8.1а–д', ready:true, build:()=>Lab8Pressure},
+  {id:'g8-hydro', grade:8, unit:'Ф8.1', date:'09.25', title:'Холбоотой сав ба гидравлик пресс', codes:'Ф8.1в, г', ready:true, build:()=>Lab8Hydro},
+  {id:'g8-hooke', grade:8, unit:'Ф8.1', date:'10.16–10.30', title:'Деформаци ба Гукийн хууль', codes:'Ф8.1е', ready:true, build:()=>Lab8Hooke},
+  {id:'g8-lever', grade:8, unit:'Ф8.1', date:'11.13–11.20', title:'Хөшүүрэг ба хүчний момент', codes:'Ф8.1ж, з', ready:true, build:()=>Lab8Lever},
   {id:'g8-pulley', grade:8, unit:'Ф8.1', date:'11.27', title:'Хөдлөх ба үл хөдлөх эргэвч', codes:'Ф8.1з', ready:true, build:()=>Lab8Pulley},
   {id:'g8-motion', grade:8, unit:'Ф8.2', date:'12.11–12.18', title:'Жигд хөдөлгөөн ба график: морь уралдаан', codes:'Ф8.2а, в', ready:true, build:()=>Lab8Motion},
   {id:'g8-circuit', grade:8, unit:'Ф8.3', title:'Цуваа ба зэрэгцээ хэлхээ', codes:'Ф8.3б–г', ready:true, build:()=>Lab8Circuit},
   {id:'g8-solar', grade:8, unit:'Ф8.4', title:'Малчин айлын нарны станц', codes:'Ф8.4в', ready:true, build:()=>Lab8Solar},
+  {id:'g9-particles', grade:9, unit:'Ф9.1', date:'09.01–09.21', title:'Бодисын бөөмөн загвар ба хийн даралт', codes:'Ф9.1а, в', ready:true, build:()=>Lab9Particles},
+  {id:'g9-expand', grade:9, unit:'Ф9.1', date:'09.28–10.05', title:'Дулааны тэлэлт: саваа, биметалл, шингэн', codes:'Ф9.1б', ready:true, build:()=>Lab9Expand},
+  {id:'g9-phase', grade:9, unit:'Ф9.1', date:'10.12–10.26', title:'Хайлах, буцлах ба дулааны баланс', codes:'Ф9.1г–ж', ready:true, build:()=>Lab9Phase},
   {id:'g9-solar', grade:9, unit:'Ф9.1', date:'11.16', title:'Нарны халаагуур: цацаргагч ба шингээгч', codes:'Ф9.1к', ready:true, build:()=>Lab9Solar},
   {id:'g9-heat', grade:9, unit:'Ф9.1', date:'11.23', title:'Дулаан дамжуулал: гэрийн дулаалга', codes:'Ф9.1з–к', ready:true, build:()=>Lab9Heat},
   {id:'g9-magnet', grade:9, unit:'Ф9.2', date:'11.30–12.07', title:'Гүйдлийн соронзон орон', codes:'Ф9.2а–в', ready:true, build:()=>Lab9Magnet},
@@ -2110,24 +2120,26 @@ function chain(c, x, y, w, items, on){ const n = items.length, bw = (w - (n - 1)
     if (i < n - 1){ c.strokeStyle = on ? '#ca8a04' : '#94a3b8'; c.lineWidth = 3; arrow(c, bx + bw + 3, y + 20, bx + bw + 23, y + 20); } }); }
 
 /* ================= 6-Р АНГИ: ЭНЕРГИЙН ХУВИРАЛ ================= */
-const E6CH = {spring:['🌀 Уян харимхайн', '🚗 Хөдөлгөөний', '🔥 Дулаан (үрэлт)'], solar:['☀️ Гэрлийн', '⚡ Цахилгаан', '🚗 Хөдөлгөөний'], wind:['💨 Салхины', '🚗 Хөдөлгөөний', '🔥 Дулаан (үрэлт)']};
+const E6CH = {spring:['🌀 Уян харимхайн', '🚗 Хөдөлгөөний', '🔥 Дулаан (үрэлт)'], solar:['☀️ Гэрлийн', '⚡ Цахилгаан', '🚗 Хөдөлгөөний'], wind:['💨 Салхины', '🚗 Хөдөлгөөний', '🔥 Дулаан (үрэлт)'], battery:['🔋 Химийн (батарей)', '⚡ Цахилгаан', '🚗 Хөдөлгөөний']};
 const SUN6 = {1:'☀️ Тод нар', .4:'⛅ Үүлтэй', 0:'🌙 Шөнө'};
 const APPS = {lamp:{n:'Чийдэн', ic:'💡', ch:['⚡ Цахилгаан', '💡 Гэрэл', '🔥 Дулаан']}, kettle:{n:'Цахилгаан данх', ic:'🫖', ch:['⚡ Цахилгаан', '🔥 Дулаан']},
   fan:{n:'Сэнс', ic:'🌀', ch:['⚡ Цахилгаан', '🔄 Хөдөлгөөний']}, radio:{n:'Радио', ic:'📻', ch:['⚡ Цахилгаан', '🔊 Дууны']},
   tv:{n:'Зурагт', ic:'📺', ch:['⚡ Цахилгаан', '💡 Гэрэл', '🔊 Дуу']}, torch:{n:'Гар чийдэн', ic:'🔦', ch:['🔋 Химийн (батарей)', '⚡ Цахилгаан', '💡 Гэрэл']}};
 class Lab6Energy extends SimLab{
-  init(){ this.scene = 'spring'; this.turns = 2; this.sun = 1; this.wind = 5; this.x = 0; this.v = 0; this.run = false; this.rt = 0; this.app = null; this.seen = new Set(); }
+  init(){ this.scene = 'spring'; this.turns = 2; this.sun = 1; this.wind = 5; this.bat = 1; this.x = 0; this.v = 0; this.run = false; this.rt = 0; this.app = null; this.seen = new Set(); }
   setScene(k){ this.scene = k; this.run = false; this.x = 0; this.buildCtrl(); this.renderTable(); this.setMode(this.mode); this.emit({type:'scene', s:k}); }
-  go(){ this.x = 0; this.rt = 0; this.run = true; this.v = this.scene === 'spring' ? Math.sqrt(2 * .5 * .5 * this.turns) : 0; this.set = this.scene === 'spring' ? this.turns : this.scene === 'solar' ? this.sun : this.wind; }
+  go(){ this.x = 0; this.rt = 0; this.run = true; this.v = this.scene === 'spring' ? Math.sqrt(2 * .5 * .5 * this.turns) : 0; this.set = this.scene === 'spring' ? this.turns : this.scene === 'solar' ? this.sun : this.scene === 'battery' ? this.bat : this.wind; }
   buildCtrl(){
     let h = '';
     if (this.scene === 'spring') h = '<div class="panel"><div class="ptitle">Пүршийг эргүүлэх</div><div id="sT"></div></div>';
     if (this.scene === 'solar') h = '<div class="panel"><div class="ptitle">Цаг агаар</div><div class="row" id="cSun"></div></div>';
     if (this.scene === 'wind') h = '<div class="panel"><div class="ptitle">Салхи</div><div id="sW"></div></div>';
+    if (this.scene === 'battery') h = '<div class="panel"><div class="ptitle">Батарей</div><div class="row" id="cBat"></div></div>';
     this.panels(sceneTabs(this) + h + (this.scene !== 'home' ? '<div class="panel acts"><button class="main" id="bGo">▶ Явуулах</button></div>' : ''));
-    fillSceneTabs(this, [['spring', '🌀 Пүрш'], ['solar', '☀️ Нарны тэрэг'], ['wind', '💨 Салхин тэрэг'], ['home', '🏠 Гэрийн хэрэгсэл']]);
+    fillSceneTabs(this, [['spring', '🌀 Пүрш'], ['solar', '☀️ Нарны тэрэг'], ['wind', '💨 Салхин тэрэг'], ['battery', '🔋 Цахилгаан тэрэг'], ['home', '🏠 Гэрийн хэрэгсэл']]);
     if (this.scene === 'spring') this.slider('sT', 1, 5, 1, this.turns, v => '<b>' + v + '</b> удаа эргүүлсэн', v => this.turns = v);
     if (this.scene === 'solar') this.choice('cSun', [[1, SUN6[1]], [.4, SUN6[.4]], [0, SUN6[0]]], this.sun, k => this.sun = +k);
+    if (this.scene === 'battery') this.choice('cBat', [[1, '1 батарей (1.5 В)'], [2, '2 батарей (3 В)']], this.bat, k => this.bat = +k);
     if (this.scene === 'wind') this.slider('sW', 0, 10, 1, this.wind, v => 'Салхины хурд: <b>' + v + ' м/с</b>', v => this.wind = v);
     this.btn('bGo', () => this.go());
   }
@@ -2138,9 +2150,9 @@ class Lab6Energy extends SimLab{
   update(dt){
     if (!this.run) return; this.rt += dt;
     if (this.scene === 'spring'){ this.x += this.v * dt; this.v = Math.max(0, this.v - .5 * dt); if (this.v <= 0) this.stop(); }
-    else { const v = this.scene === 'solar' ? .4 * this.set : .05 * this.set; this.v = v; this.x += v * dt; if (this.rt >= 6) this.stop(); }
+    else { const v = this.scene === 'solar' ? .4 * this.set : this.scene === 'battery' ? .25 * this.set : .05 * this.set; this.v = v; this.x += v * dt; if (this.rt >= 6) this.stop(); }
   }
-  stop(){ this.run = false; const n = {spring:'🌀 Пүрштэй', solar:'☀️ Нарны', wind:'💨 Салхин'}[this.scene], s = this.scene === 'spring' ? this.set + ' эргэлт' : this.scene === 'solar' ? SUN6[this.set] : this.set + ' м/с';
+  stop(){ this.run = false; const n = {spring:'🌀 Пүрштэй', solar:'☀️ Нарны', wind:'💨 Салхин', battery:'🔋 Цахилгаан'}[this.scene], s = this.scene === 'spring' ? this.set + ' эргэлт' : this.scene === 'solar' ? SUN6[this.set] : this.scene === 'battery' ? this.set + ' батарей' : this.set + ' м/с';
     this.rows.unshift({n, s, d:this.x}); if (this.rows.length > 8) this.rows.pop(); this.renderTable(); this.emit({type:'run', k:this.scene, set:this.set, d:this.x}); }
   appAt(x, y){ const ks = Object.keys(APPS); for (let i = 0; i < ks.length; i++){ const [ax, ay] = this.appXY(i); if (Math.abs(x - ax) < this.W * .12 && Math.abs(y - ay) < this.H * .14) return ks[i]; } return null; }
   appXY(i){ return [this.W * (.17 + (i % 3) * .33), this.H * (.42 + Math.floor(i / 3) * .3)]; }
@@ -2160,7 +2172,8 @@ class Lab6Energy extends SimLab{
     if (this.scene === 'solar'){ if (this.sun > 0){ c.fillStyle = '#facc15'; c.beginPath(); c.arc(W * .85, H * .28, 22, 0, 7); c.fill(); if (this.sun < 1){ cloud(c, W * .78, H * .27, 1.2); } }
       else { c.fillStyle = '#e5e7eb'; c.beginPath(); c.arc(W * .85, H * .28, 16, 0, 7); c.fill(); } }
     if (this.scene === 'wind' && this.wind > 0) for (let i = 0; i < 6; i++){ const yy = H * (.3 + i * .06), xx = ((this.t * 40 * this.wind / 5 + i * 90) % (W * 1.2)) - W * .1; c.strokeStyle = 'rgba(100,116,139,.5)'; c.lineWidth = 2; c.beginPath(); c.moveTo(xx, yy); c.quadraticCurveTo(xx + 20, yy - 6, xx + 40, yy); c.stroke(); }
-    cart(c, cx, cy, 22, this.scene === 'spring' ? '#2563eb' : this.scene === 'solar' ? '#0f766e' : '#7c3aed');
+    cart(c, cx, cy, 22, this.scene === 'spring' ? '#2563eb' : this.scene === 'solar' ? '#0f766e' : this.scene === 'battery' ? '#ea580c' : '#7c3aed');
+    if (this.scene === 'battery') for (let i = 0; i < this.bat; i++){ c.fillStyle = '#16a34a'; c.fillRect(cx - 18 + i * 18, cy - 32, 14, 10); c.fillStyle = '#d1d5db'; c.fillRect(cx - 14 + i * 18, cy - 35, 6, 3); }
     if (this.scene === 'solar'){ c.fillStyle = '#1e3a8a'; c.fillRect(cx - 20, cy - 30, 40, 8); c.strokeStyle = '#93c5fd'; c.lineWidth = 1; for (let i = -15; i < 20; i += 8){ c.beginPath(); c.moveTo(cx + i, cy - 30); c.lineTo(cx + i, cy - 22); c.stroke(); } }
     if (this.scene === 'wind'){ c.strokeStyle = '#334155'; c.lineWidth = 2; c.beginPath(); c.moveTo(cx - 10, cy - 20); c.lineTo(cx - 10, cy - 60); c.stroke(); c.fillStyle = '#f8fafc'; c.strokeStyle = '#7c3aed';
       c.beginPath(); c.moveTo(cx - 10, cy - 60); c.quadraticCurveTo(cx + 12 + this.wind, cy - 42, cx - 10, cy - 24); c.closePath(); c.fill(); c.stroke(); }
@@ -3566,6 +3579,741 @@ Lab9Force.script = async (bot, lab, bus) => {
   await bot.ask('Гүйдэлтэй шулуун утасны соронзон шугам ямар хэлбэртэй вэ?', ['Утсыг тойрсон төвлөрсөн тойрог', 'Утастай параллель шулуун', 'Утаснаас гарсан цацраг'], 0, 'Зөв! Чиглэлийг **баруун гарын дүрэм**-ээр олно.', 'Луужингууд хэрхэн эгнэж байсныг сана.');
   await bot.ask('Ороомгийн (соленоид) соронзон орныг хэрхэн хүчтэй болгох вэ?', ['Ороодос, гүйдлийг нэмж, төмөр гол хийнэ', 'Зэс гол хийнэ', 'Гүйдлийг багасгана'], 0, 'Зөв! Тиймээс цахилгаан соронз бүр төмөр голтой.', 'Хавчаар хамгийн их татсан үеийг сана.'); bot.step();
   await bot.say('Баяр хүргэе, {name}! 🎉 Чи өнөөдөр **гүйдэлтэй дамжуулагчид үйлчлэх хүч F = BIL**, **зүүн гарын дүрэм**, **соронзон муж**, **цахилгаан соронз ба тогтмол соронзны ялгаа**-г судаллаа.');
+};
+
+/* ================= ХАРИУ ОРУУЛАХ ТУСЛАХ ================= */
+function ansHTML(lbl){ return '<div class="panel"><div class="ptitle">' + lbl + '</div><div class="row"><input id="iAns" type="number" step="any" inputmode="decimal" style="width:7em;font-size:1.05em;padding:.35em;border:1px solid #cbd5e1;border-radius:8px"><button class="main" id="bAns">✔ Шалгах</button><button id="bNext">🔄 Өөр бие</button></div></div>'; }
+function ansVal(){ const i = $('iAns'); if (!i) return NaN; const v = parseFloat(String(i.value).replace(',', '.')); return v; }
+
+/* ================= 6-Р АНГИ: ХАРИЛЦАН ҮЙЛЧЛЭЛ, ХҮЧ ХЭМЖИХ ================= */
+const HANG6 = {g100:{n:'Ачаа 100 г', ic:'⚖️', m:.1}, g200:{n:'Ачаа 200 г', ic:'⚖️', m:.2}, g300:{n:'Ачаа 300 г', ic:'⚖️', m:.3}, apple:{n:'Алим', ic:'🍎', m:.15}, book:{n:'Ном', ic:'📕', m:.4}};
+class Lab6Force extends SimLab{
+  init(){ this.scene = 'act'; this.F = 20; this.b = {x:.2, y:.5, vx:0, vy:0}; this.clay = 0; this.press = 0; this.flash = null; this.hang = null; this.ext = 0; }
+  setScene(k){ this.scene = k; this.buildCtrl(); this.renderTable(); this.setMode(this.mode); this.emit({type:'scene', s:k}); }
+  act(k){
+    const b = this.b, sp = Math.hypot(b.vx, b.vy), v = this.F / 40; let msg = '';
+    if (k === 'kick'){ if (sp > .02){ b.vx *= 1.6; b.vy *= 1.6; msg = 'Хурд ихэссэн'; } else { b.vx = v; b.vy = 0; msg = 'Тайван байснаа хөдөлсөн'; } }
+    if (k === 'side'){ if (sp < .02){ this.toast('Эхлээд бөмбөгийг өшигл'); return; } const a = Math.atan2(b.vy, b.vx) - Math.PI / 3; b.vx = Math.cos(a) * sp; b.vy = Math.sin(a) * sp; msg = 'Хөдөлгөөний чиглэл өөрчлөгдсөн'; }
+    if (k === 'stop'){ if (sp < .02){ this.toast('Бөмбөг аль хэдийн зогссон байна'); return; } b.vx = 0; b.vy = 0; msg = 'Хөдөлж байснаа зогссон'; }
+    if (k === 'squash'){ this.press = 1; this.clay = Math.min(1, this.clay + .5); msg = 'Хэлбэр өөрчлөгдсөн'; }
+    this.flash = {k, t:1}; this.rows.unshift({k, F:this.F, msg}); if (this.rows.length > 8) this.rows.pop(); this.renderTable(); this.emit({type:'act', k, F:this.F});
+  }
+  buildCtrl(){
+    let h = '';
+    if (this.scene === 'act') h = '<div class="panel"><div id="sF"></div></div><div class="panel acts"><button class="main" id="bKick">🦶 Өшиглөх</button><button id="bSide">↗ Хажуунаас түлхэх</button><button id="bStop">✋ Зогсоох</button><button id="bSq">👊 Шавар шахах</button></div>';
+    else h = '<div class="panel"><div class="ptitle">Динамометрт өлгөх</div><div class="row" id="cH"></div></div>';
+    this.panels(sceneTabs(this) + h); fillSceneTabs(this, [['act', '⚽ Хүчний үйлчлэл'], ['meter', '📏 Хүч хэмжих']]);
+    if (this.scene === 'act'){ this.slider('sF', 10, 50, 10, this.F, v => 'Хүчний хэмжээ: <b>' + v + ' Н</b>', (v, d) => { this.F = v; if (d) this.emit({type:'F', F:v}); });
+      this.btn('bKick', () => this.act('kick')); this.btn('bSide', () => this.act('side')); this.btn('bStop', () => this.act('stop')); this.btn('bSq', () => this.act('squash')); }
+    else this.choice('cH', [['none', 'Юу ч үгүй']].concat(Object.entries(HANG6).map(([k, v]) => [k, v.ic + ' ' + v.n])), this.hang || 'none', k => { this.hang = k === 'none' ? null : k;
+      if (this.hang){ const o = HANG6[k], F = o.m * 9.8; if (!this.rows.find(r => r.k === k)){ this.rows.unshift({k, n:o.n, m:o.m, F}); this.renderTable(); } this.emit({type:'hang', k, m:o.m, F}); } });
+  }
+  renderTable(){
+    if (this.scene === 'act') this.table(this.rows.length ? 'Хүчний үйлчлэлийн үр дүн' : 'Товчлуур дарж бөмбөг, шаварт хүчээр үйлчил', ['Үйлдэл', 'Хүч, Н', 'Үр дүн'],
+      this.rows.filter(r => r.msg).map(r => [{kick:'🦶 Өшиглөх', side:'↗ Хажуунаас түлхэх', stop:'✋ Зогсоох', squash:'👊 Шахах'}[r.k], r.F, '<b>' + r.msg + '</b>']));
+    else this.table('Динамометрийн заалт (g = 9.8 Н/кг)', ['Бие', 'Масс, г', 'Хүч F, Н'], this.rows.filter(r => r.n).map(r => [r.n, Math.round(r.m * 1000), '<b>' + r.F.toFixed(2) + '</b>']));
+  }
+  update(dt){
+    const b = this.b; b.x += b.vx * dt; b.y += b.vy * dt; const f = Math.max(0, 1 - dt * .25); b.vx *= f; b.vy *= f;
+    if (b.x < .06 || b.x > .94){ b.vx = -b.vx; b.x = Math.max(.06, Math.min(.94, b.x)); } if (b.y < .1 || b.y > .9){ b.vy = -b.vy; b.y = Math.max(.1, Math.min(.9, b.y)); }
+    if (this.flash){ this.flash.t -= dt; if (this.flash.t <= 0) this.flash = null; } this.press = Math.max(0, this.press - dt * 1.5);
+    const tgt = this.hang ? HANG6[this.hang].m * 9.8 : 0; this.ext += (tgt - this.ext) * Math.min(1, dt * 5);
+  }
+  draw(c, W, H){ c.fillStyle = '#f8fafc'; c.fillRect(0, 0, W, H); this.scene === 'act' ? this.dAct(c, W, H) : this.dMeter(c, W, H); }
+  dAct(c, W, H){
+    const fw = W * .62, fh = H * .86, fx = W * .03, fy = H * .07, b = this.b, bx = fx + b.x * fw, by = fy + b.y * fh;
+    c.fillStyle = '#4ade80'; roundRect(c, fx, fy, fw, fh, 10); c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 2; c.strokeRect(fx + 8, fy + 8, fw - 16, fh - 16); c.beginPath(); c.moveTo(fx + fw / 2, fy + 8); c.lineTo(fx + fw / 2, fy + fh - 8); c.stroke();
+    tx(c, 'Талбайг дээрээс харсан байдал', fx + 12, fy + 24, 'bold 11px sans-serif', '#14532d');
+    if (this.flash && this.flash.k !== 'squash'){ const k = this.flash.k, sp = Math.hypot(b.vx, b.vy) || 1, ux = k === 'stop' ? -1 : k === 'side' ? b.vy / sp : 1, uy = k === 'side' ? -b.vx / sp : 0, L = this.F * 2.2;
+      c.strokeStyle = '#dc2626'; c.lineWidth = 4; const sx = k === 'stop' ? bx + 14 + L : bx - 14 - L * ux, sy = k === 'side' ? by - 14 * uy - L * uy : by;
+      arrow(c, k === 'stop' ? bx + 14 + L : bx - (14 + L) * ux, k === 'side' ? by - (14 + L) * uy : by, k === 'stop' ? bx + 14 : bx - 14 * ux, k === 'side' ? by - 14 * uy : by); tag(c, 'F = ' + this.F + ' Н', sx, sy - 14, '#b91c1c'); }
+    c.fillStyle = '#fff'; c.strokeStyle = '#111827'; c.lineWidth = 2; c.beginPath(); c.arc(bx, by, 12, 0, 7); c.fill(); c.stroke(); c.fillStyle = '#111827'; c.beginPath(); c.arc(bx, by, 4, 0, 7); c.fill();
+    const sp = Math.hypot(b.vx, b.vy); if (sp > .02){ c.strokeStyle = '#1d4ed8'; c.lineWidth = 2; arrow(c, bx, by, bx + b.vx / sp * 34, by + b.vy / sp * 34); }
+    /* шавар */
+    const cx = W * .82, cy = H * .62, sq = this.clay, rw = 30 * (1 + sq * .7), rh = 30 * (1 - sq * .55);
+    c.fillStyle = '#e5e7eb'; c.fillRect(cx - W * .14, cy + 30, W * .28, 8); c.fillStyle = '#c2410c'; c.beginPath(); c.ellipse(cx, cy + 30 - rh, rw, rh, 0, 0, 7); c.fill();
+    tx(c, 'Шавар', cx, cy + 56, 'bold 12px sans-serif', '#7c2d12', 'center'); if (this.press > 0) tx(c, '👊', cx, cy + 30 - rh * 2 - 4 - this.press * 10, '28px serif', '#000', 'center');
+    tx(c, 'Хүчний масштаб: 1 нүд = 10 Н', W * .82, H * .14, '11px sans-serif', '#475569', 'center');
+    for (let i = 0; i < 5; i++){ c.strokeStyle = '#cbd5e1'; c.strokeRect(W * .7 + i * 22, H * .18, 22, 12); } c.strokeStyle = '#dc2626'; c.lineWidth = 3; arrow(c, W * .7, H * .18 + 6, W * .7 + this.F / 10 * 22, H * .18 + 6);
+    tx(c, this.F + ' Н', W * .82, H * .18 + 32, 'bold 13px sans-serif', '#b91c1c', 'center');
+  }
+  dMeter(c, W, H){
+    const x = W * .3, top = H * .06, sc = H * .13, F = this.ext; /* 1 Н = sc пиксел */
+    c.fillStyle = '#334155'; c.fillRect(x - 50, top, 100, 8); c.fillStyle = '#fef3c7'; c.strokeStyle = '#a16207'; c.lineWidth = 2; roundRect(c, x - 34, top + 10, 68, sc * 5 + 50, 8); c.fill(); c.stroke();
+    const z = top + 30; for (let i = 0; i <= 50; i++){ const y = z + i * sc / 10, big = i % 10 === 0; c.strokeStyle = '#1d2433'; c.lineWidth = big ? 2 : 1; c.beginPath(); c.moveTo(x + 6, y); c.lineTo(x + (big ? 26 : i % 5 ? 14 : 20), y); c.stroke(); if (big) tx(c, i / 10, x - 8, y + 4, 'bold 12px sans-serif', '#1d2433', 'right'); }
+    tx(c, 'Н', x - 22, top + 24, 'bold 12px sans-serif', '#1d2433'); const py = z + F * sc;
+    c.strokeStyle = '#64748b'; c.lineWidth = 1.5; c.beginPath(); for (let i = 0; i <= 16; i++) c.lineTo(x + (i % 2 ? 5 : -5), z - 18 + i * (py - z + 18) / 16); c.stroke();
+    c.fillStyle = '#dc2626'; c.beginPath(); c.moveTo(x + 4, py); c.lineTo(x + 30, py - 4); c.lineTo(x + 30, py + 4); c.fill();
+    c.strokeStyle = '#334155'; c.lineWidth = 2; c.beginPath(); c.moveTo(x, py); c.lineTo(x, top + 50 + sc * 5 + 20); c.stroke(); c.beginPath(); c.arc(x, top + 50 + sc * 5 + 26, 6, -Math.PI / 2, Math.PI); c.stroke();
+    if (this.hang){ const o = HANG6[this.hang]; tx(c, o.ic, x, top + 50 + sc * 5 + 60, '34px serif', '#000', 'center'); tx(c, o.n, x, top + 50 + sc * 5 + 82, 'bold 12px sans-serif', '#1d2433', 'center'); }
+    const bx = W * .58; c.fillStyle = '#fff'; c.strokeStyle = '#cbd5e1'; roundRect(c, bx, H * .1, W * .38, H * .5, 10); c.fill(); c.stroke();
+    tx(c, 'Динамометр', bx + 12, H * .1 + 26, 'bold 15px sans-serif'); tx(c, 'Пүрш сунах тусам', bx + 12, H * .1 + 50, '12px sans-serif', '#475569'); tx(c, 'хүч их байна.', bx + 12, H * .1 + 66, '12px sans-serif', '#475569');
+    tx(c, 'Хуваарийн үнэ: 0.1 Н', bx + 12, H * .1 + 92, '12px sans-serif', '#475569'); tx(c, 'Хүч: ' + F.toFixed(1) + ' Н', bx + 12, H * .1 + 130, 'bold 22px sans-serif', '#dc2626');
+  }
+}
+Lab6Force.steps = 10;
+Lab6Force.qs = ['Таамаглал: тайван бөмбөгийг өшиглөхөд', 'Хүч хурдыг өөрчилнө', 'Хажуунаас түлхэхэд', 'Зогсоох', 'Хүчний үр дүн', 'Харилцан үйлчлэл', 'Сумны урт', 'Хүчний нэгж', '300 г-ын жин', 'Динамометрийн ажиллагаа'];
+Lab6Force.free = ['Хүчийг 10 Н ба 50 Н болгож өшиглө. Бөмбөг хэр хурдан явж байна вэ?', 'Бөмбөг хананд мөргөхөд юу өөрчлөгдөж байна вэ? Энэ бас хүчний үйлчлэл мөн үү?', 'Бүх ачааг ээлжлэн өлгөж, масс ба хүчний хамаарлыг хүснэгтээс ол.', 'Алим ба номын аль нь хүнд вэ? Динамометрээр шалга.'];
+Lab6Force.script = async (bot, lab, bus) => {
+  await bot.say('Сайн уу, {name}! 👋 Би **Ухаана**. Өшиглөх, түлхэх, татах, шахах — бүгд **хүчний үйлчлэл**. Өнөөдөр хүч биед юу хийдгийг судалж, хүчийг **хэмжиж** сурна. ⚽');
+  await bot.predict('Тайван байгаа бөмбөгийг өшиглөвөл юу болох вэ?', ['Хөдөлж эхэлнэ', 'Тайван хэвээр байна', 'Алга болно'], 0);
+  await bot.say('📋 **🦶 Өшиглөх** дар.'); await bus.wait(e => e.type === 'act' && e.k === 'kick'); bot.task();
+  await bot.ask('Хүч бөмбөгийн юуг өөрчилсөн бэ?', ['Хурдыг (тайван байснаа хөдөлсөн)', 'Өнгийг', 'Юуг ч үгүй'], 0, 'Зөв! Хүч биеийн **хурдыг өөрчилдөг**.', 'Бөмбөг өмнө нь хөдөлж байсан уу?');
+  await bot.say('📋 Бөмбөг өнхөрч байхад **↗ Хажуунаас түлхэх** дар.'); await bus.wait(e => e.type === 'act' && e.k === 'side'); bot.task();
+  await bot.ask('Хажуунаас түлхэхэд юу өөрчлөгдсөн бэ?', ['Хөдөлгөөний чиглэл', 'Бөмбөгийн хэмжээ', 'Юу ч өөрчлөгдөөгүй'], 0, 'Зөв! Хүч биеийн **хөдөлгөөний чиглэлийг** өөрчилдөг.', 'Цэнхэр сумыг хар.');
+  await bot.say('📋 **✋ Зогсоох** дар.'); await bus.wait(e => e.type === 'act' && e.k === 'stop'); bot.task();
+  await bot.ask('Хаалгач бөмбөгийг барихад хүчээр үйлчлэх үү?', ['Тийм — хөдөлгөөний эсрэг хүч бөмбөгийг зогсооно', 'Үгүй, бөмбөг өөрөө зогсдог', 'Үгүй'], 0, 'Зөв! Зогсооход ч хүч хэрэгтэй.', 'Улаан сумыг хар.');
+  await bot.say('📋 **👊 Шавар шахах** дар.'); await bus.wait(e => e.type === 'act' && e.k === 'squash'); bot.task();
+  await bot.ask('Хүчний үйлчлэлээр биед юу өөрчлөгдөж болох вэ?', ['Хурд, хөдөлгөөний чиглэл, хэлбэр', 'Зөвхөн өнгө', 'Зөвхөн масс'], 0, 'Зөв! Хүснэгтэд гурвуулаа бичигдсэн.', 'Хүснэгтийг хар.');
+  await bot.ask('Бөмбөг өшиглөхөд бөмбөг бас хөлд хүчээр үйлчлэх үү?', ['Тийм — хоёр бие бие биедээ үйлчилдэг (харилцан үйлчлэл)', 'Үгүй, зөвхөн хөл үйлчилнэ', 'Бөмбөг зөвхөн газарт үйлчилнэ'], 0, 'Зөв! Тиймээс хүнд бөмбөг өшиглөхөд хөл өвддөг. Хүч үргэлж **хоёр биеийн харилцан үйлчлэл**-ээс үүсдэг.', 'Чулуу өшиглөхөд хөл юу мэдрэх вэ?');
+  await bot.say('📋 **Хүчний хэмжээ**-г **40 Н** болгоод дахин өшигл.'); await bus.wait(e => e.type === 'act' && e.F === 40); bot.task();
+  await bot.ask('Хүчийг сумаар дүрсэлдэг. Сумны **урт** юуг заадаг вэ?', ['Хүчний хэмжээг', 'Биеийн хэмжээг', 'Хугацааг'], 0, 'Зөв! Сумны **чиглэл** — хүчний чиглэл, **урт** — хүчний хэмжээ (масштабаар). 1 нүд = 10 Н бол 40 Н = 4 нүд.', 'Масштабын сумыг хар.'); bot.step();
+  lab.setScene('meter');
+  await bot.say('**📏 Хүч хэмжих.** Хүчийг **динамометр**-ээр хэмждэг. 📋 **Ачаа 100 г**-ыг өлгө.'); await bus.wait(e => e.type === 'hang' && e.k === 'g100'); bot.task();
+  await bot.ask('Хүчний нэгж юу вэ?', ['Ньютон (Н)', 'Килограмм (кг)', 'Метр (м)'], 0, 'Зөв! 100 г ачаа ≈ **1 Н** (яг 0.98 Н) хүчээр динамометрийг татна.', 'Динамометрийн дээд талд бичсэн үсгийг хар.');
+  await bot.say('📋 **Ачаа 300 г**-ыг өлгө.'); await bus.wait(e => e.type === 'hang' && e.k === 'g300'); bot.task();
+  await bot.ask('300 г ачаа динамометрийг ойролцоогоор хэдэн Н-ээр татаж байна вэ?', ['≈ 3 Н (2.94 Н)', '300 Н', '0.3 Н'], 0, 'Зөв! Масс 3 дахин их — хүч 3 дахин их.', 'Заалтыг хар.');
+  await bot.say('📋 **🍎 Алим**-ыг өлгөж хүчийг хэмж.'); await bus.wait(e => e.type === 'hang' && e.k === 'apple'); bot.task();
+  await bot.ask('Динамометр юун дээр үндэслэж ажилладаг вэ?', ['Хүч их байх тусам пүрш их сунадаг', 'Пүрш халдаг', 'Ачаа гэрэлтдэг'], 0, 'Зөв! Пүршний суналтаар хүчийг хэмждэг.', 'Пүршийг ажигла.'); bot.step();
+  await bot.say('Баяр хүргэе, {name}! 🎉 Чи өнөөдөр **хүч биеийн хурд, чиглэл, хэлбэрийг өөрчилдөг**, **хүч бол харилцан үйлчлэл**, **хүчийг сумаар дүрслэх**, **динамометрээр Ньютоноор хэмжих**-ийг сурлаа.');
+};
+
+/* ================= 7-Р АНГИ: УРТ ХЭМЖИХ — ШУГАМ, ШТАНГЕНЦИРКУЛЬ, МИКРОМЕТР ================= */
+const LEN7 = {
+  ruler:[['✏️ Харандаа', 13.7], ['📏 Баллуур', 4.2], ['🔑 Түлхүүр', 6.5], ['📱 Утас', 14.8]],      /* см */
+  cal:[['🔩 Боолтны диаметр', 8.4], ['⚪ Зоос', 22.6], ['🧪 Хуруу шил', 15.7], ['🎲 Шоо', 12.3]],   /* мм */
+  mic:[['🪡 Зүү', .83], ['🔌 Зэс утас', 1.25], ['📄 10 хуудас цаас', .97], ['⚙️ Ган бөмбөлөг', 4.36]], /* мм */
+};
+class Lab7Length extends SimLab{
+  init(){ this.scene = 'ruler'; this.idx = {ruler:0, cal:0, mic:0}; this.res = null; }
+  get aspect(){ return .58; }
+  setScene(k){ this.scene = k; this.res = null; this.buildCtrl(); this.renderTable(); this.setMode(this.mode); this.emit({type:'scene', s:k}); }
+  get obj(){ return LEN7[this.scene][this.idx[this.scene]]; }
+  get tol(){ return {ruler:.051, cal:.051, mic:.0051}[this.scene]; }
+  buildCtrl(){
+    this.panels(sceneTabs(this) + ansHTML(this.scene === 'ruler' ? 'Урт хэдэн см бэ?' : 'Хэмжээ хэдэн мм бэ?'));
+    fillSceneTabs(this, [['ruler', '📏 Шугам'], ['cal', '🔧 Штангенциркуль'], ['mic', '🔩 Микрометр']]);
+    this.btn('bAns', () => { const v = ansVal(); if (isNaN(v)){ this.toast('Тоо оруул'); return; } const ok = Math.abs(v - this.obj[1]) < this.tol; this.res = {v, ok};
+      this.toast(ok ? '✅ Зөв!' : '❌ Дахин уншаад үз'); this.rows.unshift({s:this.scene, n:this.obj[0], v, ok}); if (this.rows.length > 8) this.rows.pop(); this.renderTable(); this.emit({type:'ans', s:this.scene, ok, i:this.idx[this.scene]}); });
+    this.btn('bNext', () => { this.idx[this.scene] = (this.idx[this.scene] + 1) % 4; this.res = null; $('iAns').value = ''; this.emit({type:'next', s:this.scene}); });
+  }
+  renderTable(){ const u = {ruler:'см', cal:'мм', mic:'мм'};
+    this.table(this.rows.length ? 'Хуваарийн үнэ: шугам 1 мм, штангенциркуль 0.1 мм, микрометр 0.01 мм' : 'Зургийг томруулж хараад хариугаа оруул', ['Багаж', 'Бие', 'Таны хариу', ''],
+      this.rows.map(r => [{ruler:'Шугам', cal:'Штангенциркуль', mic:'Микрометр'}[r.s], r.n, r.v + ' ' + u[r.s], r.ok ? '✅' : '❌'])); }
+  draw(c, W, H){ c.fillStyle = '#f8fafc'; c.fillRect(0, 0, W, H); this['d_' + this.scene](c, W, H); tx(c, this.obj[0], 12, 22, 'bold 14px sans-serif', '#1d2433'); }
+  d_ruler(c, W, H){
+    const L = this.obj[1], x0 = W * .06, px = (W * .88) / 16, y = H * .55, st = .0;
+    c.fillStyle = '#fde68a'; c.fillRect(x0 - 10, y, px * 16 + 20, H * .2); c.strokeStyle = '#a16207'; c.strokeRect(x0 - 10, y, px * 16 + 20, H * .2);
+    for (let mm = 0; mm <= 160; mm++){ const xx = x0 + mm * px / 10, big = mm % 10 === 0, mid = mm % 5 === 0; c.strokeStyle = '#1d2433'; c.lineWidth = big ? 1.6 : 1; c.beginPath(); c.moveTo(xx, y); c.lineTo(xx, y + (big ? 22 : mid ? 15 : 9)); c.stroke(); if (big) tx(c, mm / 10, xx, y + 36, 'bold 12px sans-serif', '#1d2433', 'center'); }
+    tx(c, 'см', x0 + px * 16 + 4, y + 36, '11px sans-serif', '#475569');
+    const ox = x0 + st * px, ow = L * px, oy = y - H * .14; c.fillStyle = '#60a5fa'; roundRect(c, ox, oy, ow, H * .12, 6); c.fill();
+    c.strokeStyle = 'rgba(220,38,38,.6)'; c.setLineDash([4, 3]); c.beginPath(); c.moveTo(ox + ow, oy); c.lineTo(ox + ow, y + 22); c.stroke(); c.setLineDash([]);
+    tx(c, 'Нүдээ биеийн төгсгөлийн шууд дээр байлга', W / 2, H * .95, '12px sans-serif', '#475569', 'center');
+  }
+  d_cal(c, W, H){
+    const L = this.obj[1], y = H * .45; let s;
+    /* үндсэн хуваарь: L-ээс 4 мм өмнөөс 22 мм дараа хүртэл харагдана */
+    const m0 = 0, sc2 = W * .88 / (L + 14), X = mm => W * .06 + mm * sc2; s = sc2;
+    c.fillStyle = '#e2e8f0'; c.fillRect(W * .03, y - 40, W * .94, 40); c.strokeStyle = '#64748b'; c.strokeRect(W * .03, y - 40, W * .94, 40);
+    for (let mm = 0; mm <= L + 14; mm++){ const xx = X(mm); if (xx > W * .96) break; const big = mm % 10 === 0, mid = mm % 5 === 0; c.strokeStyle = '#1d2433'; c.lineWidth = 1.2; c.beginPath(); c.moveTo(xx, y); c.lineTo(xx, y - (big ? 22 : mid ? 15 : 9)); c.stroke(); if (big) tx(c, mm / 10, xx, y - 26, 'bold 12px sans-serif', '#1d2433', 'center'); }
+    tx(c, 'Үндсэн хуваарь: жижиг зураас 1 мм, тоо нь см', W * .04, y + 52, '11px sans-serif', '#475569');
+    /* нониус: 10 хуваарь = 9 мм */
+    const vx = X(L); c.fillStyle = '#cbd5e1'; c.fillRect(vx - 14, y, 9 * s + 28, 34); c.strokeStyle = '#64748b'; c.strokeRect(vx - 14, y, 9 * s + 28, 34);
+    for (let k = 0; k <= 10; k++){ const xx = vx + k * .9 * s, al = Math.abs((L + .9 * k) - Math.round(L + .9 * k)) < .02; c.strokeStyle = '#1d2433'; c.lineWidth = 1.2; c.beginPath(); c.moveTo(xx, y); c.lineTo(xx, y + (k % 5 === 0 ? 16 : 10)); c.stroke();
+      if (k % 5 === 0) tx(c, k, xx, y + 28, 'bold 11px sans-serif', '#1d2433', 'center'); }
+    tx(c, 'Нониус (0.1 мм)', vx + 9 * s + 20, y + 22, '11px sans-serif', '#475569');
+    const j0 = X(0); c.fillStyle = '#94a3b8'; c.fillRect(j0 - 18, y - 40 - H * .2, 18, H * .2); c.fillRect(vx, y - 40 - H * .2, 18, H * .2);
+    c.fillStyle = '#f59e0b'; c.fillRect(j0, y - 40 - H * .17, vx - j0, H * .14); tx(c, 'Бие', (j0 + vx) / 2, y - 40 - H * .09, 'bold 12px sans-serif', '#fff', 'center');
+    tx(c, '1) Нониусын 0-ийн өмнөх бүхэл мм-ийг ол.', W * .04, H * .86, '11px sans-serif', '#334155'); tx(c, '2) Үндсэн хуваарьтай яг давхацсан нониусын зураас = мм-ийн аравны нэг.', W * .04, H * .93, '11px sans-serif', '#334155');
+  }
+  d_mic(c, W, H){
+    const L = this.obj[1], base = Math.floor(L * 2) / 2, th = Math.round((L - base) * 100), y = H * .45, s = W * .06, ex = W * .55;
+    /* гол цилиндр (гильз) */
+    c.fillStyle = '#e5e7eb'; c.fillRect(W * .05, y - 26, ex - W * .05, 52); c.strokeStyle = '#64748b'; c.strokeRect(W * .05, y - 26, ex - W * .05, 52);
+    c.strokeStyle = '#1d2433'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(W * .05, y); c.lineTo(ex, y); c.stroke();
+    for (let h = 0; h <= base + 1e-9; h += .5){ const xx = ex - (base - h) * s * 2; if (xx < W * .06) continue; const whole = Math.abs(h - Math.round(h)) < 1e-6; c.beginPath(); c.moveTo(xx, y); c.lineTo(xx, whole ? y - 14 : y + 14); c.stroke(); if (whole) tx(c, Math.round(h), xx, y - 18, 'bold 12px sans-serif', '#1d2433', 'center'); }
+    tx(c, 'мм (дээр), 0.5 мм (доор)', W * .06, y + 42, '11px sans-serif', '#475569');
+    /* барабан: ирмэг нь сүүлчийн зураасаас (L − base) хэмжээгээр цааш */
+    const ex2 = ex + (L - base) * s * 2 + 3; c.strokeStyle = '#1d2433'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(ex, y); c.lineTo(ex2, y); c.stroke();
+    c.fillStyle = '#cbd5e1'; roundRect(c, ex2, y - H * .32, W * .16, H * .64, 8); c.fill(); c.strokeStyle = '#64748b'; c.stroke();
+    for (let d = -6; d <= 6; d++){ const v = ((th + d) % 50 + 50) % 50, yy = y - d * H * .045; c.strokeStyle = '#1d2433'; c.lineWidth = d === 0 ? 2 : 1; c.beginPath(); c.moveTo(ex2, yy); c.lineTo(ex2 + (v % 5 === 0 ? 20 : 11), yy); c.stroke();
+      if (v % 5 === 0) tx(c, v, ex2 + 24, yy + 4, 'bold 11px sans-serif', '#1d2433'); }
+    tx(c, 'Барабан: 1 хуваарь = 0.01 мм', ex + W * .08, y + H * .4, '11px sans-serif', '#475569', 'center');
+    tx(c, 'Хэмжээ = гильзийн заалт + барабаны хуваарь × 0.01 мм', W / 2, H * .97, '11px sans-serif', '#334155', 'center');
+  }
+}
+Lab7Length.steps = 6;
+Lab7Length.qs = ['Шугамын хуваарийн үнэ', 'Нимгэн цаасны зузаан', 'Штангенциркулийн нарийвчлал', 'Дотор диаметр', 'Микрометрийн нарийвчлал', 'Үсний зузаан', 'Хэмжилтийн алдаа'];
+Lab7Length.free = ['Шугамаар 4 биеийн уртыг хэмжиж см ба мм-ээр бич.', 'Штангенциркулиар 4 биеийг хэмж. Нониусын аль зураас давхацсаныг тайлбарла.', 'Микрометрээр 4 биеийн зузааныг 0.01 мм-ийн нарийвчлалтай хэмж.', '10 хуудас цаасны зузаанаас 1 хуудасны зузааныг ол.'];
+Lab7Length.script = async (bot, lab, bus) => {
+  const okW = async s => { bus.mark(); await bus.wait(e => e.type === 'ans' && e.s === s && e.ok, true); };
+  await bot.say('Сайн уу, {name}! 👋 Би **Ухаана**. Өнөөдөр **шугам**, **штангенциркуль**, **микрометр**-ээр урт хэмжиж, багаж бүрийн **нарийвчлал**-ыг харьцуулна. 📏');
+  await bot.ask('Шугамын хамгийн жижиг хоёр зураасны хоорондох зай (хуваарийн үнэ) хэд вэ?', ['1 мм', '1 см', '0.1 мм'], 0, 'Зөв! Тиймээс шугамаар **1 мм**-ийн нарийвчлалтай хэмждэг.', 'Зургийг томруулж хар.');
+  await bot.say('📋 Харандааны уртыг уншаад **см**-ээр (жишээ нь 12.5) бичиж **✔ Шалгах** дар.'); await okW('ruler'); bot.task();
+  await bot.ask('Нэг хуудас цаасны зузааныг шугамаар яаж олох вэ?', ['100 хуудсыг хамт хэмжээд 100-д хуваана', 'Шууд хэмжинэ', 'Хэмжих боломжгүй'], 0, 'Зөв! Олон давхарга хэмжээд хуваах — **эгнээний арга**.', 'Нэг хуудас хэт нимгэн…'); bot.step();
+  lab.setScene('cal');
+  await bot.say('**🔧 Штангенциркуль.** Доод хөдлөх хэсэг — **нониус**. Нониусын 10 хуваарь 9 мм тул **0.1 мм**-ийн нарийвчлалтай. 📋 Боолтны диаметрийг **мм**-ээр (жишээ нь 7.3) уншиж бич.'); await okW('cal'); bot.task();
+  await bot.ask('Штангенциркулийн нарийвчлал хэд вэ?', ['0.1 мм', '1 мм', '1 см'], 0, 'Зөв! Шугамаас 10 дахин нарийн.', 'Нониусыг сана.');
+  await bot.ask('Хоолойн **дотор** диаметрийг юугаар хэмжих вэ?', ['Штангенциркулийн дээд жижиг хошуугаар', 'Шугамаар', 'Жингээр'], 0, 'Зөв! Дээд хошуугаар дотор хэмжээ, гүн хэмжигчээр нүхний гүнийг хэмждэг.', 'Штангенциркуль 3 төрлийн хэмжилт хийдэг.'); bot.step();
+  lab.setScene('mic');
+  await bot.say('**🔩 Микрометр.** Барабан 1 бүтэн эргэхэд 0.5 мм шилжинэ, барабан дээр 50 хуваарь бий. 📋 Зүүний диаметрийг **мм**-ээр (жишээ нь 0.75) уншиж бич.'); await okW('mic'); bot.task();
+  await bot.ask('Микрометрийн нарийвчлал хэд вэ?', ['0.01 мм', '0.1 мм', '1 мм'], 0, 'Зөв! 0.5 мм : 50 = **0.01 мм**.', '0.5 мм-ийг 50-д хуваа.');
+  await bot.ask('Хүний үсний зузааныг (≈ 0.07 мм) юугаар хэмжих вэ?', ['Микрометр', 'Шугам', 'Штангенциркуль'], 0, 'Зөв! Ийм нимгэн зүйлд зөвхөн микрометр тохирно.', 'Аль багаж хамгийн нарийн бэ?');
+  await bot.ask('Хэмжилтийн алдааг багасгахын тулд юу хийх вэ?', ['Хэд хэдэн удаа хэмжиж дундажийг авна, нүдээ зөв байрлуулна', 'Нэг л удаа хэмжинэ', 'Таамгаар бичнэ'], 0, 'Зөв! Олон хэмжилтийн дундаж илүү үнэн.', ''); bot.step();
+  await bot.say('Баяр хүргэе, {name}! 🎉 Чи өнөөдөр **шугам (1 мм)**, **штангенциркуль (0.1 мм)**, **микрометр (0.01 мм)**-ээр хэмжиж, **хуваарийн үнэ**, **эгнээний арга**-ыг сурлаа.');
+};
+
+/* ================= 7-Р АНГИ: ЭЗЛЭХҮҮН БА МАСС ХЭМЖИХ ================= */
+const BOX7 = [['🧱 Тоосго', 25, 12, 6.5], ['📦 Хайрцаг', 10, 8, 5], ['🧊 Мөсөн шоо', 3, 3, 3], ['📕 Ном', 20, 14, 2.5]];
+const STONE7 = [['🪨 Чулуу', 14, 37], ['🔩 Боолт', 6, 47], ['🔑 Түлхүүр', 4, 34], ['🥚 Өндөг', 56, 60]]; /* нэр, см³, г */
+const WTS7 = [100, 50, 20, 20, 10, 5, 2, 2, 1];
+class Lab7Volume extends SimLab{
+  init(){ this.scene = 'box'; this.bi = 0; this.si = 0; this.inCyl = false; this.lvl = 50; this.on = []; this.tilt = 0; this.balObj = 0; }
+  get aspect(){ return .6; }
+  setScene(k){ this.scene = k; this.buildCtrl(); this.renderTable(); this.setMode(this.mode); this.emit({type:'scene', s:k}); }
+  get ans(){ if (this.scene === 'box'){ const b = BOX7[this.bi]; return b[1] * b[2] * b[3]; } if (this.scene === 'cyl') return STONE7[this.si][1]; return STONE7[this.balObj][2]; }
+  get sumW(){ return this.on.reduce((s, i) => s + WTS7[i], 0); }
+  buildCtrl(){
+    let h = '';
+    if (this.scene === 'box') h = ansHTML('Эзлэхүүн V = a · b · c, см³');
+    if (this.scene === 'cyl') h = '<div class="panel acts"><button class="main" id="bDrop">⬇ Мензурт хийх</button></div>' + ansHTML('Биеийн эзлэхүүн, см³ (мл)');
+    if (this.scene === 'bal') h = '<div class="panel"><div class="ptitle">Баруун тавганд жин тавих (товш)</div><div class="row" id="cW"></div></div>' + ansHTML('Масс, г');
+    this.panels(sceneTabs(this) + h); fillSceneTabs(this, [['box', '📦 Зөв хэлбэртэй бие'], ['cyl', '🧪 Мензурк'], ['bal', '⚖️ Дэнс']]);
+    if (this.scene === 'cyl') this.btn('bDrop', () => { this.inCyl = !this.inCyl; $('bDrop').textContent = this.inCyl ? '⬆ Гаргах' : '⬇ Мензурт хийх'; this.emit({type:'drop', on:this.inCyl}); });
+    if (this.scene === 'bal'){ const box = $('cW'); WTS7.forEach((w, i) => { const b = document.createElement('button'); b.textContent = w + ' г'; b.className = this.on.includes(i) ? 'sel' : '';
+      b.onclick = () => { this.on.includes(i) ? this.on.splice(this.on.indexOf(i), 1) : this.on.push(i); b.className = this.on.includes(i) ? 'sel' : ''; this.renderTable(); this.emit({type:'w', sum:this.sumW, ok:this.sumW === this.ans}); }; box.appendChild(b); }); }
+    this.btn('bAns', () => { const v = ansVal(); if (isNaN(v)){ this.toast('Тоо оруул'); return; } const ok = Math.abs(v - this.ans) < .5; this.toast(ok ? '✅ Зөв!' : '❌ Дахин бодоод үз');
+      const n = this.scene === 'box' ? BOX7[this.bi][0] : STONE7[this.scene === 'cyl' ? this.si : this.balObj][0]; this.rows.unshift({s:this.scene, n, v, ok}); if (this.rows.length > 8) this.rows.pop(); this.renderTable(); this.emit({type:'ans', s:this.scene, ok}); });
+    this.btn('bNext', () => { if (this.scene === 'box') this.bi = (this.bi + 1) % 4; else if (this.scene === 'cyl'){ this.si = (this.si + 1) % 4; this.inCyl = false; this.buildCtrl(); } else { this.balObj = (this.balObj + 1) % 4; this.on = []; this.buildCtrl(); } const i = $('iAns'); if (i) i.value = ''; });
+  }
+  renderTable(){ const u = {box:'см³', cyl:'см³', bal:'г'};
+    this.table(this.scene === 'bal' ? 'Тавьсан жин: ' + this.sumW + ' г' : this.scene === 'cyl' ? '1 мл = 1 см³ · 1 л = 1000 см³' : '1 м³ = 1000 л · 1 л = 1 дм³ = 1000 см³', ['Хэмжилт', 'Бие', 'Таны хариу', ''],
+      this.rows.map(r => [{box:'Тооцоо', cyl:'Мензурк', bal:'Дэнс'}[r.s], r.n, r.v + ' ' + u[r.s], r.ok ? '✅' : '❌'])); }
+  update(dt){ const t = this.inCyl ? 50 + STONE7[this.si][1] : 50; this.lvl += (t - this.lvl) * Math.min(1, dt * 4);
+    const d = this.scene === 'bal' ? Math.max(-1, Math.min(1, (this.ans - this.sumW) / 20)) : 0; this.tilt += (d - this.tilt) * Math.min(1, dt * 4); }
+  draw(c, W, H){ c.fillStyle = '#f8fafc'; c.fillRect(0, 0, W, H); this['d_' + this.scene](c, W, H); }
+  d_box(c, W, H){ const b = BOX7[this.bi], k = Math.min(W * .5 / (b[1] + b[3] * .5), H * .5 / (b[2] + b[3] * .5)), a = b[1] * k, h = b[2] * k, d = b[3] * k * .5, x = W * .18, y = H * .25 + d;
+    c.fillStyle = '#fbbf24'; c.fillRect(x, y, a, h); c.fillStyle = '#f59e0b'; c.beginPath(); c.moveTo(x, y); c.lineTo(x + d, y - d); c.lineTo(x + a + d, y - d); c.lineTo(x + a, y); c.fill();
+    c.fillStyle = '#d97706'; c.beginPath(); c.moveTo(x + a, y); c.lineTo(x + a + d, y - d); c.lineTo(x + a + d, y + h - d); c.lineTo(x + a, y + h); c.fill();
+    tag(c, 'a = ' + b[1] + ' см', x + a / 2, y + h + 22, '#1d2433'); tag(c, 'b = ' + b[2] + ' см', x - 40, y + h / 2, '#1d2433'); tag(c, 'c = ' + b[3] + ' см', x + a + d + 40, y + h - d / 2, '#1d2433');
+    tx(c, b[0], 12, 22, 'bold 14px sans-serif'); tx(c, 'V = a · b · c', W * .8, H * .9, 'bold 14px sans-serif', '#475569', 'center'); }
+  d_cyl(c, W, H){ const s = STONE7[this.si], x = W * .3, w = W * .14, top = H * .06, bot = H * .92, sc = (bot - top) / 110, Y = v => bot - v * sc;
+    c.fillStyle = 'rgba(56,189,248,.45)'; c.fillRect(x - w / 2, Y(this.lvl), w, bot - Y(this.lvl)); c.strokeStyle = '#475569'; c.lineWidth = 2; c.beginPath(); c.moveTo(x - w / 2, top); c.lineTo(x - w / 2, bot); c.lineTo(x + w / 2, bot); c.lineTo(x + w / 2, top); c.stroke();
+    for (let v = 0; v <= 110; v += 2){ const yy = Y(v), big = v % 10 === 0; c.strokeStyle = '#1d2433'; c.lineWidth = 1; c.beginPath(); c.moveTo(x - w / 2, yy); c.lineTo(x - w / 2 + (big ? 16 : 8), yy); c.stroke(); if (big) tx(c, v, x - w / 2 - 6, yy + 4, '11px sans-serif', '#1d2433', 'right'); }
+    tx(c, 'мл', x - w / 2 - 6, top - 2, '11px sans-serif', '#475569', 'right');
+    const oy = this.inCyl ? bot - 20 : top - 4, ox = this.inCyl ? x : W * .65; tx(c, s[0].split(' ')[0], ox, this.inCyl ? oy : H * .3, '30px serif', '#000', 'center'); if (!this.inCyl) tx(c, s[0], W * .65, H * .38, 'bold 12px sans-serif', '#1d2433', 'center');
+    c.strokeStyle = '#dc2626'; c.setLineDash([4, 3]); c.beginPath(); c.moveTo(x + w / 2, Y(this.lvl)); c.lineTo(x + w / 2 + 50, Y(this.lvl)); c.stroke(); c.setLineDash([]);
+    tx(c, 'Нүдээ усны түвшинтэй ижил өндөрт байлга 👁', W * .72, H * .9, '11px sans-serif', '#475569', 'center'); }
+  d_bal(c, W, H){ const cx = W * .45, py = H * .3, L = W * .3, a = this.tilt * .25, lx = cx - Math.cos(a) * L, ly = py - Math.sin(a) * L * -1, rx = cx + Math.cos(a) * L, ry = py - Math.sin(a) * L;
+    c.fillStyle = '#64748b'; c.fillRect(cx - 5, py, 10, H * .55); c.fillRect(cx - 50, py + H * .55, 100, 10); c.strokeStyle = '#334155'; c.lineWidth = 5; c.beginPath(); c.moveTo(lx, ly); c.lineTo(rx, ry); c.stroke();
+    c.fillStyle = '#dc2626'; c.beginPath(); c.moveTo(cx, py - 4); c.lineTo(cx - 5, py - 40); c.lineTo(cx + 5, py - 40); c.fill();
+    [[lx, ly], [rx, ry]].forEach(([x, y]) => { c.strokeStyle = '#64748b'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(x, y); c.lineTo(x - 40, y + H * .25); c.moveTo(x, y); c.lineTo(x + 40, y + H * .25); c.stroke(); c.fillStyle = '#94a3b8'; c.beginPath(); c.ellipse(x, y + H * .25, 46, 8, 0, 0, 7); c.fill(); });
+    tx(c, STONE7[this.balObj][0].split(' ')[0], lx, ly + H * .25 - 6, '30px serif', '#000', 'center'); tx(c, STONE7[this.balObj][0], lx, ly + H * .25 + 26, 'bold 11px sans-serif', '#1d2433', 'center');
+    this.on.forEach((i, k) => tag(c, WTS7[i] + ' г', rx - 30 + (k % 3) * 30, ry + H * .25 - 12 - Math.floor(k / 3) * 20, '#7c2d12'));
+    tag(c, Math.abs(this.ans - this.sumW) < .5 ? '⚖️ Тэнцвэрт байна!' : this.sumW < this.ans ? 'Жин дутуу' : 'Жин илүү', cx, H * .1, Math.abs(this.ans - this.sumW) < .5 ? '#15803d' : '#b91c1c'); }
+}
+Lab7Volume.steps = 6;
+Lab7Volume.qs = ['Эзлэхүүний нэгж', 'Литр ба см³', 'Хуваарийн үнэ', 'Мензуркийн арга', 'Масс гэж юу вэ', 'Сар дээрх масс', 'Нягт олох'];
+Lab7Volume.free = ['4 биеийн эзлэхүүнийг тооцоолж литр болго.', 'Мензуркээр 4 биеийн эзлэхүүнийг хэмж.', 'Дэнсээр 4 биеийн массыг ол.', 'Чулууны масс ба эзлэхүүнээс нягтыг ол (ρ = m / V).'];
+Lab7Volume.script = async (bot, lab, bus) => {
+  const okW = async s => { bus.mark(); await bus.wait(e => e.type === 'ans' && e.s === s && e.ok, true); };
+  await bot.say('Сайн уу, {name}! 👋 Би **Ухаана**. Өнөөдөр биеийн **эзлэхүүн**-ийг тооцоолж, **мензурк**-ээр хэмжиж, **дэнс**-ээр **масс**-ыг олно. 🧪');
+  await bot.say('📋 Тоосгоны эзлэхүүнийг **V = a · b · c** томьёогоор бодоод **см³**-ээр бич.'); await okW('box'); bot.task();
+  await bot.ask('Эзлэхүүний СИ нэгж юу вэ?', ['м³ (куб метр)', 'м²', 'кг'], 0, 'Зөв! Жижиг биед см³, шингэнд литр (л), миллилитр (мл) хэрэглэдэг.', '');
+  await bot.ask('1 литр хэдэн см³ вэ?', ['1000 см³', '100 см³', '10 см³'], 0, 'Зөв! 1 л = 1 дм³ = 1000 см³, 1 мл = 1 см³.', ''); bot.step();
+  lab.setScene('cyl');
+  await bot.ask('Мензуркийн хуваарийн үнэ хэд вэ? (10 ба 20 мл-ийн хооронд 5 зай байна)', ['2 мл', '10 мл', '5 мл'], 0, 'Зөв! (20 − 10) : 5 = **2 мл**.', 'Зургийг томруулж хар.');
+  await bot.say('Мензуркт **50 мл** ус байна. 📋 **⬇ Мензурт хийх** дараад усны шинэ түвшинг уншиж, чулууны эзлэхүүнийг бич.'); await okW('cyl'); bot.task();
+  await bot.ask('Хэлбэр нь жигд бус биеийн эзлэхүүнийг яаж олов?', ['Биеийг дүрэхэд ус хэр өссөнөөр: V = V₂ − V₁', 'Шугамаар', 'Жинлэж'], 0, 'Зөв! Бие өөрийн эзлэхүүнтэй тэнцүү усыг шахаж гаргадаг.', ''); bot.step();
+  lab.setScene('bal');
+  await bot.say('**⚖️ Дэнс.** 📋 Баруун тавганд жин тавьж **тэнцвэржүүл**, дараа нь чулууны массыг **г**-аар бич.'); await okW('bal'); bot.task();
+  await bot.ask('Масс гэж юу вэ?', ['Биеийн инерцийн хэмжүүр, бодисын хэмжээ — кг-аар хэмжинэ', 'Биеийг дэлхий татах хүч', 'Биеийн эзлэхүүн'], 0, 'Зөв! Харин **жин** нь хүч — Ньютоноор хэмжинэ.', '');
+  await bot.ask('Чулууг Сар дээр аваачвал масс нь яах вэ?', ['Өөрчлөгдөхгүй (жин нь багасна)', '6 дахин багасна', 'Тэг болно'], 0, 'Зөв! Масс хаана ч ижил. Харин Сар бага татдаг тул жин нь ≈ 6 дахин бага.', '');
+  await bot.ask('Чулуу: m = 37 г, V = 14 см³. Нягт нь ойролцоогоор хэд вэ?', ['2.6 г/см³', '0.38 г/см³', '518 г/см³'], 0, 'Зөв! ρ = m / V = 37 : 14 ≈ **2.6 г/см³** — ердийн чулуу.', 'm-ийг V-д хуваа.'); bot.step();
+  await bot.say('Баяр хүргэе, {name}! 🎉 Чи өнөөдөр **эзлэхүүн тооцоолох**, **мензуркээр хэмжих**, **хуваарийн үнэ**, **дэнсээр масс олох**, **масс ба жингийн ялгаа**-г сурлаа.');
+};
+
+/* ================= 7-Р АНГИ: ӨРГӨХ ХҮЧ (АРХИМЕДИЙН ХҮЧ) ================= */
+const BODY7 = {al:{n:'Хөнгөн цагаан 100 см³', V:100, rho:2.7, col:'#cbd5e1'}, fe:{n:'Төмөр 50 см³', V:50, rho:7.8, col:'#6b7280'}, al2:{n:'Хөнгөн цагаан 200 см³', V:200, rho:2.7, col:'#e2e8f0'}};
+const LIQ7 = {water:{n:'Ус', rho:1, col:'rgba(56,189,248,.45)'}, brine:{n:'Давстай ус', rho:1.15, col:'rgba(14,116,144,.45)'}, spirit:{n:'Спирт', rho:.79, col:'rgba(226,232,240,.75)'}};
+class Lab7Buoy extends SimLab{
+  init(){ this.body = 'al'; this.liq = 'water'; this.dep = 0; this.shown = 0; }
+  get P(){ const b = BODY7[this.body]; return b.rho * b.V / 1000 * 9.8; }
+  get frac(){ return Math.min(1, this.dep / 50); }
+  get FA(){ return LIQ7[this.liq].rho * BODY7[this.body].V * this.frac / 1000 * 9.8; }
+  get read(){ return Math.max(0, this.P - this.FA); }
+  ev(done){ this.renderTable(); if (done) this.emit({type:'buoy', body:this.body, liq:this.liq, dep:this.dep, frac:this.frac, P:this.P, FA:this.FA, R:this.read}); }
+  buildCtrl(){
+    this.panels(`<div class="panel"><div class="ptitle">Бие</div><div class="row" id="cB"></div></div><div class="panel"><div class="ptitle">Шингэн</div><div class="row" id="cL"></div></div><div class="panel"><div id="sD"></div></div>`);
+    this.choice('cB', Object.entries(BODY7).map(([k, v]) => [k, v.n]), this.body, k => { this.body = k; this.ev(true); });
+    this.choice('cL', Object.entries(LIQ7).map(([k, v]) => [k, v.n]), this.liq, k => { this.liq = k; this.ev(true); });
+    this.slider('sD', 0, 100, 10, this.dep, v => 'Шингэнд дүрэх: <b>' + (v >= 50 ? 'бүтэн (' + (v - 50) + ' мм гүнд)' : Math.round(v * 2) + ' %') + '</b>', (v, d) => { this.dep = v; this.ev(d); });
+  }
+  renderTable(){ this.table('F_A = P(агаарт) − P(шингэнд) = ρ_шингэн · g · V_дүрсэн', ['Бие', 'Шингэн', 'Агаарт, Н', 'Шингэнд, Н', 'Өргөх хүч, Н'],
+    [[BODY7[this.body].n, LIQ7[this.liq].n, this.P.toFixed(2), '<b>' + this.read.toFixed(2) + '</b>', '<b>' + this.FA.toFixed(2) + '</b>']]); }
+  update(dt){ this.shown += (this.read - this.shown) * Math.min(1, dt * 5); }
+  draw(c, W, H){
+    c.fillStyle = '#f8fafc'; c.fillRect(0, 0, W, H); const x = W * .3, top = H * .04, sc = H * .06, b = BODY7[this.body], L = LIQ7[this.liq];
+    const tTop = H * .55, tBot = H * .96, lvl0 = H * .62, bh = Math.sqrt(b.V) * H * .012, bw = Math.sqrt(b.V) * W * .008;
+    const by = lvl0 - bh + this.frac * bh + (this.dep > 50 ? (this.dep - 50) / 50 * (tBot - lvl0 - bh - 10) : 0) + (this.dep < 50 ? -10 : 0), rise = b.V * this.frac / (W * .3) * .6;
+    /* сав */
+    c.fillStyle = L.col; c.fillRect(x - W * .15, lvl0 - rise, W * .3, tBot - lvl0 + rise); c.strokeStyle = '#475569'; c.lineWidth = 2.5; c.beginPath(); c.moveTo(x - W * .15, tTop); c.lineTo(x - W * .15, tBot); c.lineTo(x + W * .15, tBot); c.lineTo(x + W * .15, tTop); c.stroke();
+    /* динамометр */
+    const scaleTop = top + 6, ptr = scaleTop + 20 + this.shown * sc;
+    c.fillStyle = '#fef3c7'; c.strokeStyle = '#a16207'; roundRect(c, x - 26, scaleTop, 52, sc * 6 + 34, 6); c.fill(); c.stroke();
+    for (let i = 0; i <= 60; i++){ const y = scaleTop + 20 + i * sc / 10; c.strokeStyle = '#1d2433'; c.lineWidth = i % 10 ? 1 : 2; c.beginPath(); c.moveTo(x + 4, y); c.lineTo(x + (i % 10 ? 12 : 20), y); c.stroke(); if (i % 10 === 0) tx(c, i / 10, x - 6, y + 4, 'bold 11px sans-serif', '#1d2433', 'right'); }
+    c.fillStyle = '#dc2626'; c.beginPath(); c.moveTo(x + 2, ptr); c.lineTo(x + 24, ptr - 4); c.lineTo(x + 24, ptr + 4); c.fill();
+    c.strokeStyle = '#334155'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(x, scaleTop + sc * 6 + 34); c.lineTo(x, by); c.stroke();
+    c.fillStyle = b.col; c.strokeStyle = '#334155'; c.lineWidth = 1.5; c.fillRect(x - bw / 2, by, bw, bh); c.strokeRect(x - bw / 2, by, bw, bh);
+    if (this.FA > .01){ c.strokeStyle = '#2563eb'; c.lineWidth = 3; arrow(c, x + bw / 2 + 14, by + bh + 4, x + bw / 2 + 14, by + bh - 6 - this.FA * 30); tag(c, 'F_A', x + bw / 2 + 34, by + bh - 10 - this.FA * 15, '#1d4ed8'); }
+    const bx = W * .6; c.fillStyle = '#fff'; c.strokeStyle = '#cbd5e1'; roundRect(c, bx, H * .06, W * .37, H * .44, 10); c.fill(); c.stroke();
+    tx(c, 'Агаарт: ' + this.P.toFixed(2) + ' Н', bx + 12, H * .06 + 28, 'bold 14px sans-serif'); tx(c, L.n + 'нд: ' + this.read.toFixed(2) + ' Н', bx + 12, H * .06 + 54, 'bold 14px sans-serif');
+    tx(c, 'Өргөх хүч: ' + this.FA.toFixed(2) + ' Н', bx + 12, H * .06 + 90, 'bold 17px sans-serif', '#1d4ed8'); tx(c, 'ρ = ' + L.rho + ' г/см³', bx + 12, H * .06 + 116, '12px sans-serif', '#475569');
+  }
+}
+Lab7Buoy.steps = 7;
+Lab7Buoy.qs = ['Таамаглал: усанд дүрэхэд', 'Өргөх хүч олох', 'Дүрсэн хэсэг ба хүч', 'Гүнээс хамаарах уу', 'Эзлэхүүнээс', 'Шингэний нягтаас', 'Өргөх хүч тооцох', 'Агаарын бөмбөлөг'];
+Lab7Buoy.free = ['3 биеийг 3 шингэнд бүтэн дүрж өргөх хүчийг хүснэгтэд бич.', 'Ижил эзлэхүүнтэй төмөр ба хөнгөн цагаанд үйлчлэх өргөх хүч ижил үү?', 'F_A = ρ · g · V томьёогоор бодоод лабораторийн заалттай харьцуул.', 'Спиртэнд өргөх хүч яагаад бага вэ?'];
+Lab7Buoy.script = async (bot, lab, bus) => {
+  await bot.say('Сайн уу, {name}! 👋 Би **Ухаана**. Усанд хүнд чулууг өргөхөд хөнгөн санагддаг. Яагаад? Өнөөдөр **өргөх хүч (Архимедийн хүч)**-ийг хэмжинэ. 🛁');
+  await bot.say('Динамометрт **100 см³ хөнгөн цагаан** өлгөсөн. Агаарт **2.65 Н** заана.');
+  await bot.predict('Биеийг усанд бүтэн дүрвэл динамометрийн заалт яах вэ?', ['Багасна', 'Ихэснэ', 'Өөрчлөгдөхгүй'], 0);
+  await bot.say('📋 Гулсуураар биеийг усанд **бүтэн** дүр.'); await bus.wait(e => e.type === 'buoy' && e.body === 'al' && e.liq === 'water' && e.frac === 1); bot.task();
+  await bot.ask('Өргөх хүчийг яаж олох вэ?', ['F_A = P(агаарт) − P(усанд)', 'F_A = P(агаарт) + P(усанд)', 'Динамометрийн заалт өөрөө'], 0, 'Зөв! 2.65 − 1.67 = **0.98 Н**.', 'Хүснэгтийг хар.');
+  await bot.ask('Хагас дүрэхэд өргөх хүч бүтэн дүрснээс…', ['Бага', 'Их', 'Ижил'], 0, 'Зөв! Өргөх хүч **дүрсэн хэсгийн эзлэхүүн**-ээс хамаарна.', 'Гулсуураар шалга.');
+  await bot.say('📋 Бүтэн дүрсэн биеийг **илүү гүнд** (гулсуурыг 100 хүртэл) оруул.'); await bus.wait(e => e.type === 'buoy' && e.dep >= 80); bot.task();
+  await bot.ask('Бүтэн дүрсэн биеийг гүнд оруулахад өргөх хүч…', ['Өөрчлөгдөхгүй', 'Ихэснэ', 'Багасна'], 0, 'Зөв! Бүтэн дүрсний дараа гүнээс хамаарахгүй.', ''); bot.step();
+  await bot.say('📋 Одоо **Хөнгөн цагаан 200 см³**-ийг сонгоод бүтэн дүр.'); await bus.wait(e => e.type === 'buoy' && e.body === 'al2' && e.frac === 1 && e.liq === 'water'); bot.task();
+  await bot.ask('Эзлэхүүн 2 дахин ихсэхэд өргөх хүч…', ['2 дахин ихэссэн (1.96 Н)', 'Өөрчлөгдөөгүй', '2 дахин багассан'], 0, 'Зөв! Өргөх хүч биеийн эзлэхүүнээс хамаарна, харин биеийн бодисоос хамаарахгүй.', '');
+  await bot.say('📋 Шингэнийг **Давстай ус**, дараа нь **Спирт** болго.');
+  bus.mark(); const l = new Set(); while (!(l.has('brine') && l.has('spirit'))){ const e = await bus.wait(e => e.type === 'buoy' && e.frac === 1, true); l.add(e.liq); } bot.task();
+  await bot.ask('Аль шингэнд өргөх хүч хамгийн их байв?', ['Давстай ус — нягт хамгийн их', 'Спирт', 'Бүгдэд ижил'], 0, 'Зөв! **F_A = ρ_шингэн · g · V**. Тиймээс давстай далайд сэлэхэд хялбар.', ''); bot.step();
+  await bot.ask('200 см³ (0.0002 м³) биеийг усанд бүтэн дүрэхэд өргөх хүч хэд вэ? (ρ = 1000 кг/м³, g = 9.8 Н/кг)', ['1.96 Н', '196 Н', '0.2 Н'], 0, 'Зөв! 1000 · 9.8 · 0.0002 = **1.96 Н**.', 'ρ · g · V');
+  await bot.ask('Халуун агаарын бөмбөлөг яагаад хөөрдөг вэ?', ['Халуун агаар хүйтэн агаараас сийрэг тул өргөх хүч жингээс их', 'Салхи түлхдэг', 'Бөмбөлөг соронзтой'], 0, 'Зөв! Хийд ч мөн өргөх хүч үйлчилдэг. Гели, устөрөгчтэй бөмбөлөг ч ийм.', ''); bot.step();
+  await bot.say('Баяр хүргэе, {name}! 🎉 Чи өнөөдөр **өргөх хүчийг хэмжих**, **F_A = ρgV**, түүний **эзлэхүүн, шингэний нягтаас хамаарах**, **гүнээс хамаарахгүй** болохыг сурлаа.');
+};
+
+/* ================= 8-Р АНГИ: ДЕФОРМАЦИ, ГУКИЙН ХУУЛЬ ================= */
+const SPR8 = {soft:{n:'Зөөлөн пүрш', k:20, lim:3.5, col:'#2563eb'}, stiff:{n:'Хатуу пүрш', k:50, lim:8, col:'#dc2626'}};
+class Lab8Hooke extends SimLab{
+  init(){ this.sp = 'soft'; this.m = 0; this.set = {soft:0, stiff:0}; this.xs = 0; this.pts = []; }
+  get F(){ return this.m * 9.8; }
+  get x(){ const s = SPR8[this.sp]; return this.F / s.k + this.set[this.sp]; } /* м */
+  load(done){ const s = SPR8[this.sp]; if (this.F > s.lim) this.set[this.sp] = Math.max(this.set[this.sp], (this.F - s.lim) / s.k * .5); this.renderTable();
+    if (done) this.emit({type:this.m ? 'load' : 'unload', sp:this.sp, m:this.m, F:this.F, x:this.x, set:this.set[this.sp]}); }
+  buildCtrl(){
+    this.panels(`<div class="panel"><div class="ptitle">Пүрш</div><div class="row" id="cS"></div></div><div class="panel"><div id="sM"></div></div>
+      <div class="panel acts"><button class="main" id="bRec">📋 Тэмдэглэх</button><button id="bOff">⬆ Ачааг авах</button><button id="bNew">🔄 Шинэ пүрш</button></div>`);
+    this.choice('cS', Object.entries(SPR8).map(([k, v]) => [k, v.n + ' (k = ' + v.k + ' Н/м)']), this.sp, k => { this.sp = k; this.load(true); });
+    this.slider('sM', 0, 500, 50, this.m * 1000, v => 'Ачааны масс: <b>' + v + ' г</b> → F = ' + (v / 1000 * 9.8).toFixed(2) + ' Н', (v, d) => { this.m = v / 1000; this.load(d); });
+    this.btn('bOff', () => this.setSlider('sM', 0));
+    this.btn('bNew', () => { this.set[this.sp] = 0; this.renderTable(); this.toast('Шинэ пүрш тавилаа'); });
+    this.btn('bRec', () => { if (!this.m){ this.toast('Эхлээд ачаа өлгө'); return; } const r = {sp:this.sp, m:this.m, F:this.F, x:this.x}; this.rows.unshift(r); this.pts.push(r); if (this.rows.length > 10) this.rows.pop(); this.renderTable(); this.emit({type:'rec', ...r}); });
+  }
+  renderTable(){ this.table(this.rows.length ? 'Гукийн хууль: F = k · x' : 'Ачаа өлгөөд "📋 Тэмдэглэх" дар', ['Пүрш', 'Масс, г', 'F, Н', 'Суналт x, см', 'k = F / x, Н/м'],
+    this.rows.map(r => [SPR8[r.sp].n, Math.round(r.m * 1000), r.F.toFixed(2), '<b>' + (r.x * 100).toFixed(1) + '</b>', (r.F / r.x).toFixed(1)])); }
+  update(dt){ this.xs += (this.x - this.xs) * Math.min(1, dt * 6); }
+  draw(c, W, H){
+    c.fillStyle = '#f8fafc'; c.fillRect(0, 0, W, H); const x = W * .2, top = H * .06, cm = H * .028, L0 = H * .18, s = SPR8[this.sp], len = L0 + this.xs * 100 * cm;
+    c.fillStyle = '#334155'; c.fillRect(x - 60, top, 120, 8);
+    /* линейк */
+    c.fillStyle = '#fde68a'; c.fillRect(x + 40, top + 8, 34, H * .86); for (let i = 0; i <= 28; i++){ const y = top + 8 + L0 + i * cm; if (y > H * .93) break; c.strokeStyle = '#1d2433'; c.lineWidth = 1; c.beginPath(); c.moveTo(x + 40, y); c.lineTo(x + 40 + (i % 5 ? 8 : 16), y); c.stroke(); if (i % 5 === 0) tx(c, i, x + 60, y + 4, '10px sans-serif', '#1d2433'); }
+    tx(c, 'см', x + 56, top + L0, '10px sans-serif', '#475569');
+    c.strokeStyle = s.col; c.lineWidth = 2.5; c.beginPath(); c.moveTo(x, top + 8); const n = 18; for (let i = 1; i < n; i++) c.lineTo(x + (i % 2 ? 14 : -14), top + 8 + len * i / n); c.lineTo(x, top + 8 + len); c.stroke();
+    const yb = top + 8 + len; c.strokeStyle = '#dc2626'; c.setLineDash([3, 3]); c.beginPath(); c.moveTo(x, yb); c.lineTo(x + 40, yb); c.stroke(); c.setLineDash([]);
+    if (this.m){ const k = Math.sqrt(this.m / .5); c.fillStyle = '#475569'; roundRect(c, x - 16 * k - 6, yb + 4, 32 * k + 12, 26 * k + 10, 4); c.fill(); tx(c, Math.round(this.m * 1000) + ' г', x, yb + 22 * k + 6, 'bold 11px sans-serif', '#fff', 'center'); }
+    if (this.set[this.sp] > .001) tag(c, '⚠️ Уян хатан хязгаар хэтэрсэн — үлдэх суналт ' + (this.set[this.sp] * 100).toFixed(1) + ' см', W * .62, H * .06, '#b91c1c');
+    const series = ['soft', 'stiff'].map(k => ({pts:[[0, 0]].concat(this.pts.filter(p => p.sp === k).map(p => [p.x * 100, p.F]).sort((a, b) => a[0] - b[0])), col:SPR8[k].col, w:2}));
+    const P = plot(c, W * .4, H * .12, W * .58, H * .82, {xmax:32, ymax:6, xl:'x, см', yl:'F, Н', title:'F – x график', series:series.map(s => s.pts.length > 1 ? s : {pts:[], col:s.col})});
+    this.pts.forEach(p => { c.fillStyle = SPR8[p.sp].col; c.beginPath(); c.arc(P.X(Math.min(32, p.x * 100)), P.Y(Math.min(6, p.F)), 4, 0, 7); c.fill(); });
+  }
+}
+Lab8Hooke.steps = 7;
+Lab8Hooke.qs = ['Деформаци гэж юу вэ', 'Хүч 2 дахин', 'k тооцох', 'Аль пүрш хатуу', 'Таамаглал: хэт их ачаа', 'Уян хатан ба пластик', 'Гукийн хуулиар бодох', 'Деформацийн төрөл'];
+Lab8Hooke.free = ['Зөөлөн пүршинд 50-аас 300 г хүртэл ачаа өлгөж F – x график байгуул.', 'Хатуу пүршийн k-г туршилтаар ол.', 'Ижил ачаанд хоёр пүршний суналтыг харьцуул. Яагаад ялгаатай вэ?', 'Пүршийг эвдэлгүйгээр хамгийн их хэдэн грамм өлгөж болох вэ?'];
+Lab8Hooke.script = async (bot, lab, bus) => {
+  await bot.say('Сайн уу, {name}! 👋 Би **Ухаана**. Пүрш сунах, бөмбөг хавтайх, мод нугарах — бүгд **деформаци**. Өнөөдөр **Гукийн хууль**-ийг нээнэ. 🌀');
+  await bot.ask('Деформаци гэж юу вэ?', ['Хүчний нөлөөгөөр биеийн хэлбэр, хэмжээ өөрчлөгдөх', 'Биеийн температур өөрчлөгдөх', 'Биеийн хурд өөрчлөгдөх'], 0, 'Зөв! Хүчийг авахад анхны хэлбэртээ буцвал **уян хатан**, буцахгүй бол **пластик** деформаци.', '');
+  await bot.say('📋 **Зөөлөн пүрш**-нд **100 г**, дараа нь **200 г** ачаа өлгөж тус бүр **📋 Тэмдэглэх** дар.');
+  bus.mark(); const g = new Set(); while (!(g.has(100) && g.has(200))){ const e = await bus.wait(e => e.type === 'rec' && e.sp === 'soft', true); g.add(Math.round(e.m * 1000)); } bot.task();
+  await bot.ask('Хүч 2 дахин ихсэхэд суналт…', ['2 дахин ихэссэн', '4 дахин ихэссэн', 'Өөрчлөгдөөгүй'], 0, 'Зөв! Суналт хүчинд шууд пропорциональ: **F = k · x** — **Гукийн хууль**. k — пүршний **хатуулаг** (Н/м).', 'Хүснэгтийн суналтуудыг харьцуул.');
+  await bot.ask('F = 1.96 Н-д пүрш 9.8 см (0.098 м) сунасан. k хэд вэ?', ['20 Н/м', '0.2 Н/м', '200 Н/м'], 0, 'Зөв! k = F / x = 1.96 : 0.098 = **20 Н/м**.', 'F-ийг метрээр илэрхийлсэн x-д хуваа.');
+  await bot.say('📋 **Хатуу пүрш**-ийг сонгоод **200 г** өлгөж тэмдэглэ.'); await bus.wait(e => e.type === 'rec' && e.sp === 'stiff' && Math.round(e.m * 1000) === 200); bot.task();
+  await bot.ask('Ижил 200 г-д аль пүрш бага сунасан бэ?', ['Хатуу пүрш — k их', 'Зөөлөн пүрш', 'Ижил'], 0, 'Зөв! k их байх тусам пүрш хатуу, бага сунадаг. Графикт налуу их.', 'Графикийн хоёр шугамыг харьцуул.'); bot.step();
+  await bot.predict('Зөөлөн пүршинд **500 г** өлгөөд авбал пүрш анхны уртдаа буцах уу?', ['Буцна', 'Бүрэн буцахгүй', 'Тасарна'], 1);
+  await bot.say('📋 **Зөөлөн пүрш**-нд **500 г** өлгө, дараа нь **⬆ Ачааг авах** дар.');
+  await bus.wait(e => e.type === 'load' && e.sp === 'soft' && Math.round(e.m * 1000) === 500); bot.task();
+  await bus.wait(e => e.type === 'unload' && e.sp === 'soft'); bot.task();
+  await bot.ask('Пүрш яагаад анхны уртдаа буцсангүй вэ?', ['Уян хатан хязгаараас хэтэрч пластик деформаци болсон', 'Пүрш хүйтэрсэн', 'Ачаа хөнгөн байсан'], 0, 'Зөв! Гукийн хууль зөвхөн **уян хатан хязгаар** дотор биелдэг. Тиймээс пүршийг хэт ачаалж болохгүй.', 'Анхааруулгыг унш.'); bot.step();
+  await bot.ask('k = 40 Н/м пүршийг 5 см сунгахад хэдэн Н хүч хэрэгтэй вэ?', ['2 Н', '200 Н', '8 Н'], 0, 'Зөв! F = 40 · 0.05 = **2 Н**.', 'см-ийг м болго.');
+  await bot.ask('Гүүр дээгүүр машин явахад гүүрний мод ямар деформацид ордог вэ?', ['Нугаралт', 'Мушгиралт', 'Деформацид ордоггүй'], 0, 'Зөв! Деформацийн төрөл: **суналт, шахалт, нугаралт, мушгиралт, шилжилт**.', ''); bot.step();
+  await bot.say('Баяр хүргэе, {name}! 🎉 Чи өнөөдөр **деформаци**, **Гукийн хууль F = kx**, **хатуулаг k**, **уян хатан ба пластик деформаци**-г судаллаа.');
+};
+
+/* ================= 8-Р АНГИ: ХӨШҮҮРЭГ, ХҮЧНИЙ МОМЕНТ ================= */
+class Lab8Lever extends SimLab{
+  init(){ this.scene = 'beam'; this.nL = 2; this.pL = 3; this.nR = 1; this.pR = 2; this.tilt = 0; this.arm = .4; }
+  get aspect(){ return .58; }
+  setScene(k){ this.scene = k; this.buildCtrl(); this.renderTable(); this.setMode(this.mode); this.emit({type:'scene', s:k}); }
+  get ML(){ return this.nL * this.pL * .05; } get MR(){ return this.nR * this.pR * .05; }
+  get bal(){ return Math.abs(this.ML - this.MR) < 1e-9; }
+  get Fc(){ return 600 * .2 / this.arm; }
+  ev(){ this.renderTable(); this.emit({type:'lev', nL:this.nL, pL:this.pL, nR:this.nR, pR:this.pR, bal:this.bal}); }
+  buildCtrl(){
+    let h = '';
+    if (this.scene === 'beam') h = `<div class="panel"><div class="ptitle">Зүүн тал</div><div id="sNL"></div><div id="sPL"></div></div><div class="panel"><div class="ptitle">Баруун тал</div><div id="sNR"></div><div id="sPR"></div></div><div class="panel acts"><button class="main" id="bRec">📋 Тэмдэглэх</button></div>`;
+    else h = '<div class="panel"><div id="sA"></div></div>';
+    this.panels(sceneTabs(this) + h); fillSceneTabs(this, [['beam', '⚖️ Хөшүүргийн тэнцвэр'], ['crow', '🪨 Чулуу өргөх']]);
+    if (this.scene === 'beam'){ const f = (id, key, lbl) => this.slider(id, 1, 6, 1, this[key], v => lbl + ': <b>' + v + '</b>', (v, d) => { this[key] = v; this.renderTable(); if (d) this.ev(); });
+      f('sNL', 'nL', 'Ачааны тоо (1 ш = 1 Н)'); f('sPL', 'pL', 'Тулгуураас нүх (1 нүх = 5 см)'); f('sNR', 'nR', 'Ачааны тоо (1 ш = 1 Н)'); f('sPR', 'pR', 'Тулгуураас нүх (1 нүх = 5 см)');
+      this.btn('bRec', () => { const r = {nL:this.nL, lL:this.pL * 5, nR:this.nR, lR:this.pR * 5, bal:this.bal}; this.rows.unshift(r); if (this.rows.length > 8) this.rows.pop(); this.renderTable(); this.emit({type:'rec', ...r}); }); }
+    else this.slider('sA', .4, 2, .2, this.arm, v => 'Урт мөрний урт: <b>' + v.toFixed(1) + ' м</b>', (v, d) => { this.arm = Math.round(v * 10) / 10; this.renderTable(); if (d) this.emit({type:'crow', L:this.arm, F:this.Fc}); });
+  }
+  renderTable(){
+    if (this.scene === 'beam') this.table(this.rows.length ? 'Тэнцвэрийн нөхцөл: F₁ · l₁ = F₂ · l₂' : 'Тэнцвэржүүлээд "📋 Тэмдэглэх" дар', ['F₁, Н', 'l₁, см', 'M₁ = F₁l₁, Н·м', 'F₂, Н', 'l₂, см', 'M₂ = F₂l₂, Н·м', 'Тэнцвэр'],
+      this.rows.map(r => [r.nL, r.lL, (r.nL * r.lL / 100).toFixed(2), r.nR, r.lR, (r.nR * r.lR / 100).toFixed(2), r.bal ? '✅' : '❌']));
+    else this.table('Чулуу 600 Н, богино мөр 0.2 м', ['Урт мөр, м', 'Хэрэгтэй хүч, Н', 'Хүчинд хожих', 'Чулуу 5 см өргөхөд гар хөдлөх, см'], [[this.arm.toFixed(1), '<b>' + Math.round(this.Fc) + '</b>', Math.round(600 / this.Fc * 10) / 10 + ' дахин', Math.round(5 * this.arm / .2)]]);
+  }
+  update(dt){ const d = this.scene === 'beam' ? Math.max(-1, Math.min(1, (this.MR - this.ML) * 3)) : 0; this.tilt += (d - this.tilt) * Math.min(1, dt * 3); }
+  draw(c, W, H){ c.fillStyle = '#f8fafc'; c.fillRect(0, 0, W, H); this.scene === 'beam' ? this.dBeam(c, W, H) : this.dCrow(c, W, H); }
+  dBeam(c, W, H){
+    const cx = W / 2, cy = H * .35, a = this.tilt * .18, hw = W * .42, st = hw / 6.5, P = k => [cx + Math.cos(a) * k * st, cy + Math.sin(a) * k * st];
+    c.fillStyle = '#64748b'; c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx - 24, H * .9); c.lineTo(cx + 24, H * .9); c.fill(); c.fillRect(cx - 70, H * .9, 140, 8);
+    c.save(); c.translate(cx, cy); c.rotate(a); c.fillStyle = '#b45309'; roundRect(c, -hw, -7, hw * 2, 14, 4); c.fill();
+    for (let k = -6; k <= 6; k++){ if (!k) continue; c.fillStyle = '#fff'; c.beginPath(); c.arc(k * st, 0, 3, 0, 7); c.fill(); tx(c, Math.abs(k), k * st, -11, '10px sans-serif', '#7c2d12', 'center'); } c.restore();
+    c.fillStyle = '#1d2433'; c.beginPath(); c.arc(cx, cy, 5, 0, 7); c.fill();
+    [[-this.pL, this.nL], [this.pR, this.nR]].forEach(([k, n]) => { const [x, y] = P(k); c.strokeStyle = '#334155'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(x, y); c.lineTo(x, y + 24); c.stroke();
+      for (let i = 0; i < n; i++){ c.fillStyle = '#475569'; roundRect(c, x - 11, y + 24 + i * 17, 22, 15, 3); c.fill(); } tx(c, n + ' Н', x, y + 24 + n * 17 + 14, 'bold 12px sans-serif', '#1d2433', 'center'); });
+    tag(c, 'M₁ = ' + this.ML.toFixed(2) + ' Н·м   M₂ = ' + this.MR.toFixed(2) + ' Н·м', W / 2, H * .08, '#1f3c9e');
+    tag(c, this.bal ? '⚖️ Тэнцвэрт байна' : this.ML > this.MR ? '↺ Зүүн тал доошилж байна' : '↻ Баруун тал доошилж байна', W / 2, H * .97 - 8, this.bal ? '#15803d' : '#b91c1c');
+  }
+  dCrow(c, W, H){
+    const gy = H * .72, fx = W * .28, sc = W * .3, L = this.arm, a = -.18, ux = Math.cos(a), uy = Math.sin(a);
+    c.fillStyle = '#a3b18a'; c.fillRect(0, gy, W, H - gy); c.fillStyle = '#57534e'; c.beginPath(); c.moveTo(fx - 14, gy); c.lineTo(fx, gy - 22); c.lineTo(fx + 14, gy); c.fill();
+    const p0 = [fx, gy - 22], A = [fx - ux * .2 * sc, gy - 22 - uy * .2 * sc], B = [fx + ux * L * sc, gy - 22 + uy * L * sc];
+    c.fillStyle = '#78716c'; c.beginPath(); c.ellipse(A[0] - 30, A[1] - 6, 42, 30, 0, 0, 7); c.fill(); tx(c, '600 Н', A[0] - 30, A[1] - 2, 'bold 13px sans-serif', '#fff', 'center');
+    c.strokeStyle = '#1f2937'; c.lineWidth = 6; c.beginPath(); c.moveTo(A[0], A[1]); c.lineTo(B[0], B[1]); c.stroke();
+    c.strokeStyle = '#dc2626'; c.lineWidth = 3; const fl = Math.min(80, this.Fc / 4); arrow(c, B[0], B[1] - fl - 8, B[0], B[1] - 6); tag(c, 'F = ' + Math.round(this.Fc) + ' Н', B[0], B[1] - fl - 18, '#b91c1c');
+    tx(c, '0.2 м', (A[0] + fx) / 2, gy + 22, 'bold 11px sans-serif', '#1d2433', 'center'); tx(c, L.toFixed(1) + ' м', (fx + B[0]) / 2, gy + 22, 'bold 11px sans-serif', '#1d2433', 'center');
+    tx(c, 'Тулгуур', fx, gy + 40, '11px sans-serif', '#475569', 'center');
+  }
+}
+Lab8Lever.steps = 6;
+Lab8Lever.qs = ['Тэнцвэрийн нөхцөл', 'Хүчний моментийн нэгж', 'Момент тооцох', 'Урт мөр ба хүч', 'Механикийн алтан дүрэм', 'Хөшүүргийн жишээ'];
+Lab8Lever.free = ['Зүүн талд 3 Н-ийг 4-р нүхэнд өлгөв. Баруун талд хэдэн янзаар тэнцвэржүүлж болох вэ?', 'Тэнцвэрт байх 4 тохиолдлыг хүснэгтэд тэмдэглэж F₁l₁ = F₂l₂ шалга.', 'Чулууг 100 Н-оор өргөхөд урт мөр хэд байх вэ?', 'Гэрт байгаа 3 хөшүүргийг нэрлэж тулгуурыг нь заа.'];
+Lab8Lever.script = async (bot, lab, bus) => {
+  await bot.say('Сайн уу, {name}! 👋 Би **Ухаана**. **Хөшүүрэг** — тулгуурын тойронд эргэх хатуу бие. "Надад тулгуур өг, дэлхийг хөдөлгөе" гэж **Архимед** хэлсэн гэдэг. 🌍');
+  await bot.say('Зүүн талд **2 Н** ачаа **3-р** нүхэнд байна. 📋 Баруун талд **3** ачаа өлгөж, хөшүүргийг **тэнцвэржүүл**.');
+  await bus.wait(e => e.type === 'lev' && e.nR === 3 && e.nL === 2 && e.pL === 3 && e.bal); bot.task();
+  await bot.ask('Хөшүүрэг ямар нөхцөлд тэнцвэрт байна вэ?', ['F₁ · l₁ = F₂ · l₂ (моментууд тэнцүү)', 'F₁ = F₂', 'l₁ = l₂'], 0, 'Зөв! 2 Н · 15 см = 3 Н · 10 см. Хүч их бол мөр нь богино.', 'Хүч ба мөрийг үрж харьцуул.');
+  await bot.say('📋 Одоо зүүн талд **4 ачаа 3-р нүхэнд** өлгөж, баруун талд ачааг **6-р нүхэнд** тавиад тэнцвэржүүл.');
+  await bus.wait(e => e.type === 'lev' && e.nL === 4 && e.pL === 3 && e.pR === 6 && e.bal); bot.task();
+  await bot.ask('Хүчний моментийн нэгж юу вэ?', ['Н·м', 'Н/м', 'Па'], 0, 'Зөв! **M = F · l** — хүчийг мөрөөр үржүүлнэ.', '');
+  await bot.ask('10 Н хүч 0.3 м мөртэй бол момент хэд вэ?', ['3 Н·м', '33 Н·м', '0.03 Н·м'], 0, 'Зөв! M = 10 · 0.3 = **3 Н·м**.', ''); bot.step();
+  lab.setScene('crow');
+  await bot.say('**🪨 Чулуу өргөх.** 600 Н чулууг хөшүүргээр өргөнө. 📋 Урт мөрийг **1.2 м** болго.'); await bus.wait(e => e.type === 'crow' && Math.abs(e.L - 1.2) < .01); bot.task();
+  await bot.ask('Урт мөрийг уртасгахад хэрэгтэй хүч…', ['Багасна', 'Ихэснэ', 'Өөрчлөгдөхгүй'], 0, 'Зөв! 600 · 0.2 / 1.2 = **100 Н** — 6 дахин бага хүч.', '');
+  await bot.ask('Хүчинд 6 дахин хожихоор гар хэр их зам туулах вэ?', ['6 дахин их — хүчинд хожвол замд алдана', 'Ижил', '6 дахин бага'], 0, 'Зөв! Энэ бол **механикийн алтан дүрэм**: ямар ч энгийн механизм ажилд хождоггүй.', 'Хүснэгтийн сүүлийн баганыг хар.'); bot.step();
+  await bot.ask('Аль нь хөшүүрэг вэ?', ['Хайч, хүрз, дугуйт тэрэг, хаалганы бариул', 'Шил, толь', 'Чийдэн'], 0, 'Зөв! Бидний гар, хөл ч хөшүүрэг шиг ажилладаг. 💪', ''); bot.step();
+  await bot.say('Баяр хүргэе, {name}! 🎉 Чи өнөөдөр **хөшүүргийн тэнцвэр F₁l₁ = F₂l₂**, **хүчний момент M = Fl**, **механикийн алтан дүрэм**-ийг сурлаа.');
+};
+
+/* ================= 8-Р АНГИ: ХОЛБООТОЙ САВ, ГИДРАВЛИК ПРЕСС ================= */
+class Lab8Hydro extends SimLab{
+  init(){ this.scene = 'ves'; this.valve = false; this.lv = [.3, .3, .3]; this.tg = [.3, .3, .3]; this.F1 = 50; this.S2 = 100; this.st = 0; this.stT = 0; }
+  get aspect(){ return .58; }
+  setScene(k){ this.scene = k; this.buildCtrl(); this.renderTable(); this.setMode(this.mode); this.emit({type:'scene', s:k}); }
+  get F2(){ return this.F1 * this.S2 / 2; }
+  pour(){ this.tg[0] = Math.min(.9, this.tg[0] + .2); if (this.valve) this.eq(); this.emit({type:'pour', valve:this.valve}); }
+  eq(){ const m = (this.tg[0] + this.tg[1] + this.tg[2]) / 3; this.tg = [m, m, m]; }
+  buildCtrl(){
+    let h = '';
+    if (this.scene === 'ves') h = '<div class="panel acts"><button class="main" id="bPour">💧 1-р саванд ус нэмэх</button><button id="bV">🔓 Хаалт нээх</button><button id="bE">🗑 Хоослох</button></div>';
+    else h = '<div class="panel"><div id="sF"></div><div class="ptitle">Том поршены талбай (жижиг нь 2 см²)</div><div class="row" id="cS"></div></div><div class="panel acts"><button class="main" id="bPump">⬇ Дарах</button></div>';
+    this.panels(sceneTabs(this) + h); fillSceneTabs(this, [['ves', '🔗 Холбоотой сав'], ['press', '🚗 Гидравлик пресс']]);
+    if (this.scene === 'ves'){ const sv = () => { const b = $('bV'); if (b) b.textContent = this.valve ? '🔒 Хаалт хаах' : '🔓 Хаалт нээх'; };
+      this.btn('bPour', () => this.pour()); this.btn('bV', () => { this.valve = !this.valve; if (this.valve) this.eq(); sv(); this.emit({type:'valve', open:this.valve}); }); this.btn('bE', () => { this.tg = [.3, .3, .3]; }); sv(); }
+    else { this.slider('sF', 10, 100, 10, this.F1, v => 'Жижиг поршенд үйлчлэх хүч F₁ = <b>' + v + ' Н</b>', (v, d) => { this.F1 = v; this.renderTable(); });
+      this.choice('cS', [[20, '20 см²'], [100, '100 см²'], [200, '200 см²']], this.S2, k => { this.S2 = +k; this.renderTable(); });
+      this.btn('bPump', () => { this.stT = 1; this.emit({type:'pump', F1:this.F1, S2:this.S2, F2:this.F2, lift:this.F2 >= 9800}); }); }
+  }
+  renderTable(){
+    if (this.scene === 'ves') this.table('Холбоотой саванд нэг төрлийн шингэний түвшин ижил', ['Сав', '1 (нарийн)', '2 (өргөн)', '3 (налуу)'], [['Түвшин, см', ...this.tg.map(v => Math.round(v * 30))]]);
+    else this.table('F₂ / F₁ = S₂ / S₁ · Машин 1000 кг → 9800 Н', ['F₁, Н', 'S₁, см²', 'S₂, см²', 'Даралт p, кПа', 'F₂, Н', 'Машин'], [[this.F1, 2, this.S2, (this.F1 / 2e-4 / 1000).toFixed(0), '<b>' + this.F2 + '</b>', this.F2 >= 9800 ? '✅ өргөгдөнө' : '❌ хүрэлцэхгүй']]);
+  }
+  update(dt){ for (let i = 0; i < 3; i++) this.lv[i] += (this.tg[i] - this.lv[i]) * Math.min(1, dt * 3); if (this.stT > 0){ this.stT -= dt * .8; this.st = Math.sin(Math.max(0, this.stT) * Math.PI); } }
+  draw(c, W, H){ c.fillStyle = '#f8fafc'; c.fillRect(0, 0, W, H); this.scene === 'ves' ? this.dVes(c, W, H) : this.dPress(c, W, H); }
+  dVes(c, W, H){
+    const bot = H * .8, top = H * .1, hh = bot - top, Y = v => bot - v * hh, col = 'rgba(56,189,248,.55)';
+    c.fillStyle = col; c.fillRect(W * .1, bot, W * .75, 20); c.strokeStyle = '#475569'; c.lineWidth = 2.5; c.strokeRect(W * .1, bot, W * .75, 20);
+    const vs = [[W * .14, W * .05], [W * .4, W * .2], [W * .74, W * .08]];
+    vs.forEach(([x, w], i) => { c.fillStyle = col; if (i === 2){ c.beginPath(); c.moveTo(x - w / 2, bot); c.lineTo(x - w / 2 + (bot - Y(this.lv[i])) * .4, Y(this.lv[i])); c.lineTo(x + w / 2 + (bot - Y(this.lv[i])) * .4, Y(this.lv[i])); c.lineTo(x + w / 2, bot); c.fill();
+        c.beginPath(); c.moveTo(x - w / 2, bot); c.lineTo(x - w / 2 + hh * .4, top); c.moveTo(x + w / 2, bot); c.lineTo(x + w / 2 + hh * .4, top); c.stroke(); }
+      else { c.fillRect(x - w / 2, Y(this.lv[i]), w, bot - Y(this.lv[i])); c.beginPath(); c.moveTo(x - w / 2, top); c.lineTo(x - w / 2, bot); c.moveTo(x + w / 2, top); c.lineTo(x + w / 2, bot); c.stroke(); }
+      tx(c, i + 1, x, bot + 40, 'bold 13px sans-serif', '#1d2433', 'center'); });
+    if (!this.valve){ [W * .25, W * .58].forEach(x => { c.fillStyle = '#dc2626'; c.fillRect(x - 4, bot - 4, 8, 28); }); tx(c, '🔒 Хаалттай', W * .42, bot + 56, 'bold 12px sans-serif', '#b91c1c', 'center'); }
+    c.strokeStyle = 'rgba(220,38,38,.5)'; c.setLineDash([5, 4]); c.beginPath(); c.moveTo(W * .05, Y(this.lv[1])); c.lineTo(W * .95, Y(this.lv[1])); c.stroke(); c.setLineDash([]);
+  }
+  dPress(c, W, H){
+    const bot = H * .85, x1 = W * .18, x2 = W * .6, w1 = W * .05, w2 = W * .05 * Math.sqrt(this.S2 / 2) * .45, d1 = this.st * H * .15, d2 = d1 * 2 / this.S2, lift = this.F2 >= 9800, base = H * .45;
+    c.fillStyle = 'rgba(234,179,8,.45)'; c.fillRect(x1 - w1 / 2, base + d1, w1, bot - base - d1); c.fillRect(x2 - w2 / 2, base - (lift ? d2 * 8 : 0), w2, bot - base + (lift ? d2 * 8 : 0)); c.fillRect(x1, bot - 16, x2 - x1, 16);
+    c.fillStyle = '#334155'; c.fillRect(x1 - w1 / 2, base + d1 - 10, w1, 10); const pt = base - (lift ? d2 * 8 : 0); c.fillRect(x2 - w2 / 2, pt - 10, w2, 10);
+    c.strokeStyle = '#dc2626'; c.lineWidth = 3; arrow(c, x1, base + d1 - 60, x1, base + d1 - 14); tag(c, 'F₁ = ' + this.F1 + ' Н', x1, base + d1 - 70, '#b91c1c');
+    const cs = Math.min(46, w2 * .8); tx(c, '🚗', x2, pt - 12, cs + 'px serif', '#000', 'center'); tag(c, 'F₂ = ' + this.F2 + ' Н', x2 + w2 / 2 + 50, pt - 20, '#15803d');
+    tx(c, 'S₁ = 2 см²', x1, bot + 18, '11px sans-serif', '#334155', 'center'); tx(c, 'S₂ = ' + this.S2 + ' см²', x2, bot + 18, '11px sans-serif', '#334155', 'center');
+    tag(c, lift ? '✅ Машин өргөгдөж байна' : 'Машин (9800 Н) өргөгдөхгүй', W * .5, H * .06, lift ? '#15803d' : '#b91c1c');
+  }
+}
+Lab8Hydro.steps = 6;
+Lab8Hydro.qs = ['Хаалттай үед', 'Холбоотой савны хууль', 'Жишээ', 'Паскалийн хууль', 'Хүч тооцох', 'Том поршены зам', 'Хэрэглээ'];
+Lab8Hydro.free = ['Хаалтыг хаагаад 1-р саванд ус нэмж, дараа нь нээ. Юу болов?', 'Машин өргөх хамгийн бага F₁-ийг 3 өөр S₂-д ол.', 'Жижиг поршенд 30 Н-оор дарахад 200 см² поршень ямар хүчээр түлхэх вэ?', 'Цайны данхны хоншоор яагаад данхны дээд хэсэгтэй ижил өндөрт байдаг вэ?'];
+Lab8Hydro.script = async (bot, lab, bus) => {
+  await bot.say('Сайн уу, {name}! 👋 Би **Ухаана**. Өнөөдөр **холбоотой сав** ба **шингэнт (гидравлик) төхөөрөмж**-ийг судална. 💧');
+  await bot.say('Гурван янзын хэлбэртэй сав доороо хоолойгоор холбогдсон, хоолой нь **хаалттай**. 📋 **💧 1-р саванд ус нэмэх** дар.'); await bus.wait(e => e.type === 'pour' && !e.valve); bot.task();
+  await bot.ask('Хаалттай үед усны түвшин ямар байна вэ?', ['1-р саванд өндөр, бусдад хэвээр', 'Бүгдэд ижил', 'Бүгд хоосорсон'], 0, 'Зөв! Хоолой хаалттай тул ус шилжихгүй.', '');
+  await bot.say('📋 **🔓 Хаалт нээх** дар.'); await bus.wait(e => e.type === 'valve' && e.open); await sleep(1200); bot.task();
+  await bot.ask('Нээхэд түвшин хэрхэн тогтов?', ['Хэлбэрээс үл хамааран бүх саванд ижил өндөр', 'Өргөн саванд өндөр', 'Нарийн саванд өндөр'], 0, 'Зөв! **Холбоотой саванд нэг төрлийн шингэний түвшин ижил** байдаг. Ижил гүнд даралт ижил байх ёстой тул.', '');
+  await bot.ask('Холбоотой савны жишээ аль нь вэ?', ['Цайны данх ба хоншоор, усан цамхаг ба ус түгээх шугам', 'Шилэн аяга', 'Бөмбөг'], 0, 'Зөв! Усан цамхгаас ус айл бүрт хүрдэг нь үүнтэй холбоотой.', ''); bot.step();
+  lab.setScene('press');
+  await bot.say('**🚗 Гидравлик пресс.** Жижиг поршенд (2 см²) хүчээр дарахад даралт шингэнээр **бүх чиглэлд ижил** дамжиж том поршенд хүрнэ. 📋 1000 кг машиныг өргөхөөр **F₁** ба **S₂**-г тохируулаад **⬇ Дарах** дар.');
+  await bus.wait(e => e.type === 'pump' && e.lift); bot.task();
+  await bot.ask('Шингэн даралтыг бүх чиглэлд ижил дамжуулдаг нь ямар хууль вэ?', ['Паскалийн хууль', 'Гукийн хууль', 'Омын хууль'], 0, 'Зөв! Тиймээс **F₂ / F₁ = S₂ / S₁**.', '');
+  await bot.ask('F₁ = 50 Н, S₁ = 2 см², S₂ = 100 см² бол F₂ хэд вэ?', ['2500 Н', '100 Н', '25 Н'], 0, 'Зөв! 50 · 100 / 2 = **2500 Н** — 50 дахин хожив.', 'Талбайн харьцаагаар үрж.');
+  await bot.ask('Том поршень жижгээсээ бага зам туулдаг уу?', ['Тийм — S₂/S₁ дахин бага, ажилд хождоггүй', 'Үгүй, ижил', 'Илүү их зам туулна'], 0, 'Зөв! Механикийн алтан дүрэм энд ч биелнэ.', ''); bot.step();
+  await bot.ask('Гидравлик төхөөрөмжийг хаана хэрэглэдэг вэ?', ['Машины тоормос, домкрат, экскаватор', 'Чийдэн', 'Радио'], 0, 'Зөв! Экскаваторын хүчирхэг гар бүгд тосон гидравликаар хөдөлдөг. 🚜', ''); bot.step();
+  await bot.say('Баяр хүргэе, {name}! 🎉 Чи өнөөдөр **холбоотой сав**, **Паскалийн хууль**, **гидравлик пресс F₂/F₁ = S₂/S₁**-ийг судаллаа.');
+};
+
+/* ================= 9-Р АНГИ: БОДИСЫН БӨӨМӨН ЗАГВАР, ХИЙН ДАРАЛТ ================= */
+class Lab9Particles extends SimLab{
+  init(){ this.scene = 'state'; this.st = 'solid'; this.tc = 20; this.gm = 'V'; this.tg = 27; this.seen = new Set(); this.Vs = 1; this.mkP(); }
+  setScene(k){ this.scene = k; this.mkP(); this.buildCtrl(); this.renderTable(); this.setMode(this.mode); this.emit({type:'scene', s:k}); }
+  mkP(){ const R = mulberry(3); this.ps = []; const n = this.scene === 'gas' ? 40 : 48;
+    for (let i = 0; i < n; i++){ const a = R() * 7; this.ps.push({x:R(), y:R(), vx:Math.cos(a), vy:Math.sin(a), gx:(i % 8 + .5) / 8, gy:1 - (Math.floor(i / 8) + .5) / 6 * .6}); } }
+  get TK(){ return (this.scene === 'gas' ? this.tg : this.tc) + 273; }
+  get p(){ return this.gm === 'V' ? 100 * this.TK / 300 : 100; } get V(){ return this.gm === 'p' ? this.TK / 300 : 1; }
+  buildCtrl(){
+    let h = '';
+    if (this.scene === 'state') h = '<div class="panel"><div class="ptitle">Төлөв</div><div class="row" id="cSt"></div></div><div class="panel"><div id="sT"></div></div>';
+    else h = '<div class="panel"><div class="ptitle">Поршень</div><div class="row" id="cM"></div></div><div class="panel"><div id="sT"></div></div>';
+    this.panels(sceneTabs(this) + h); fillSceneTabs(this, [['state', '🧊💧💨 Бодисын төлөв'], ['gas', '🎈 Хийн даралт']]);
+    if (this.scene === 'state'){ this.choice('cSt', [['solid', '🧊 Хатуу'], ['liquid', '💧 Шингэн'], ['gas', '💨 Хий']], this.st, k => { this.st = k; this.seen.add(k); this.renderTable(); this.emit({type:'st', s:k, n:this.seen.size}); });
+      this.slider('sT', -50, 150, 25, this.tc, v => 'Температур: <b>' + v + ' °C</b> (' + (v + 273) + ' К)', (v, d) => { this.tc = v; this.renderTable(); if (d) this.emit({type:'T', t:v, s:this.st}); }); }
+    else { this.choice('cM', [['V', '🔒 Түгжээтэй (V тогтмол)'], ['p', '🔓 Чөлөөтэй (p тогтмол)']], this.gm, k => { this.gm = k; this.renderTable(); this.emit({type:'gas', m:k, t:this.tg, p:this.p, V:this.V}); });
+      this.slider('sT', -73, 327, 50, this.tg, v => 'Температур: <b>' + v + ' °C = ' + (v + 273) + ' К</b>', (v, d) => { this.tg = v; this.renderTable(); if (d) this.emit({type:'gas', m:this.gm, t:v, p:this.p, V:this.V}); }); }
+  }
+  renderTable(){
+    if (this.scene === 'state') this.table('Бөөмсийн хурд √T-тэй пропорциональ', ['Төлөв', 'Бөөмсийн хоорондох зай', 'Хөдөлгөөн', 'Хэлбэр, эзлэхүүн'], [['🧊 Хатуу', 'Маш ойр', 'Байрандаа хэлбэлзэнэ', 'Хэлбэр ба эзлэхүүнтэй'], ['💧 Шингэн', 'Ойр', 'Бие биеэ тойрон шилжинэ', 'Эзлэхүүнтэй, хэлбэргүй'], ['💨 Хий', 'Хол', 'Хурдан, чөлөөтэй', 'Хэлбэр, эзлэхүүнгүй']].filter(r => this.seen.has({'🧊 Хатуу':'solid', '💧 Шингэн':'liquid', '💨 Хий':'gas'}[r[0]])));
+    else this.table(this.gm === 'V' ? 'V тогтмол: p ~ T (абсолют температур)' : 'p тогтмол: V ~ T (абсолют температур)', ['t, °C', 'T, К', 'Даралт p, кПа', 'Эзлэхүүн V, л'], [[this.tg, this.TK, '<b>' + this.p.toFixed(0) + '</b>', '<b>' + this.V.toFixed(2) + '</b>']]);
+  }
+  update(dt){
+    const sp = .12 * Math.sqrt(this.TK / 293); this.Vs += (this.V - this.Vs) * Math.min(1, dt * 3);
+    this.ps.forEach(q => { if (this.scene === 'state' && this.st === 'solid'){ q.x = q.gx + Math.sin(performance.now() / 90 + q.gx * 40) * .006 * Math.sqrt(this.TK / 293); q.y = q.gy + Math.cos(performance.now() / 80 + q.gy * 50) * .006 * Math.sqrt(this.TK / 293); return; }
+      const k = this.scene === 'state' && this.st === 'liquid' ? .35 : 1, ymin = this.scene === 'state' && this.st === 'liquid' ? .4 : this.scene === 'gas' ? 1 - this.Vs / 2 : 0;
+      q.x += q.vx * sp * k * dt * 3; q.y += q.vy * sp * k * dt * 3; if (k < 1){ const a = (Math.random() - .5) * .6; const c0 = Math.cos(a), s0 = Math.sin(a), vx = q.vx * c0 - q.vy * s0; q.vy = q.vx * s0 + q.vy * c0; q.vx = vx; }
+      if (q.x < 0){ q.x = 0; q.vx = Math.abs(q.vx); } if (q.x > 1){ q.x = 1; q.vx = -Math.abs(q.vx); } if (q.y < ymin){ q.y = ymin; q.vy = Math.abs(q.vy); } if (q.y > 1){ q.y = 1; q.vy = -Math.abs(q.vy); } });
+  }
+  draw(c, W, H){
+    c.fillStyle = '#f8fafc'; c.fillRect(0, 0, W, H); const bx = W * .06, by = H * .08, bw = W * .5, bh = H * .84;
+    const hot = Math.max(0, Math.min(1, (this.TK - 223) / 377)), col = lerpCol('#2563eb', '#dc2626', hot);
+    if (this.scene === 'gas'){ const top = by + bh * (1 - this.Vs / 2); c.fillStyle = '#e2e8f0'; c.fillRect(bx, top, bw, by + bh - top); c.fillStyle = '#475569'; c.fillRect(bx - 4, top - 14, bw + 8, 14); c.fillRect(bx + bw / 2 - 5, by - 6, 10, top - by - 8);
+      if (this.gm === 'V'){ c.fillStyle = '#dc2626'; c.fillRect(bx - 12, top - 14, 10, 14); c.fillRect(bx + bw + 2, top - 14, 10, 14); } }
+    c.strokeStyle = '#334155'; c.lineWidth = 3; c.strokeRect(bx, by, bw, bh);
+    const r = this.scene === 'state' && this.st !== 'gas' ? Math.min(bw, bh) * .045 : Math.min(bw, bh) * .03;
+    this.ps.forEach(q => { c.fillStyle = col; c.beginPath(); c.arc(bx + r + q.x * (bw - 2 * r), by + r + q.y * (bh - 2 * r), r, 0, 7); c.fill(); });
+    const ix = W * .6; c.fillStyle = '#fff'; c.strokeStyle = '#cbd5e1'; roundRect(c, ix, by, W * .37, H * .5, 10); c.fill(); c.stroke();
+    if (this.scene === 'state'){ tx(c, {solid:'🧊 Хатуу', liquid:'💧 Шингэн', gas:'💨 Хий'}[this.st], ix + 12, by + 28, 'bold 16px sans-serif'); tx(c, 't = ' + this.tc + ' °C', ix + 12, by + 56, '14px sans-serif', '#475569'); tx(c, 'T = ' + this.TK + ' К', ix + 12, by + 78, '14px sans-serif', '#475569'); tx(c, 'Өнгө: цэнхэр — удаан, улаан — хурдан', ix + 12, by + 104, '11px sans-serif', '#475569'); }
+    else { tx(c, 'p = ' + this.p.toFixed(0) + ' кПа', ix + 12, by + 30, 'bold 18px sans-serif', '#b91c1c'); tx(c, 'V = ' + this.V.toFixed(2) + ' л', ix + 12, by + 58, 'bold 18px sans-serif', '#1d4ed8'); tx(c, 'T = ' + this.TK + ' К', ix + 12, by + 86, 'bold 16px sans-serif'); tx(c, 'T(К) = t(°C) + 273', ix + 12, by + 112, '12px sans-serif', '#475569'); }
+  }
+}
+Lab9Particles.steps = 7;
+Lab9Particles.qs = ['Төлөвийн ялгаа', 'Диффуз', 'Температур ба хурд', 'Абсолют температур', 'V тогтмол үед', 'p тогтмол үед', 'Хийн даралтын шалтгаан', 'Абсолют тэг'];
+Lab9Particles.free = ['Хатуу, шингэн, хий бүрт температурыг өсгөж бөөмсийг ажигла.', 'V тогтмол үед 200 К, 300 К, 600 К-д даралтыг бич. p/T харьцаа тогтмол уу?', 'p тогтмол үед эзлэхүүн температураас хэрхэн хамаарч байна вэ?', 'Өвөл гадаа гаргасан бөмбөлөг яагаад хорчийдог вэ?'];
+Lab9Particles.script = async (bot, lab, bus) => {
+  await bot.say('Сайн уу, {name}! 👋 Би **Ухаана**. Бүх бодис маш жижиг **бөөмс** (атом, молекул)-өөс тогтдог бөгөөд тэдгээр **тасралтгүй хөдөлдөг**. Өнөөдөр **бөөмөн загвар**-аар бодисын төлөв ба хийн даралтыг тайлбарлана. ⚛️');
+  await bot.say('📋 **Хатуу**, **Шингэн**, **Хий** төлөвийг ээлжлэн сонгож бөөмсийг ажигла.'); await bus.wait(e => e.type === 'st' && e.n >= 3); bot.task();
+  await bot.ask('Хийн бөөмс хатуу биеийнхээс юугаараа ялгаатай вэ?', ['Хоорондоо хол, хурдан чөлөөтэй хөдөлдөг', 'Байрандаа хэлбэлздэг', 'Хөдөлдөггүй'], 0, 'Зөв! Тиймээс хий шахагддаг, савыг бүхэлд нь дүүргэдэг. Хүснэгтийг хар.', '');
+  await bot.ask('Цайнд хутгалгүй хийсэн элсэн чихэр удаан хугацаанд уусаж тардаг. Үүнийг юу гэх вэ?', ['Диффуз — бөөмсийн өөрийн хөдөлгөөнөөр холилдох', 'Конденсаци', 'Хайлалт'], 0, 'Зөв! Халуун цайнд диффуз хурдан явагддаг.', '');
+  await bot.say('📋 **Хий**-г сонгоод температурыг **150 °C** болго.'); await bus.wait(e => e.type === 'T' && e.s === 'gas' && e.t >= 150); bot.task();
+  await bot.ask('Температур өсөхөд бөөмс…', ['Хурдан хөдөлнө', 'Удаан хөдөлнө', 'Томорно'], 0, 'Зөв! **Температур бол бөөмсийн дундаж хурдны (кинетик энергийн) хэмжүүр**.', ''); bot.step();
+  lab.setScene('gas');
+  await bot.ask('27 °C хэдэн Кельвин бэ?', ['300 К', '246 К', '27 К'], 0, 'Зөв! T = t + 273. Абсолют температур (К) хийн хуулиудад хэрэглэгддэг.', '');
+  await bot.say('Поршень **түгжээтэй** — эзлэхүүн тогтмол. 📋 Температурыг **327 °C (600 К)** болго.'); await bus.wait(e => e.type === 'gas' && e.m === 'V' && e.t === 327); bot.task();
+  await bot.ask('Абсолют температур 2 дахин (300 → 600 К) ихсэхэд даралт…', ['2 дахин ихэссэн', 'Өөрчлөгдөөгүй', '2 дахин багассан'], 0, 'Зөв! V тогтмол үед **p ~ T**.', '');
+  await bot.say('📋 Поршенийг **🔓 Чөлөөтэй** болго (даралт тогтмол).'); await bus.wait(e => e.type === 'gas' && e.m === 'p' && e.t === 327); bot.task();
+  await bot.ask('Даралт тогтмол үед 300 К → 600 К халаахад эзлэхүүн…', ['2 дахин ихэссэн (V ~ T)', 'Өөрчлөгдөөгүй', 'Багассан'], 0, 'Зөв! Даралт тогтмол үед хийн эзлэхүүн абсолют температурт шууд пропорциональ.', ''); bot.step();
+  await bot.ask('Хийн даралт юунаас үүсдэг вэ?', ['Бөөмс савны хананд тасралтгүй мөргөлдөхөөс', 'Хийн өнгөнөөс', 'Савны жингээс'], 0, 'Зөв! Хурдан хөдлөх тусам хүчтэй, олон мөргөнө — даралт ихэснэ.', '');
+  await bot.ask('0 К (−273 °C) — абсолют тэг гэж юу вэ?', ['Бөөмсийн дулааны хөдөлгөөн хамгийн бага болох хамгийн бага температур', 'Ус хөлдөх температур', 'Сансрын температур'], 0, 'Зөв! Үүнээс доош температур байхгүй.', ''); bot.step();
+  await bot.say('Баяр хүргэе, {name}! 🎉 Чи өнөөдөр **бөөмөн загвар**, **бодисын 3 төлөв**, **диффуз**, **абсолют температур**, **p ~ T, V ~ T** хамаарлыг судаллаа.');
+};
+
+/* ================= 9-Р АНГИ: ДУЛААНЫ ТЭЛЭЛТ ================= */
+const EXP9 = {steel:{n:'Ган', a:12, col:'#64748b'}, cu:{n:'Зэс', a:17, col:'#c26b3a'}, al:{n:'Хөнгөн цагаан', a:23, col:'#cbd5e1'}};
+const RHOW = [[0, 999.84], [2, 999.94], [4, 999.97], [6, 999.94], [10, 999.70], [20, 998.21], [30, 995.65], [40, 992.22], [50, 988.04], [60, 983.20], [70, 977.76], [80, 971.80]];
+function rhoW(t){ for (let i = 1; i < RHOW.length; i++) if (t <= RHOW[i][0]){ const [t0, r0] = RHOW[i - 1], [t1, r1] = RHOW[i]; return r0 + (r1 - r0) * (t - t0) / (t1 - t0); } return RHOW[RHOW.length - 1][1]; }
+class Lab9Expand extends SimLab{
+  init(){ this.scene = 'rod'; this.mat = 'steel'; this.dT = 0; this.bt = 20; this.liq = 'water'; this.lt = 20; this.sh = 0; this.bend = 0; }
+  get aspect(){ return .58; }
+  setScene(k){ this.scene = k; this.buildCtrl(); this.renderTable(); this.setMode(this.mode); this.emit({type:'scene', s:k}); }
+  get dl(){ return EXP9[this.mat].a * this.dT / 1000; } /* мм, l0 = 1 м */
+  get rise(){ const A = .5, V0 = 100; return this.liq === 'water' ? (rhoW(20) / rhoW(this.lt) - 1) * V0 / A : 1.1e-3 * (this.lt - 20) * V0 / A; } /* см */
+  buildCtrl(){
+    let h = '';
+    if (this.scene === 'rod') h = '<div class="panel"><div class="ptitle">Саваа (1 м)</div><div class="row" id="cM"></div></div><div class="panel"><div id="sT"></div></div><div class="panel acts"><button class="main" id="bRec">📋 Тэмдэглэх</button></div>';
+    if (this.scene === 'bim') h = '<div class="panel"><div id="sT"></div></div>';
+    if (this.scene === 'liq') h = '<div class="panel"><div class="ptitle">Шингэн</div><div class="row" id="cL"></div></div><div class="panel"><div id="sT"></div></div>';
+    this.panels(sceneTabs(this) + h); fillSceneTabs(this, [['rod', '📏 Саваа'], ['bim', '🔀 Биметалл'], ['liq', '🌡️ Шингэн']]);
+    if (this.scene === 'rod'){ this.choice('cM', Object.entries(EXP9).map(([k, v]) => [k, v.n]), this.mat, k => { this.mat = k; this.renderTable(); });
+      this.slider('sT', 0, 100, 10, this.dT, v => 'Халаалт ΔT = <b>' + v + ' °C</b>', (v, d) => { this.dT = v; this.renderTable(); if (d) this.emit({type:'rod', m:this.mat, dT:v, dl:this.dl}); });
+      this.btn('bRec', () => { const r = {m:this.mat, dT:this.dT, dl:this.dl}; this.rows.unshift(r); if (this.rows.length > 9) this.rows.pop(); this.renderTable(); this.emit({type:'rec', ...r}); }); }
+    if (this.scene === 'bim') this.slider('sT', -40, 200, 20, this.bt, v => 'Температур: <b>' + v + ' °C</b>', (v, d) => { this.bt = v; this.renderTable(); if (d) this.emit({type:'bim', t:v, on:this.bt < 100}); });
+    if (this.scene === 'liq'){ this.choice('cL', [['water', '💧 Ус'], ['spirit', '🍶 Спирт']], this.liq, k => { this.liq = k; this.renderTable(); this.emit({type:'liq', l:k, t:this.lt, h:this.rise}); });
+      this.slider('sT', 0, 80, 2, this.lt, v => 'Температур: <b>' + v + ' °C</b>', (v, d) => { this.lt = v; this.renderTable(); if (d) this.emit({type:'liq', l:this.liq, t:v, h:this.rise}); }); }
+  }
+  renderTable(){
+    if (this.scene === 'rod') this.table('Δl = α · l₀ · ΔT', ['Материал', 'α, ×10⁻⁶ 1/°C', 'ΔT, °C', 'Уртсал Δl, мм'], (this.rows.length ? this.rows : [{m:this.mat, dT:this.dT, dl:this.dl}]).map(r => [EXP9[r.m].n, EXP9[r.m].a, r.dT, '<b>' + r.dl.toFixed(2) + '</b>']));
+    if (this.scene === 'bim') this.table('Зэс (дээр) α = 17, ган (доор) α = 12 ×10⁻⁶ 1/°C', ['Температур', 'Хавтас', 'Халаагуур'], [[this.bt + ' °C', this.bt > 20 ? 'Ган тал руу (доош) нугарна' : this.bt < 20 ? 'Зэс тал руу (дээш) нугарна' : 'Шулуун', this.bt < 100 ? '🔥 Асаалттай' : '⛔ Унтарсан (контакт салсан)']]);
+    if (this.scene === 'liq') this.table('100 мл шингэн, хоолойн огтлол 0.5 см²', ['Шингэн', 't, °C', 'Хоолой дахь түвшин (20 °C-аас), см'], [[this.liq === 'water' ? 'Ус' : 'Спирт', this.lt, '<b>' + this.rise.toFixed(2) + '</b>']]);
+  }
+  update(dt){ const t = this.scene === 'rod' ? this.dl : this.scene === 'bim' ? (this.bt - 20) : this.rise; this.sh += (t - this.sh) * Math.min(1, dt * 4); }
+  draw(c, W, H){ c.fillStyle = '#f8fafc'; c.fillRect(0, 0, W, H); this['d_' + this.scene](c, W, H); }
+  d_rod(c, W, H){
+    const y = H * .45, x0 = W * .08, len = W * .62, e = this.sh / 2.3 * W * .1, m = EXP9[this.mat];
+    c.fillStyle = '#334155'; c.fillRect(x0 - 16, y - 40, 16, 80); c.fillStyle = m.col; c.fillRect(x0, y - 10, len + e, 20); c.strokeStyle = '#334155'; c.lineWidth = 1; c.strokeRect(x0, y - 10, len + e, 20);
+    c.strokeStyle = 'rgba(0,0,0,.25)'; c.setLineDash([4, 3]); c.beginPath(); c.moveTo(x0 + len, y - 30); c.lineTo(x0 + len, y + 30); c.stroke(); c.setLineDash([]);
+    if (this.dT) for (let i = 0; i < 6; i++) tx(c, '🔥', x0 + len * (.1 + i * .16), y + 44, '18px serif', '#000', 'center');
+    const gx = x0 + len + e + 50, gy = y; c.fillStyle = '#fff'; c.strokeStyle = '#334155'; c.lineWidth = 2; c.beginPath(); c.arc(gx + 40, gy, 44, 0, 7); c.fill(); c.stroke();
+    for (let i = 0; i < 30; i++){ const a = -Math.PI / 2 + i / 30 * Math.PI * 2; c.beginPath(); c.moveTo(gx + 40 + Math.cos(a) * 36, gy + Math.sin(a) * 36); c.lineTo(gx + 40 + Math.cos(a) * (i % 5 ? 41 : 44), gy + Math.sin(a) * (i % 5 ? 41 : 44)); c.stroke(); }
+    const a = -Math.PI / 2 + this.sh / 3 * Math.PI * 2; c.strokeStyle = '#dc2626'; c.lineWidth = 2.5; c.beginPath(); c.moveTo(gx + 40, gy); c.lineTo(gx + 40 + Math.cos(a) * 34, gy + Math.sin(a) * 34); c.stroke();
+    c.strokeStyle = '#334155'; c.lineWidth = 2; c.beginPath(); c.moveTo(x0 + len + e, y); c.lineTo(gx - 4, y); c.stroke();
+    tx(c, 'Индикатор: 1 эргэлт = 3 мм', gx + 40, gy + 64, '11px sans-serif', '#475569', 'center'); tag(c, 'Δl = ' + this.dl.toFixed(2) + ' мм', W * .4, H * .12, '#b91c1c');
+    tx(c, 'Сунасан хэсгийг тод харуулахын тулд томруулж зурав', W * .4, H * .95, '11px sans-serif', '#64748b', 'center');
+  }
+  d_bim(c, W, H){
+    const x0 = W * .12, y = H * .45, L = W * .55, n = 40;
+    const curve = sh => { const k = -sh * .0035, pts = []; for (let i = 0; i <= n; i++){ const s = i / n * L, th = k * s / L * 2.2; pts.push([x0 + (Math.abs(k) < 1e-6 ? s : Math.sin(th) / (k * 2.2 / L)), y + (Math.abs(k) < 1e-6 ? 0 : (1 - Math.cos(th)) / (k * 2.2 / L)) * -1]); } return pts; };
+    const pts = curve(this.sh), thr = curve(80)[n];
+    [['#c26b3a', -5], ['#64748b', 5]].forEach(([col, off]) => { c.strokeStyle = col; c.lineWidth = 9; c.beginPath(); pts.forEach(([x, yy], i) => i ? c.lineTo(x, yy + off) : c.moveTo(x, yy + off)); c.stroke(); });
+    c.fillStyle = '#334155'; c.fillRect(x0 - 20, y - 30, 20, 60); const tip = pts[n], cx = thr[0], cy = Math.min(tip[1], thr[1]) - 11;
+    c.strokeStyle = '#a16207'; c.lineWidth = 2; c.beginPath(); c.moveTo(cx + 40, y - 70); c.lineTo(cx + 40, cy); c.lineTo(cx, cy); c.stroke(); c.fillStyle = '#f59e0b'; c.beginPath(); c.arc(cx, cy, 6, 0, 7); c.fill(); tx(c, 'Уян контакт', cx + 44, y - 74, '11px sans-serif', '#475569', 'center');
+    tx(c, 'Зэс', x0 + 10, y - 14, 'bold 11px sans-serif', '#c26b3a'); tx(c, 'Ган', x0 + 10, y + 26, 'bold 11px sans-serif', '#475569');
+    const on = this.bt < 100; tx(c, on ? '🔥' : '⛔', W * .85, H * .3, '40px serif', '#000', 'center'); tx(c, on ? 'Халаагуур ажиллаж байна' : 'Хэлхээ тасарсан', W * .85, H * .3 + 30, 'bold 12px sans-serif', on ? '#b45309' : '#b91c1c', 'center');
+    tag(c, this.bt + ' °C', W * .4, H * .1, '#1f3c9e'); tx(c, 'Термостат: 100 °C-д хүрэхэд хавтас нугарч хэлхээг тасална', W * .45, H * .95, '11px sans-serif', '#334155', 'center');
+  }
+  d_liq(c, W, H){
+    const fx = W * .3, fy = H * .72, R = H * .17, tx0 = fx - 6, ttop = H * .05, base = H * .5, sc = H * .028, lvl = base - this.sh * sc, col = this.liq === 'water' ? 'rgba(56,189,248,.6)' : 'rgba(239,68,68,.45)';
+    c.fillStyle = col; c.beginPath(); c.arc(fx, fy, R, 0, 7); c.fill(); c.fillRect(tx0, lvl, 12, fy - R - lvl + 4); c.strokeStyle = '#475569'; c.lineWidth = 2; c.beginPath(); c.arc(fx, fy, R, 0, 7); c.stroke(); c.strokeRect(tx0, ttop, 12, fy - R - ttop);
+    for (let h = -2; h <= 14; h++){ const y = base - h * sc; if (y < ttop) break; c.strokeStyle = '#1d2433'; c.lineWidth = 1; c.beginPath(); c.moveTo(tx0 + 14, y); c.lineTo(tx0 + (h % 2 ? 20 : 26), y); c.stroke(); if (h % 2 === 0) tx(c, h, tx0 + 30, y + 4, '10px sans-serif', '#1d2433'); }
+    tx(c, 'см', tx0 + 30, ttop + 8, '10px sans-serif', '#475569'); c.strokeStyle = '#dc2626'; c.setLineDash([3, 3]); c.beginPath(); c.moveTo(tx0 - 30, base); c.lineTo(tx0, base); c.stroke(); c.setLineDash([]); tx(c, '20 °C', tx0 - 34, base + 4, '10px sans-serif', '#b91c1c', 'right');
+    const P = plot(c, W * .5, H * .08, W * .48, H * .7, {xmax:80, ymin:-1, ymax:15, xl:'t, °C', yl:'h, см', title:this.liq === 'water' ? 'Ус' : 'Спирт', series:[{pts:Array.from({length:41}, (_, i) => { const t = i * 2, o = this.lt; this.lt = t; const v = this.rise; this.lt = o; return [t, v]; }), col:this.liq === 'water' ? '#0284c7' : '#dc2626'}]});
+    c.fillStyle = '#111827'; c.beginPath(); c.arc(P.X(this.lt), P.Y(this.rise), 4, 0, 7); c.fill();
+  }
+}
+Lab9Expand.steps = 8;
+Lab9Expand.qs = ['Аль нь их тэлэв', 'Төмөр зам', 'Биметалл нугарах', 'Термостат', 'Шингэн тэлэх', 'Усны онцлог', 'Нуур хөлдөх', 'Хий тэлэх'];
+Lab9Expand.free = ['3 материалыг 100 °C халааж Δl-ийг харьцуул. α-тай ямар холбоотой вэ?', '1 м зэс саваа 50 °C халахад хэдэн мм уртсах вэ? Тооцоолоод шалга.', 'Биметалл хавтсыг хөргөхөд (−40 °C) аль тийш нугарах вэ? Яагаад?', 'Усыг 0-ээс 10 °C хүртэл халаахад түвшин хэрхэн өөрчлөгдөж байна вэ?'];
+Lab9Expand.script = async (bot, lab, bus) => {
+  await bot.say('Сайн уу, {name}! 👋 Би **Ухаана**. Халаахад бөөмс хурдан хөдөлж, хоорондоо холддог тул биеийн хэмжээ ихэсдэг — **дулааны тэлэлт**. 🔥');
+  await bot.say('📋 **Ган**, **Хөнгөн цагаан** саваа бүрийг **100 °C** халааж **📋 Тэмдэглэх** дар.');
+  bus.mark(); const g = new Set(); while (!(g.has('steel') && g.has('al'))){ const e = await bus.wait(e => e.type === 'rec' && e.dT === 100, true); g.add(e.m); } bot.task();
+  await bot.ask('Аль нь илүү тэлэв?', ['Хөнгөн цагаан — α их (2.3 мм)', 'Ган', 'Ижил'], 0, 'Зөв! **Δl = α · l₀ · ΔT**. α — шугаман тэлэлтийн коэффициент.', 'Хүснэгтийг хар.');
+  await bot.ask('25 м ган төмөр зам зун, өвлийн хооронд 60 °C ялгаатай бол уртын өөрчлөлт хэд вэ? (α = 12·10⁻⁶ 1/°C)', ['18 мм', '1.8 мм', '180 мм'], 0, 'Зөв! 12·10⁻⁶ · 25 · 60 = 0.018 м = **18 мм**. Тиймээс төмөр замын холбоост завсар үлдээдэг.', 'α · l₀ · ΔT'); bot.step();
+  lab.setScene('bim');
+  await bot.say('**🔀 Биметалл хавтас** — зэс ба ган хоёрыг наасан. 📋 Температурыг **100 °C**-аас дээш халаа.'); await bus.wait(e => e.type === 'bim' && e.t >= 100); bot.task();
+  await bot.ask('Хавтас яагаад доош (ган тал руу) нугарав?', ['Зэс гангаас их тэлдэг тул', 'Ган их тэлдэг тул', 'Хүндийн хүчээр'], 0, 'Зөв! Их тэлэх металл гадна (гүдгэр) талд үлдэнэ.', '');
+  await bot.ask('Биметалл хавтсыг хаана хэрэглэдэг вэ?', ['Индүү, цахилгаан данх, халаагуурын термостат', 'Чийдэн', 'Соронз'], 0, 'Зөв! Температур хэт өсөхөд хэлхээг автоматаар тасалдаг.', ''); bot.step();
+  lab.setScene('liq');
+  await bot.say('**🌡️ Шингэн.** 📋 **Спирт**-ийг сонгоод **80 °C** хүртэл халаа.'); await bus.wait(e => e.type === 'liq' && e.l === 'spirit' && e.t >= 80); bot.task();
+  await bot.ask('Спирт халахад хоолойд яагаад өгсөв?', ['Шингэн халахад эзлэхүүн нь ихэсдэг', 'Ууршсан', 'Колбо агшсан'], 0, 'Зөв! Шингэн термометр үүн дээр суурилдаг.', '');
+  await bot.say('📋 Одоо **Ус**-ыг сонгоод температурыг **0 °C** хүртэл аажмаар бууруулж, графикийг ажигла.'); await bus.wait(e => e.type === 'liq' && e.l === 'water' && e.t <= 2); bot.task();
+  await bot.ask('Ус хамгийн бага эзлэхүүнтэй (хамгийн нягт) байх температур аль вэ?', ['4 °C', '0 °C', '20 °C'], 0, 'Зөв! 4 °C-аас доош хөргөхөд ус эсрэгээрээ **тэлдэг** — усны онцлог.', 'Графикийн хамгийн доод цэгийг хар.');
+  await bot.ask('Хөвсгөл нуур яагаад дээрээсээ хөлддөг, загас амьд үлддэг вэ?', ['4 °C-ийн хамгийн нягт ус ёроолд, хүйтэн ус ба мөс дээр үлддэг', 'Ёроол халуун', 'Загас дулаан гаргадаг'], 0, 'Зөв! Мөс ба цас усыг дулаалж, ёроолд ≈ 4 °C ус үлддэг. 🐟', ''); bot.step();
+  await bot.ask('Ижил халаалтад аль нь хамгийн их тэлдэг вэ?', ['Хий', 'Шингэн', 'Хатуу бие'], 0, 'Зөв! Хийн бөөмс хоорондоо хамгийн сул холбоотой. Халуун агаартай бөмбөлөг томордог.', ''); bot.step();
+  await bot.say('Баяр хүргэе, {name}! 🎉 Чи өнөөдөр **шугаман тэлэлт Δl = αl₀ΔT**, **биметалл**, **шингэний тэлэлт**, **усны онцлог**-ийг судаллаа.');
+};
+
+/* ================= 9-Р АНГИ: ФАЗЫН ШИЛЖИЛТ, ДУЛААНЫ БАЛАНС ================= */
+const PH9 = {m:.5, ci:2100, cw:4200, lam:334000, L:2260000};
+class Lab9Phase extends SimLab{
+  init(){ this.scene = 'curve'; this.P = 1000; this.spd = 50; this.Q = 0; this.ts = 0; this.run = false; this.tr = [[0, -20]]; this.stg = 'ice';
+    this.m1 = .5; this.T1 = 80; this.k2 = 'cold'; this.m2 = .5; this.mixed = false; }
+  get aspect(){ return .6; }
+  setScene(k){ this.scene = k; this.buildCtrl(); this.renderTable(); this.setMode(this.mode); this.emit({type:'scene', s:k}); }
+  get Qs(){ const {m, ci, cw, lam, L} = PH9; return [ci * m * 20, lam * m, cw * m * 100, L * m]; }
+  state(Q){ const [a, b, c2, d] = this.Qs, {m, ci, cw} = PH9;
+    if (Q < a) return {T:-20 + Q / (ci * m), st:'ice', f:0}; if (Q < a + b) return {T:0, st:'melt', f:(Q - a) / b};
+    if (Q < a + b + c2) return {T:(Q - a - b) / (cw * m), st:'water', f:1}; if (Q < a + b + c2 + d) return {T:100, st:'boil', f:(Q - a - b - c2) / d}; return {T:100, st:'done', f:1}; }
+  get Tmix(){ const {cw, lam} = PH9; if (this.k2 === 'cold') return (this.m1 * this.T1 + this.m2 * 20) / (this.m1 + this.m2);
+    const q = this.m1 * cw * this.T1, need = this.m2 * lam; return q >= need ? (q - need) / (cw * (this.m1 + this.m2)) : 0; }
+  buildCtrl(){
+    let h = '';
+    if (this.scene === 'curve') h = '<div class="panel"><div class="ptitle">Халаагуур</div><div class="row" id="cP"></div><div class="ptitle">Хурдасгах</div><div class="row" id="cS"></div></div><div class="panel acts"><button class="main" id="bGo">▶ Халаах</button><button id="bR">↺ Шинээр</button></div>';
+    else h = '<div class="panel"><div class="ptitle">Халуун ус</div><div class="row" id="cM1"></div><div class="row" id="cT1"></div></div><div class="panel"><div class="ptitle">Нэмэх</div><div class="row" id="cK"></div><div class="row" id="cM2"></div></div>' + ansHTML('Тэнцвэрийн температур, °C');
+    this.panels(sceneTabs(this) + h); fillSceneTabs(this, [['curve', '📈 Мөс → уур'], ['mix', '🥣 Дулааны баланс']]);
+    if (this.scene === 'curve'){ this.choice('cP', [[500, '500 Вт'], [1000, '1000 Вт']], this.P, k => this.P = +k); this.choice('cS', [[20, '×20'], [50, '×50'], [100, '×100']], this.spd, k => this.spd = +k);
+      this.btn('bGo', () => { this.run = !this.run; $('bGo').textContent = this.run ? '⏸ Зогсоох' : '▶ Халаах'; if (this.run) this.emit({type:'go'}); });
+      this.btn('bR', () => { this.Q = 0; this.ts = 0; this.tr = [[0, -20]]; this.stg = 'ice'; this.run = false; $('bGo').textContent = '▶ Халаах'; this.renderTable(); }); }
+    else { const ch = () => { this.mixed = false; this.renderTable(); };
+      this.choice('cM1', [[.2, '0.2 кг'], [.5, '0.5 кг'], [1, '1 кг']], this.m1, k => { this.m1 = +k; ch(); }); this.choice('cT1', [[60, '60 °C'], [80, '80 °C'], [100, '100 °C']], this.T1, k => { this.T1 = +k; ch(); });
+      this.choice('cK', [['cold', '💧 20 °C ус'], ['ice', '🧊 0 °C мөс']], this.k2, k => { this.k2 = k; ch(); }); this.choice('cM2', [[.1, '0.1 кг'], [.2, '0.2 кг'], [.5, '0.5 кг']], this.m2, k => { this.m2 = +k; ch(); });
+      this.btn('bAns', () => { const v = ansVal(); if (isNaN(v)){ this.toast('Тоо оруул'); return; } const ok = Math.abs(v - this.Tmix) <= 1; this.mixed = true; this.toast(ok ? '✅ Зөв!' : '❌ Зөв хариу: ' + this.Tmix.toFixed(1) + ' °C');
+        this.rows.unshift({m1:this.m1, T1:this.T1, k2:this.k2, m2:this.m2, v, T:this.Tmix, ok}); if (this.rows.length > 6) this.rows.pop(); this.renderTable(); this.emit({type:'mix', k2:this.k2, m1:this.m1, T1:this.T1, m2:this.m2, ok}); });
+      this.btn('bNext', () => { this.mixed = false; $('iAns').value = ''; this.renderTable(); }); }
+  }
+  renderTable(){
+    if (this.scene === 'curve'){ const [a, b, c2, d] = this.Qs.map(q => (q / 1000).toFixed(0)), n = {ice:0, melt:1, water:2, boil:3, done:4}[this.stg];
+      this.table('0.5 кг мөс −20 °C-аас · ' + this.P + ' Вт', ['Үе шат', 'Томьёо', 'Дулаан, кДж'], [['🧊 Мөс халах', 'Q = c_мөс · m · ΔT', a], ['💧 Хайлах (0 °C)', 'Q = λ · m', b], ['🔥 Ус халах', 'Q = c_ус · m · ΔT', c2], ['♨️ Буцлах (100 °C)', 'Q = L · m', d]].map((r, i) => i === n ? r.map(x => '<b>' + x + '</b>') : r)); }
+    else this.table('Q_өгсөн = Q_авсан · c_ус = 4200 Ж/(кг·°C), λ = 334 кДж/кг', ['Халуун ус', 'Нэмсэн', 'Таны хариу', 'Зөв хариу', ''], this.rows.map(r => [r.m1 + ' кг, ' + r.T1 + ' °C', r.m2 + ' кг ' + (r.k2 === 'ice' ? 'мөс 0 °C' : 'ус 20 °C'), r.v + ' °C', r.T.toFixed(1) + ' °C', r.ok ? '✅' : '❌']));
+  }
+  update(dt){ if (!this.run || this.scene !== 'curve') return; const ds = dt * this.spd; this.Q += this.P * ds; this.ts += ds; const s = this.state(this.Q);
+    if (this.tr.length === 0 || this.ts - this.tr[this.tr.length - 1][0] > 5) this.tr.push([this.ts, s.T]);
+    if (s.st !== this.stg){ this.stg = s.st; this.renderTable(); this.emit({type:'stage', st:s.st, t:this.ts}); if (s.st === 'done'){ this.run = false; const b = $('bGo'); if (b) b.textContent = '▶ Халаах'; } } }
+  draw(c, W, H){ c.fillStyle = '#f8fafc'; c.fillRect(0, 0, W, H); this.scene === 'curve' ? this.dCurve(c, W, H) : this.dMix(c, W, H); }
+  dCurve(c, W, H){
+    const s = this.state(this.Q), x = W * .16, y = H * .6, pw = W * .2;
+    c.fillStyle = '#475569'; c.fillRect(x - pw / 2, y, pw, H * .07); if (this.run){ c.fillStyle = '#f97316'; c.fillRect(x - pw / 2 + 6, y + 2, pw - 12, 4); }
+    c.strokeStyle = '#334155'; c.lineWidth = 3; c.beginPath(); c.moveTo(x - pw / 2, y - H * .3); c.lineTo(x - pw / 2, y - 2); c.lineTo(x + pw / 2, y - 2); c.lineTo(x + pw / 2, y - H * .3); c.stroke();
+    const fill = s.st === 'boil' ? 1 - s.f : s.st === 'done' ? 0 : 1, lh = H * .2 * fill;
+    if (s.st === 'ice' || s.st === 'melt'){ c.fillStyle = 'rgba(56,189,248,.5)'; c.fillRect(x - pw / 2 + 2, y - 4 - lh * s.f, pw - 4, lh * s.f); for (let i = 0; i < Math.round(6 * (1 - s.f)); i++){ c.fillStyle = 'rgba(219,234,254,.95)'; c.strokeStyle = '#93c5fd'; c.fillRect(x - pw / 2 + 6 + (i % 3) * pw * .3, y - 22 - Math.floor(i / 3) * 18, pw * .25, 16); c.strokeRect(x - pw / 2 + 6 + (i % 3) * pw * .3, y - 22 - Math.floor(i / 3) * 18, pw * .25, 16); } }
+    else { c.fillStyle = 'rgba(56,189,248,.5)'; c.fillRect(x - pw / 2 + 2, y - 4 - lh, pw - 4, lh); }
+    if (s.st === 'boil' || (s.st === 'water' && s.T > 90)) for (let i = 0; i < 8; i++){ c.fillStyle = 'rgba(255,255,255,.85)'; c.beginPath(); c.arc(x - pw / 2 + 10 + (i * 37 % 100) / 100 * (pw - 20), y - 10 - ((performance.now() / 6 + i * 40) % Math.max(10, lh)), 3, 0, 7); c.fill(); }
+    if (s.st === 'boil' || s.st === 'done') for (let i = 0; i < 3; i++){ c.strokeStyle = 'rgba(148,163,184,.6)'; c.lineWidth = 3; const yy = y - H * .34 - ((performance.now() / 20 + i * 30) % 60); c.beginPath(); c.moveTo(x - 10 + i * 10, yy + 20); c.quadraticCurveTo(x + i * 10, yy + 10, x - 10 + i * 10, yy); c.stroke(); }
+    tag(c, s.T.toFixed(1) + ' °C', x, H * .12, '#b91c1c'); tx(c, {ice:'Мөс халж байна', melt:'Хайлж байна (0 °C)', water:'Ус халж байна', boil:'Буцалж байна (100 °C)', done:'Бүгд ууршлаа'}[s.st], x, H * .8, 'bold 12px sans-serif', '#1d2433', 'center');
+    tx(c, 't = ' + (this.ts / 60).toFixed(1) + ' мин', x, H * .86, '12px sans-serif', '#475569', 'center');
+    plot(c, W * .35, H * .04, W * .63, H * .92, {xmax:this.P === 1000 ? 28 : 56, ymin:-20, ymax:120, xl:'t, мин', yl:'T, °C', title:'Халаалтын муруй', series:[{pts:this.tr.map(([t, T]) => [t / 60, T]).concat([[this.ts / 60, s.T]]), col:'#dc2626'}]});
+  }
+  dMix(c, W, H){
+    const T = this.mixed ? this.Tmix : null, cup = (x, lbl, col, h, ice) => { c.strokeStyle = '#475569'; c.lineWidth = 2.5; c.beginPath(); c.moveTo(x - 40, H * .3); c.lineTo(x - 34, H * .7); c.lineTo(x + 34, H * .7); c.lineTo(x + 40, H * .3); c.stroke();
+      c.fillStyle = col; c.fillRect(x - 34, H * .7 - h, 68, h); if (ice) for (let i = 0; i < 3; i++){ c.fillStyle = '#e0f2fe'; c.strokeStyle = '#7dd3fc'; c.fillRect(x - 28 + i * 20, H * .7 - h - 4, 16, 16); c.strokeRect(x - 28 + i * 20, H * .7 - h - 4, 16, 16); } tx(c, lbl, x, H * .8, 'bold 12px sans-serif', '#1d2433', 'center'); };
+    cup(W * .15, this.m1 + ' кг, ' + this.T1 + ' °C', 'rgba(239,68,68,.45)', this.m1 * 90, false); tx(c, '+', W * .29, H * .5, 'bold 28px sans-serif', '#334155', 'center');
+    cup(W * .43, this.m2 + ' кг, ' + (this.k2 === 'ice' ? '0 °C мөс' : '20 °C'), this.k2 === 'ice' ? 'rgba(224,242,254,.6)' : 'rgba(56,189,248,.45)', this.m2 * 90, this.k2 === 'ice'); tx(c, '=', W * .57, H * .5, 'bold 28px sans-serif', '#334155', 'center');
+    cup(W * .76, T === null ? '? °C' : T.toFixed(1) + ' °C', T === null ? 'rgba(203,213,225,.5)' : lerpCol('#38bdf8', '#ef4444', T / 100), (this.m1 + this.m2) * 90, false);
+    tx(c, 'Халуун ус өгсөн дулаан = хүйтэн бие авсан дулаан', W / 2, H * .94, '12px sans-serif', '#334155', 'center');
+  }
+}
+Lab9Phase.steps = 7;
+Lab9Phase.qs = ['Таамаглал: хайлах үед', 'Хайлах үед температур', 'Хайлахын дулаан', 'Буцлах үед', 'Аль үе их дулаан', 'Уурших ба буцлах', 'Хувцас хөлдөөд хатах', 'Улаанбаатарт буцлах', 'Холимын томьёо', 'Мөсний нөлөө'];
+Lab9Phase.free = ['500 Вт халаагуураар туршаад муруйг 1000 Вт-тайтай харьцуул.', '1 кг 100 °C ус ба 0.5 кг 20 °C усыг холивол хэд болох вэ? Бодоод шалга.', '0.2 кг 60 °C усанд 0.5 кг мөс хийвэл бүгд хайлах уу?', 'Халаалтын муруйн хэвтээ хэсгүүдийг бөөмөн загвараар тайлбарла.'];
+Lab9Phase.script = async (bot, lab, bus) => {
+  await bot.say('Сайн уу, {name}! 👋 Би **Ухаана**. −20 °C-ийн **0.5 кг мөс**-ийг халааж ус, уур болгоно. Температур хэрхэн өөрчлөгдөхийг графикаар харна. 🧊➡️💧➡️♨️');
+  await bot.predict('Мөс хайлж байх хооронд температур яах вэ?', ['Өснө', 'Тогтмол (0 °C) байна', 'Буурна'], 1);
+  await bot.say('📋 **▶ Халаах** дар (×50 хурдасгасан).'); await bus.wait(e => e.type === 'stage' && e.st === 'water'); bot.task();
+  await bot.ask('Хайлах үед дулаан авсаар байхад температур яагаад өөрчлөгдсөнгүй вэ?', ['Дулаан бөөмсийн холбоог тасалж талст задлахад зарцуулагдсан', 'Халаагуур унтарсан', 'Мөс дулаан авдаггүй'], 0, 'Зөв! Графикийн **хэвтээ хэсэг** — фазын шилжилт.', 'Графикийн хэвтээ хэсгийг хар.');
+  await bot.ask('0.5 кг мөсийг хайлуулахад хэдэн кДж хэрэгтэй вэ? (λ = 334 кДж/кг)', ['167 кДж', '334 кДж', '668 кДж'], 0, 'Зөв! Q = λ · m = 334 · 0.5 = **167 кДж**.', 'λ-г масстай үрж.');
+  await bus.wait(e => e.type === 'stage' && e.st === 'boil'); bot.task();
+  await bot.ask('Ус буцалж байхад (далайн түвшинд) температур…', ['100 °C-д тогтмол', 'Өссөөр', 'Буурна'], 0, 'Зөв! Буцлахад өгсөн дулаан шингэнийг уур болгоход зарцуулагдана: **Q = L · m**.', '');
+  await bot.ask('Аль үе шатанд хамгийн их дулаан шаардагдав?', ['Буцалж уур болох (1130 кДж)', 'Мөс хайлах', 'Мөс халах'], 0, 'Зөв! L = 2260 кДж/кг — маш их. Тиймээс уураар түлэгдэх нь аюултай.', 'Хүснэгтийг хар.'); bot.step();
+  await bot.ask('Уурших ба буцлахын ялгаа юу вэ?', ['Уурших — ямар ч температурт гадаргаас, буцлах — тодорхой температурт бүх эзлэхүүнээс', 'Ялгаагүй', 'Уурших зөвхөн 100 °C-д'], 0, 'Зөв! Уурших үед шингэн хөрдөг — хөлрөхөд бие сэрүүцдэг.', '');
+  await bot.ask('Өвөл гадаа өлгөсөн нойтон хувцас хөлдөөд хатдаг. Энэ ямар үзэгдэл вэ?', ['Сублимаци — мөс шууд уур болох', 'Конденсаци', 'Хайлалт'], 0, 'Зөв! Харин цонхон дээрх **цан** — уур шууд мөс болох (эсрэг үзэгдэл).', '');
+  await bot.ask('Улаанбаатарт (1350 м) ус яагаад 100 °C хүрэхгүй буцалдаг вэ?', ['Агаарын даралт бага тул ≈ 96 °C-д буцалдаг', 'Ус бохир', 'Хүйтэн тул'], 0, 'Зөв! Буцлах температур даралтаас хамаардаг.', ''); bot.step();
+  lab.setScene('mix');
+  await bot.say('**🥣 Дулааны баланс.** Халуун ус өгсөн дулаан = хүйтэн ус авсан дулаан. 📋 **0.5 кг 80 °C** усанд **0.5 кг 20 °C** ус нэмбэл тэнцвэрийн температур хэд болохыг бодоод бич.');
+  await bus.wait(e => e.type === 'mix' && e.ok && e.k2 === 'cold' && e.m1 === .5 && e.T1 === 80 && e.m2 === .5); bot.task();
+  await bot.ask('Ижил масстай ус холиход температур…', ['Хоёр температурын дундаж', 'Халуун усных', 'Хүйтэн усных'], 0, 'Зөв! Ерөнхий томьёо: **T = (m₁T₁ + m₂T₂) / (m₁ + m₂)**.', '');
+  await bot.say('📋 Одоо **1 кг 80 °C** усанд **0.2 кг 0 °C мөс** хийвэл хэд болохыг бодоод бич. (Мөс эхлээд хайлна!)');
+  await bus.wait(e => e.type === 'mix' && e.ok && e.k2 === 'ice' && e.m1 === 1 && e.T1 === 80 && e.m2 === .2); bot.task();
+  await bot.ask('20 °C усны оронд 0 °C мөс хийхэд яагаад илүү их хөргөв?', ['Мөс хайлахдаа их дулаан (λm) авдаг', 'Мөс хүнд', 'Мөс өнгөгүй'], 0, 'Зөв! (336 − 66.8) кДж / (4.2 кДж/(кг·°C) · 1.2 кг) ≈ **53.4 °C**.', ''); bot.step();
+  await bot.say('Баяр хүргэе, {name}! 🎉 Чи өнөөдөр **хайлах, буцлах, уурших, сублимаци**, **Q = cmΔT, λm, Lm**, **дулааны баланс**-ыг судаллаа.');
 };
 
 /* ================= ТУСЛАХ ЗУРАГ ================= */
