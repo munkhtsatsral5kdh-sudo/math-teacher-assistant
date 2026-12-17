@@ -249,12 +249,28 @@ const LABS = [
   {id:'g7-magnet', grade:7, unit:'Ф7.2', title:'Соронзон ба соронзон орны төрх', codes:'Ф7.2а, б', ready:true, build:()=>Lab7Magnet},
   {id:'g7-sound', grade:7, unit:'Ф7.3', title:'Дууны долгион: морин хуур', codes:'Ф7.3а–г', ready:true, build:()=>Lab7Sound},
   {id:'g7-moon', grade:7, unit:'Ф7.4', title:'Нар, Сар, Дэлхий: сарны хувирал', codes:'Ф7.4а, б', ready:true, build:()=>Lab7Moon},
-  {id:'g8-pressure', grade:8, unit:'Ф8.1', date:'09.04–10.09', title:'Хатуу бие, шингэний даралт', codes:'Ф8.1а–д', ready:true, build:()=>Lab8Pressure},
-  {id:'g8-hydro', grade:8, unit:'Ф8.1', date:'09.25', title:'Холбоотой сав ба гидравлик пресс', codes:'Ф8.1в, г', ready:true, build:()=>Lab8Hydro},
-  {id:'g8-hooke', grade:8, unit:'Ф8.1', date:'10.16–10.30', title:'Деформаци ба Гукийн хууль', codes:'Ф8.1е', ready:true, build:()=>Lab8Hooke},
-  {id:'g8-lever', grade:8, unit:'Ф8.1', date:'11.13–11.20', title:'Хөшүүрэг ба хүчний момент', codes:'Ф8.1ж, з', ready:true, build:()=>Lab8Lever},
-  {id:'g8-pulley', grade:8, unit:'Ф8.1', date:'11.27', title:'Хөдлөх ба үл хөдлөх эргэвч', codes:'Ф8.1з', ready:true, build:()=>Lab8Pulley},
-  {id:'g8-motion', grade:8, unit:'Ф8.2', date:'12.11–12.18', title:'Жигд хөдөлгөөн ба график: морь уралдаан', codes:'Ф8.2а, в', ready:true, build:()=>Lab8Motion},
+  {id:'g8-n01', grade:8, unit:'Ф8.1', n:1, date:'09.04', title:'Хатуу биеийн дарах хүч ба үр дагавар. Тулгууртаа учруулах даралт', codes:'Ф8.1а', ready:true, build:()=>Lab8L01},
+  {id:'g8-n02', grade:8, unit:'Ф8.1', n:2, date:'09.11', title:'Хүч ба даралтыг тооцоолох. Даралтын тухай мэдлэгээ үнэлье', codes:'Ф8.1а, б', ready:true, build:()=>Lab8PCalc},
+  {id:'g8-n03', grade:8, unit:'Ф8.1', n:3, date:'09.18', title:'Шингэн ба хийд даралт хэрхэн дамжих вэ? (Паскалийн хууль)', codes:'Ф8.1в', ready:true, build:()=>Lab8Pascal},
+  {id:'g8-n04', grade:8, unit:'Ф8.1', n:4, date:'09.25', title:'Шингэний гүний даралт. Шингэнт төхөөрөмж', codes:'Ф8.1в, г', ready:true, build:()=>Lab8L04},
+  {id:'g8-n05', grade:8, unit:'Ф8.1', n:5, date:'10.02', title:'Бумба яагаад ховхрохгүй байна вэ? Агаарын даралтыг хэмжих', codes:'Ф8.1д', ready:true, build:()=>Lab8L05},
+  {id:'g8-n06', grade:8, unit:'Ф8.1', n:6, date:'10.09', title:'Агаарын даралт өндрөөс хамаарах уу?', codes:'Ф8.1д', ready:true, build:()=>Lab8L06},
+  {id:'g8-n07', grade:8, unit:'Ф8.1', n:7, date:'10.16', title:'Хүчний нөлөөгөөр биеийн хэлбэр өөрчлөгдөх. Уян ба пластик деформаци', codes:'Ф8.1е', ready:true, build:()=>Lab8Deform},
+  {id:'g8-n08', grade:8, unit:'Ф8.1', n:8, date:'10.23', title:'Гукийн хууль: харимхай деформацын хууль', codes:'Ф8.1е', ready:true, build:()=>Lab8Hooke},
+  {id:'g8-n09', grade:8, unit:'Ф8.1', n:9, date:'10.30', title:'Деформацын тухай мэдлэгээ үнэлье', codes:'Ф8.1е', ready:true, build:()=>Lab8L09},
+  {id:'g8-n10', grade:8, unit:'Ф8.1', n:10, date:'11.13', title:'Хялбар механизм. Хөшүүргийн тэнцвэр', codes:'Ф8.1ж', ready:true, build:()=>Lab8L10},
+  {id:'g8-n11', grade:8, unit:'Ф8.1', n:11, date:'11.20', title:'Хөшүүргийн эргүүлэх үйлчлэл (хүчний момент), хэрэглээ', codes:'Ф8.1ж, з', ready:true, build:()=>Lab8L11},
+  {id:'g8-n12', grade:8, unit:'Ф8.1', n:12, date:'11.27', title:'Хөдлөх ба үл хөдлөх эргэвч. Эргэвчийн систем', codes:'Ф8.1з', ready:true, build:()=>Lab8Pulley},
+  {id:'g8-n13', grade:8, unit:'Ф8.1', n:13, date:'12.04', title:'Нэгжийн давтлага-сорил: Хүч ба харилцан үйлчлэл', codes:'Ф8.1а–з', ready:true, build:()=>Lab8L13},
+  {id:'g8-n14', grade:8, unit:'Ф8.2', n:14, date:'12.11', title:'Жигд хөдөлгөөн, түүний зүй тогтол', codes:'Ф8.2а', ready:true, build:()=>Lab8L14},
+  {id:'g8-n15', grade:8, unit:'Ф8.2', n:15, date:'12.18', title:'Жигд хөдөлгөөнийг графикаар дүрслэх', codes:'Ф8.2а', ready:true, build:()=>Lab8L15},
+  {id:'g8-n16', grade:8, unit:'Ф8.2', n:16, date:'12.25', title:'Хагас жилийн давтлага-сорил', codes:'Ф8.1, Ф8.2', ready:true, build:()=>Lab8L16},
+  {id:'g8-pressure', grade:8, unit:'Ф8.1', date:'09.04–10.09', title:'Хатуу бие, шингэний даралт', codes:'Ф8.1а–д', ready:true, hide:true, build:()=>Lab8Pressure},
+  {id:'g8-hydro', grade:8, unit:'Ф8.1', date:'09.25', title:'Холбоотой сав ба гидравлик пресс', codes:'Ф8.1в, г', ready:true, hide:true, build:()=>Lab8Hydro},
+  {id:'g8-hooke', grade:8, unit:'Ф8.1', date:'10.16–10.30', title:'Деформаци ба Гукийн хууль', codes:'Ф8.1е', ready:true, hide:true, build:()=>Lab8Hooke},
+  {id:'g8-lever', grade:8, unit:'Ф8.1', date:'11.13–11.20', title:'Хөшүүрэг ба хүчний момент', codes:'Ф8.1ж, з', ready:true, hide:true, build:()=>Lab8Lever},
+  {id:'g8-pulley', grade:8, unit:'Ф8.1', date:'11.27', title:'Хөдлөх ба үл хөдлөх эргэвч', codes:'Ф8.1з', ready:true, hide:true, build:()=>Lab8Pulley},
+  {id:'g8-motion', grade:8, unit:'Ф8.2', date:'12.11–12.18', title:'Жигд хөдөлгөөн ба график: морь уралдаан', codes:'Ф8.2а, в', ready:true, hide:true, build:()=>Lab8Motion},
   {id:'g8-circuit', grade:8, unit:'Ф8.3', title:'Цуваа ба зэрэгцээ хэлхээ', codes:'Ф8.3б–г', ready:true, build:()=>Lab8Circuit},
   {id:'g8-solar', grade:8, unit:'Ф8.4', title:'Малчин айлын нарны станц', codes:'Ф8.4в', ready:true, build:()=>Lab8Solar},
   {id:'g9-particles', grade:9, unit:'Ф9.1', date:'09.01–09.21', title:'Бодисын бөөмөн загвар ба хийн даралт', codes:'Ф9.1а, в', ready:true, build:()=>Lab9Particles},
@@ -276,12 +292,12 @@ function renderHome(){
   const box = $('labs'); box.innerHTML = '';
   UNITS.filter(u => u.g === curGrade).forEach(u => {
     const sec = document.createElement('div'); sec.className = 'unit';
-    const ls = LABS.filter(l => l.unit === u.c), nReady = ls.filter(l => l.ready).length;
+    const ls = LABS.filter(l => l.unit === u.c && !l.hide), nReady = ls.filter(l => l.ready).length;
     sec.innerHTML = `<div class="uhead"><span class="ucode">${u.c}</span><b>${esc(u.t)}</b><span class="muted" style="margin-left:auto;font-size:.85em">${nReady}/${ls.length} бэлэн</span></div>`;
     const grid = document.createElement('div'); grid.className = 'labs';
     ls.forEach(l => {
       const d = document.createElement('div'); d.className = 'card lab' + (l.ready ? '' : ' soon');
-      d.innerHTML = `<span class="tag">${l.date ? esc(l.date) + ' · ' : ''}${esc(l.codes)}</span><h3>${esc(l.title)}</h3>
+      d.innerHTML = `<span class="tag">${l.n ? '№' + l.n + ' · ' : ''}${l.date ? esc(l.date) + ' · ' : ''}${esc(l.codes)}</span><h3>${esc(l.title)}</h3>
         <div>${l.ready ? '<span class="pill">Бэлэн</span>' : '<span class="pill soon">Удахгүй</span>'}</div>`;
       if (l.ready){ const r = document.createElement('div'); r.className = 'row';
         const b = document.createElement('button'); b.className = 'main'; b.textContent = '▶ Багштай хийх'; b.onclick = () => startLab(l); b.style.flex = '1';
@@ -308,6 +324,9 @@ class Bus{
 }
 
 /* ================= ВИРТУАЛ БАГШ ================= */
+/* хариултын байрыг асуултаас хамааруулан холих (bot.mix = true үед) */
+function mixOrder(on, q, n){ const ix = Array.from({length:n}, (_, i) => i); if (!on) return ix; let h = 7; for (const ch of q) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  for (let i = n - 1; i > 0; i--){ h = (h * 1103515245 + 12345) >>> 0; const j = h % (i + 1); [ix[i], ix[j]] = [ix[j], ix[i]]; } return ix; }
 class Bot{
   constructor(name, total){ this.name = name; this.dead = false; this.score = 0; this.max = 0; this.log = []; this.done = 0; this.total = total; $('msgs').innerHTML = ''; this.setProg(); }
   chk(){ if (this.dead) throw new Error('stop'); }
@@ -329,7 +348,7 @@ class Bot{
     const w = this.add('', 'me'); const box = document.createElement('div'); box.className = 'opts'; w.appendChild(box);
     let tries = 0;
     return new Promise(res => {
-      opts.forEach((o, i) => { const b = document.createElement('button'); b.textContent = o; box.appendChild(b);
+      mixOrder(this.mix, q, opts.length).forEach(i => { const o = opts[i]; const b = document.createElement('button'); b.textContent = o; box.appendChild(b);
         b.onclick = async () => {
           if (this.dead) return; tries++;
           if (i === correct){
@@ -349,7 +368,7 @@ class Bot{
   async predict(q, opts, correct){
     await this.say('🔮 Таамаглал: ' + q); this.max += 1;
     const w = this.add('', 'me'); const box = document.createElement('div'); box.className = 'opts'; w.appendChild(box);
-    return new Promise(res => opts.forEach((o, i) => { const b = document.createElement('button'); b.textContent = o; box.appendChild(b);
+    return new Promise(res => mixOrder(this.mix, q, opts.length).forEach(i => { const o = opts[i]; const b = document.createElement('button'); b.textContent = o; box.appendChild(b);
       b.onclick = () => { if (this.dead) return; w.textContent = '🔮 ' + o; const ok = i === correct; if (ok) this.score += 1; this.log.push({q:'Таамаглал: ' + q, ok, tries:1, pred:true}); res(ok); }; }));
   }
   task(){ this.max += 1; this.score += 1; this.step(); }
@@ -1777,7 +1796,7 @@ class RaceLab extends SimLab{
   init(){ this.g8 = !!this.constructor.g8; this.scene = 'race'; this.dist = 400; this.run = false; this.time = 0; this.fast = 1; this.showV = this.free;
     this.resetRace(); this.sl = {h0:5, x:0, e:0, dir:1, on:false, fr:false, vmax:0, hR:null, done:false}; this.slRows = []; this.placeSled(); }
   get aspect(){ return this.g8 ? .78 : .6; }
-  resetRace(){ this.run = false; this.time = 0; this.hs = (this.g8 ? HORSES8 : HORSES7).map(h => ({...h, s:0, done:false, tf:null, tr:[[0, 0]], vt:[[0, h.a ? 0 : h.v]]})); }
+  resetRace(){ this.run = false; this.time = 0; this.hs = (this.constructor.horses || (this.g8 ? HORSES8 : HORSES7)).map(h => ({...h, s:0, done:false, tf:null, tr:[[0, 0]], vt:[[0, h.a ? 0 : h.v]]})); }
   posAt(h, t){ if (!h.a) return h.v * t; const t1 = h.v / h.a; return t < t1 ? h.a * t * t / 2 : h.v * h.v / (2 * h.a) + h.v * (t - t1); }
   velAt(h, t){ return h.a ? Math.min(h.v, h.a * t) : h.v; }
   finishT(h){ const s1 = h.a ? h.v * h.v / (2 * h.a) : 0, t1 = h.a ? h.v / h.a : 0; if (h.a && this.dist <= s1) return Math.sqrt(2 * this.dist / h.a); return t1 + (this.dist - s1) / h.v; }
@@ -1789,7 +1808,7 @@ class RaceLab extends SimLab{
   placeSled(){ const {Hm, a} = SLED; this.sl.x = a / Math.PI * Math.acos(2 * this.sl.h0 / Hm - 1); this.sl.e = SLED.g * this.sl.h0; this.sl.dir = 1; this.sl.on = false; this.sl.vmax = 0; this.sl.hR = null; this.sl.done = false; this.sl.v = 0; }
   release(){ this.placeSled(); this.sl.on = true; this.sl.fr0 = this.sl.fr; }
   buildCtrl(){
-    const tabs = this.g8 ? sceneTabs(this) : '';
+    const tabs = this.g8 && !this.constructor.noSled ? sceneTabs(this) : '';
     if (this.scene === 'race'){
       this.panels(tabs + `<div class="panel"><div class="ptitle">Зай</div><div class="row" id="cDist"></div></div>
         <div class="panel acts"><button class="main" id="bGo">▶ Эхлүүлэх</button><button id="bFast">⏩ ×4</button><button id="bRst" title="Шинээр">↺</button></div>`);
@@ -1802,7 +1821,7 @@ class RaceLab extends SimLab{
       this.slider('sH', 2, 10, 1, this.sl.h0, v => 'h = <b>' + v + ' м</b>', v => { this.sl.h0 = v; this.placeSled(); });
       $('cFr').onchange = e => { this.sl.fr = e.target.checked; this.placeSled(); }; this.btn('bRel', () => this.release()); this.btn('bSr', () => this.placeSled());
     }
-    if (this.g8) fillSceneTabs(this, [['race', '🏇 Уралдаан'], ['sled', '🛷 Толгод (энерги)']]);
+    if (this.g8 && !this.constructor.noSled) fillSceneTabs(this, [['race', '🏇 Уралдаан'], ['sled', '🛷 Толгод (энерги)']]);
   }
   renderTable(){
     if (this.scene === 'race'){
@@ -4106,6 +4125,720 @@ Lab8Hydro.script = async (bot, lab, bus) => {
   await bot.ask('Гидравлик төхөөрөмжийг хаана хэрэглэдэг вэ?', ['Машины тоормос, домкрат, экскаватор', 'Чийдэн', 'Радио'], 0, 'Зөв! Экскаваторын хүчирхэг гар бүгд тосон гидравликаар хөдөлдөг. 🚜', ''); bot.step();
   await bot.say('Баяр хүргэе, {name}! 🎉 Чи өнөөдөр **холбоотой сав**, **Паскалийн хууль**, **гидравлик пресс F₂/F₁ = S₂/S₁**-ийг судаллаа.');
 };
+
+
+/* =====================================================================
+   8-Р АНГИ · I–II УЛИРАЛ · ЭЭЛЖИТ ХИЧЭЭЛ БҮРИЙН ЛАБОРАТОРИ (№1–№16)
+   ===================================================================== */
+function noTabs(){ const t = $('scTabs'); if (t) t.closest('.panel').remove(); }
+
+/* ---------- №1 · Хатуу биеийн дарах хүч ба даралт ---------- */
+class Lab8L01 extends Lab8Pressure{
+  buildCtrl(){ super.buildCtrl(); noTabs(); }
+}
+Lab8L01.steps = 4;
+Lab8L01.qs = ['Таамаглал: 30 ба 80 кг', 'Хүч ба шигдэлт', 'Таамаглал: 1 хөл, цана', 'Талбай ба шигдэлт', 'Үр дүн юунаас хамаарах', 'Паскаль (Па) нэгж', 'Тэмээ яагаад шигддэггүй', 'Даралт ихэсгэх жишээ'];
+Lab8L01.free = [
+  'Гурван массыг (30, 50, 80 кг) **2 хөлөөр** зогсоож шигдэлтийг харьцуул. Хүч 2 дахин ихсэхэд шигдэлт яах вэ?',
+  '**80 кг** хүн 1 хөлөөр зогсоход даралт хэд вэ? Цанаар зогсоход хэд дахин бага вэ?',
+  'Цасанд шигдэхгүй байх өөр 3 арга сана (жишээ: цасны гутал, тэмээ…).',
+];
+Lab8L01.script = async (bot, lab, bus) => {
+  bot.mix = true;
+  await bot.say('Сайн уу, {name}! 👋 Би **Ухаана**. Өвөл цасан дээр алхахад хөл шигддэг, харин цанатай хүн бараг шигддэггүй. Яагаад? Өнөөдөр **дарах хүч** ба **даралт**-ыг ажиглана. ❄️');
+  await bot.say('Гадаргад **перпендикуляр** (тэгш өнцгөөр) үйлчилж, түүнийг дардаг хүчийг **дарах хүч** гэнэ. Хүн газар дээр зогсоход түүний **жин** дарах хүч болно: F = mg.');
+  await bot.predict('Ижил гутлаар **30 кг** ба **80 кг** хүүхэд цасан дээр зогсвол хэн нь гүн шигдэх вэ?', ['30 кг хүүхэд', '80 кг хүүхэд', 'Ижил шигднэ'], 1);
+  await bot.say('📋 **Гутал (2 хөл)** сонгоод массыг **30 кг**, дараа нь **80 кг** болгож шигдэлтийг ажигла.');
+  bus.mark(); const ms = new Set(); while (!(ms.has(30) && ms.has(80))){ const e = await bus.wait(e => e.type === 'stand' && e.f === 'boot', true); ms.add(e.m); } bot.task();
+  await bot.ask('Дарах хүч (жин) ихсэхэд цасанд шигдэх гүн яасан бэ?', ['Ихэссэн', 'Багассан', 'Өөрчлөгдөөгүй'], 0, 'Зөв! Талбай ижил үед **дарах хүч их байх тусам** үйлчлэлийн үр дүн (шигдэлт) их.', '30 кг ба 80 кг-ийн шигдэлтийг харьцуул.');
+  await bot.predict('**50 кг** хүүхэд **2 хөлөөр**, **1 хөлөөр**, **цанаар** зогсоход аль үед хамгийн гүн шигдэх вэ?', ['2 хөлөөр', '1 хөлөөр', 'Цанаар'], 1);
+  await bot.say('📋 Массыг **50 кг** болгоод **Гутал (2 хөл)**, **Гутал (1 хөл)**, **Цана**-г ээлжлэн сонго.');
+  bus.mark(); const fs = new Set(); while (fs.size < 3){ const e = await bus.wait(e => e.type === 'stand' && e.m === 50, true); fs.add(e.f); } bot.task();
+  await bot.ask('Хүч ижил байхад тулгуурын талбай багасахад үр дүн яасан бэ?', ['Шигдэлт ихэссэн', 'Шигдэлт багассан', 'Өөрчлөгдөөгүй'], 0, 'Зөв! 1 хөлөөр зогсоход талбай 2 дахин багасч, 2 дахин гүн шигдсэн. Харин цана талбайг ≈ 5 дахин ихэсгэдэг.', 'Хүснэгтийн S-ийг харьцуул.');
+  await bot.ask('Дарах хүчний үйлчлэлийн үр дүн юунаас хамаарах вэ?', ['Хүч ба тулгуурын талбай хоёулаас', 'Зөвхөн хүчнээс', 'Зөвхөн биеийн өнгөнөөс'], 0, 'Зөв! Иймээс **даралт** гэдэг хэмжигдэхүүн хэрэглэдэг: **p = F / S** — нэгж талбайд ногдох дарах хүч.', 'Хоёр туршилтаа эргэн сана.'); bot.step();
+  await bot.ask('Даралтын нэгж **1 паскаль (Па)** гэж юу вэ?', ['1 м² талбайд перпендикуляр үйлчлэх 1 Н хүчний үүсгэх даралт', '1 кг масстай биеийн жин', '1 м зайд үйлчлэх 1 Н хүч'], 0, 'Зөв! 1 Па = 1 Н/м². 1 кПа = 1000 Па.', 'p = F / S томьёонд нэгжүүдийг тавь.');
+  await bot.ask('Тэмээ элсэн цөлд яагаад бараг шигддэггүй вэ?', ['Тавхай нь өргөн тул талбай их, даралт бага', 'Тэмээ хөнгөн', 'Элс хатуу'], 0, 'Зөв! Ийм жишээ: **цана, гинжит трактор, өргөн дугуй** — талбайг ихэсгэж даралтыг багасгадаг.', 'Талбай ба даралтын холбоог сана.');
+  await bot.ask('Аль нь даралтыг **ихэсгэх** жишээ вэ?', ['Хутгыг ирлэх, хадаасыг үзүүртэй хийх', 'Цанаар гулгах', 'Гэрийн баганын доор хавтгай чулуу тавих'], 0, 'Зөв! Ир, үзүүр — маш бага талбай → их даралт. Харин баганын доорх хавтгай чулуу талбайг ихэсгэж, газарт шигдэхээс сэргийлнэ.', 'Талбай багасвал даралт?'); bot.step();
+  await bot.say('Баяр хүргэе, {name}! 🎉 Чи **дарах хүч**-ний үр дүн **хүч ба талбайгаас** хамаарахыг ажиглаж, **даралт p = F / S**, нэгж **Па**-тай танилцлаа.');
+};
+
+/* ---------- №2 · Хүч ба даралтыг тооцоолох ---------- */
+const OBJ8 = {
+  kid:{n:'Хүүхэд (гутал)', e:'🧒', m:50, S:.05, sd:'2 гутлын ул'},
+  camel:{n:'Тэмээ', e:'🐫', m:500, S:.12, sd:'4 тавхай × 0.03 м²'},
+  horse:{n:'Морь', e:'🐎', m:450, S:.05, sd:'4 туурай × 0.0125 м²'},
+  tractor:{n:'Гинжит трактор', e:'🚜', m:6000, S:1.5, sd:'2 гинж'},
+  car:{n:'Жийп машин', e:'🚙', m:2000, S:.08, sd:'4 дугуй × 0.02 м²'},
+  nail:{n:'Хадаас', e:'📌', F:50, S:1e-7, sd:'үзүүр 0.1 мм²'},
+  own:{n:'Өөрийн тооцоо', e:'🧮'},
+};
+function fmtP(p){ return p >= 1e6 ? (p / 1e6).toFixed(p >= 1e8 ? 0 : 1) + ' МПа' : p >= 1e4 ? (p / 1000).toFixed(1) + ' кПа' : Math.round(p) + ' Па'; }
+class Lab8PCalc extends SimLab{
+  init(){ this.k = 'kid'; this.hide = false; this.Fo = 50; this.So = 100; this.seen = ['kid']; }
+  get o(){ return OBJ8[this.k]; }
+  get F(){ return this.k === 'own' ? this.Fo : this.o.F || this.o.m * 9.8; }
+  get S(){ return this.k === 'own' ? this.So / 1e4 : this.o.S; }
+  get p(){ return this.F / this.S; }
+  setHide(h){ this.hide = h; this.renderTable(); }
+  pick(k){ this.k = k; if (k !== 'own' && !this.seen.includes(k)) this.seen.push(k); this.buildCtrl(); this.renderTable(); this.setMode(this.mode); this.emit({type:'obj', k, F:this.F, S:this.S, p:this.p}); }
+  buildCtrl(){
+    this.panels('<div class="panel"><div class="ptitle">Юуны даралт</div><div class="row" id="cO"></div></div>' + (this.k === 'own' ? '<div class="panel"><div id="sFo"></div><div id="sSo"></div></div>' : ''));
+    this.choice('cO', Object.entries(OBJ8).map(([k, v]) => [k, v.e + ' ' + v.n]), this.k, k => this.pick(k));
+    if (this.k === 'own'){ const ev = () => this.emit({type:'own', F:this.Fo, S:this.So, p:this.p});
+      this.slider('sFo', 10, 1000, 10, this.Fo, v => 'Дарах хүч F = <b>' + v + ' Н</b>', (v, d) => { this.Fo = v; this.renderTable(); if (d) ev(); });
+      this.slider('sSo', 10, 2000, 10, this.So, v => 'Талбай S = <b>' + v + ' см²</b> = ' + +(v / 1e4).toFixed(4) + ' м²', (v, d) => { this.So = v; this.renderTable(); if (d) ev(); }); }
+  }
+  renderTable(){
+    const rows = this.seen.map(k => { const o = OBJ8[k], F = o.F || o.m * 9.8, h = this.hide && k === this.k; return [o.e + ' ' + o.n, o.m ? o.m + ' кг' : '—', Math.round(F), o.S + ' м²', h ? '?' : '<b>' + fmtP(F / o.S) + '</b>']; });
+    if (this.k === 'own') rows.push(['🧮 Өөрийн', '—', this.Fo, +(this.So / 1e4).toFixed(4) + ' м²', '<b>' + fmtP(this.p) + '</b>']);
+    this.table('p = F / S,   F = mg (g = 9.8 Н/кг) · утгууд ойролцоо', ['Юу', 'Масс', 'F, Н', 'S', 'Даралт p'], rows);
+  }
+  draw(c, W, H){
+    const gy = H * .7; sky(c, W, H, '#dbeafe', gy); c.fillStyle = '#e8d8b0'; c.fillRect(0, gy, W, H - gy);
+    for (let i = 0; i < 40; i++){ c.fillStyle = 'rgba(146,118,70,.25)'; c.fillRect((i * 97) % W, gy + 6 + (i * 37) % (H - gy - 10), 3, 2); }
+    const o = this.o, x = W * .25, fs = Math.min(110, H * .3);
+    if (this.k === 'nail'){ c.fillStyle = '#64748b'; c.fillRect(x - 3, gy - fs * .9, 6, fs * .9); c.beginPath(); c.moveTo(x - 3, gy); c.lineTo(x + 3, gy); c.lineTo(x, gy + 14); c.fill(); c.fillRect(x - 16, gy - fs * .9 - 6, 32, 6);
+      c.fillStyle = '#b45309'; c.save(); c.translate(x, gy - fs * .9 - 30); c.rotate(-.3); c.fillRect(-6, -40, 12, 40); c.fillStyle = '#475569'; c.fillRect(-22, -52, 44, 16); c.restore(); }
+    else tx(c, o.e, x, gy - 4, fs + 'px serif', '#000', 'center');
+    c.strokeStyle = '#dc2626'; c.lineWidth = 4; arrow(c, x, gy - fs - 46, x, gy - fs - 6); tag(c, 'F = ' + Math.round(this.F) + ' Н', x, gy - fs - 52, '#b91c1c');
+    c.fillStyle = 'rgba(37,99,235,.35)'; const sw = Math.max(8, Math.min(W * .3, Math.sqrt(this.S) * W * .2)); c.fillRect(x - sw / 2, gy, sw, 8); tag(c, 'S = ' + this.S + ' м²', x, gy + 34, '#1d4ed8');
+    const bx = W * .5, by = H * .07, bw = W * .47, bh = H * .55; c.fillStyle = '#fff'; c.strokeStyle = '#cbd5e1'; c.lineWidth = 1; roundRect(c, bx, by, bw, bh, 10); c.fill(); c.stroke();
+    tx(c, 'Даралтын харьцуулалт (лог хуваарь)', bx + 12, by + 22, 'bold 12px sans-serif', '#1f3c9e');
+    const list = this.seen.slice(), lg = p => Math.max(0, Math.log10(p) - 2) / 7; /* 100 Па … 1 ГПа */
+    list.forEach((k, i) => { const ob = OBJ8[k], p = (ob.F || ob.m * 9.8) / ob.S, y = by + 40 + i * (bh - 50) / 6, hidden = this.hide && k === this.k;
+      tx(c, ob.e + ' ' + ob.n, bx + 10, y + 13, '12px sans-serif', '#1d2433'); const bw2 = (bw - 140) * (hidden ? 0 : lg(p));
+      c.fillStyle = k === this.k ? '#dc2626' : '#94a3b8'; roundRect(c, bx + 128, y + 2, Math.max(3, bw2), 14, 4); c.fill();
+      tx(c, hidden ? '?' : fmtP(p), bx + 134 + bw2, y + 13, 'bold 11px sans-serif', '#1d2433'); });
+    tx(c, 'p = F / S = ' + (this.hide ? '?' : fmtP(this.p)), x, H * .96, 'bold 17px sans-serif', '#dc2626', 'center');
+  }
+}
+Lab8PCalc.steps = 9;
+Lab8PCalc.qs = ['Хүүхдийн даралт', 'Тэмээний даралт', 'Тэмээ ба морь', 'Трактор ба машин', 'Хадаасны даралт', 'см²-ийг м² болгох', 'Хэвтээ номын даралт', 'Босоо номын даралт', 'Даралт багасгах', 'Даралтын томьёоноос хүч'];
+Lab8PCalc.free = [
+  'Бүх биеийн даралтыг тооцоолоод хүснэгттэй тулга. Хамгийн их ба хамгийн бага даралт аль нь вэ?',
+  '**🧮 Өөрийн тооцоо**: өөрийн жин (F = mg) ба 2 гутлын улны талбайг (дэвтрийн торон дээр тоолж) оруулж өөрийнхөө даралтыг ол.',
+  '1 тонн машин цасанд шигдэхгүйн тулд дугуйн талбай ямар байх вэ? (цас ≈ 20 кПа даана)',
+];
+Lab8PCalc.script = async (bot, lab, bus) => {
+  bot.mix = true;
+  await bot.say('Сайн уу, {name}! 👋 Би **Ухаана**. Өнөөдөр **даралтыг тооцоолж**, янз бүрийн биеийн даралтыг харьцуулна. 🧮 Томьёо: **p = F / S**, F = mg (g ≈ 9.8 Н/кг).');
+  lab.setHide(true); lab.pick('kid');
+  await bot.ask('50 кг хүүхэд 0.05 м² талбайтай 2 гутлаар зогсож байна. Даралт хэд вэ?', ['9800 Па', '2.5 Па', '490 Па'], 0, 'Зөв! F = 50 · 9.8 = 490 Н, p = 490 : 0.05 = **9800 Па ≈ 9.8 кПа**.', 'Эхлээд F = mg-ийг ол.');
+  lab.setHide(false); await bot.say('📋 **🐫 Тэмээ**-г сонго.'); await bus.wait(e => e.type === 'obj' && e.k === 'camel'); lab.setHide(true); bot.task();
+  await bot.ask('500 кг тэмээний 4 тавхайн нийт талбай 0.12 м². Даралт ойролцоогоор хэд вэ?', ['≈ 41 кПа', '≈ 4.2 кПа', '≈ 410 кПа'], 0, 'Зөв! F = 4900 Н, p = 4900 : 0.12 ≈ **40 800 Па ≈ 41 кПа**.', '4900-г 0.12-т хуваа.');
+  lab.setHide(false); await bot.say('📋 Одоо **🐎 Морь**-ийг сонгож харьцуул.'); await bus.wait(e => e.type === 'obj' && e.k === 'horse'); bot.task();
+  await bot.ask('Морь тэмээнээс хөнгөн ч яагаад элсэнд илүү шигддэг вэ?', ['Туурайн талбай бага тул даралт ≈ 2 дахин их', 'Морь хурдан явдаг', 'Морь хүнд'], 0, 'Зөв! Морины даралт ≈ 88 кПа, тэмээнийх ≈ 41 кПа. Тиймээс говьд тэмээ унадаг. 🐫', 'Графикийн баганыг харьцуул.'); bot.step();
+  await bot.say('📋 **🚜 Гинжит трактор** ба **🚙 Жийп машин**-ыг ээлжлэн сонго.');
+  bus.mark(); const v = new Set(); while (!(v.has('tractor') && v.has('car'))){ const e = await bus.wait(e => e.type === 'obj', true); v.add(e.k); } bot.task();
+  await bot.ask('6 тонн трактор 2 тонн машинаас 3 дахин хүнд. Харин хэний даралт их вэ?', ['Машин — дугуйн талбай бага', 'Трактор — хүнд', 'Ижил'], 0, 'Зөв! Трактор ≈ 39 кПа, машин ≈ 245 кПа. Гинж талбайг ихэсгэдэг тул трактор намагт шигддэггүй.', 'Хүснэгтийн даралтыг хар.');
+  lab.setHide(true); await bot.say('📋 **📌 Хадаас**-ыг сонго.'); await bus.wait(e => e.type === 'obj' && e.k === 'nail'); bot.task();
+  await bot.ask('Хадаасыг 50 Н-оор дарахад үзүүрийн талбай 0.1 мм² = 0.0000001 м². Даралт хэд вэ?', ['500 МПа (500 000 000 Па)', '5 Па', '50 кПа'], 0, 'Зөв! p = 50 : 0.0000001 = **500 000 000 Па**. Ийм их даралт модыг цоолдог!', '50-ийг 10⁻⁷-д хуваахад 10⁷ дахин ихэснэ.');
+  lab.setHide(false); bot.step();
+  await bot.ask('**200 см²** хэдэн м² вэ? (1 м² = 10 000 см²)', ['0.02 м²', '2 м²', '0.2 м²'], 0, 'Зөв! 200 : 10 000 = **0.02 м²**. Тооцохдоо талбайг заавал **м²** болго.', '10 000-д хуваа.');
+  await bot.say('📋 **🧮 Өөрийн тооцоо**-г сонгоод ширээн дээр **хэвтэж буй ном**-ыг загварчил: **F = 20 Н**, **S = 500 см²**.');
+  await bus.wait(e => (e.type === 'own' || e.type === 'obj') && Math.round(e.F) === 20 && Math.abs(e.S - (e.type === 'own' ? 500 : .05)) < 1e-6); bot.task();
+  await bot.ask('Хэвтэж буй номын даралт хэд вэ?', ['400 Па', '0.04 Па', '10 000 Па'], 0, 'Зөв! p = 20 : 0.05 = **400 Па**.', 'S = 500 см² = 0.05 м².');
+  await bot.ask('Номыг ирмэгээр нь босгоход (S = 50 см²) даралт яах вэ?', ['10 дахин ихэсч 4000 Па болно', '10 дахин багасна', 'Өөрчлөгдөхгүй'], 0, 'Зөв! Хүч ижил, талбай 10 дахин бага → даралт **10 дахин их**.', '50 см² = 0.005 м².'); bot.step();
+  await bot.button('Мэдлэгээ үнэлэхэд бэлэн ✔');
+  await bot.ask('Аль нь даралтыг **багасгах** арга вэ?', ['Тулгуурын талбайг ихэсгэх', 'Хүчийг ихэсгэх', 'Үзүүрийг хурц болгох'], 0, 'Зөв! p = F / S — S их бол p бага.', 'Томьёонд S хуваарьт байгаа.');
+  await bot.ask('Цасан бүрхүүл 20 кПа даралтыг дааж чадна. 800 Н жинтэй хүн цасанд шигдэхгүйн тулд хамгийн багадаа ямар талбайтай цана хэрэгтэй вэ?', ['0.04 м²', '16 000 м²', '0.4 м²'], 0, 'Зөв! S = F / p = 800 : 20 000 = **0.04 м²**. Томьёоноос S-ийг ч олж болно.', 'S = F / p.'); bot.step();
+  await bot.say('Баяр хүргэе, {name}! 🎉 Чи **p = F / S**-ээр даралтыг тооцоолж, талбайг **м²** болгож, ахуйн жишээнүүдийг харьцууллаа.');
+};
+
+/* ---------- №3 · Шингэн ба хийд даралт дамжих (Паскалийн бөмбөг) ---------- */
+const MEDS8 = {water:'💧 Ус', smoke:'💨 Утаа (агаар)', balloon:'🎈 Бөмбөлөг хийлэх', solid:'🧱 Хатуу саваа'};
+const MED_HOW = {water:'Бүх чиглэлд ижил', smoke:'Бүх чиглэлд ижил', balloon:'Бүх чиглэлд ижил', solid:'Зөвхөн хүчний чиглэлд'};
+class Lab8Pascal extends SimLab{
+  init(){ this.med = 'water'; this.F = 0; this.Fs = 0; this.parts = []; this.br = 0; this.brT = 0; this.np = 0; this.seen = {}; }
+  get p(){ return this.F / 5e-4; } /* поршены талбай 5 см² */
+  setMed(k){ this.med = k; this.parts = []; this.F = 0; this.br = this.brT = 0; this.np = 0; this.buildCtrl(); this.renderTable(); this.setMode(this.mode); this.emit({type:'med', med:k}); }
+  buildCtrl(){
+    const b = this.med === 'balloon';
+    this.panels('<div class="panel"><div class="ptitle">Юугаар туршихаа сонго</div><div class="row" id="cMd"></div></div>' + (b
+      ? '<div class="panel acts"><button class="main" id="bPm">⬇ Насосоор хийлэх</button><button id="bPr">↺ Хийг гаргах</button></div>'
+      : '<div class="panel"><div id="sPF"></div></div>'));
+    this.choice('cMd', Object.entries(MEDS8), this.med, k => this.setMed(k));
+    if (b){ this.btn('bPm', () => { if (this.np >= 6){ this.toast('Хангалттай! Хагарчихна 🎈'); return; } this.np++; this.brT = this.np / 6; this.seen.balloon = 1; this.renderTable(); this.emit({type:'pump', n:this.np}); });
+      this.btn('bPr', () => { this.np = 0; this.brT = 0; }); }
+    else this.slider('sPF', 0, 40, 5, this.F, v => 'Поршенд дарах хүч F = <b>' + v + ' Н</b> → p = ' + Math.round(v / 5e-4 / 1000) + ' кПа', (v, d) => { this.F = v; if (d){ if (v) this.seen[this.med] = v; this.renderTable(); this.emit({type:'push', med:this.med, F:v, p:this.p}); } });
+  }
+  renderTable(){
+    const rows = Object.entries(this.seen).map(([k, v]) => [MEDS8[k], k === 'balloon' ? this.np + ' удаа' : v + ' Н', k === 'balloon' ? '—' : Math.round(v / 5e-4 / 1000) + ' кПа', '<b>' + MED_HOW[k] + '</b>']);
+    this.table(rows.length ? 'Поршены талбай 5 см² · p = F / S' : 'Хүчийг сонгож туршаад ажигла', ['Юу', 'Хүч / хийлсэн', 'Даралт', 'Даралт (хүч) хаашаа дамжив'], rows);
+  }
+  geo(){ const {W, H} = this; return {cy:H * .46, x0:W * .05, x1:W * .42, ch:H * .14, cx:W * .64, R:Math.min(H * .2, W * .15)}; }
+  holes(){ return [0, 45, 90, 135, 225, 270, 315].map(a => a * Math.PI / 180); }
+  update(dt){
+    this.Fs += (this.F - this.Fs) * Math.min(1, dt * 5); this.br += (this.brT - this.br) * Math.min(1, dt * 3);
+    const g = this.geo();
+    if ((this.med === 'water' || this.med === 'smoke') && this.Fs > .5){
+      const v = 60 + 22 * Math.sqrt(this.Fs);
+      this.holes().forEach(a => { if (Math.random() < .55){ const ux = Math.cos(a), uy = -Math.sin(a);
+        this.parts.push({x:g.cx + ux * g.R, y:g.cy + uy * g.R, vx:ux * v * (.95 + Math.random() * .1), vy:uy * v * (.95 + Math.random() * .1), t:0}); } });
+    }
+    const gr = this.med === 'water' ? 260 : 0;
+    this.parts.forEach(q => { q.t += dt; q.x += q.vx * dt; q.y += q.vy * dt; q.vy += gr * dt; if (this.med === 'smoke'){ q.vx *= .985; q.vy *= .985; } });
+    this.parts = this.parts.filter(q => q.t < (this.med === 'water' ? 1.6 : 1.3) && q.y < this.H + 10 && q.x > -10 && q.x < this.W + 10).slice(-900);
+  }
+  draw(c, W, H){
+    c.fillStyle = '#f8fafc'; c.fillRect(0, 0, W, H); const g = this.geo(), push = Math.min(1, this.Fs / 40);
+    const fill = {water:'rgba(56,189,248,.55)', smoke:'rgba(148,163,184,.45)', balloon:'rgba(226,232,240,.6)', solid:'#d6a76c'}[this.med];
+    /* цилиндр */
+    c.fillStyle = this.med === 'solid' ? '#f1f5f9' : fill; c.fillRect(g.x0 + 30 + push * 20, g.cy - g.ch / 2, g.x1 - g.x0 - 30 - push * 20, g.ch);
+    c.strokeStyle = '#475569'; c.lineWidth = 3; c.beginPath(); c.moveTo(g.x0, g.cy - g.ch / 2); c.lineTo(g.x1, g.cy - g.ch / 2); c.moveTo(g.x0, g.cy + g.ch / 2); c.lineTo(g.x1, g.cy + g.ch / 2); c.stroke();
+    const px = g.x0 + 22 + push * 20; c.fillStyle = '#64748b'; c.fillRect(px, g.cy - g.ch / 2 + 2, 10, g.ch - 4); c.fillRect(px - 60, g.cy - 4, 62, 8);
+    if (this.med !== 'balloon'){ c.strokeStyle = '#dc2626'; c.lineWidth = 4; arrow(c, Math.max(4, px - 110), g.cy, px - 66, g.cy); tag(c, 'F = ' + this.F + ' Н', Math.max(48, px - 88), g.cy - 22, '#b91c1c'); }
+    else { tx(c, 'Насос', g.x0 + 40, g.cy + g.ch / 2 + 20, 'bold 12px sans-serif', '#334155'); }
+    if (this.med === 'solid'){
+      c.fillStyle = '#b7844f'; c.fillRect(px + 10, g.cy - g.ch / 2 + 6, g.cx + g.R - px - 10, g.ch - 12); c.strokeStyle = '#7c4a1d'; c.lineWidth = 1; for (let x = px + 30; x < g.cx + g.R; x += 26){ c.beginPath(); c.moveTo(x, g.cy - g.ch / 2 + 6); c.lineTo(x + 10, g.cy + g.ch / 2 - 6); c.stroke(); }
+      const ex = g.cx + g.R; if (this.Fs > .5){ c.strokeStyle = '#dc2626'; c.lineWidth = 4; arrow(c, ex + 4, g.cy, ex + 14 + this.Fs * 2.2, g.cy); }
+      [[0, -1], [0, 1]].forEach(([dx, dy]) => { c.strokeStyle = '#cbd5e1'; c.lineWidth = 2; c.setLineDash([4, 4]); c.beginPath(); c.moveTo(g.cx, g.cy + dy * (g.ch / 2 + 4)); c.lineTo(g.cx, g.cy + dy * (g.ch / 2 + 40)); c.stroke(); c.setLineDash([]); });
+      tag(c, 'Хажуу тийш: 0', g.cx, g.cy - g.ch / 2 - 48, '#64748b'); tag(c, this.Fs > .5 ? 'Хүч зөвхөн урагш ➡' : 'Хүч өгөөд үз', g.cx, g.cy + g.ch / 2 + 62, '#b91c1c');
+    } else if (this.med === 'balloon'){
+      const r = g.R * (.35 + .75 * this.br); c.fillStyle = 'rgba(239,68,68,.75)'; c.beginPath(); c.arc(g.cx, g.cy, r, 0, 7); c.fill(); c.fillStyle = 'rgba(255,255,255,.35)'; c.beginPath(); c.arc(g.cx - r * .35, g.cy - r * .35, r * .25, 0, 7); c.fill();
+      c.fillStyle = '#b91c1c'; c.fillRect(g.x1, g.cy - 5, g.cx - r - g.x1 + 2, 10);
+      if (this.br > .05) for (let i = 0; i < 12; i++){ const a = i * Math.PI / 6, ux = Math.cos(a), uy = Math.sin(a); c.strokeStyle = '#2563eb'; c.lineWidth = 2.5; arrow(c, g.cx + ux * r * .45, g.cy + uy * r * .45, g.cx + ux * r * .9, g.cy + uy * r * .9); }
+      tag(c, 'Бүх чиглэлд ижил томорч байна', g.cx, g.cy + g.R * 1.25 + 26, '#1d4ed8');
+    } else {
+      c.fillStyle = fill; c.beginPath(); c.arc(g.cx, g.cy, g.R, 0, 7); c.fill(); c.strokeStyle = '#475569'; c.lineWidth = 3; c.stroke();
+      c.fillStyle = fill; c.fillRect(g.x1 - 2, g.cy - g.ch / 2 + 2, g.cx - g.R * .9 - g.x1 + 4, g.ch - 4);
+      this.holes().forEach(a => { c.fillStyle = '#1d2433'; c.beginPath(); c.arc(g.cx + Math.cos(a) * g.R, g.cy - Math.sin(a) * g.R, 4, 0, 7); c.fill(); });
+      this.parts.forEach(q => { if (this.med === 'water'){ c.fillStyle = 'rgba(37,99,235,.75)'; c.beginPath(); c.arc(q.x, q.y, 2.6, 0, 7); c.fill(); }
+        else { c.fillStyle = 'rgba(100,116,139,' + (.5 * (1 - q.t / 1.3)) + ')'; c.beginPath(); c.arc(q.x, q.y, 3 + q.t * 10, 0, 7); c.fill(); } });
+      tag(c, this.Fs > .5 ? '7 нүх бүгдээс ижил хүчтэй гарч байна' : 'Поршенд хүч өгөөд үз', g.cx, H * .95, '#1d4ed8');
+    }
+    tx(c, MEDS8[this.med], W * .05, H * .1, 'bold 15px sans-serif', '#1f3c9e');
+  }
+}
+Lab8Pascal.steps = 8;
+Lab8Pascal.qs = ['Таамаглал: ус хаанаас гарах', 'Шингэн даралтыг хэрхэн дамжуулах', 'Хатуу бие хүчийг хэрхэн дамжуулах', 'Хий даралтыг хэрхэн дамжуулах', 'Бөмбөлөг яагаад бөмбөрцөг', 'Яагаад бүх чиглэлд', 'Хүч ихсэхэд', 'Паскалийн хуулийн жишээ'];
+Lab8Pascal.free = [
+  '**💧 Ус**-ыг 10 Н ба 40 Н-оор дарж урсгалын урт яаж өөрчлөгдөхийг харьцуул.',
+  '**🧱 Хатуу саваа** ба **💧 Ус**-нд ижил хүч өгөөд ялгааг тайлбарла.',
+  'Хөл бөмбөг, дугуйн камер хийлэхэд яагаад бүх талдаа ижил тэлдэг вэ? Бөмбөлгөөр шалга.',
+];
+Lab8Pascal.script = async (bot, lab, bus) => {
+  bot.mix = true;
+  await bot.say('Сайн уу, {name}! 👋 Би **Ухаана**. Хатуу биеийг түлхэхэд хүч урагш л дамждаг. Харин **шингэн, хий** даралтыг хэрхэн дамжуулдаг бол? 🤔 Өнөөдөр **Паскалийн бөмбөг**-өөр туршина.');
+  await bot.say('Цилиндр нь **7 нүхтэй бөмбөрцөг**-тэй холбогдсон. Доторх нь ус. Поршенг баруун тийш дарна.');
+  await bot.predict('Поршенг дарахад ус бөмбөрцгийн аль нүхнээс гарах вэ?', ['Зөвхөн урд (баруун) талын нүхнээс', 'Бүх нүхнээс ижил хүчтэй', 'Зөвхөн доод нүхнээс'], 1);
+  await bot.say('📋 **💧 Ус** сонгогдсон байна. Хүчийг **20 Н**-оос их болгож ажигла.');
+  await bus.wait(e => e.type === 'push' && e.med === 'water' && e.F >= 20); await sleep(1500); bot.task();
+  await bot.ask('Ус хэрхэн гарсан бэ?', ['Бүх нүхнээс ижил хүчтэй — даралт бүх чиглэлд ижил дамжив', 'Зөвхөн урагш', 'Зөвхөн дээш'], 0, 'Зөв! Поршень зөвхөн баруун тийш дарсан ч шингэн **даралтыг бүх чиглэлд ижил** дамжуулав.', 'Нүх бүрээс гарсан урсгалыг харьцуул.');
+  await bot.say('📋 Одоо **🧱 Хатуу саваа**-г сонгоод мөн **20 Н**-оос их хүч өг.');
+  await bus.wait(e => e.type === 'push' && e.med === 'solid' && e.F >= 20); bot.task();
+  await bot.ask('Хатуу бие хүчийг хэрхэн дамжуулав?', ['Зөвхөн хүчний чиглэлд (урагш)', 'Бүх чиглэлд ижил', 'Огт дамжуулаагүй'], 0, 'Зөв! Хатуу биеийн бөөмс хатуу холбоотой тул **хүчийг үйлчилсэн чиглэлд нь** дамжуулдаг.', 'Хажуугийн сумнууд хэд байна?');
+  await bot.say('📋 **💨 Утаа (агаар)**-г сонгоод хүч өг.');
+  await bus.wait(e => e.type === 'push' && e.med === 'smoke' && e.F >= 10); await sleep(1200); bot.task();
+  await bot.ask('Хий (агаар) даралтыг хэрхэн дамжуулав?', ['Шингэний адил бүх чиглэлд ижил', 'Зөвхөн урагш', 'Дамжуулдаггүй'], 0, 'Зөв! Энэ бол **Паскалийн хууль**: шингэн ба хийд үйлчилсэн гадаад даралт түүний бүх цэгт **өөрчлөгдөлгүй, бүх чиглэлд ижил** дамжина.', 'Утаа аль талаас гарсан бэ?'); bot.step();
+  await bot.say('📋 **🎈 Бөмбөлөг хийлэх**-ийг сонгоод насосоор **3-аас** олон удаа хийл.');
+  await bus.wait(e => e.type === 'pump' && e.n >= 3); bot.task();
+  await bot.ask('Бөмбөлөг яагаад урт гуурс биш, **бөмбөрцөг** хэлбэрээр томорч байна вэ?', ['Доторх хийн даралт бүх чиглэлд ижил дарж байна', 'Резин нь бөөрөнхий', 'Насос дугуй'], 0, 'Зөв! Хий бүрхүүлийн бүх цэгийг ижил даралтаар түлхэх тул бөмбөрцөг болно.', 'Цэнхэр сумнуудыг хар.');
+  await bot.ask('Шингэн, хий яагаад даралтыг бүх чиглэлд дамжуулдаг вэ?', ['Бөөмс нь чөлөөтэй хөдөлж, бие биенээ бүх талаас түлхдэг', 'Шингэн хүнд учраас', 'Хий хөнгөн учраас'], 0, 'Зөв! Хатуу биеийн бөөмс байраа хадгалдаг, харин шингэн, хийн бөөмс чөлөөтэй хөдөлдөг.', 'Бодисын бөөмсийн хөдөлгөөнийг сана.'); bot.step();
+  await bot.say('📋 **💧 Ус**-ыг сонгоод эхлээд **10 Н**, дараа нь **40 Н** хүч өгч урсгалыг харьцуул.');
+  bus.mark(); const f = new Set(); while (!(f.has(10) && f.has(40))){ const e = await bus.wait(e => e.type === 'push' && e.med === 'water', true); f.add(e.F); } bot.task();
+  await bot.ask('Поршенд өгөх хүчийг ихэсгэхэд нүх бүрийн урсгал яасан бэ?', ['Бүгд ижилхэн хүчтэй болов — даралт ихэссэн', 'Зөвхөн урд талынх', 'Сулрав'], 0, 'Зөв! Хүч ихсэхэд даралт ихэсч, тэр нь бүх цэгт ижил нэмэгддэг.', 'Урсгалын уртыг хар.');
+  await bot.ask('Паскалийн хуулиар ажилладаг зүйл аль нь вэ?', ['Машины гидравлик тоормос, дугуйн камер хийлэх', 'Шугам, харандаа', 'Толь'], 0, 'Зөв! Дараагийн хичээлд **шингэнт (гидравлик) төхөөрөмж**-ийг судална. 🚗', 'Даралт шингэн, хийгээр дамждаг зүйлийг сонго.'); bot.step();
+  await bot.say('Баяр хүргэе, {name}! 🎉 Чи **хатуу бие хүчийг чиглэлд нь**, харин **шингэн ба хий даралтыг бүх чиглэлд ижил** дамжуулдгийг (**Паскалийн хууль**) ажиглалаа.');
+};
+
+/* ---------- №4 · Шингэний гүний даралт, шингэнт төхөөрөмж ---------- */
+class Lab8L04 extends Lab8Hydro{
+  init(){ super.init(); this.scene = 'depth'; this.liq = 'water'; this.dep = .2; this.dir = 'down'; }
+  get pl(){ return PLIQ[this.liq].rho * 9.8 * this.dep; }
+  buildCtrl(){
+    const items = [['depth', '🌊 Гүн ба даралт'], ['ves', '🔗 Холбоотой сав'], ['press', '🚗 Гидравлик пресс']];
+    if (this.scene !== 'depth'){ super.buildCtrl(); fillSceneTabs(this, items); return; }
+    this.panels(sceneTabs(this) + '<div class="panel"><div id="sDp"></div><div class="row" id="cLi"></div></div><div class="panel"><div class="ptitle">Мэдрэгчийн нүүр</div><div class="row" id="cDir"></div></div>');
+    fillSceneTabs(this, items);
+    const pe = () => { this.renderTable(); this.emit({type:'probe', d:this.dep, liq:this.liq, dir:this.dir, p:this.pl}); };
+    this.slider('sDp', 0, 1, .1, this.dep, v => 'Гүн h = <b>' + v.toFixed(1) + ' м</b>', (v, d) => { this.dep = v; this.renderTable(); if (d) pe(); });
+    this.choice('cLi', Object.entries(PLIQ).map(([k, v]) => [k, v.n]), this.liq, k => { this.liq = k; pe(); });
+    this.choice('cDir', [['down', '⬇ Доош'], ['side', '➡ Хажуу'], ['up', '⬆ Дээш']], this.dir, k => { this.dir = k; pe(); });
+  }
+  renderTable(){ if (this.scene !== 'depth') return super.renderTable();
+    this.table('p = ρgh (g = 9.8 Н/кг)', ['Шингэн', 'Нягт ρ, кг/м³', 'Гүн h, м', 'Нүүр', 'Даралт p, Па'], [[PLIQ[this.liq].n, PLIQ[this.liq].rho, this.dep.toFixed(1), {down:'Доош', side:'Хажуу', up:'Дээш'}[this.dir], '<b>' + Math.round(this.pl) + '</b>']]); }
+  draw(c, W, H){ if (this.scene !== 'depth') return super.draw(c, W, H); c.fillStyle = '#f8fafc'; c.fillRect(0, 0, W, H); Lab8Pressure.prototype.d_liquid.call(this, c, W, H); }
+}
+Lab8L04.steps = 10;
+Lab8L04.qs = ['Гүн ба даралт', 'Яагаад гүнд их', 'Бүх чиглэлд', 'Нягт ба даралт', '2 м гүний даралт', 'Манометр', 'Хаалттай үед', 'Холбоотой савны хууль', 'Холбоотой савны жишээ', 'Пресс: хүч тооцох', 'Гидравлик төхөөрөмж', 'Далан'];
+Lab8L04.free = [
+  'Ус ба давстай усны **0.5 м** гүнд даралтыг харьцуулж, ялгааг тооцоолоод шалга.',
+  'Холбоотой савны хаалтыг хаагаад 1-р саванд ус нэм, дараа нь нээ. Юу болов?',
+  'Машин (1000 кг ≈ 9800 Н) өргөх хамгийн бага F₁-ийг гурван өөр S₂-д ол.',
+];
+Lab8L04.script = async (bot, lab, bus) => {
+  bot.mix = true;
+  await bot.say('Сайн уу, {name}! 👋 Би **Ухаана**. Шумбагч гүнд орох тусам чих нь дарагддаг. Яагаад? Өнөөдөр **шингэний гүний даралт** ба **шингэнт төхөөрөмж**-ийг судална. 🌊');
+  await bot.say('📋 Даралт мэдрэгчийг усанд дүрж **U хоолойт манометр**-ийг ажигла. Гүнийг **0.5 м**, дараа нь **1 м** болго.');
+  bus.mark(); const d = new Set(); while (!(d.has(.5) && d.has(1))){ const e = await bus.wait(e => e.type === 'probe' && e.liq === 'water', true); d.add(Math.round(e.d * 10) / 10); } bot.task();
+  await bot.ask('Гүн 2 дахин ихсэхэд даралт яасан бэ?', ['2 дахин ихэссэн', 'Өөрчлөгдөөгүй', 'Багассан'], 0, 'Зөв! Шингэний даралт гүнд шууд пропорциональ.', 'Хүснэгтийг хар.');
+  await bot.ask('Гүнд яагаад даралт их байдаг вэ?', ['Дээр нь байгаа шингэний баганын жин дардаг', 'Ёроол хүйтэн', 'Ус гүнд хурдан урсдаг'], 0, 'Зөв! Энэ бол шингэний **жингийн даралт**: ёроол руу ойртох тусам дээрх баганын жин их.', 'Шингэн өөрөө жинтэй.');
+  await bot.say('📋 Мэдрэгчийн нүүрийг **Хажуу**, **Дээш** болгож эргүүл.');
+  bus.mark(); const r = new Set(); while (r.size < 2){ const e = await bus.wait(e => e.type === 'probe' && e.dir !== 'down', true); r.add(e.dir); } bot.task();
+  await bot.ask('Ижил гүнд мэдрэгчийг эргүүлэхэд даралт?', ['Бүх чиглэлд ижил', 'Дээш харахад их', 'Хажуу тийш харахад тэг'], 0, 'Зөв! Өмнөх хичээлийн **Паскалийн хууль** — шингэн дотор ижил гүнд даралт бүх чиглэлд ижил.', 'Тоо өөрчлөгдсөн үү?');
+  await bot.say('📋 Ижил гүнд шингэнийг **Давстай ус** болго.'); await bus.wait(e => e.type === 'probe' && e.liq === 'brine'); bot.task();
+  await bot.ask('Давстай усанд ижил гүнд даралт яагаад их вэ?', ['Нягт нь их', 'Давс өнгөтэй', 'Ус халуун'], 0, 'Зөв! **p = ρgh** — даралт **нягт** ба **гүн**-ээс хамаарна, савны хэлбэрээс хамаарахгүй.', 'Томьёонд юу байна?');
+  await bot.ask('Нуурын 2 м гүнд усны даралт хэд вэ? (ρ = 1000 кг/м³)', ['19 600 Па', '2000 Па', '196 Па'], 0, 'Зөв! p = 1000 · 9.8 · 2 = **19 600 Па ≈ 20 кПа**.', '1000 · 9.8 · 2 = ?');
+  await bot.ask('U хоолойт манометр даралтыг юугаар харуулдаг вэ?', ['Хоёр хөлийн шингэний түвшний зөрүүгээр', 'Сумаар', 'Өнгөөр'], 0, 'Зөв! Даралт их байх тусам түвшний зөрүү Δh их.', 'Улаан тасархай шугамуудыг хар.'); bot.step();
+  lab.setScene('ves');
+  await bot.say('**🔗 Холбоотой сав.** Доороо холбоотой янз бүрийн хэлбэртэй 3 сав. Хоолой нь хаалттай. 📋 **💧 1-р саванд ус нэмэх** дар.');
+  await bus.wait(e => e.type === 'pour'); bot.task();
+  await bot.ask('Хаалттай үед усны түвшин ямар байна вэ?', ['1-р саванд өндөр, бусдад хэвээр', 'Бүгдэд ижил', 'Бүгд хоосон'], 0, 'Зөв! Хаалт ус дамжуулахгүй байна.', 'Зургийг хар.');
+  await bot.say('📋 **🔓 Хаалт нээх** дар.'); await bus.wait(e => e.type === 'valve' && e.open); await sleep(1200); bot.task();
+  await bot.ask('Хаалт нээхэд түвшин хэрхэн тогтов?', ['Савны хэлбэрээс үл хамааран бүгдэд ижил өндөр', 'Өргөн саванд өндөр', 'Нарийн саванд өндөр'], 0, 'Зөв! **Холбоотой савны хууль**: нэг төрлийн шингэний түвшин бүх саванд ижил тогтоно. Учир нь ижил гүнд даралт ижил.', 'Гурван түвшнийг харьцуул.');
+  await bot.ask('Холбоотой савны жишээ аль нь вэ?', ['Цайны данх ба хоншоор, усан цамхаг ба шугам', 'Шилэн аяга', 'Бөмбөг'], 0, 'Зөв! Данхны хоншоор данхнаас нам байвал ус асгарна.', 'Доороо холбоотой савнуудыг сонго.'); bot.step();
+  lab.setScene('press');
+  await bot.say('**🚗 Гидравлик пресс** — шингэнт төхөөрөмж. Жижиг поршенд (2 см²) хүчээр дарахад даралт тосоор **бүх чиглэлд ижил** дамжиж том поршенд ирнэ. 📋 1000 кг машиныг (≈ 9800 Н) **өргө**.');
+  await bus.wait(e => e.type === 'pump' && e.lift); bot.task();
+  await bot.ask('F₁ = 50 Н, S₁ = 2 см², S₂ = 200 см² бол F₂ хэд вэ?', ['5000 Н', '100 Н', '25 Н'], 0, 'Зөв! F₂ / F₁ = S₂ / S₁ → F₂ = 50 · 200 / 2 = **5000 Н** — 100 дахин хожив.', 'Талбайн харьцаагаар үржүүл.');
+  await bot.ask('Гидравлик төхөөрөмжийг хаана хэрэглэдэг вэ?', ['Машины тоормос, домкрат, экскаватор', 'Чийдэн', 'Радио'], 0, 'Зөв! Экскаватор, өргөгч кран, машины тоормос бүгд Паскалийн хуулиар ажилладаг.', 'Шингэнээр даралт дамждаг төхөөрөмж.'); bot.step();
+  await bot.button('Мэдлэгээ үнэлэхэд бэлэн ✔');
+  await bot.ask('Усан сангийн далангийн ханыг яагаад доод хэсэгт нь зузаан хийдэг вэ?', ['Доод хэсэгт усны даралт их', 'Гоё харагдуулах', 'Дээд хэсэгт даралт их'], 0, 'Зөв! Гүн их байх тусам p = ρgh их тул ханыг доороо зузаан барина.', 'Гүн ба даралтын холбоо.'); bot.step();
+  await bot.say('Баяр хүргэе, {name}! 🎉 Чи **шингэний гүний даралт p = ρgh**, **манометр**, **холбоотой сав**, **гидравлик пресс**-ийг судаллаа.');
+};
+
+/* ---------- №5 · Бумба яагаад ховхрохгүй байна вэ? Агаарын даралт хэмжих ---------- */
+class Lab8L05 extends Lab8Pressure{
+  init(){ super.init(); this.scene = 'cup'; this.cd = 6; this.ev = 0; this.pull = 0; this.off = false; this.oa = 0; this.crows = []; }
+  get hold(){ return 1e5 * this.ev * Math.PI * Math.pow(this.cd / 200, 2); } /* Н, p₀ ≈ 100 кПа */
+  attach(){ this.off = false; this.pull = 0; this.setSlider('sPl', 0); }
+  buildCtrl(){
+    const items = [['cup', '🪠 Бумба'], ['air', '🌡️ Барометр']];
+    if (this.scene !== 'cup'){ super.buildCtrl(); fillSceneTabs(this, items); return; }
+    this.panels(sceneTabs(this) + '<div class="panel"><div class="ptitle">Бумбын диаметр</div><div class="row" id="cCd"></div><div id="sEv"></div></div><div class="panel"><div id="sPl"></div><div class="row" style="margin-top:.3em"><button id="bAt">↺ Буцааж наах</button></div></div>');
+    fillSceneTabs(this, items);
+    this.choice('cCd', [[4, '4 см'], [6, '6 см'], [8, '8 см']], this.cd, k => { this.cd = +k; this.attach(); this.renderTable(); });
+    this.slider('sEv', 0, 90, 10, this.ev * 100, v => 'Доторх агаарыг шахаж гаргасан: <b>' + v + ' %</b>', (v, d) => { this.ev = v / 100; this.renderTable(); if (d){ this.attach(); this.emit({type:'evac', e:this.ev}); } });
+    this.slider('sPl', 0, 500, 10, this.pull, v => 'Динамометрээр татах хүч: <b>' + v + ' Н</b>', (v, d) => { this.pull = v; if (d && v){ if (!this.off && v > this.hold) this.off = true;
+      this.crows.unshift([this.cd, this.ev, this.hold, v, this.off]); if (this.crows.length > 6) this.crows.pop(); this.renderTable(); this.emit({type:'pull', d:this.cd, e:this.ev, F:v, hold:this.hold, off:this.off}); } });
+    this.btn('bAt', () => this.attach());
+  }
+  renderTable(){ if (this.scene !== 'cup') return super.renderTable();
+    this.table('p₀ ≈ 100 кПа (далайн түвшин) · Барих хүч F = Δp · S', ['Диаметр', 'Агаар гаргасан', 'Δp, кПа', 'Барих хүч, Н', 'Татсан, Н', 'Төлөв'],
+      (this.crows.length ? this.crows : [[this.cd, this.ev, this.hold, 0, false]]).map(r => [r[0] + ' см', Math.round(r[1] * 100) + ' %', Math.round(r[1] * 100), '<b>' + Math.round(r[2]) + '</b>', r[3] || '—', r[3] ? (r[4] ? '❌ Ховхорсон' : '✅ Тогтсон') : '—'])); }
+  update(dt){ super.update(dt); this.oa += ((this.off ? 1 : 0) - this.oa) * Math.min(1, dt * 4); }
+  draw(c, W, H){ if (this.scene !== 'cup') return super.draw(c, W, H); this.d_cup(c, W, H); }
+  d_cup(c, W, H){
+    c.fillStyle = '#f8fafc'; c.fillRect(0, 0, W, H); const wx = W * .22, cy = H * .45, r = Math.min(H * .2, 30 + this.cd * 9), sh = this.oa * W * .12;
+    c.fillStyle = 'rgba(186,230,253,.6)'; c.fillRect(wx - 26, 0, 26, H); c.strokeStyle = '#7dd3fc'; c.lineWidth = 2; c.strokeRect(wx - 26, -2, 26, H + 4); tx(c, 'Гөлгөр шил', wx - 13, H * .97, 'bold 11px sans-serif', '#0369a1', 'center');
+    const x0 = wx + sh; c.save(); c.translate(x0, cy); c.rotate(this.oa * .5);
+    c.fillStyle = '#ef4444'; c.beginPath(); c.ellipse(0, 0, r * .55, r, 0, -Math.PI / 2, Math.PI / 2); c.fill(); c.fillStyle = '#b91c1c'; c.fillRect(r * .5, -8, r * .9, 16);
+    const n = Math.round(14 * (1 - this.ev * (1 - this.oa))); c.fillStyle = '#1d4ed8'; const R = mulberry(5);
+    for (let i = 0; i < n; i++){ const a = (R() - .5) * Math.PI * .9, rr = R() * .8; c.beginPath(); c.arc(Math.cos(a) * r * .5 * rr, Math.sin(a) * r * .9 * rr, 2.5, 0, 7); c.fill(); }
+    c.restore();
+    for (let i = 0; i < 9; i++){ const a = -Math.PI / 2 + i * Math.PI / 8, ux = Math.cos(a), uy = Math.sin(a), bx = x0 + ux * r * .55 * 1.9 + 14, by = cy + uy * r * 1.25;
+      c.strokeStyle = '#2563eb'; c.lineWidth = 2.5; arrow(c, bx + ux * 22, by + uy * 16, bx, by); }
+    const hx = x0 + r * 1.45, sl = 40 + Math.min(160, this.pull * .4) * (1 - this.oa); c.strokeStyle = '#475569'; c.lineWidth = 2; c.beginPath(); c.moveTo(hx, cy); for (let i = 1; i <= 14; i++) c.lineTo(hx + sl * i / 14, cy + (i % 2 ? 7 : -7)); c.stroke();
+    c.fillStyle = '#f2c79b'; c.beginPath(); c.arc(hx + sl + 16, cy, 14, 0, 7); c.fill(); c.strokeStyle = '#dc2626'; c.lineWidth = 4; if (this.pull) arrow(c, hx + sl + 34, cy, hx + sl + 80, cy);
+    tag(c, 'Татах хүч ' + this.pull + ' Н', hx + sl + 40, cy - 26, '#b91c1c');
+    const bx = W * .55, by = H * .62; c.fillStyle = '#fff'; c.strokeStyle = '#cbd5e1'; c.lineWidth = 1; roundRect(c, bx, by, W * .42, H * .34, 10); c.fill(); c.stroke();
+    tx(c, 'Гаднах агаар p₀ ≈ 100 кПа', bx + 12, by + 24, 'bold 13px sans-serif', '#1d4ed8'); tx(c, 'Доторх ≈ ' + Math.round(100 * (1 - this.ev)) + ' кПа', bx + 12, by + 46, 'bold 13px sans-serif', '#1d2433');
+    tx(c, 'Барих хүч ≈ ' + Math.round(this.hold) + ' Н  (≈ ' + Math.round(this.hold / 9.8) + ' кг ачаа)', bx + 12, by + 72, 'bold 14px sans-serif', '#15803d');
+    tx(c, this.off ? '❌ Бумба ховхорлоо' : '✅ Бумба тогтож байна', bx + 12, by + 98, 'bold 14px sans-serif', this.off ? '#b91c1c' : '#15803d');
+  }
+}
+Lab8L05.steps = 8;
+Lab8L05.qs = ['Таамаглал: бумба юугаар тогтдог', 'Агааргүй бол яагаад унав', 'Барих хүч', 'Юу дарж тогтоосон', 'Диаметр ба хүч', 'Магдебургийн туршилт', 'Далайн түвшний барометр', 'Улаанбаатарт', 'Мөнгөн ус яагаад', 'Агаарын даралт хэмжих багаж'];
+Lab8L05.free = [
+  '**6 см** бумбаас агаарын 30 %, 60 %, 90 %-ийг гаргаад тус бүрд хэдэн Н-оор ховхрохыг ол. Хүснэгтэд тэмдэглэ.',
+  'Ижил 80 %-д 4, 6, 8 см бумбын барих хүчийг харьцуул. Диаметр 2 дахин ихсэхэд хүч хэд дахин ихэсч байна вэ?',
+  'Барометрээр 0 м ба 1350 м-т мөнгөн усны баганыг хэмжиж харьцуул.',
+];
+Lab8L05.script = async (bot, lab, bus) => {
+  bot.mix = true;
+  await bot.say('Сайн уу, {name}! 👋 Би **Ухаана**. Резинэн **бумба** (вакуум соруул) шил, хаалганд наалдаад ховхордоггүй. Цавуугүй атлаа яагаад? 🤔 Өнөөдөр **агаарын даралт**-ыг илрүүлж, хэмжинэ.');
+  await bot.predict('Бумбыг шилэн дээр юу тогтоож байна вэ?', ['Цавуу', 'Гаднах агаарын даралт', 'Шил соронз'], 1);
+  await bot.say('📋 Эхлээд бумбаас **агаар гаргахгүйгээр** (0 %) наагаад динамометрээр бага зэрэг тат (10 Н-оос их).');
+  await bus.wait(e => e.type === 'pull' && e.e === 0 && e.off); bot.task();
+  await bot.ask('Агаар гаргаагүй бумба яагаад шууд ховхорсон бэ?', ['Дотор ба гаднах даралт ижил тул барих хүч алга', 'Бумба хүнд', 'Шил нойтон'], 0, 'Зөв! Доторх ба гаднах агаар ижил хүчээр түлхэж байвал барих хүч үүсэхгүй.', 'Доторх агаарын бөөмсийг тоол.');
+  await bot.say('📋 **↺ Буцааж наа**, диаметр **6 см**, агаарын **80 %**-ийг шахаж гаргаад хүчийг аажмаар ихэсгэж ховхорттол тат.');
+  await bus.wait(e => e.type === 'pull' && e.d === 6 && Math.abs(e.e - .8) < .01 && e.off); bot.task();
+  await bot.ask('6 см бумба (80 %) ойролцоогоор хэдэн Н-оор ховхорсон бэ?', ['≈ 230 Н (≈ 23 кг ачаа)', '≈ 2 Н', '≈ 2300 Н'], 0, 'Зөв! F = Δp · S = 80 000 Па · 0.0028 м² ≈ **226 Н**. Жижиг бумба 20 гаруй кг ачааг барина!', 'Хүснэгтийн "Барих хүч"-ийг хар.');
+  await bot.ask('Бумбыг юу дарж тогтоож байсан бэ?', ['Гаднах агаарын даралт нь доторхоос их', 'Доторх агаар татдаг', 'Резин наалдамхай'], 0, 'Зөв! Бумбын доторх даралт бага, гаднах **агаарын даралт** түүнийг шил рүү дарж тогтооно. Цэнхэр сумнууд — агаарын даралт.', 'Цэнхэр сумнууд юуг илэрхийлж байна?');
+  await bot.say('📋 Одоо диаметрийг **8 см** болгоод (80 %) мөн ховхорттол тат.');
+  await bus.wait(e => e.type === 'pull' && e.d === 8 && Math.abs(e.e - .8) < .01 && e.off); bot.task();
+  await bot.ask('Диаметр ихсэхэд барих хүч яагаад ихэссэн бэ?', ['Талбай их тул F = Δp · S их', 'Резин зузаан', 'Агаар хүйтэн'], 0, 'Зөв! 8 см бумба ≈ 400 Н барина. Талбай их байх тусам агаарын даралтын хүч их.', 'F = Δp · S томьёог хар.'); bot.step();
+  await bot.say('📜 1654 онд Германы **Отто фон Герике** зэс хоёр хагас бөмбөрцгийг нийлүүлж доторх агаарыг соруулжээ. Хоёр талаас нь **8, 8 морь** татсан ч салгаж чадаагүй!');
+  await bot.ask('Морьд яагаад салгаж чадаагүй вэ?', ['Гаднах агаарын даралт бөмбөрцгийг маш их хүчээр дарж байсан', 'Бөмбөрцөг цавуудсан', 'Морьд сул'], 0, 'Зөв! Бөмбөрцөг том тул агаарын даралтын хүч хэдэн арван мянган Н байсан. Агаар нээхэд амархан салсан.', 'Бумбын туршилттай харьцуул.'); bot.step();
+  lab.alt = 300; lab.setScene('air');
+  await bot.say('**🌡️ Агаарын даралтыг хэмжих.** 1643 онд **Торричелли** 1 м шилэн хоолойд мөнгөн ус дүүргээд тавганд хөмрөхөд багана тодорхой өндөрт тогтсон. 📋 Өндрийг **0 м** (далайн түвшин) болгож баганыг уншаарай.');
+  await bus.wait(e => e.type === 'alt' && e.h === 0); bot.task();
+  await bot.ask('Далайн түвшинд мөнгөн усны багана хэдэн мм байна вэ?', ['760 мм', '100 мм', '1000 мм'], 0, 'Зөв! **760 мм мөнгөн ус ≈ 101 кПа** — хэвийн агаарын даралт (1 атмосфер).', 'Хуваарийг хар.');
+  await bot.say('📋 Одоо манай орон нутгийн өндөр — **1350 м** (Улаанбаатар)-д хэмж.'); await bus.wait(e => e.type === 'alt' && e.h === 1350); bot.task();
+  await bot.ask('Улаанбаатарт мөнгөн усны багана ойролцоогоор хэд вэ?', ['≈ 647 мм', '760 мм', '≈ 900 мм'], 0, 'Зөв! Өндөрт агаарын даралт бага. Үүнийг дараагийн хичээлээр нарийн судална.', 'Хуваарийг хар.');
+  await bot.ask('Яагаад ус биш **мөнгөн ус** хэрэглэдэг вэ?', ['Мөнгөн ус уснаас 13.6 дахин нягт тул багана богино', 'Мөнгөн ус гоё', 'Ус хөлддөг'], 0, 'Зөв! Усан барометр хийвэл багана нь ≈ **10.3 м** өндөр болно!', 'Нягтыг сана.');
+  await bot.ask('Цаг уурын станцад агаарын даралтыг юугаар хэмждэг вэ?', ['Барометр (мөнгөн уст эсвэл металл барометр-анероид)', 'Термометр', 'Динамометр'], 0, 'Зөв! **Барометр** — агаарын даралт хэмжих багаж. Даралт буурвал ихэвчлэн цаг агаар муудна.', '"Баро" = даралт.'); bot.step();
+  await bot.say('Баяр хүргэе, {name}! 🎉 Чи **бумба, Магдебургийн туршилтаар агаарын даралт байдгийг** илрүүлж, **Торричеллийн барометр**-оор хэмжилээ.');
+};
+
+/* ---------- №6 · Агаарын даралт өндрөөс хамаарах уу? ---------- */
+const PLACES8 = [[0, 'Далайн түвшин'], [1350, 'Улаанбаатар'], [3000, '3000 м'], [4374, 'Хүйтэн оргил'], [8849, 'Эверест']];
+class Lab8L06 extends Lab8Pressure{
+  init(){ super.init(); this.scene = 'air'; this.alt = 0; this.seenA = [0]; }
+  get Tb(){ return 1 / (1 / 373.15 - 8.314 * Math.log(this.pa / 101.325) / 40660) - 273.15; }
+  get bag(){ return 101.3 / this.pa; }
+  setAlt(h){ this.alt = h; if (!this.seenA.includes(h)) this.seenA.push(h); this.seenA.sort((a, b) => a - b); this.renderTable(); this.emit({type:'alt', h, mm:this.mm, Tb:this.Tb}); }
+  buildCtrl(){
+    this.panels('<div class="panel"><div class="ptitle">Газар</div><div class="row" id="cPl"></div></div><div class="panel"><div class="ptitle">Далайн түвшнээс дээш өндөр</div><div id="sAl"></div></div>');
+    this.choice('cPl', PLACES8.map(([h, n]) => [h, n]), this.alt, k => { this.setSlider('sAl', +k); });
+    this.slider('sAl', 0, 9000, 1, this.alt, v => '<b>' + v + ' м</b>', (v, d) => { this.alt = v; this.sel('cPl', v); if (d) this.setAlt(v); });
+  }
+  renderTable(){ this.table('Ус буцлах температур ба битүүмжилсэн уутны эзэлхүүн нь даралтаас хамаарна · утга ойролцоо', ['Өндөр, м', 'Мөнгөн ус, мм', 'p, кПа', 'Ус буцлах, °C', 'Битүү уут'],
+    this.seenA.map(h => { const pa = 101.3 * Math.exp(-h / 8400), tb = 1 / (1 / 373.15 - 8.314 * Math.log(pa / 101.325) / 40660) - 273.15; return [h, '<b>' + Math.round(pa / 101.3 * 760) + '</b>', pa.toFixed(1), '<b>' + tb.toFixed(1) + '</b>', '×' + (101.3 / pa).toFixed(2)]; })); }
+  draw(c, W, H){ c.fillStyle = '#f8fafc'; c.fillRect(0, 0, W, H); this.d_air(c, W, H);
+    const bx = W * .03, by = H * .5, bw = W * .44, bh = H * .46; c.fillStyle = 'rgba(255,255,255,.95)'; c.strokeStyle = '#cbd5e1'; c.lineWidth = 1; roundRect(c, bx, by, bw, bh, 10); c.fill(); c.stroke();
+    const px = bx + bw * .25, py = by + bh * .72; c.fillStyle = '#475569'; roundRect(c, px - 34, py - 30, 68, 36, 6); c.fill(); c.fillStyle = 'rgba(56,189,248,.8)'; c.fillRect(px - 30, py - 26, 60, 10);
+    for (let i = 0; i < 5; i++){ const yy = py - 32 - ((this.t * 40 + i * 13) % 50); c.strokeStyle = 'rgba(148,163,184,.8)'; c.lineWidth = 2; c.beginPath(); c.arc(px - 20 + i * 10, yy, 4, 0, 7); c.stroke(); }
+    c.fillStyle = '#f97316'; c.beginPath(); c.moveTo(px - 20, py + 18); c.lineTo(px - 12, py + 6); c.lineTo(px - 4, py + 18); c.moveTo(px + 4, py + 18); c.lineTo(px + 12, py + 6); c.lineTo(px + 20, py + 18); c.fill();
+    tx(c, 'Ус буцлах: ' + this.Tb.toFixed(1) + ' °C', px, by + 22, 'bold 14px sans-serif', '#b45309', 'center');
+    const tx0 = bx + bw * .5, th = bh * .55, ty = by + bh * .32, k = (this.Tb - 60) / 45; c.fillStyle = '#fff'; c.strokeStyle = '#94a3b8'; roundRect(c, tx0 - 5, ty, 10, th, 5); c.fill(); c.stroke();
+    c.fillStyle = '#dc2626'; c.fillRect(tx0 - 3, ty + th * (1 - k), 6, th * k); c.beginPath(); c.arc(tx0, ty + th + 6, 8, 0, 7); c.fill();
+    const gx = bx + bw * .8, gy = by + bh * .6, s = Math.cbrt(this.bag); c.fillStyle = '#fbbf24'; roundRect(c, gx - 26 * s, gy - 34 * s, 52 * s, 68 * s, 14 * s); c.fill(); tx(c, 'Чипс', gx, gy + 4, 'bold 11px sans-serif', '#7c2d12', 'center');
+    tx(c, 'Битүү уут ×' + this.bag.toFixed(2), gx, by + 22, 'bold 12px sans-serif', '#92400e', 'center');
+  }
+}
+Lab8L06.steps = 6;
+Lab8L06.qs = ['Таамаглал: өндөр ба даралт', 'Яагаад буурдаг', 'Улаанбаатарын даралт', 'Улаанбаатарт ус буцлах', 'Мах удаан чанагдах', 'Эверестэд ус буцлах', 'Уут яагаад хөөсөн', 'Чих дүлийрэх', '4 давхарт гарахад', 'Хэвийн даралт'];
+Lab8L06.free = [
+  'Газар бүрт мөнгөн усны багана ба ус буцлах температурыг хүснэгтээр гаргаж, хамаарлыг дүгнэ.',
+  'Хэдэн метр өгсөхөд мөнгөн усны багана 1 мм буурч байна вэ? (0 ба 100 м-ийг харьцуул)',
+  'Хүйтэн оргил дээр цай чанахад ус хэдэн °C-д буцлах вэ?',
+];
+Lab8L06.script = async (bot, lab, bus) => {
+  bot.mix = true;
+  await bot.say('Сайн уу, {name}! 👋 Би **Ухаана**. Уулын оройд гарахад чих дүлийрч, битүү уут хөөсдөг. Өнөөдөр **агаарын даралт өндрөөс хамаарах эсэх**-ийг судална. ⛰️');
+  await bot.predict('Өндөрт гарах тусам агаарын даралт яах вэ?', ['Ихэснэ', 'Багасна', 'Өөрчлөгдөхгүй'], 1);
+  await bot.say('📋 **Улаанбаатар (1350 м)**, дараа нь Монголын хамгийн өндөр цэг **Хүйтэн оргил (4374 м)**-ыг сонго. Барометр, тогоо, уутыг ажигла.');
+  bus.mark(); let a1 = false, a2 = false; while (!(a1 && a2)){ const e = await bus.wait(e => e.type === 'alt', true); if (e.h === 1350) a1 = true; if (e.h === 4374) a2 = true; } bot.task();
+  await bot.ask('Өндөрт агаарын даралт яагаад буурдаг вэ?', ['Дээр нь байгаа агаарын давхарга нимгэн, агаар сийрэг', 'Нар ойр', 'Салхи их'], 0, 'Зөв! Агаарын даралт бол бидний дээрх **агаарын баганын жин**. Өндөрт гарахад тэр багана богиносно.', 'Шингэний баганын даралтыг сана.');
+  await bot.ask('Улаанбаатарт мөнгөн усны багана ойролцоогоор хэд вэ?', ['≈ 647 мм', '760 мм', '≈ 380 мм'], 0, 'Зөв! ≈ 86 кПа — далайн түвшнийхээс 15 % орчим бага.', 'Хүснэгтийг хар.'); bot.step();
+  await bot.ask('Улаанбаатарт ус ойролцоогоор хэдэн °C-д буцлах вэ?', ['≈ 95.5 °C', '100 °C', '≈ 80 °C'], 0, 'Зөв! Даралт бага бол ус бага температурт буцалдаг.', 'Тогооны дээрх тоог хар.');
+  await bot.ask('Тэгвэл Хүйтэн оргил дээр мах яагаад удаан чанагддаг вэ?', ['Ус ≈ 86 °C-д буцлах тул махыг халууцуулж чаддаггүй', 'Мах хөлдсөн', 'Гал сул'], 0, 'Зөв! Тиймээс уулчид **даралтат тогоо** хэрэглэдэг — дотор нь даралт их тул ус 100 °C-ээс дээш буцална.', 'Буцлах температурыг хар.');
+  await bot.say('📋 Дэлхийн хамгийн өндөр **Эверест (8849 м)**-ийг сонго.'); await bus.wait(e => e.type === 'alt' && e.h === 8849); bot.task();
+  await bot.ask('Эверест дээр ус хэдэн °C-д буцлах вэ?', ['≈ 72 °C', '≈ 100 °C', '≈ 30 °C'], 0, 'Зөв! Даралт далайн түвшнийхээс ≈ 3 дахин бага. Хүчилтөрөгч ч бага тул уулчид хүчилтөрөгчийн баллон авч явдаг.', 'Тогооны тоог хар.'); bot.step();
+  await bot.ask('Битүү чипсний уут өндөрт яагаад хөөсөн бэ?', ['Доторх хийн даралт гаднахаас их болсон', 'Уут халсан', 'Чипс томорсон'], 0, 'Зөв! Гаднах даралт буурахад доторх хий уутыг тэлүүлдэг.', 'Гаднах ба доторх даралтыг харьцуул.');
+  await bot.ask('Онгоц хөөрөх, уул өгсөхөд чих яагаад дүлийрдэг вэ?', ['Чихний хэнгэргийн хоёр талын даралт зөрдөг', 'Дуу чанга', 'Хүйтэн'], 0, 'Зөв! Залгихад даралт тэнцэж, чих сэргэдэг.', 'Даралтын зөрүү.'); bot.step();
+  await bot.button('Мэдлэгээ үнэлэхэд бэлэн ✔');
+  await bot.ask('Газрын гадаргын ойролцоо ≈ 11–12 м өгсөх тутам агаарын даралт ≈ 1 мм мөнгөн усаар буурна. Сургуулийн 1-р давхраас 4-р давхарт (≈ 12 м) гарахад барометр?', ['≈ 1 мм-ээр буурна', '≈ 100 мм-ээр буурна', 'Өөрчлөгдөхгүй'], 0, 'Зөв! Нарийн барометрээр барилгын өндрийг ч хэмжиж болно.', '12 м ≈ 1 мм.');
+  await bot.ask('Хэвийн агаарын даралт хэд вэ?', ['760 мм мөнгөн ус ≈ 101 300 Па', '100 Па', '647 мм мөнгөн ус'], 0, 'Зөв! 1 атм = 760 мм м.у.б ≈ 101.3 кПа. 1 мм мөнгөн ус ≈ 133 Па.', 'Далайн түвшний утга.'); bot.step();
+  await bot.say('Баяр хүргэе, {name}! 🎉 Чи **агаарын даралт өндрөөс хамаарч буурдаг**, үүнээс болж **ус буцлах температур**, **битүү уут**, **чих**-нд юу болдгийг ажиглалаа.');
+};
+
+/* ---------- №7 · Деформацийн төрөл, уян ба пластик деформаци ---------- */
+const MATS8 = {
+  rubber:{n:'Резин', col:'#f59e0b', s:.09, acts:['stretch', 'compress', 'bend', 'twist'], kind:'Уян'},
+  spring:{n:'Пүрш', col:'#2563eb', s:.08, acts:['stretch', 'compress'], kind:'Уян'},
+  clay:{n:'Пластилин', col:'#22c55e', s:.1, acts:['stretch', 'compress', 'bend', 'twist'], kind:'Пластик'},
+  wire:{n:'Зэс утас', col:'#c2410c', s:.08, acts:['bend', 'twist'], lim:4, kind:'Уян → пластик'},
+  chalk:{n:'Шохой', col:'#e2e8f0', s:.015, acts:['bend'], brk:5, kind:'Хэврэг'},
+};
+const ACTS8 = {stretch:'↔ Сунгах', compress:'→← Шахах', bend:'⌒ Нугалах', twist:'⟲ Мушгих'};
+const ACT_N = {stretch:'суналт', compress:'шахалт', bend:'нугаралт', twist:'мушгиралт'};
+class Lab8Deform extends SimLab{
+  init(){ this.mat = 'rubber'; this.act = 'stretch'; this.F = 0; this.set = 0; this.ds = 0; this.broken = false; this.held = false; }
+  get M(){ return MATS8[this.mat]; }
+  get d(){ return this.broken ? 0 : Math.min(1, this.F * this.M.s); }
+  setMat(k){ this.mat = k; if (!this.M.acts.includes(this.act)) this.act = this.M.acts[0]; this.fresh(); this.buildCtrl(); this.setMode(this.mode); }
+  fresh(){ this.F = 0; this.set = 0; this.broken = false; this.held = false; const i = $('sDF'); if (i) this.setSlider('sDF', 0); }
+  buildCtrl(){
+    this.panels('<div class="panel"><div class="ptitle">Бие</div><div class="row" id="cMt"></div><div class="ptitle">Үйлчлэл</div><div class="row" id="cAc"></div></div><div class="panel"><div id="sDF"></div><div class="row" style="margin-top:.3em"><button class="main" id="bRl">✋ Хүчийг авах</button><button id="bFr">🔄 Шинэ дээж</button></div></div>');
+    this.choice('cMt', Object.entries(MATS8).map(([k, v]) => [k, v.n]), this.mat, k => this.setMat(k));
+    this.choice('cAc', this.M.acts.map(a => [a, ACTS8[a]]), this.act, k => { this.act = k; this.fresh(); });
+    this.slider('sDF', 0, 10, 1, this.F, v => 'Хүч F = <b>' + v + ' Н</b>', (v, d) => { if (!this.broken){ this.F = v; this.held = v > 0;
+      if (this.M.brk && v >= this.M.brk){ this.broken = true; this.toast('💥 Хугарчихлаа!'); } }
+      if (d) this.emit({type:'apply', mat:this.mat, act:this.act, F:v, d:this.d, broken:this.broken}); });
+    this.btn('bRl', () => this.release()); this.btn('bFr', () => { this.fresh(); this.toast('Шинэ дээж'); });
+  }
+  release(){
+    if (!this.F && !this.broken){ this.toast('Эхлээд хүч өг'); return; }
+    const M = this.M, F = this.F, dd = Math.min(1, F * M.s); let res = 0;
+    if (this.mat === 'clay') res = Math.max(this.set, dd); else if (M.lim && F > M.lim) res = Math.max(this.set, (F - M.lim) * M.s * .9);
+    else res = this.set;
+    const plast = this.mat === 'clay' || res > this.set + .005, kind = this.broken ? 'Хэврэг (хугарсан)' : plast ? 'Пластик (хэлбэр өөрчлөгдсөн хэвээр)' : 'Уян (хүчийг авахад буцав)';
+    this.rows.unshift([M.n, ACT_N[this.act], F, this.broken ? '—' : Math.round(dd * 100) + ' %', this.broken ? '—' : Math.round(res * 100) + ' %', '<b>' + kind + '</b>']); if (this.rows.length > 8) this.rows.pop();
+    this.set = res; this.F = 0; this.held = false; const i = $('sDF'); if (i){ i.querySelector('input').value = 0; i.querySelector('span').innerHTML = 'Хүч F = <b>0 Н</b>'; }
+    this.renderTable(); this.emit({type:'release', mat:this.mat, act:this.act, Fwas:F, res, broken:this.broken, elastic:!this.broken && !plast});
+  }
+  renderTable(){ this.table(this.rows.length ? 'Хүч өгөөд "✋ Хүчийг авах" дарж ажигла' : 'Бие, үйлчлэлээ сонгоод хүч өг', ['Бие', 'Деформаци', 'F, Н', 'Хүчтэй үед', 'Хүчийг авсны дараа', 'Төрөл'], this.rows); }
+  update(dt){ const tgt = Math.max(this.d, this.set); this.ds += (tgt - this.ds) * Math.min(1, dt * 6); }
+  draw(c, W, H){
+    c.fillStyle = '#f8fafc'; c.fillRect(0, 0, W, H); const M = this.M, cx = W * .5, cy = H * .45, L0 = W * .4, T0 = H * .12, k = this.ds;
+    let L = L0, T = T0; if (this.act === 'stretch'){ L = L0 * (1 + .6 * k); T = T0 * (1 - .3 * k); } if (this.act === 'compress'){ L = L0 * (1 - .4 * k); T = T0 * (1 + .35 * k); }
+    c.fillStyle = '#475569'; c.fillRect(cx - L / 2 - 26, cy - T0 * 1.1, 22, T0 * 2.2); c.fillRect(cx + L / 2 + 4, cy - T0 * 1.1, 22, T0 * 2.2);
+    if (this.broken){ c.fillStyle = M.col; c.strokeStyle = '#94a3b8'; c.lineWidth = 1.5; c.save(); c.translate(cx - L / 4, cy + 10); c.rotate(.25); c.fillRect(-L / 4, -T / 2, L / 2 - 4, T); c.strokeRect(-L / 4, -T / 2, L / 2 - 4, T); c.restore();
+      c.save(); c.translate(cx + L / 4, cy + 10); c.rotate(-.25); c.fillRect(-L / 4 + 4, -T / 2, L / 2 - 4, T); c.strokeRect(-L / 4 + 4, -T / 2, L / 2 - 4, T); c.restore(); }
+    else if (this.mat === 'spring'){ c.strokeStyle = M.col; c.lineWidth = 3; c.beginPath(); const n = 16; c.moveTo(cx - L / 2, cy); for (let i = 1; i < n; i++) c.lineTo(cx - L / 2 + L * i / n, cy + (i % 2 ? -T0 * .7 : T0 * .7)); c.lineTo(cx + L / 2, cy); c.stroke(); }
+    else if (this.act === 'bend'){ const sag = k * H * .22; c.strokeStyle = M.col; c.lineWidth = T; c.lineCap = 'butt'; c.beginPath(); c.moveTo(cx - L / 2, cy); c.quadraticCurveTo(cx, cy + sag * 2, cx + L / 2, cy); c.stroke(); c.lineWidth = 1; }
+    else { c.fillStyle = M.col; roundRect(c, cx - L / 2, cy - T / 2, L, T, 4); c.fill(); c.strokeStyle = 'rgba(0,0,0,.25)'; c.lineWidth = 1.5;
+      for (let i = 1; i < 10; i++){ const x = cx - L / 2 + L * i / 10, sk = this.act === 'twist' ? k * L * .08 : 0; c.beginPath(); c.moveTo(x - sk, cy - T / 2); c.lineTo(x + sk, cy + T / 2); c.stroke(); } }
+    if (this.F){ c.strokeStyle = '#dc2626'; c.lineWidth = 4;
+      if (this.act === 'stretch'){ arrow(c, cx - L / 2 - 30, cy, cx - L / 2 - 80, cy); arrow(c, cx + L / 2 + 30, cy, cx + L / 2 + 80, cy); }
+      if (this.act === 'compress'){ arrow(c, cx - L / 2 - 80, cy, cx - L / 2 - 30, cy); arrow(c, cx + L / 2 + 80, cy, cx + L / 2 + 30, cy); }
+      if (this.act === 'bend') arrow(c, cx, cy - T0 - 70, cx, cy - T0 - 14);
+      if (this.act === 'twist'){ tx(c, '⟲', cx - L / 2 - 50, cy + 10, 'bold 30px sans-serif', '#dc2626', 'center'); tx(c, '⟳', cx + L / 2 + 50, cy + 10, 'bold 30px sans-serif', '#dc2626', 'center'); } }
+    tag(c, M.n + ' · ' + ACT_N[this.act] + (this.F ? ' · F = ' + this.F + ' Н' : ''), cx, H * .1, '#1f3c9e');
+    const st = this.broken ? '💥 Хугарсан — хэврэг бие' : this.held ? 'Хүч үйлчилж байна: деформаци ' + Math.round(this.d * 100) + ' %' : this.set > .005 ? '🔸 Хүчийг авсан ч хэлбэр нь өөрчлөгдсөн хэвээр (пластик)' : this.rows.length ? '🔹 Анхны хэлбэртээ буцсан (уян)' : 'Хүч өгөөд үз';
+    tag(c, st, cx, H * .9, this.broken || this.set > .005 ? '#b45309' : '#15803d');
+  }
+}
+Lab8Deform.steps = 11;
+Lab8Deform.qs = ['Таамаглал: резин', 'Уян деформаци', 'Пластик деформаци', 'Нугаралт, мушгиралт', 'Уян хатан хязгаар', 'Хэврэг бие', 'Хүч ба деформацийн хамаарал', 'Деформацийн шалтгаан', 'Жишээ ангилах'];
+Lab8Deform.free = [
+  'Резинийг 4 янзаар деформацад оруулж, нэр бүрийг хүснэгтэд тэмдэглэ.',
+  'Зэс утсыг 2, 4, 6, 8 Н-оор нугалаад хүчийг ав. Хэдэн Н-оос эхлэн буцахаа больсон бэ?',
+  'Пүршийг 2, 4, 6 Н-оор сунгаж деформацийн хувийг харьцуул. Ямар зүй тогтол байна?',
+];
+Lab8Deform.script = async (bot, lab, bus) => {
+  bot.mix = true;
+  await bot.say('Сайн уу, {name}! 👋 Би **Ухаана**. Хүч биеийг хөдөлгөхөөс гадна **хэлбэр, хэмжээг нь өөрчилдөг**. Үүнийг **деформаци** гэнэ. Өнөөдөр янз бүрийн биеийг сунгаж, нугалж ажиглана. 🧪');
+  await bot.predict('Резинийг сунгаад тавихад юу болох вэ?', ['Сунасан хэвээр үлдэнэ', 'Анхны хэлбэртээ буцна', 'Тасарна'], 1);
+  await bot.say('📋 **Резин**, **↔ Сунгах** сонгоод хүчийг **6 Н** болго, дараа нь **✋ Хүчийг авах** дар.');
+  await bus.wait(e => e.type === 'release' && e.mat === 'rubber' && e.act === 'stretch' && e.Fwas >= 6); bot.task();
+  await bot.ask('Хүчийг авахад резин анхны хэлбэртээ буцсан. Ийм деформацийг юу гэдэг вэ?', ['Уян (харимхай) деформаци', 'Пластик деформаци', 'Хугарал'], 0, 'Зөв! Хүчийг авахад алга болдог деформаци — **уян (харимхай)**.', 'Хүснэгтийн "Төрөл"-ийг хар.');
+  await bot.say('📋 Одоо **Пластилин**-ийг аль ч үйлчлэлээр деформацад оруулаад хүчийг ав.');
+  await bus.wait(e => e.type === 'release' && e.mat === 'clay'); bot.task();
+  await bot.ask('Пластилин юу болсон бэ?', ['Хэлбэр нь өөрчлөгдсөн хэвээр үлдсэн — пластик деформаци', 'Анхны хэлбэртээ буцсан', 'Хугарсан'], 0, 'Зөв! Хүчийг авсны дараа ч үлддэг деформаци — **пластик**. Шавар, зуурмаг, тугалга ийм.', 'Зургийг хар.'); bot.step();
+  await bot.say('📋 **Резин**-ийг **⌒ Нугалах**, дараа нь **⟲ Мушгих**-аар туршаад тус бүр хүчийг ав.');
+  bus.mark(); const ac = new Set(); while (!(ac.has('bend') && ac.has('twist'))){ const e = await bus.wait(e => e.type === 'release' && e.mat === 'rubber', true); ac.add(e.act); } bot.task();
+  await bot.ask('Деформацийн үндсэн төрлүүд аль нь вэ?', ['Суналт, шахалт, нугаралт, мушгиралт', 'Халалт, хөргөлт', 'Хурдсах, удаашрах'], 0, 'Зөв! Гүүр нугаралтад, багана шахалтад, олс суналтад, эрэг мушгиралтад ордог.', 'Үйлчлэлийн товчнуудыг хар.'); bot.step();
+  await bot.say('📋 **Зэс утас**-ыг **⌒ Нугалах**: эхлээд **3 Н**-оор нугалаад ав, дараа нь **8 Н**-оор нугалаад ав.');
+  bus.mark(); let w1 = false, w2 = false; while (!(w1 && w2)){ const e = await bus.wait(e => e.type === 'release' && e.mat === 'wire' && e.act === 'bend', true); if (e.Fwas <= 4 && e.elastic) w1 = true; if (e.Fwas >= 7 && !e.elastic) w2 = true; } bot.task();
+  await bot.ask('Нэг ижил зэс утас 3 Н-д буцаж, 8 Н-д буцаагүй. Яагаад?', ['Хүч уян хатан хязгаараас хэтэрвэл пластик деформаци болдог', 'Утас хүйтэрсэн', 'Хоёр өөр утас'], 0, 'Зөв! Бие бүр **уян хатан хязгаар**-тай. Түүнээс бага хүчинд уян, их хүчинд пластик.', 'Хүснэгтийн хоёр мөрийг харьцуул.'); bot.step();
+  await bot.say('📋 **Шохой**-г **⌒ Нугалах**-аар туршиж хүчийг аажмаар ихэсгэ.'); await bus.wait(e => e.type === 'apply' && e.mat === 'chalk' && e.broken); bot.task();
+  await bot.ask('Шохой бараг нугараагүй атлаа хугарсан. Ийм биеийг юу гэдэг вэ?', ['Хэврэг бие', 'Уян бие', 'Пластик бие'], 0, 'Зөв! Шил, шохой, ширэм — **хэврэг**: мэдэгдэхүйц деформацгүйгээр хугардаг.', 'Шохой сунасан уу?'); bot.step();
+  await bot.say('**Харимхай деформацийн зүй тогтол.** 📋 **Пүрш**-ийг **↔ Сунгах**-аар **2 Н**, **4 Н**, **6 Н**-оор ээлжлэн сунгаж деформацийн хувийг ажигла.');
+  bus.mark(); const sp = new Set(); while (!(sp.has(2) && sp.has(4) && sp.has(6))){ const e = await bus.wait(e => e.type === 'apply' && e.mat === 'spring' && e.act === 'stretch', true); sp.add(e.F); } bot.task();
+  await bot.ask('Хүч 2 дахин, 3 дахин ихсэхэд пүршний суналт яасан бэ?', ['Мөн 2 дахин, 3 дахин ихэссэн — хүчинд пропорциональ', 'Өөрчлөгдөөгүй', 'Багассан'], 0, 'Зөв! Уян деформаци хүчинд **шууд пропорциональ**. Дараагийн хичээлд үүнийг **Гукийн хууль** болгон томьёолно.', 'Хувийг харьцуул: 16 %, 32 %, 48 %.');
+  await bot.ask('Деформацийн шалтгаан юу вэ?', ['Биед үйлчилсэн хүч', 'Биеийн өнгө', 'Цаг хугацаа'], 0, 'Зөв! **Хүч бол биеийн хэлбэр, хэмжээ өөрчлөгдөх шалтгаан.**', 'Ямар үед деформаци үүссэн бэ?');
+  await bot.ask('Аль нь **уян** деформацийн жишээ вэ?', ['Нумын хөвч, батут, пүрштэй орны гудас', 'Шавраар аяга хийх', 'Тугалган цаасыг үрчийлгэх'], 0, 'Зөв! Уян деформацийн энерги буцаж ашиглагддаг — нум сумыг харвана.', 'Буцаж хэлбэрээ олдог зүйл.'); bot.step();
+  await bot.say('Баяр хүргэе, {name}! 🎉 Чи **деформацийн төрлүүд**, **уян, пластик, хэврэг** биеийг ялгаж, **уян деформаци хүчинд пропорциональ** болохыг ажиглалаа.');
+};
+
+/* ---------- №8 · Гукийн хууль: Lab8Hooke (өмнөх) ---------- */
+/* ---------- №9 · Деформацийн тухай мэдлэгээ үнэлье ---------- */
+class Lab8L09 extends Lab8Hooke{}
+Lab8L09.steps = 8;
+Lab8L09.qs = ['Зөөлөн пүршний k', 'Таамаглал: хатуу пүршний суналт', 'Хатуу пүршний суналт', 'Графикийн хэлбэр', 'Графикаас k олох', 'Уян хатан хязгаар', 'Динамометр', 'Гукийн хуулиар бодох', 'Деформацийн төрөл', 'Пластик бие'];
+Lab8L09.free = [
+  'Нууц даалгавар: зөөлөн пүршийг яг **12.25 см** сунгах ачааг тооцоолоод шалга.',
+  'Хоёр пүршинд ижил ачаа өлгөж, суналтын харьцаа k-ийн харьцаатай тэнцүү эсэхийг шалга.',
+  'Пүршийг эвдэлгүйгээр хамгийн их хэдэн грамм өлгөж болох вэ? Яагаад?',
+];
+Lab8L09.script = async (bot, lab, bus) => {
+  bot.mix = true;
+  await bot.say('Сайн уу, {name}! 👋 Би **Ухаана**. Өнөөдөр **деформаци ба Гукийн хууль**-ийн мэдлэгээ туршилтаар **үнэлнэ**. Тооцоолоод, дараа нь шалгана! 📝');
+  await bot.say('📋 **Даалгавар 1.** Зөөлөн пүршийг яг **7.35 см** сунгах ачааг олж өлгөөд **📋 Тэмдэглэх** дар. (Санамж: k = 20 Н/м, g = 9.8 Н/кг)');
+  await bus.wait(e => e.type === 'rec' && e.sp === 'soft' && Math.round(e.m * 1000) === 150); bot.task();
+  await bot.ask('Зөв ачаа 150 г байлаа. Тооцоо аль нь вэ?', ['F = kx = 20 · 0.0735 = 1.47 Н → m = 1.47 : 9.8 = 0.15 кг', 'm = 20 · 7.35 = 147 г', 'm = 7.35 : 20 кг'], 0, 'Зөв! Эхлээд F = kx, дараа нь m = F / g.', 'x-ийг метрээр тавь.');
+  await bot.predict('**Хатуу пүрш (k = 50 Н/м)**-нд **250 г** өлгөвөл хэдэн см сунах вэ?', ['4.9 см', '12.25 см', '2.45 см'], 0);
+  await bot.say('📋 Шалгая: **Хатуу пүрш**-нд **250 г** өлгөөд тэмдэглэ.'); await bus.wait(e => e.type === 'rec' && e.sp === 'stiff' && Math.round(e.m * 1000) === 250); bot.task();
+  await bot.ask('Яагаад 4.9 см гарсан бэ?', ['x = F / k = 2.45 : 50 = 0.049 м', 'x = 50 · 250', 'x = 250 : 50 = 5 м'], 0, 'Зөв! F = 0.25 · 9.8 = 2.45 Н.', 'x = F / k.'); bot.step();
+  await bot.say('📋 **Даалгавар 2.** Зөөлөн пүршинд **3-аас доошгүй** өөр ачаа өлгөж тэмдэглээд F – x графикийг байгуул.');
+  bus.mark(); const g = new Set(); while (g.size < 3){ const e = await bus.wait(e => e.type === 'rec' && e.sp === 'soft', true); g.add(Math.round(e.m * 1000)); } bot.task();
+  await bot.ask('F – x график ямар хэлбэртэй вэ?', ['Эхийн цэгээс гарсан шулуун', 'Хэвтээ шулуун', 'Муруй'], 0, 'Зөв! Шулуун график — **F ба x шууд пропорциональ**.', 'Цэгүүдийг хар.');
+  await bot.ask('Графикт F = 3 Н үед x = 15 см байв. k хэд вэ?', ['20 Н/м', '0.2 Н/м', '45 Н/м'], 0, 'Зөв! k = 3 : 0.15 = **20 Н/м**.', '15 см = 0.15 м.'); bot.step();
+  await bot.say('📋 **Даалгавар 3.** Зөөлөн пүршинд **400 г** өлгөөд **⬆ Ачааг авах** дар.');
+  await bus.wait(e => e.type === 'load' && e.sp === 'soft' && Math.round(e.m * 1000) >= 400); await bus.wait(e => e.type === 'unload' && e.sp === 'soft'); bot.task();
+  await bot.ask('Пүрш бүрэн буцсангүй. Яагаад?', ['F = 3.9 Н нь уян хатан хязгаар (3.5 Н)-аас их', 'Пүрш хүйтэрсэн', 'Ачаа хөнгөн'], 0, 'Зөв! Хязгаараас хэтэрвэл **пластик деформаци** үлдэж, Гукийн хууль биелэхгүй.', 'Улаан анхааруулгыг унш.');
+  await bot.ask('Динамометр (пүршин жин) юунд үндэслэж ажилладаг вэ?', ['Пүршний суналт хүчинд пропорциональ (Гукийн хууль)', 'Соронз', 'Агаарын даралт'], 0, 'Зөв! Тиймээс динамометрийн хуваарь жигд зайтай.', 'Өнөөдрийн хууль.'); bot.step();
+  await bot.button('Шалгалтын асуултууд ✔');
+  await bot.ask('k = 100 Н/м пүршид 5 Н хүч үйлчилбэл суналт?', ['5 см', '500 см', '0.5 см'], 0, 'Зөв! x = 5 : 100 = 0.05 м = **5 см**.', 'x = F / k.');
+  await bot.ask('Гэрийн дээврийн дам нуруу цасны жингээс ямар деформацид ордог вэ?', ['Нугаралт', 'Суналт', 'Мушгиралт'], 0, 'Зөв! Хоёр үзүүрээрээ тулсан, дундаа ачаатай мод **нугарна**.', 'Гүүрний жишээг сана.');
+  await bot.ask('Аль нь **пластик** деформацид ордог вэ?', ['Шавар, пластилин, тугалга', 'Резин, пүрш', 'Шил, шохой'], 0, 'Зөв! Резин, пүрш — уян; шил, шохой — хэврэг.', 'Хэлбэрээ хадгалдаг бие.'); bot.step();
+  await bot.say('Баяр хүргэе, {name}! 🎉 Чи **Гукийн хуулиар тооцоолж, туршилтаар шалгаж**, **графикаас k олох**, **уян хатан хязгаар**-ыг тайлбарлалаа.');
+};
+
+/* ---------- №10 · Хялбар механизм. Хөшүүргийн тэнцвэр ---------- */
+class Lab8L10 extends Lab8Lever{ buildCtrl(){ super.buildCtrl(); noTabs(); } }
+Lab8L10.steps = 6;
+Lab8L10.qs = ['Хялбар механизм', 'Хүчний мөр', 'Тэнцвэрийн нөхцөл', 'Таамаглал: 6-р нүх', '4 Н ба 6-р нүх', 'Савлуур', 'Аль тал доошлох'];
+Lab8L10.free = ['Зүүн талд 3 Н-ийг 4-р нүхэнд өлгө. Баруун талд хэдэн янзаар тэнцвэржүүлж болох вэ? Бүгдийг тэмдэглэ.', 'Тэнцвэрт байх 4 тохиолдлыг хүснэгтэд тэмдэглэж F₁l₁ = F₂l₂-ыг шалга.', 'Хүч бага мөр урт, хүч их мөр богино — үүнийг 2 жишээгээр харуул.'];
+Lab8L10.script = async (bot, lab, bus) => {
+  bot.mix = true;
+  await bot.say('Сайн уу, {name}! 👋 Би **Ухаана**. Хүн бага хүчээр их ачааг өргөх, хөдөлгөх төхөөрөмжийг **хялбар механизм** гэнэ: **хөшүүрэг, эргэвч, налуу хавтгай, шаантаг, шураг**. Өнөөдөр **хөшүүргийн тэнцвэр**-ийг судална. ⚖️');
+  await bot.ask('Аль нь хялбар механизм вэ?', ['Хөшүүрэг, налуу хавтгай', 'Чийдэн, батарей', 'Толь, линз'], 0, 'Зөв! Хөшүүрэг — тогтмол тулгуурын тойронд эргэж чаддаг хатуу бие.', 'Хүч хожих төхөөрөмж.');
+  await bot.say('Хөшүүрэг дээрх нүх бүр тулгуураас **5 см**, ачаа бүр **1 Н**. 📋 Зүүн талд 2 Н ачаа 3-р нүхэнд байна. Баруун талд **3 ачаа** өлгөж байрыг нь олж **тэнцвэржүүл**.');
+  await bus.wait(e => e.type === 'lev' && e.nL === 2 && e.pL === 3 && e.nR === 3 && e.bal); bot.task();
+  await bot.ask('**Хүчний мөр** гэж юу вэ?', ['Тулгуураас хүчний үйлчлэлийн шугам хүртэлх хамгийн богино зай', 'Хөшүүргийн бүтэн урт', 'Ачааны жин'], 0, 'Зөв! Зүүн талын мөр l₁ = 15 см, баруун талын мөр l₂ = 10 см.', 'Нүхний дугаар × 5 см.');
+  await bot.say('📋 **Тэнцвэрт байх өөр 2 тохиолдол** олж тус бүр **📋 Тэмдэглэх** дар (зүүн талыг өөрчилж болно).');
+  bus.mark(); const ok = new Set(); while (ok.size < 2){ const e = await bus.wait(e => e.type === 'rec' && e.bal, true); ok.add([e.nL, e.lL, e.nR, e.lR].join()); } bot.task();
+  await bot.ask('Хүснэгтээс харахад хөшүүрэг ямар нөхцөлд тэнцвэрт байна вэ?', ['F₁ · l₁ = F₂ · l₂', 'F₁ = F₂', 'l₁ = l₂'], 0, 'Зөв! **Хөшүүргийн тэнцвэрийн нөхцөл: F₁/F₂ = l₂/l₁** — хүч мөрийн урттай урвуу пропорциональ.', 'Хүснэгтийн M багануудыг харьцуул.'); bot.step();
+  await bot.predict('Зүүн талд **4 Н** ачаа **3-р** нүхэнд. Баруун талын **6-р** нүхэнд хэдэн Н өлгөвөл тэнцвэрт байх вэ?', ['2 Н', '4 Н', '6 Н'], 0);
+  await bot.say('📋 Шалга: зүүн талд **4 ачаа 3-р нүхэнд**, баруун талд ачааг **6-р нүхэнд** тавиад тэнцвэржүүл.');
+  await bus.wait(e => e.type === 'lev' && e.nL === 4 && e.pL === 3 && e.pR === 6 && e.bal); bot.task();
+  await bot.ask('Яагаад 2 Н хангалттай байв?', ['Мөр нь 2 дахин урт тул хүч 2 дахин бага', 'Баруун тал хөнгөн', 'Санамсаргүй'], 0, 'Зөв! 4 · 15 = 2 · 30 = 60 Н·см.', 'F₁l₁ = F₂l₂.'); bot.step();
+  await bot.ask('Савлуур дээр 30 кг хүүхэд тулгуураас 2 м-т сууж байна. 40 кг хүүхэд хаана суувал тэнцэх вэ?', ['1.5 м', '2.7 м', '2 м'], 0, 'Зөв! 30 · 2 = 40 · l → l = **1.5 м**. Хүнд нь тулгуурт ойр сууна.', 'm₁l₁ = m₂l₂.');
+  await bot.ask('Зүүн талд 3 Н 2-р нүхэнд, баруун талд 1 Н 5-р нүхэнд. Аль тал доошлох вэ?', ['Зүүн тал (6 > 5)', 'Баруун тал', 'Тэнцвэрт'], 0, 'Зөв! M₁ = 3 · 2 = 6, M₂ = 1 · 5 = 5 нэгж — их момент талдаа эргүүлнэ. Шалгаад үз!', 'Хүч × нүх.'); bot.step();
+  await bot.say('Баяр хүргэе, {name}! 🎉 Чи **хялбар механизм**, **хүчний мөр**, **хөшүүргийн тэнцвэрийн нөхцөл F₁l₁ = F₂l₂**-ийг туршилтаар нээлээ.');
+};
+
+/* ---------- №11 · Хөшүүргийн эргүүлэх үйлчлэл, хэрэглээ ---------- */
+class Lab8L11 extends Lab8Lever{}
+Lab8L11.steps = 7;
+Lab8L11.qs = ['Таамаглал: аль тал эргэх', 'Аль момент их', 'Хүчний момент', 'Моментийн нэгж', 'Урт мөр ба хүч', 'Механикийн алтан дүрэм', 'Хаалга', 'Эрэг түлхүүр', 'Хайч'];
+Lab8L11.free = ['Зүүн талд 2 Н-ийг 6-р нүхэнд өлгө. Баруун талд нэг ачаагаар тэнцвэржүүлэх 3 арга ол.', 'Чулуу өргөхөд хүчийг 60 Н болгох урт мөр хэд вэ?', 'Гэрт байгаа 3 хөшүүрэг (хайч, хаалга, хүрз…)-ийн тулгуурыг заа.'];
+Lab8L11.script = async (bot, lab, bus) => {
+  bot.mix = true;
+  await bot.say('Сайн уу, {name}! 👋 Би **Ухаана**. Хаалгыг бариулаас нь түлхэхэд амархан, нугасны дэргэд түлхэхэд хэцүү. Яагаад? Өнөөдөр хүчний **эргүүлэх үйлчлэл** — **хүчний момент**-ийг судална. 🚪');
+  await bot.say('📋 Зүүн талд **2 Н**-ийг **6-р** нүхэнд, баруун талд **3 Н**-ийг **2-р** нүхэнд өлгө.');
+  await bot.predict('Хөшүүрэг аль тийш эргэх вэ?', ['Зүүн тал доошилно', 'Баруун тал доошилно', 'Тэнцвэрт байна'], 0);
+  await bus.wait(e => e.type === 'lev' && e.nL === 2 && e.pL === 6 && e.nR === 3 && e.pR === 2); bot.task();
+  await bot.ask('Баруун талын хүч их (3 Н) атлаа яагаад зүүн тал доошилсон бэ?', ['Зүүн талын хүч × мөр их', 'Зүүн ачаа хүнд', 'Тулгуур муруй'], 0, 'Зөв! M₁ = 2 · 0.3 = 0.6 Н·м, M₂ = 3 · 0.1 = 0.3 Н·м. Эргүүлэх үйлчлэл **хүч ба мөр** хоёулаас хамаарна.', 'Дээрх M утгуудыг хар.');
+  await bot.ask('Хүчний момент гэж юу вэ?', ['Хүчийг мөрөөр үржүүлсэн M = F · l — эргүүлэх үйлчлэлийн хэмжүүр', 'Хүчний чиглэл', 'Ачааны масс'], 0, 'Зөв! **Хүчний момент** биеийг эргүүлэх үйлчлэлийг тодорхойлно.', 'M = ?');
+  await bot.ask('Моментийн нэгж аль нь вэ?', ['Н·м', 'Н/м', 'Па'], 0, 'Зөв! 1 Н·м — 1 м мөртэй 1 Н хүчний момент.', 'Хүч × урт.'); bot.step();
+  await bot.say('📋 Зөвхөн **баруун ачааны байрыг** өөрчилж тэнцвэржүүл (зүүн 2 Н · 6-р нүх хэвээр).');
+  await bus.wait(e => e.type === 'lev' && e.nL === 2 && e.pL === 6 && e.nR === 3 && e.bal); bot.task(); bot.step();
+  lab.setScene('crow');
+  await bot.say('**🪨 Чулуу өргөх.** 600 Н чулууг хөшүүргээр (богино мөр 0.2 м) өргөнө. 📋 Урт мөрийг **1.2 м**, дараа нь **2 м** болго.');
+  bus.mark(); const L = new Set(); while (!(L.has(1.2) && L.has(2))){ const e = await bus.wait(e => e.type === 'crow', true); L.add(Math.round(e.L * 10) / 10); } bot.task();
+  await bot.ask('Урт мөр 2 м үед хэрэгтэй хүч хэд вэ?', ['60 Н', '600 Н', '120 Н'], 0, 'Зөв! 600 · 0.2 = F · 2 → F = **60 Н** — 10 дахин хожив.', 'Моментууд тэнцүү.');
+  await bot.ask('Хүчинд 10 дахин хожихын тулд юугаараа «төлөх» вэ?', ['Гар 10 дахин их зам туулна', 'Юу ч төлөхгүй', 'Чулуу хөнгөрнө'], 0, 'Зөв! **Механикийн алтан дүрэм**: хүчинд хэд дахин хожвол замд төдий дахин алдана. Ажилд хождоггүй.', 'Хүснэгтийн сүүлийн баганыг хар.'); bot.step();
+  await bot.ask('Хаалганы бариулыг яагаад нугаснаас хол хийдэг вэ?', ['Мөр урт тул бага хүчээр эргүүлнэ', 'Гоё харагдана', 'Хаалга хөнгөн'], 0, 'Зөв! Нугас — тулгуур, бариул хүртэлх зай — мөр.', 'M = F · l.');
+  await bot.ask('Хатуу эргийг мултлахад урт бариултай түлхүүр яагаад амар вэ?', ['Мөр урт тул ижил хүчээр их момент үүснэ', 'Түлхүүр хүнд', 'Эрэг тослогдоно'], 0, 'Зөв! Мөрийг 2 дахин уртасгавал момент 2 дахин ихэснэ.', 'Хүч × мөр.');
+  await bot.ask('Зузаан утас хайчлахад түүнийг хайчны тэнхлэг рүү ойртуулдаг. Яагаад?', ['Ачааны мөр богиносч, ижил хүчээр их хүч үйлчилнэ', 'Ир хурц болно', 'Хайч хөнгөн'], 0, 'Зөв! Хайч — тэнхлэг нь тулгуур болсон хоёр хөшүүрэг.', 'Тулгуур хаана байна?'); bot.step();
+  await bot.say('Баяр хүргэе, {name}! 🎉 Чи **хүчний момент M = F · l**, **эргүүлэх үйлчлэл**, **механикийн алтан дүрэм**, хөшүүргийн **ахуйн хэрэглээ**-г судаллаа.');
+};
+
+/* ---------- №14–15 · Жигд хөдөлгөөн ба график ---------- */
+const HORSES8U = [{n:'Хүрэн', col:'#7c3f1d', v:10, a:0}, {n:'Саарал', col:'#8a8f98', v:12.5, a:0}, {n:'Хээр', col:'#b4612a', v:8, a:0}];
+class Lab8L14 extends RaceLab{
+  renderTable(){
+    if (this.scene !== 'race') return super.renderTable();
+    const rows = this.hs.filter(h => h.done).sort((a, b) => a.tf - b.tf).map((h, i) => [(i + 1) + '. ' + h.n, this.dist, '<b>' + h.tf.toFixed(1) + '</b>', '<b>' + (h.v * 5).toFixed(1) + '</b>'].concat(this.showV ? ['<b>' + (this.dist / h.tf).toFixed(1) + '</b>'] : []));
+    this.table(rows.length ? 'Цэгүүд 5 с тутамд тавигдсан' : '"▶ Эхлүүлэх" дар', ['Морь', 'Зам s, м', 'Хугацаа t, с', '5 с тутамд туулсан, м'].concat(this.showV ? ['Хурд v = s / t, м/с'] : []), rows);
+  }
+  draw(c, W, H){ super.draw(c, W, H); if (this.scene !== 'race') return;
+    const top = H * .5, L = W * .07, R = W * .9, lane0 = top * .52, lh = top * .15;
+    this.hs.forEach((h, i) => { const tf = this.finishT(h), y = lane0 + (i + 1) * lh - 2; for (let t = 5; t <= Math.min(this.time, tf) + 1e-9; t += 5){ const x = L + (R - L) * this.posAt(h, t) / this.dist;
+      c.fillStyle = h.col; c.beginPath(); c.arc(x, y, 4, 0, 7); c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 1; c.stroke(); } });
+  }
+}
+Lab8L14.g8 = true; Lab8L14.noSled = true; Lab8L14.horses = HORSES8U;
+class Lab8L15 extends Lab8L14{}
+Lab8L15.g8 = true; Lab8L15.noSled = true; Lab8L15.horses = HORSES8U;
+Lab8L14.steps = 5;
+Lab8L14.qs = ['Таамаглал: ижил хугацаанд', 'Цэгүүдийн зай', 'Хамгийн хурдан', 'Саарал морины хурд', 'Зам тооцох', 'Зай 2 дахин багасахад', 'Жигд хөдөлгөөний жишээ', 'м/с ба км/ц'];
+Lab8L14.free = ['Морь бүрийн 5 с тутамд туулсан замыг цэгүүдээс уншаад хурдыг ол.', '200, 400, 800 м-т Хээр морины хугацааг тооцоолоод шалга.', 'Чиний алхах хурд ≈ 1.5 м/с. Сургууль хүртэлх замаа хэдэн минутад туулах вэ?'];
+Lab8L14.script = async (bot, lab, bus) => {
+  bot.mix = true;
+  await bot.say('Сайн уу, {name}! 👋 Би **Ухаана**. Наадмын морьд **хурдаа авсны дараа** жигд давхиж байна. 🏇 Ижил хугацаанд ижил зам туулдаг хөдөлгөөнийг **жигд хөдөлгөөн** гэнэ. Үүнийг ажиглая!');
+  await bot.predict('Жигд давхиж байгаа морь эхний 5 с ба дараагийн 5 с-д ямар зам туулах вэ?', ['Ижил', 'Дараагийнхад их', 'Дараагийнхад бага'], 0);
+  await bot.say('📋 Зам **400 м**. **▶ Эхлүүлэх** дар. Морь бүрийн ард **5 с тутамд цэг** тавигдана — цэгүүдийн зайг ажигла!');
+  await bus.wait(e => e.type === 'raceEnd' && e.dist === 400); bot.task();
+  await bot.ask('Нэг морины цэгүүдийн хоорондох зай ямар байна вэ?', ['Бүгд ижил — жигд хөдөлгөөн', 'Улам ихэснэ', 'Улам багасна'], 0, 'Зөв! Ижил хугацааны завсарт ижил зам → **жигд шулуун хөдөлгөөн**.', 'Цэгүүдийг хар.');
+  await bot.ask('Аль морины цэгүүд хамгийн холзуу байна вэ?', ['Саарал — хамгийн хурдан', 'Хээр', 'Хүрэн'], 0, 'Зөв! 5 с-д 62.5 м — хамгийн их зам туулсан нь хамгийн хурдан.', 'Хүснэгтийн 4-р баганыг хар.'); bot.step();
+  await bot.ask('Саарал морь 400 м-ийг 32 с-д туулсан. Хурд нь хэд вэ?', ['12.5 м/с', '8 м/с', '0.08 м/с'], 0, 'Зөв! **v = s / t** = 400 : 32 = **12.5 м/с**. Жигд хөдөлгөөнд хурд тогтмол.', 'Замыг хугацаанд хуваа.');
+  lab.reveal();
+  await bot.ask('Хүрэн морь (10 м/с) 25 с-д хэдэн метр туулах вэ?', ['250 м', '35 м', '2.5 м'], 0, 'Зөв! **s = v · t** = 10 · 25 = **250 м**.', 's = v · t.'); bot.step();
+  await bot.say('📋 Замыг **200 м** болгоод дахин эхлүүл.'); await bus.wait(e => e.type === 'raceEnd' && e.dist === 200); bot.task();
+  await bot.ask('Зам 2 дахин багасахад хугацаа?', ['2 дахин багассан', 'Өөрчлөгдөөгүй', '2 дахин ихэссэн'], 0, 'Зөв! Хурд тогтмол үед зам хугацаанд шууд пропорциональ: s = v · t.', 'Хүснэгтээ харьцуул.');
+  await bot.ask('Аль нь жигд хөдөлгөөнд ойр вэ?', ['Эскалатор, конвейерын тууз', 'Гэрлэн дохионд зогсож буй машин', 'Унаж буй алим'], 0, 'Зөв! Машин гэрлэн дохионд хурдаа өөрчилдөг — **жигд биш** хөдөлгөөн.', 'Хурд нь өөрчлөгддөггүй зүйл.');
+  await bot.ask('12.5 м/с хэдэн км/ц вэ? (1 м/с = 3.6 км/ц)', ['45 км/ц', '12.5 км/ц', '3.5 км/ц'], 0, 'Зөв! 12.5 · 3.6 = **45 км/ц**.', '3.6-аар үржүүл.'); bot.step();
+  await bot.say('Баяр хүргэе, {name}! 🎉 Чи **жигд хөдөлгөөн**-ийг ажиглаж, **v = s / t**, **s = v · t**-ээр тооцоолж сурлаа. Дараагийн хичээлд үүнийг **графикаар** дүрслэнэ. 📈');
+};
+Lab8L15.steps = 6;
+Lab8L15.qs = ['s–t графикийн хэлбэр', 'Эгц шугам', 'Графикаас унших', 'v–t график', 'v–t доорх талбай', 'Зогссон морь', 'Таамаглал: 800 м-т налуу', '800 м-т налуу', 'Графикаас хурд олох', 'Хоёр графикийн харьцуулалт'];
+Lab8L15.free = ['s–t графикаас морь бүрийн хурдыг 2 цэгээр ол.', 'v–t графикийн доорх тэгш өнцөгтийн талбайг тооцоолоод туулсан замтай харьцуул.', 'Морь 10 с зогсоод дахин давхивал s–t график ямар болох вэ? Дэвтэртээ зур.'];
+Lab8L15.script = async (bot, lab, bus) => {
+  bot.mix = true;
+  await bot.say('Сайн уу, {name}! 👋 Би **Ухаана**. Өнөөдөр жигд хөдөлгөөнийг **графикаар** дүрсэлнэ: **зам – хугацаа (s–t)** ба **хурд – хугацаа (v–t)**. 📈');
+  await bot.say('📋 Зам **400 м**. **▶ Эхлүүлэх** дараад графикуудыг ажигла.'); await bus.wait(e => e.type === 'raceEnd' && e.dist === 400); bot.task();
+  await bot.ask('Жигд хөдөлгөөний s–t график ямар хэлбэртэй вэ?', ['Эхээс гарсан налуу шулуун', 'Хэвтээ шулуун', 'Муруй'], 0, 'Зөв! s = v · t — шулуун пропорциональ хамаарал.', 'Зүүн графикийг хар.');
+  await bot.ask('s–t графикт аль морины шугам хамгийн эгц вэ?', ['Саарал — хурд хамгийн их', 'Хээр', 'Бүгд ижил'], 0, 'Зөв! **Шугамын налуу = хурд**.', 'Ижил хугацаанд хэн их зам туулсан бэ?');
+  await bot.ask('Графикаас: Хүрэн морь t = 20 с үед хэдэн м-т байсан бэ?', ['200 м', '20 м', '400 м'], 0, 'Зөв! 10 м/с · 20 с = **200 м**.', 's = v · t.'); bot.step();
+  await bot.ask('Жигд хөдөлгөөний v–t график ямар байна вэ?', ['Хэвтээ шулуун', 'Налуу шулуун', 'Босоо шулуун'], 0, 'Зөв! Хурд өөрчлөгдөхгүй тул **хэвтээ шулуун**.', 'Баруун графикийг хар.');
+  await bot.ask('Хээр морины v–t графикийн доорх талбай (8 м/с × 50 с) юуг илэрхийлэх вэ?', ['Туулсан зам 400 м', 'Хурдатгал', 'Масс'], 0, 'Зөв! **v–t графикийн доорх талбай = туулсан зам**.', 'v · t = ?');
+  await bot.ask('Морь зогсож байвал s–t график ямар болох вэ?', ['Хэвтээ шулуун (зам өөрчлөгдөхгүй)', 'Эгц шулуун', 'Алга болно'], 0, 'Зөв! Хугацаа өнгөрч байхад зам нэмэгдэхгүй.', 'Зам өсөх үү?'); bot.step();
+  await bot.predict('Замыг **800 м** болговол морь бүрийн s–t шугамын **налуу** яах вэ?', ['Өөрчлөгдөхгүй', '2 дахин эгц', '2 дахин хэвтээ'], 0);
+  await bot.say('📋 **800 м**-ийг сонгоод эхлүүл. Хүлээхээс залхвал **⏩ ×4**.'); await bus.wait(e => e.type === 'raceEnd' && e.dist === 800); bot.task();
+  await bot.ask('Зам уртсахад налуу яагаад өөрчлөгдөөгүй вэ?', ['Хурд нь ижил хэвээр', 'График тасарсан', 'Морь ядарсан'], 0, 'Зөв! Налуу хурдаас л хамаарна. График урт болсон ч эгц нь ижил.', 'Налуу = хурд.'); bot.step();
+  await bot.button('Явцын үнэлгээ ✔');
+  await bot.ask('s–t графикт t = 10 с үед s = 80 м. Хурд хэд вэ?', ['8 м/с', '800 м/с', '0.125 м/с'], 0, 'Зөв! v = 80 : 10 = **8 м/с**.', 'Хурд = зам : хугацаа.');
+  await bot.ask('Хоёр биеийн s–t шугамын нэг нь нөгөөгөөсөө 2 дахин эгц. Хурдны харьцаа?', ['Эгц нь 2 дахин хурдан', 'Ижил', 'Эгц нь 2 дахин удаан'], 0, 'Зөв! Налуу хурдыг илэрхийлнэ.', 'Налуу = хурд.'); bot.step();
+  await bot.say('Баяр хүргэе, {name}! 🎉 Чи **s–t ба v–t график**, **налуу = хурд**, **талбай = зам**-ыг ойлголоо.');
+};
+
+/* ---------- №13, №16 · Давтлага, үнэлгээ (зурагтай сорил) ---------- */
+function rvFake(P, set){ const f = Object.create(P.prototype); f.free = false; f.emit = () => {}; f.renderTable = () => {}; f.syncBtn = () => {}; f.t = 0; if (f.init) f.init(); Object.assign(f, set || {}); return f; }
+const RV_PICS = {
+  ski:(W, H) => rvFake(Lab8Pressure, {scene:'solid', foot:'ski', m:50, sink:1}),
+  boot:(W, H) => rvFake(Lab8Pressure, {scene:'solid', foot:'one', m:50, sink:1}),
+  liquid:(W, H) => rvFake(Lab8Pressure, {scene:'liquid', liq:'water', dep:.8, dir:'side'}),
+  air:(W, H) => rvFake(Lab8Pressure, {scene:'air', alt:1350}),
+  cup:(W, H) => rvFake(Lab8L05, {scene:'cup', ev:.8, cd:6}),
+  pascal:(W, H) => { const f = rvFake(Lab8Pascal, {W, H, F:30, Fs:30}); for (let i = 0; i < 50; i++) f.update(.03); return f; },
+  ves:(W, H) => rvFake(Lab8Hydro, {scene:'ves', valve:true, lv:[.5, .5, .5], tg:[.5, .5, .5]}),
+  press:(W, H) => rvFake(Lab8Hydro, {scene:'press'}),
+  deform:(W, H) => rvFake(Lab8Deform, {mat:'clay', act:'bend', set:.5, ds:.5, rows:[1]}),
+  hooke:(W, H) => { const f = rvFake(Lab8Hooke, {sp:'soft', m:.2, pts:[{sp:'soft', m:.1, F:.98, x:.049}, {sp:'soft', m:.2, F:1.96, x:.098}, {sp:'soft', m:.3, F:2.94, x:.147}]}); f.xs = f.x; return f; },
+  lever:(W, H) => rvFake(Lab8Lever, {scene:'beam', nL:2, pL:3, nR:3, pR:2, tilt:0}),
+  crow:(W, H) => rvFake(Lab8Lever, {scene:'crow', arm:1.2}),
+  race:(W, H) => { const f = rvFake(Lab8L15, {W, H}); f.run = true; for (let i = 0; i < 2000 && f.run; i++) f.update(.05); return f; },
+  pulley:() => ({draw(c, W, H){ c.fillStyle = '#f8fafc'; c.fillRect(0, 0, W, H); c.fillStyle = '#334155'; c.fillRect(W * .1, H * .05, W * .8, 8);
+    const pr = 22, x1 = W * .35, x2 = W * .65, y1 = H * .2, y2 = H * .55; c.strokeStyle = '#475569'; c.lineWidth = 2;
+    [[x1, y1, 'Үл хөдлөх эргэвч'], [x2, y2, 'Хөдлөх эргэвч']].forEach(([x, y, n]) => { c.fillStyle = '#cbd5e1'; c.beginPath(); c.arc(x, y, pr, 0, 7); c.fill(); c.stroke(); tag(c, n, x, y - pr - 10, '#1f3c9e'); });
+    c.beginPath(); c.moveTo(x1, H * .05 + 8); c.lineTo(x1, y1); c.stroke(); c.strokeStyle = '#92400e'; c.lineWidth = 3; c.beginPath(); c.moveTo(x1 - pr, y1); c.lineTo(x1 - pr, H * .8); c.moveTo(x1 + pr, y1); c.lineTo(x2 - pr, y2);
+    c.moveTo(x2 + pr, y2); c.lineTo(x2 + pr, H * .05 + 8); c.stroke(); c.strokeStyle = '#475569'; c.lineWidth = 2; c.beginPath(); c.moveTo(x2, y2); c.lineTo(x2, y2 + 50); c.stroke();
+    c.fillStyle = '#64748b'; roundRect(c, x2 - 28, y2 + 50, 56, 40, 6); c.fill(); tx(c, 'P', x2, y2 + 76, 'bold 16px sans-serif', '#fff', 'center');
+    c.strokeStyle = '#dc2626'; c.lineWidth = 4; arrow(c, x1 - pr, H * .72, x1 - pr, H * .9); tag(c, 'F = P / 2', x1 - pr - 40, H * .94, '#b91c1c'); }}),
+};
+class Lab8Review extends SimLab{
+  init(){ this.pic = null; this.n = 0; this.tot = 0; this.cap = ''; }
+  show(k, cap){ const b = RV_PICS[k]; this.pic = b ? b(this.W, this.H) : null; this.cap = cap || ''; this.n++; this.renderTable(); }
+  renderTable(){ this.table(this.tot ? 'Асуулт бүрийн зургийг сайн ажигла' : '', ['Явц'], this.tot ? [['Асуулт ' + Math.min(this.n, this.tot) + ' / ' + this.tot]] : []); }
+  update(dt){ if (this.pic && this.pic.update && this.pic instanceof Lab8Pascal) this.pic.update(dt); }
+  draw(c, W, H){ c.fillStyle = '#f8fafc'; c.fillRect(0, 0, W, H);
+    if (this.pic){ c.save(); try{ this.pic.W = W; this.pic.H = H; this.pic.draw(c, W, H); }catch(e){} c.restore(); }
+    else tx(c, '📝', W / 2, H * .55, '80px serif', '#000', 'center');
+    if (this.cap) tag(c, this.cap, W / 2, 26, '#1f3c9e', 'rgba(255,255,255,.95)', 'bold 14px sans-serif'); }
+}
+async function rvRun(bot, lab, list, intro, outro){
+  bot.mix = true; lab.tot = list.length; lab.renderTable();
+  await bot.say(intro); await bot.button('Эхлэх ✔');
+  for (const [k, cap, q, o, i, good, hint] of list){ lab.show(k, cap); await bot.ask(q, o, i, good, hint); bot.step(); }
+  await bot.say(outro);
+}
+const RV13 = [
+  ['ski', 'Цана ба цас', 'Цанатай хүн яагаад цасанд бараг шигддэггүй вэ?', ['Талбай их тул даралт бага', 'Хүч нь бага', 'Цана хөнгөн'], 0, 'Зөв! p = F / S — S их бол p бага.', 'Талбайг хар.'],
+  ['boot', 'Нэг хөлөөр', 'Жин нь 600 Н хүн 0.04 м² талбайгаар зогсоход даралт хэд вэ?', ['24 Па', '15 000 Па', '6000 Па'], 1, 'Зөв! 600 : 0.04 = **15 000 Па**.', 'F-ийг S-т хуваа.'],
+  ['pascal', 'Паскалийн бөмбөг', 'Ус бүх нүхнээс ижил гарч байгаа нь юуг харуулж байна вэ?', ['Шингэн хүчийг зөвхөн урагш дамжуулдаг', 'Шингэн даралтыг бүх чиглэлд ижил дамжуулдаг', 'Нүхнүүд өөр хэмжээтэй'], 1, 'Зөв! Паскалийн хууль.', 'Урсгалуудыг харьцуул.'],
+  ['liquid', 'Шингэний даралт', 'Нуурын 3 м гүнд усны даралт хэд вэ? (ρ = 1000 кг/м³, g = 9.8 Н/кг)', ['29 400 Па', '3000 Па', '294 Па'], 0, 'Зөв! p = ρgh = 1000 · 9.8 · 3 = **29 400 Па**.', 'p = ρgh.'],
+  ['ves', 'Холбоотой сав', 'Холбоотой савнуудад нэг төрлийн шингэний түвшин ямар тогтох вэ?', ['Өргөн саванд өндөр', 'Нарийн саванд өндөр', 'Бүгдэд ижил өндөр'], 2, 'Зөв! Холбоотой савны хууль.', 'Зургийг хар.'],
+  ['press', 'Гидравлик пресс', 'Жижиг поршень 4 см², том нь 400 см². Жижигт 100 Н үйлчилбэл том поршень ямар хүчээр түлхэх вэ?', ['10 000 Н', '1 Н', '400 Н'], 0, 'Зөв! F₂ = 100 · 400 / 4 = **10 000 Н**.', 'Талбайн харьцаагаар үржүүл.'],
+  ['cup', 'Бумба', 'Бумбыг шилэн дээр юу тогтоодог вэ?', ['Цавуу', 'Гаднах агаарын даралт', 'Шилний соронз'], 1, 'Зөв! Доторх даралт бага, гаднах агаарын даралт дарна.', 'Цэнхэр сумнууд.'],
+  ['air', 'Барометр', 'Өндөрт гарахад агаарын даралт ба ус буцлах температур яах вэ?', ['Хоёулаа буурна', 'Хоёулаа ихэснэ', 'Даралт буурч, температур ихэснэ'], 0, 'Зөв! Улаанбаатарт ≈ 647 мм, ус ≈ 95.5 °C-д буцална.', 'Даралт бага бол?'],
+  ['deform', 'Пластилин', 'Пластилиныг нугалаад авахад хэлбэр нь хэвээр үлдсэн. Ямар деформаци вэ?', ['Уян', 'Пластик', 'Хэврэг'], 1, 'Зөв! Хүчийг авсны дараа ч үлдэх деформаци — пластик.', 'Буцсан уу?'],
+  ['hooke', 'Гукийн хууль', 'k = 40 Н/м пүршийг 10 см сунгахад хэдэн Н хүч хэрэгтэй вэ?', ['4 Н', '400 Н', '0.25 Н'], 0, 'Зөв! F = kx = 40 · 0.1 = **4 Н**.', '10 см = 0.1 м.'],
+  ['lever', 'Хөшүүрэг', 'Зүүн мөр 20 см-т 6 Н өлгөв. Баруун мөр 30 см-т хэдэн Н өлгөвөл тэнцвэрт байх вэ?', ['9 Н', '6 Н', '4 Н'], 2, 'Зөв! 6 · 20 = F · 30 → **4 Н**.', 'F₁l₁ = F₂l₂.'],
+  ['crow', 'Чулуу өргөх', 'Хөшүүргээр хүчинд 5 дахин хожвол юу болох вэ?', ['Замд 5 дахин алдана', 'Ажилд 5 дахин хожно', 'Юу ч алдахгүй'], 0, 'Зөв! Механикийн алтан дүрэм.', 'Хүч ба замын холбоо.'],
+  ['pulley', 'Эргэвч', 'Хөдлөх эргэвч хүчинд хэдэн дахин хожуулдаг вэ?', ['Хожуулдаггүй', '2 дахин', '4 дахин'], 1, 'Зөв! Үл хөдлөх эргэвч зөвхөн хүчний чиглэлийг өөрчилдөг.', 'Олс хэдэн хэсгээр ачааг барьж байна?'],
+];
+const RV16 = [
+  ['boot', 'Даралт', 'Даралтын нэгж аль нь вэ?', ['Ньютон (Н)', 'Паскаль (Па)', 'Жоуль (Ж)'], 1, 'Зөв! 1 Па = 1 Н/м².', 'p = F / S.'],
+  ['ski', 'Хатуу биеийн даралт', '40 кг хүүхэд (F ≈ 400 Н) 0.02 м² талбайтай гутлаар зогсоход даралт хэд вэ?', ['20 000 Па', '8 Па', '800 Па'], 0, 'Зөв! 400 : 0.02 = **20 000 Па**.', 'F : S.'],
+  ['liquid', 'Шингэний даралт', 'Шумбагч 10 м гүнд орвол усны даралт ойролцоогоор хэд вэ?', ['≈ 1 кПа', '≈ 98 кПа', '≈ 10 Па'], 1, 'Зөв! 1000 · 9.8 · 10 = 98 000 Па.', 'p = ρgh.'],
+  ['pascal', 'Паскалийн хууль', 'Аль нь Паскалийн хуулиар ажилладаг вэ?', ['Гидравлик тоормос', 'Толь', 'Чийдэн'], 0, 'Зөв! Даралт тосоор бүх чиглэлд дамжина.', 'Шингэнээр даралт дамжуулдаг зүйл.'],
+  ['air', 'Агаарын даралт', 'Далайн түвшинд хэвийн агаарын даралт хэдэн мм мөнгөн ус вэ?', ['647 мм', '100 мм', '760 мм'], 2, 'Зөв! ≈ 101.3 кПа.', 'Торричеллийн туршилт.'],
+  ['air', 'Улаанбаатар 1350 м', 'Улаанбаатарт ус яагаад 100 °C хүрэхгүй буцалдаг вэ?', ['Агаарын даралт бага', 'Ус бохир', 'Хүйтэн'], 0, 'Зөв! Даралт бага бол ус бага температурт буцална.', 'Өндөр ба даралт.'],
+  ['hooke', 'Пүрш', 'Пүршинд 2 Н хүч үйлчлэхэд 4 см сунав. 5 Н-д хэдэн см сунах вэ?', ['10 см', '7 см', '2.5 см'], 0, 'Зөв! Суналт хүчинд пропорциональ: 4 · 5 / 2 = **10 см**.', 'Хүч 2.5 дахин.'],
+  ['deform', 'Деформаци', 'Гүүрний дам нуруу машины жингээс ямар деформацид ордог вэ?', ['Мушгиралт', 'Нугаралт', 'Суналт'], 1, 'Зөв! Дундаа ачаатай мод нугарна.', 'Хэлбэрийг сана.'],
+  ['lever', 'Савлуур', 'Савлуурт 20 кг хүүхэд тулгуураас 3 м-т суув. 30 кг хүүхэд хаана суувал тэнцэх вэ?', ['4.5 м', '2 м', '3 м'], 1, 'Зөв! 20 · 3 = 30 · l → **2 м**.', 'm₁l₁ = m₂l₂.'],
+  ['crow', 'Хүчний момент', '50 Н хүч 0.4 м мөртэй бол хүчний момент хэд вэ?', ['20 Н·м', '125 Н·м', '0.008 Н·м'], 0, 'Зөв! M = F · l = 50 · 0.4 = **20 Н·м**.', 'Хүч × мөр.'],
+  ['pulley', 'Эргэвч', 'Үл хөдлөх эргэвч юуг өөрчилдөг вэ?', ['Хүчний хэмжээг 2 дахин', 'Ачааны массыг', 'Зөвхөн хүчний чиглэлийг'], 2, 'Зөв! Хүчинд хожуулдаггүй.', 'Тэнхлэг нь бэхлэгдсэн.'],
+  ['race', 'Морь уралдаан', 'Жигд хөдөлгөөн гэж юу вэ?', ['Ижил хугацаанд ижил зам туулах хөдөлгөөн', 'Хурд нь өсдөг хөдөлгөөн', 'Зогсож буй бие'], 0, 'Зөв! Хурд тогтмол.', 'Цэгүүдийн зайг сана.'],
+  ['race', 'Хурд', 'Машин 72 км/ц хурдтай явж байна. Энэ хэдэн м/с вэ?', ['20 м/с', '259 м/с', '7.2 м/с'], 0, 'Зөв! 72 : 3.6 = **20 м/с**.', '3.6-д хуваа.'],
+  ['race', 's–t график', 's–t графикийн шугамын налуу юуг илэрхийлэх вэ?', ['Масс', 'Хурд', 'Хугацаа'], 1, 'Зөв! Эгц шугам — их хурд.', 'Эгц ба хурд.'],
+  ['race', 'v–t график', 'v–t графикийн доорх талбай юутай тэнцүү вэ?', ['Туулсан зам', 'Хурдатгал', 'Хүч'], 0, 'Зөв! s = v · t.', 'v × t = ?'],
+];
+class Lab8L13 extends Lab8Review{}
+Lab8L13.steps = RV13.length; Lab8L13.qs = RV13.map(r => r[1]);
+Lab8L13.free = ['Нэгжийн гол томьёонуудыг дэвтэртээ бич: p = F / S, p = ρgh, F₂/F₁ = S₂/S₁, F = kx, F₁l₁ = F₂l₂, M = Fl.', 'Өмнөх хичээлүүдийн лабораторийг дахин хийж, алдсан асуултаа давт.'];
+Lab8L13.script = (bot, lab) => rvRun(bot, lab, RV13, 'Сайн уу, {name}! 👋 Би **Ухаана**. Энэ бол **«Хүч ба харилцан үйлчлэл» нэгжийн давтлага-сорил**. 13 асуулт байна — асуулт бүрийн **зургийг ажиглаад** хариул. Амжилт! 🍀', 'Баяр хүргэе, {name}! 🎉 Нэгжийн сорил дууслаа. Алдсан асуултынхаа хичээлийн лабораторийг дахин хийгээрэй.');
+class Lab8L16 extends Lab8Review{}
+Lab8L16.steps = RV16.length; Lab8L16.qs = RV16.map(r => r[1]);
+Lab8L16.free = ['I–II улирлын 15 хичээлийн гол санааг нэг хуудсанд зураглалаар (mind map) гарга.', 'Даралт, деформаци, хөшүүрэг, хөдөлгөөн тус бүрээс 1 бодлого зохиож хамт олондоо бодуул.'];
+Lab8L16.script = (bot, lab) => rvRun(bot, lab, RV16, 'Сайн уу, {name}! 👋 Би **Ухаана**. Энэ бол **хагас жилийн давтлага-сорил**: даралт, деформаци, хөшүүрэг, жигд хөдөлгөөн. 15 асуулт — зураг бүрийг ажиглаарай! 🍀', 'Баяр хүргэе, {name}! 🎉 Хагас жилийн давтлага дууслаа. Сул байсан сэдвийнхээ лабораторийг дахин хийгээрэй.');
 
 /* ================= 9-Р АНГИ: БОДИСЫН БӨӨМӨН ЗАГВАР, ХИЙН ДАРАЛТ ================= */
 class Lab9Particles extends SimLab{
