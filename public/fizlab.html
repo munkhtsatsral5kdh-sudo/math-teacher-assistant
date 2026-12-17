@@ -1236,16 +1236,16 @@ class Lab8Pulley{
   }
   drawInfo(){
     const {ctx, W, H} = this, C = this.C, x = W * .62, y = H * .16, w = W * .36, P = this.P, F = this.F, s = this.s, h = this.h;
-    ctx.fillStyle = 'rgba(255,255,255,.94)'; ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1.5; roundRect(ctx, x, y, w, 210, 12); ctx.fill(); ctx.stroke();
-    const line = (t, v, yy, col, big) => { ctx.fillStyle = '#475569'; ctx.font = '12px sans-serif'; ctx.fillText(t, x + 12, y + yy); ctx.fillStyle = col || '#1d2433'; ctx.font = 'bold ' + (big ? 18 : 14) + 'px sans-serif'; ctx.textAlign = 'right'; ctx.fillText(v, x + w - 12, y + yy); ctx.textAlign = 'left'; };
-    ctx.fillStyle = '#1f3c9e'; ctx.font = 'bold 13px sans-serif'; ctx.fillText(C.ic + ' ' + C.t + ' · ' + C.k + ' утас', x + 12, y + 22);
+    card(ctx, x, y, w, 214);
+    const line = (t, v, yy, col, big) => { ctx.fillStyle = '#475569'; ctx.font = f8(500, 12); ctx.fillText(t, x + 14, y + yy); ctx.fillStyle = col || '#0f172a'; ctx.font = f8(big ? 800 : 700, big ? 19 : 14); ctx.textAlign = 'right'; ctx.fillText(v, x + w - 12, y + yy); ctx.textAlign = 'left'; };
+    fitTx(ctx, C.ic + ' ' + C.t + ' · ' + C.k + ' утас', x + 14, y + 24, w - 28, 700, 14, '#0f172a');
     line('Ачааны жин P = m·g', P.toFixed(0) + ' Н', 48);
     line('Татах хүч F', F.toFixed(1) + ' Н', 76, '#e11d48', true);
     line('Олс татсан зам s', s.toFixed(2) + ' м', 104, '#a16207');
     line('Ачаа өргөгдсөн h', h.toFixed(2) + ' м', 128, '#2563eb');
     ctx.strokeStyle = '#e2e8f0'; ctx.beginPath(); ctx.moveTo(x + 10, y + 142); ctx.lineTo(x + w - 10, y + 142); ctx.stroke();
     line('Ажил F·s', (F * s).toFixed(1) + ' Ж', 164); line('Ажил P·h', (P * h).toFixed(1) + ' Ж', 188);
-    ctx.fillStyle = '#64748b'; ctx.font = '10px sans-serif'; ctx.fillText('Үрэлт, эргэвчийн массыг тооцоогүй', x + 12, y + 204);
+    ctx.fillStyle = '#94a3b8'; ctx.font = f8(500, 10); ctx.fillText('Үрэлт, эргэвчийн массыг тооцоогүй', x + 14, y + 206);
   }
 }
 Lab8Pulley.steps = 7;
@@ -1627,15 +1627,15 @@ function tag(c, s, x, y, col, bg, font){ c.font = font || 'bold 12px sans-serif'
   c.fillStyle = col || '#1d2433'; c.textAlign = 'center'; c.fillText(s, x, y); c.textAlign = 'left'; }
 /* жижиг график: o = {xmax, ymax, xl, yl, title, series:[{pts:[[x,y],...], col}]} */
 function plot(c, x, y, w, h, o){
-  c.fillStyle = '#fff'; c.strokeStyle = '#cbd5e1'; c.lineWidth = 1; roundRect(c, x, y, w, h, 8); c.fill(); c.stroke();
+  card(c, x, y, w, h);
   const L = x + 38, B = y + h - 20, R = x + w - 10, T = y + 24, X = v => L + (R - L) * v / o.xmax, Y = v => B - (B - T) * (v - (o.ymin || 0)) / (o.ymax - (o.ymin || 0));
   c.strokeStyle = '#eef2f7'; c.lineWidth = 1; for (let i = 1; i <= 4; i++){ const v = (o.ymin || 0) + (o.ymax - (o.ymin || 0)) * i / 4; c.beginPath(); c.moveTo(L, Y(v)); c.lineTo(R, Y(v)); c.stroke(); }
   c.strokeStyle = '#475569'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(L, T - 6); c.lineTo(L, B); c.lineTo(R + 4, B); c.stroke();
-  c.font = '10px sans-serif'; c.fillStyle = '#475569'; c.textAlign = 'right';
+  c.font = f8(500, 10); c.fillStyle = '#64748b'; c.textAlign = 'right';
   for (let i = 0; i <= 4; i++){ const v = (o.ymin || 0) + (o.ymax - (o.ymin || 0)) * i / 4; c.fillText(+v.toFixed(1), L - 4, Y(v) + 3); }
   c.textAlign = 'center'; for (let i = 0; i <= 4; i++){ const v = o.xmax * i / 4; c.fillText(+v.toFixed(1), X(v), B + 13); }
-  c.font = 'bold 11px sans-serif'; c.textAlign = 'left'; c.fillText(o.yl, L + 4, T - 8); c.textAlign = 'right'; c.fillText(o.xl, R, B - 5);
-  if (o.title){ c.textAlign = 'right'; c.fillStyle = '#1f3c9e'; c.fillText(o.title, R, T - 8); }
+  c.font = f8(700, 11); c.fillStyle = '#334155'; c.textAlign = 'left'; c.fillText(o.yl, L + 4, T - 8); c.textAlign = 'right'; c.fillText(o.xl, R, B - 5);
+  if (o.title){ c.textAlign = 'right'; c.fillStyle = '#0f172a'; c.fillText(o.title, R, T - 8); }
   c.textAlign = 'left';
   c.save(); c.beginPath(); c.rect(L, T - 8, R - L + 2, B - T + 9); c.clip();
   (o.series || []).forEach(s => { if (!s.pts.length) return; c.strokeStyle = s.col; c.lineWidth = s.w || 2.5; c.setLineDash(s.dash || []); c.beginPath();
@@ -1702,12 +1702,12 @@ class Lab9Magnet extends SimLab{
   }
   update(dt){ const k = this.clips; this.clipAnim += (k - this.clipAnim) * Math.min(1, dt * 6); if (this.scene === 'coil' && this._lastClips !== k){ this._lastClips = k; this.renderTable(); } }
   draw(c, W, H){
-    c.fillStyle = lin(c, 0, H, '#eef2f7', '#dfe6f0'); c.fillRect(0, 0, W, H);
+    labBg(c, W, H, H * .93, 'mag9');
     if (this.scene === 'wire') this.drawWire(c, W, H); else this.drawCoil(c, W, H);
   }
   drawWire(c, W, H){
     const {cx, cy, s} = this, R = s * 7.6, Rh = Math.min(R, H * .47);
-    c.fillStyle = '#fdf6e3'; c.strokeStyle = '#d6c7a1'; c.lineWidth = 2; roundRect(c, cx - R, cy - Rh, R * 2, Rh * 2, 10); c.fill(); c.stroke();
+    c.save(); c.shadowColor = 'rgba(15,23,42,.15)'; c.shadowBlur = 12; c.shadowOffsetY = 3; c.fillStyle = '#fdf6e3'; roundRect(c, cx - R, cy - Rh, R * 2, Rh * 2, 10); c.fill(); c.restore(); c.strokeStyle = '#d6c7a1'; c.lineWidth = 1.5; roundRect(c, cx - R, cy - Rh, R * 2, Rh * 2, 10); c.stroke();
     tx(c, 'Картоныг дээрээс харсан байдал', cx - R + 10, cy - Rh + 18, 'bold 12px sans-serif', '#8b6b4a');
     tx(c, 'Хойд зүг ↑', cx + R - 10, cy - Rh + 18, '12px sans-serif', '#475569', 'right');
     c.save(); roundRect(c, cx - R, cy - Rh, R * 2, Rh * 2, 10); c.clip();
@@ -1722,11 +1722,10 @@ class Lab9Magnet extends SimLab{
     if (this.I > 0){ c.fillStyle = '#fff'; c.beginPath(); c.arc(cx, cy, s * .14, 0, 7); c.fill(); }
     else if (this.I < 0){ const d = s * .28; c.beginPath(); c.moveTo(cx - d, cy - d); c.lineTo(cx + d, cy + d); c.moveTo(cx + d, cy - d); c.lineTo(cx - d, cy + d); c.stroke(); }
     const [px, py] = this.cpXY(); compass(c, px, py, s * .75, this.needle(px - cx, py - cy)); glow(c, px, py, s * .95);
-    tag(c, 'r = ' + this.cp.r + ' см · B = ' + this.Bw(this.cp.r) + ' мкТл', px, py + s * 1.35, '#1f3c9e');
-    const ix = W * .83; tx(c, 'Гүйдэл', ix, H * .14, 'bold 13px sans-serif', '#1d2433', 'center'); tx(c, this.I + ' А', ix, H * .14 + 26, 'bold 24px sans-serif', this.I ? '#b45309' : '#94a3b8', 'center');
-    tx(c, '⊙ — бидэн рүү', ix, H * .3, '12px sans-serif', '#475569', 'center'); tx(c, '⊗ — хуудас руу', ix, H * .3 + 18, '12px sans-serif', '#475569', 'center');
-    tx(c, 'Газрын орон ≈ ' + B_EARTH + ' мкТл', ix, H * .3 + 40, '11px sans-serif', '#64748b', 'center');
-    if (!this.dragging && this.mode === 'lab') tx(c, '👆 Том луужинг чир', ix, H * .9, '12px sans-serif', '#475569', 'center');
+    pill(c, 'r = ' + this.cp.r + ' см · B = ' + this.Bw(this.cp.r) + ' мкТл', px, py + s * 1.4, '#2563eb', {s:12});
+    const ix = W * .83, cw = Math.min(W * .24, 230); card(c, ix - cw / 2, H * .06, cw, H * .36); c.textAlign = 'center'; c.font = f8(700, 13); c.fillStyle = '#334155'; c.fillText('Гүйдэл', ix, H * .06 + 26); c.font = f8(800, 28); c.fillStyle = this.I ? '#d97706' : '#94a3b8'; c.fillText(this.I + ' А', ix, H * .06 + 62);
+    c.font = f8(500, 12); c.fillStyle = '#475569'; c.fillText('⊙ — бидэн рүү', ix, H * .06 + 92); c.fillText('⊗ — хуудас руу', ix, H * .06 + 112); c.font = f8(500, 11); c.fillStyle = '#64748b'; c.fillText('Газрын орон ≈ ' + B_EARTH + ' мкТл', ix, H * .06 + 136); c.textAlign = 'left';
+    if (!this.dragging && this.mode === 'lab') pill(c, '👆 Том луужинг чир', ix, H * .86, '#d97706', {s:12});
   }
   drawCoil(c, W, H){
     const x0 = W * .16, x1 = W * .56, cy = H * .4, rr = H * .11, n = this.N, sg = this.dir, on = this.Ic > 0, mu = CORES[this.core].mu, B = this.N * this.Ic * mu;
@@ -1756,8 +1755,8 @@ class Lab9Magnet extends SimLab{
     const nC = Math.round(this.clipAnim), tray = W * .78; c.fillStyle = '#cbd5e1'; roundRect(c, tray - W * .1, H * .86, W * .2, 10, 4); c.fill();
     for (let i = 0; i < 15 - nC; i++) clip(c, tray - W * .08 + (i % 8) * W * .022, H * .84 - Math.floor(i / 8) * 8, i);
     for (let i = 0; i < nC; i++){ const col = i % 3, row = Math.floor(i / 3); clip(c, x1 + 12 + col * 12, cy + rr * .5 + row * 11, i + 7); }
-    tx(c, 'Татсан хавчаар: ' + this.clips, tray, H * .95, 'bold 13px sans-serif', '#1d2433', 'center');
-    tx(c, 'Гол: ' + CORES[this.core].n, W * .36, H * .12, 'bold 13px sans-serif', '#334155', 'center');
+    pill(c, 'Татсан хавчаар: ' + this.clips, tray, H * .955, '#334155', {s:12});
+    pill(c, 'Гол: ' + CORES[this.core].n, W * .36, H * .08, '#d97706', {s:13});
   }
 }
 function clip(c, x, y, i){ c.save(); c.translate(x, y); c.rotate((i * 37 % 10 - 5) * .08); c.strokeStyle = '#64748b'; c.lineWidth = 1.6; roundRect(c, -5, -3, 10, 6, 3); c.stroke(); c.restore(); }
@@ -1927,22 +1926,33 @@ class RaceLab extends SimLab{
     plot(c, W / 2 + 6, gy, gw, gh, {xmax:tmax, ymax:16, xl:'t, с', yl:'v, м/с', title:'Хурд – хугацаа', series:this.hs.map(h => ({pts:h.vt.concat(h.done || !this.time ? [] : [[this.time, this.velAt(h, this.time)]]), col:h.col}))});
   }
   drawSled(c, W, H){
-    const {Hm, a, f, m, g} = SLED, X0 = W * .05, sc = W * .66 / (2 * a + f), base = H * .86, px = x => X0 + x * sc, py = y => base - y * sc * 1.25, S = this.sl;
-    c.fillStyle = lin(c, 0, H, '#cfe7fb', '#f4f9ff'); c.fillRect(0, 0, W, H); cloud(c, W * .3, H * .12, .7);
-    c.fillStyle = '#f8fafc'; c.strokeStyle = '#94a3b8'; c.lineWidth = 2; c.beginPath(); c.moveTo(px(0), H); for (let x = 0; x <= 2 * a + f; x += .5) c.lineTo(px(x), py(hillY(x))); c.lineTo(px(2 * a + f), H); c.closePath(); c.fill(); c.stroke();
-    for (let y = 2; y <= Hm; y += 2){ c.strokeStyle = 'rgba(100,116,139,.25)'; c.setLineDash([3, 4]); c.beginPath(); c.moveTo(px(0), py(y)); c.lineTo(px(2 * a + f), py(y)); c.stroke(); c.setLineDash([]); tx(c, y + ' м', px(0) + 2, py(y) - 2, '10px sans-serif', '#64748b'); }
-    c.strokeStyle = '#2563eb'; c.setLineDash([6, 4]); c.beginPath(); c.moveTo(px(0), py(S.h0)); c.lineTo(px(2 * a + f), py(S.h0)); c.stroke(); c.setLineDash([]);
-    const y = hillY(S.x), d = (hillY(S.x + .01) - hillY(S.x - .01)) / .02, ang = Math.atan(-d * 1.25);
-    c.save(); c.translate(px(S.x), py(y)); c.rotate(ang); c.fillStyle = '#92400e'; roundRect(c, -16, -10, 32, 6, 3); c.fill(); c.strokeStyle = '#475569'; c.lineWidth = 2; c.beginPath(); c.moveTo(-18, -2); c.lineTo(16, -2); c.quadraticCurveTo(22, -2, 20, -8); c.stroke();
-    c.fillStyle = '#2563eb'; roundRect(c, -8, -30, 14, 20, 4); c.fill(); c.fillStyle = '#f2c79b'; c.beginPath(); c.arc(-1, -35, 6, 0, 7); c.fill(); c.fillStyle = '#dc2626'; c.beginPath(); c.arc(-1, -38, 6, Math.PI, 0); c.fill(); c.restore();
+    const {Hm, a, f, m, g} = SLED, X0 = W * .03, sc = W * .67 / (2 * a + f), vs = H * .6 / Hm, base = H * .92, px = x => X0 + x * sc, py = y => base - y * vs, S = this.sl, xe = 2 * a + f;
+    const sk = c.createLinearGradient(0, 0, 0, base); sk.addColorStop(0, '#7fb2e0'); sk.addColorStop(1, '#eef5fb'); c.fillStyle = sk; c.fillRect(0, 0, W, H);
+    c.fillStyle = '#c7d7e6'; c.beginPath(); c.moveTo(0, H * .42); c.bezierCurveTo(W * .2, H * .3, W * .4, H * .4, W * .6, H * .32); c.bezierCurveTo(W * .8, H * .26, W * .9, H * .36, W, H * .33); c.lineTo(W, H); c.lineTo(0, H); c.fill();
+    c.fillStyle = 'rgba(255,255,255,.85)'; [[.2, .1, 16], [.55, .07, 12]].forEach(([u, v, r]) => { c.beginPath(); c.ellipse(W * u, H * v, r * 2.6, r * .7, 0, 0, 7); c.ellipse(W * u - r * .5, H * v - r * .5, r, r * .8, 0, 0, 7); c.ellipse(W * u + r * .7, H * v - r * .6, r * 1.2, r, 0, 0, 7); c.fill(); });
+    const hg = c.createLinearGradient(0, py(Hm), 0, H); hg.addColorStop(0, '#ffffff'); hg.addColorStop(1, '#d7e3ef'); c.fillStyle = hg; c.beginPath(); c.moveTo(px(0), H); for (let x = 0; x <= xe; x += .25) c.lineTo(px(x), py(hillY(x))); c.lineTo(px(xe), H); c.closePath(); c.fill();
+    c.strokeStyle = '#9fb6cc'; c.lineWidth = 2; c.beginPath(); for (let x = 0; x <= xe; x += .25) c.lineTo(px(x), py(hillY(x))); c.stroke();
+    c.font = f8(600, 10); for (let y = 2; y <= Hm; y += 2){ c.strokeStyle = 'rgba(71,85,105,.22)'; c.setLineDash([3, 5]); c.lineWidth = 1; c.beginPath(); c.moveTo(px(0), py(y)); c.lineTo(px(xe), py(y)); c.stroke(); c.setLineDash([]); c.fillStyle = '#475569'; c.fillText(y + ' м', px(0) + 3, py(y) - 3); }
+    c.strokeStyle = '#2563eb'; c.lineWidth = 1.5; c.setLineDash([7, 4]); c.beginPath(); c.moveTo(px(0), py(S.h0)); c.lineTo(px(xe), py(S.h0)); c.stroke(); c.setLineDash([]); pill(c, 'h₀ = ' + S.h0 + ' м', px(xe) - 6, py(S.h0) - 14, '#2563eb', {al:'right', s:11});
+    if (S.fr){ const R = mulberry(5); c.fillStyle = 'rgba(148,163,184,.35)'; for (let i = 0; i < 40; i++){ const x = R() * xe; c.fillRect(px(x), py(hillY(x)) - 1, 2, 2); } }
+    /* чарга ба хүүхэд */
+    const y = hillY(S.x), d = (hillY(S.x + .01) - hillY(S.x - .01)) / .02, ang = Math.atan(-d * vs / sc), k = Math.max(16, H * .06);
+    c.save(); c.translate(px(S.x), py(y)); c.rotate(ang);
+    c.strokeStyle = '#334155'; c.lineWidth = 2.2; c.beginPath(); c.moveTo(-k * 1.1, -2); c.lineTo(k * 1.0, -2); c.quadraticCurveTo(k * 1.35, -2, k * 1.25, -k * .35); c.stroke();
+    c.fillStyle = '#b45309'; roundRect(c, -k * 1.1, -k * .38, k * 2.1, k * .16, 3); c.fill(); c.fillStyle = '#92400e'; [-.8, 0, .7].forEach(u => c.fillRect(k * u - 1.5, -k * .24, 3, k * .22));
+    c.fillStyle = '#1e3a8a'; roundRect(c, -k * .2, -k * .5, k * .95, k * .18, 4); c.fill(); c.fillStyle = '#3f2a1d'; roundRect(c, k * .65, -k * .52, k * .3, k * .2, 3); c.fill();
+    const dg = c.createLinearGradient(-k * .6, 0, k * .1, 0); dg.addColorStop(0, '#0f766e'); dg.addColorStop(1, '#14b8a6'); c.fillStyle = dg; c.beginPath(); c.moveTo(-k * .55, -k * .4); c.lineTo(-k * .45, -k * 1.25); c.quadraticCurveTo(-k * .2, -k * 1.38, k * .05, -k * 1.2); c.lineTo(k * .12, -k * .4); c.closePath(); c.fill();
+    c.fillStyle = '#f59e0b'; c.fillRect(-k * .52, -k * .62, k * .62, k * .09); c.strokeStyle = '#0f766e'; c.lineWidth = k * .16; c.lineCap = 'round'; c.beginPath(); c.moveTo(-k * .05, -k * 1.05); c.lineTo(k * .5, -k * .62); c.stroke(); c.lineCap = 'butt';
+    c.fillStyle = '#f2c09a'; c.beginPath(); c.arc(-k * .2, -k * 1.5, k * .22, 0, 7); c.fill(); c.fillStyle = '#dc2626'; c.beginPath(); c.arc(-k * .2, -k * 1.56, k * .23, Math.PI, 0); c.fill(); c.fillStyle = '#d6b48c'; roundRect(c, -k * .46, -k * 1.6, k * .52, k * .1, 3); c.fill(); c.beginPath(); c.fillStyle = '#dc2626'; c.arc(-k * .2, -k * 1.82, k * .07, 0, 7); c.fill();
+    c.restore();
     /* энергийн багана */
-    const Ep = m * g * y, Ek = m * Math.max(0, S.e - g * y), Q = m * g * S.h0 - m * S.e, tot = m * g * Hm, bx = W * .76, bw = W * .055, bh = H * .62, bt = H * .14;
-    [['Eб', Ep, '#2563eb'], ['Eх', Ek, '#16a34a'], ['Дулаан', Math.max(0, Q), '#f97316'], ['Нийт', Ep + Ek + Math.max(0, Q), '#334155']].forEach(([n, v, col], i) => {
-      const x = bx + i * (bw + 6), hh = bh * v / tot; c.fillStyle = '#e2e8f0'; c.fillRect(x, bt, bw, bh); c.fillStyle = col; c.fillRect(x, bt + bh - hh, bw, hh);
-      tx(c, n, x + bw / 2, bt + bh + 14, 'bold 11px sans-serif', col, 'center'); tx(c, Math.round(v), x + bw / 2, bt + bh - hh - 4, '10px sans-serif', '#1d2433', 'center'); });
-    tx(c, 'Энерги, Ж', bx, bt - 8, 'bold 12px sans-serif');
-    tag(c, 'h = ' + y.toFixed(1) + ' м   v = ' + (S.on ? (S.v || 0) : 0).toFixed(1) + ' м/с', W * .37, H * .08, '#1f3c9e');
-    tx(c, 'Eб = mgh   Eх = mv²/2   m = 40 кг', W * .37, H * .15, '12px sans-serif', '#475569', 'center');
+    const Ep = m * g * y, Ek = m * Math.max(0, S.e - g * y), Q = m * g * S.h0 - m * S.e, tot = m * g * Hm, cw = Math.min(W * .26, 300), cx0 = W - cw - 10, ct = 10, ch = H * .72; card(c, cx0, ct, cw, ch);
+    fitTx(c, 'Энерги, Ж (m = 40 кг)', cx0 + 14, ct + 24, cw - 28, 700, 13, '#0f172a'); const bt = ct + 42, bh = ch - 82, bw = (cw - 28 - 18) / 4;
+    [['Eб', Ep, '#2563eb', '#93c5fd'], ['Eх', Ek, '#16a34a', '#86efac'], ['Дулаан', Math.max(0, Q), '#ea580c', '#fdba74'], ['Нийт', Ep + Ek + Math.max(0, Q), '#334155', '#94a3b8']].forEach(([n, v, col, l], i) => {
+      const x = cx0 + 14 + i * (bw + 6), hh = bh * v / tot; c.fillStyle = '#f1f5f9'; roundRect(c, x, bt, bw, bh, 5); c.fill(); const gg = c.createLinearGradient(0, bt + bh - hh, 0, bt + bh); gg.addColorStop(0, l); gg.addColorStop(1, col); c.fillStyle = gg; roundRect(c, x, bt + bh - hh, bw, Math.max(0, hh), 5); c.fill();
+      c.textAlign = 'center'; c.font = f8(700, 11); c.fillStyle = col; c.fillText(n, x + bw / 2, bt + bh + 16); c.font = f8(600, 10); c.fillStyle = '#0f172a'; c.fillText(Math.round(v), x + bw / 2, Math.max(bt + 10, bt + bh - hh - 5)); c.textAlign = 'left'; });
+    pill(c, 'h = ' + y.toFixed(1) + ' м · v = ' + (S.on ? (S.v || 0) : 0).toFixed(1) + ' м/с', W * .34, 22, '#1f3c9e');
+    c.font = f8(500, 12); c.fillStyle = '#334155'; c.textAlign = 'center'; c.fillText('Eб = mgh · Eх = mv²/2', W * .34, 52); c.textAlign = 'left';
   }
 }
 class Lab7Speed extends RaceLab{}
@@ -2080,50 +2090,51 @@ class Lab9Heat extends SimLab{
       if (this.radT > 600){ this.radMode = null; this.lamp = false; } }
   }
   draw(c, W, H){
-    c.fillStyle = lin(c, 0, H, '#f3efe6', '#e2dccd'); c.fillRect(0, 0, W, H);
+    if (this.scene !== 'ger') labBg(c, W, H, H * .92, 'heat');
     if (this.scene === 'rods') this.drawRods(c, W, H); else if (this.scene === 'conv') this.drawConv(c, W, H); else if (this.scene === 'rad') this.drawRad(c, W, H); else this.drawGer(c, W, H);
   }
   drawRods(c, W, H){
     const x0 = W * .2, x1 = W * .9, len = 16, sx = (x1 - x0) / len;
-    c.fillStyle = '#374151'; roundRect(c, W * .05, H * .12, W * .13, H * .72, 8); c.fill(); tx(c, 'Халаагч', W * .115, H * .1, 'bold 12px sans-serif', '#374151', 'center');
+    c.fillStyle = metalG(c, W * .05, 0, W * .18, 0, true); roundRect(c, W * .05, H * .12, W * .13, H * .72, 10); c.fill(); c.fillStyle = '#1e293b'; roundRect(c, W * .065, H * .14, W * .1, H * .68, 8); c.fill(); pill(c, '🔥 Халаагч', W * .115, H * .07, '#ea580c', {s:12});
     if (this.heat) for (let i = 0; i < 5; i++){ c.fillStyle = 'rgba(249,115,22,' + (.5 + .4 * Math.sin(this.t * 9 + i)) + ')'; c.beginPath(); c.ellipse(W * .115, H * (.2 + i * .14), W * .04, H * .05, 0, 0, 7); c.fill(); }
     Object.entries(RODS).forEach(([k, r], j) => { const y = H * (.2 + j * .19);
       for (let i = 0; i < 64; i++){ const x = i / 64 * len, T = this.Trod(k, x); c.fillStyle = lerpCol(r.col.length === 7 ? r.col : '#888888', '#ef4444', (T - 20) / 200); c.fillRect(x0 + x * sx, y - 6, sx * len / 64 + 1, 12); }
-      c.strokeStyle = 'rgba(0,0,0,.3)'; c.lineWidth = 1; c.strokeRect(x0, y - 6, len * sx, 12); tx(c, r.n, x0, y - 12, 'bold 12px sans-serif', '#1d2433');
+      const sh = c.createLinearGradient(0, y - 6, 0, y + 6); sh.addColorStop(0, 'rgba(255,255,255,.45)'); sh.addColorStop(.5, 'rgba(255,255,255,0)'); sh.addColorStop(1, 'rgba(0,0,0,.25)'); c.fillStyle = sh; roundRect(c, x0, y - 6, len * sx, 12, 6); c.fill(); c.font = f8(700, 12); c.fillStyle = '#0f172a'; c.fillText(r.n, x0, y - 13);
       BEADS.forEach((bx, i) => { const t0 = this.drop[k][i], fall = t0 === null ? 0 : Math.min(1, (this.rt - t0) / 8), px = x0 + bx * sx, py = y + 13 + fall * H * .08;
-        c.globalAlpha = 1 - fall * .6; c.fillStyle = '#fef3c7'; c.strokeStyle = '#d97706'; c.beginPath(); c.arc(px, py, 6, 0, 7); c.fill(); c.stroke(); c.globalAlpha = 1;
+        c.globalAlpha = 1 - fall * .6; const bg2 = c.createRadialGradient(px - 2, py - 2, 1, px, py, 7); bg2.addColorStop(0, '#fffbeb'); bg2.addColorStop(1, '#f59e0b'); c.fillStyle = bg2; c.beginPath(); c.arc(px, py, 6, 0, 7); c.fill(); c.globalAlpha = 1;
         c.strokeStyle = '#64748b'; c.beginPath(); c.moveTo(px, y + 6); c.lineTo(px, py - 6 + fall * 0); c.stroke(); }); });
-    BEADS.forEach(bx => tx(c, bx + ' см', x0 + bx * sx, H * .96, '10px sans-serif', '#64748b', 'center'));
-    tag(c, '⏱ ' + Math.round(this.rt) + ' с', W * .55, H * .07, '#1f3c9e'); tx(c, 'Лаа ≈ 55 °C-т хайлж унана · Загвар: агаарт алдах дулааныг тооцоогүй', W * .55, H * .995 - 2, '10px sans-serif', '#64748b', 'center');
+    c.font = f8(600, 10); c.fillStyle = '#475569'; c.textAlign = 'center'; BEADS.forEach(bx => c.fillText(bx + ' см', x0 + bx * sx, H * .89)); c.textAlign = 'left';
+    pill(c, '⏱ ' + Math.round(this.rt) + ' с', W * .55, H * .07, '#2563eb'); c.font = f8(500, 10); c.fillStyle = 'rgba(255,255,255,.85)'; c.textAlign = 'center'; c.fillText('Лаа ≈ 55 °C-т хайлж унана · Загвар: агаарт алдах дулааныг тооцоогүй', W * .55, H * .975); c.textAlign = 'left';
   }
   drawConv(c, W, H){
     const bx = W * .06, by = H * .12, bw = W * .4, bh = H * .62;
-    c.fillStyle = 'rgba(186,230,253,.6)'; c.fillRect(bx, by, bw, bh); c.strokeStyle = '#475569'; c.lineWidth = 3; c.beginPath(); c.moveTo(bx, by - 10); c.lineTo(bx, by + bh); c.lineTo(bx + bw, by + bh); c.lineTo(bx + bw, by - 10); c.stroke();
-    tx(c, '🫖 Ус халаах', bx + bw / 2, by - 16, 'bold 13px sans-serif', '#1d2433', 'center');
+    c.fillStyle = liqG(c, by, by + bh, 'water'); c.globalAlpha = .55; c.fillRect(bx, by, bw, bh); c.globalAlpha = 1; glassRect(c, bx, by - 12, bw, bh + 12, 4); pill(c, 'Ус халаах', bx + bw / 2, by - 30, '#2563eb', {s:12});
     if (this.cv2) for (let i = 0; i < 4; i++){ c.fillStyle = 'rgba(249,115,22,' + (.5 + .4 * Math.sin(this.t * 9 + i)) + ')'; c.beginPath(); c.moveTo(bx + bw * (.05 + i * .06), by + bh + 22); c.lineTo(bx + bw * (.08 + i * .06), by + bh + 4); c.lineTo(bx + bw * (.11 + i * .06), by + bh + 22); c.fill(); }
-    tx(c, '🔥 халаагуур', bx + bw * .16, by + bh + 40, '12px sans-serif', '#b45309', 'center');
+    pill(c, '🔥 халаагуур', bx + bw * .16, by + bh + 34, '#ea580c', {s:11});
     this.parts.forEach(p => { if (p.s) return; c.fillStyle = lerpCol('#2563eb', '#ef4444', p.T); c.beginPath(); c.arc(bx + p.u * bw, by + (1 - p.v) * bh, 4, 0, 7); c.fill(); });
     /* гэр */
     const gx = W * .74, gy = H * .74, gs = W * .2; ger(c, gx, gy, gs); c.fillStyle = '#374151'; c.fillRect(gx - 12, gy - 26, 24, 26); c.fillRect(gx - 3, gy - gs * 1.1, 6, gs * 1.1 - 26);
     if (this.cv2){ c.fillStyle = 'rgba(249,115,22,.8)'; c.beginPath(); c.arc(gx, gy - 12, 6 + Math.sin(this.t * 8) * 1.5, 0, 7); c.fill(); }
     this.parts.forEach(p => { if (!p.s) return; const x = gx + p.sd * p.u * gs * .9, y = gy - 4 - p.v * gs * (.5 + .55 * (1 - p.u));
       c.fillStyle = lerpCol('#2563eb', '#ef4444', p.T); c.beginPath(); c.arc(x, y, 3.5, 0, 7); c.fill(); });
-    tx(c, '🛖 Гэр доторх агаар', gx, H * .9, 'bold 13px sans-serif', '#1d2433', 'center');
-    tx(c, '🔴 халуун   🔵 хүйтэн', W * .5, H * .97, '12px sans-serif', '#475569', 'center');
+    pill(c, 'Гэр доторх агаар', gx, H * .84, '#334155', {s:12});
+    pill(c, '🔴 халуун · 🔵 хүйтэн', W * .5, 22, '#64748b', {s:12});
   }
   drawRad(c, W, H){
-    const lx = W * .25; c.fillStyle = '#334155'; c.fillRect(lx - 2, H * .02, 4, H * .08); c.fillStyle = this.lamp ? '#fde047' : '#e5e7eb'; c.beginPath(); c.arc(lx, H * .14, 18, 0, 7); c.fill();
+    const lx = W * .25; c.fillStyle = '#334155'; c.fillRect(lx - 2, 0, 4, H * .08); c.fillStyle = metalG(c, lx - 26, 0, lx + 26, 0, true); c.beginPath(); c.moveTo(lx - 10, H * .07); c.lineTo(lx + 10, H * .07); c.lineTo(lx + 28, H * .14); c.lineTo(lx - 28, H * .14); c.fill();
+    if (this.lamp){ const lg = c.createRadialGradient(lx, H * .15, 4, lx, H * .15, 70); lg.addColorStop(0, 'rgba(253,224,71,.8)'); lg.addColorStop(1, 'rgba(253,224,71,0)'); c.fillStyle = lg; c.beginPath(); c.arc(lx, H * .15, 70, 0, 7); c.fill(); } c.fillStyle = this.lamp ? '#fef08a' : '#e5e7eb'; c.beginPath(); c.arc(lx, H * .15, 14, 0, Math.PI); c.fill();
     if (this.lamp){ c.strokeStyle = 'rgba(250,204,21,.5)'; c.lineWidth = 2; for (let i = -3; i <= 3; i++){ c.beginPath(); c.moveTo(lx + i * 6, H * .2); c.lineTo(lx + i * W * .06, H * .55); c.stroke(); } }
     Object.entries(RADCANS).forEach(([k, v], i) => { const x = W * (.1 + i * .15), y = H * .58, w = W * .1, h = H * .22, T = this.cans[k];
-      c.fillStyle = v.col; c.strokeStyle = '#475569'; c.lineWidth = 1.5; roundRect(c, x - w / 2, y, w, h, 6); c.fill(); c.stroke();
+      const cg = c.createLinearGradient(x - w / 2, 0, x + w / 2, 0); if (k === 'foil'){ cg.addColorStop(0, '#94a3b8'); cg.addColorStop(.4, '#f8fafc'); cg.addColorStop(1, '#64748b'); } else if (k === 'white'){ cg.addColorStop(0, '#e2e8f0'); cg.addColorStop(.4, '#ffffff'); cg.addColorStop(1, '#cbd5e1'); } else { cg.addColorStop(0, '#0f172a'); cg.addColorStop(.4, '#334155'); cg.addColorStop(1, '#020617'); }
+      c.fillStyle = cg; roundRect(c, x - w / 2, y, w, h, 6); c.fill(); c.strokeStyle = 'rgba(71,85,105,.5)'; c.lineWidth = 1; c.stroke();
       if (k === 'foil'){ c.fillStyle = 'rgba(255,255,255,.7)'; c.fillRect(x - w * .3, y + 4, w * .12, h - 8); }
-      c.fillStyle = '#e11d48'; c.fillRect(x - 2, y - H * .12, 4, H * .12 + h * .5); tx(c, v.n, x, y + h + 16, 'bold 12px sans-serif', '#1d2433', 'center');
-      tag(c, T.toFixed(1) + ' °C', x, y - H * .14, '#be123c'); });
+      c.fillStyle = '#fff'; roundRect(c, x - 4, y - H * .12, 8, H * .12 + h * .5, 4); c.fill(); c.fillStyle = '#e11d48'; c.fillRect(x - 1.5, y - H * .12 * Math.min(1, (T - 15) / 50) + 2, 3, H * .12 * Math.min(1, (T - 15) / 50) + h * .5 - 4); c.font = f8(700, 12); c.fillStyle = '#0f172a'; c.textAlign = 'center'; c.fillText(v.n, x, y + h + 18); c.textAlign = 'left';
+      pill(c, T.toFixed(1) + ' °C', x, y - H * .15, '#e11d48', {s:12}); });
     plot(c, W * .5, H * .05, W * .48, H * .9, {xmax:600, ymin:15, ymax:75, xl:'t, с', yl:'T, °C', title:'Температур – хугацаа', series:Object.entries(RADCANS).map(([k, v]) => ({pts:this.radTr[k], col:k === 'white' ? '#94a3b8' : k === 'foil' ? '#06b6d4' : '#111827'}))});
-    tx(c, '— Хар   — Цагаан   — Гялгар', W * .74, H * .99 - 2, '11px sans-serif', '#475569', 'center');
+    pill(c, '— Хар · — Цагаан · — Гялгар', W * .74, H * .975, '#64748b', {s:11});
   }
   drawGer(c, W, H){
-    c.fillStyle = lin(c, 0, H * .8, '#cbd5e1', '#f1f5f9'); c.fillRect(0, 0, W, H * .8); c.fillStyle = '#f8fafc'; c.fillRect(0, H * .8, W, H * .2);
+    { const sk = c.createLinearGradient(0, 0, 0, H * .8); sk.addColorStop(0, '#94a3b8'); sk.addColorStop(1, '#e2e8f0'); c.fillStyle = sk; c.fillRect(0, 0, W, H * .8); c.fillStyle = '#cbd5e1'; c.beginPath(); c.moveTo(0, H * .8); c.bezierCurveTo(W * .3, H * .66, W * .6, H * .74, W, H * .68); c.lineTo(W, H * .8); c.fill(); const sn = c.createLinearGradient(0, H * .8, 0, H); sn.addColorStop(0, '#ffffff'); sn.addColorStop(1, '#dbe4ee'); c.fillStyle = sn; c.fillRect(0, H * .8, W, H * .2); }
     const gx = W * .38, gy = H * .8, s = W * .22, d = this.layers;
     for (let i = d; i >= 1; i--){ c.fillStyle = i % 2 ? '#e7e5e4' : '#d6d3d1'; const k = s * (1 + i * .035); c.beginPath(); c.moveTo(gx - k, gy); c.lineTo(gx - k, gy - k * .55); c.quadraticCurveTo(gx, gy - k * 1.25, gx + k, gy - k * .55); c.lineTo(gx + k, gy); c.closePath(); c.fill(); }
     ger(c, gx, gy, s); c.fillStyle = '#374151'; c.fillRect(gx - 14, gy - 30, 28, 30); c.fillStyle = 'rgba(249,115,22,.85)'; c.beginPath(); c.arc(gx, gy - 14, 6 + Math.sin(this.t * 7), 0, 7); c.fill();
@@ -2131,8 +2142,8 @@ class Lab9Heat extends SimLab{
     [[-1, .3], [1, .3], [-.6, .85], [.6, .85]].forEach(([sx, sy], i) => { const ph = (this.t * .6 + i * .25) % 1, x0 = gx + sx * s * .6, y0 = gy - sy * s, x1 = gx + sx * s * 1.35, y1 = gy - sy * s * 1.25 - (sy > .5 ? s * .2 : 0);
       c.globalAlpha = .4 + .6 * (1 - ph); arrow(c, x0, y0, x0 + (x1 - x0) * (.6 + .4 * ph), y0 + (y1 - y0) * (.6 + .4 * ph)); c.globalAlpha = 1; });
     for (let i = 0; i < 25; i++){ const R = mulberry(i + 3), x = R() * W, y = (R() * H * .8 + this.t * 30 * (.5 + R())) % (H * .8); c.fillStyle = '#fff'; c.beginPath(); c.arc(x, y, 1.6, 0, 7); c.fill(); }
-    tag(c, 'Дотор 20 °C', gx, gy - s * .4, '#b91c1c'); tag(c, 'Гадаа ' + this.Tout + ' °C', W * .1, H * .1, '#1e40af');
-    const bx = W * .66; c.fillStyle = '#fff'; c.strokeStyle = '#cbd5e1'; roundRect(c, bx, H * .08, W * .31, H * .6, 10); c.fill(); c.stroke();
+    pill(c, 'Дотор 20 °C', gx, gy - s * .4, '#dc2626'); pill(c, '❄ Гадаа ' + this.Tout + ' °C', W * .12, 22, '#2563eb');
+    const bx = W * .66; card(c, bx, H * .08, W * .31, H * .6);
     tx(c, 'Эсгий: ' + d + ' давхар (' + d * 2 + ' см)', bx + 12, H * .08 + 26, 'bold 13px sans-serif');
     tx(c, 'Алдах дулаан:', bx + 12, H * .08 + 56, '13px sans-serif'); tx(c, P + ' Вт', bx + 12, H * .08 + 86, 'bold 24px sans-serif', '#dc2626');
     tx(c, 'Нүүрс:', bx + 12, H * .08 + 116, '13px sans-serif'); tx(c, '≈ ' + Math.round(this.coal) + ' кг/хоног', bx + 12, H * .08 + 144, 'bold 20px sans-serif', '#334155');
@@ -3075,46 +3086,59 @@ class Lab8Pressure extends SimLab{
   }
   update(dt){ this.sink = Math.min(1, this.sink + dt * 1.2); }
   draw(c, W, H){ c.fillStyle = '#f8fafc'; c.fillRect(0, 0, W, H); this['d_' + this.scene](c, W, H); }
-  d_solid(c, W, H){
-    const gy = H * .62; sky(c, W, H, '#cfe7fb', gy); c.fillStyle = '#f8fafc'; c.fillRect(0, gy, W, H - gy); c.strokeStyle = '#cbd5e1'; c.beginPath(); c.moveTo(0, gy); c.lineTo(W, gy); c.stroke();
-    const cm = Math.min(25, this.p / 800), depth = cm * H * .012 * this.sink, x = W * .35, y = gy + depth, fs = FOOT[this.foot];
-    c.fillStyle = '#e2e8f0'; if (this.foot === 'ski') c.fillRect(x - W * .2, gy, W * .4, depth); else c.fillRect(x - 18, gy, 36, depth);
-    if (this.foot === 'ski'){ c.fillStyle = '#dc2626'; roundRect(c, x - W * .2, y - 6, W * .4, 6, 3); c.fill(); }
-    const sh = this.m / 50; c.fillStyle = '#1e3a8a'; c.fillRect(x - 10, y - 6 - 70 * sh * .5, 8, 70 * sh * .5); if (this.foot !== 'one') c.fillRect(x + 2, y - 6 - 70 * sh * .5, 8, 70 * sh * .5);
-    else { c.save(); c.translate(x + 6, y - 6 - 35 * sh); c.rotate(-.9); c.fillRect(0, 0, 8, 35 * sh); c.restore(); }
-    c.fillStyle = '#dc2626'; roundRect(c, x - 14, y - 6 - 70 * sh * .5 - 50 * sh, 28, 50 * sh, 6); c.fill(); c.fillStyle = '#f2c79b'; c.beginPath(); c.arc(x, y - 6 - 70 * sh * .5 - 50 * sh - 11, 11, 0, 7); c.fill();
-    c.fillStyle = '#111827'; c.fillRect(x - 12, y - 6, 10, 6); c.fillRect(x + 2, y - 6, 10, 6);
-    tag(c, 'Цасанд ≈ ' + Math.round(cm * this.sink) + ' см шигдсэн', x, gy + depth + 26, '#1f3c9e');
-    const bx = W * .66; c.fillStyle = '#fff'; c.strokeStyle = '#cbd5e1'; roundRect(c, bx, H * .08, W * .31, H * .42, 10); c.fill(); c.stroke();
-    tx(c, 'F = ' + Math.round(this.m * 9.8) + ' Н', bx + 12, H * .08 + 30, 'bold 15px sans-serif'); tx(c, 'S = ' + fs.S + ' м²', bx + 12, H * .08 + 58, 'bold 15px sans-serif');
-    tx(c, 'p = F / S', bx + 12, H * .08 + 88, '13px sans-serif', '#475569'); tx(c, Math.round(this.p) + ' Па', bx + 12, H * .08 + 122, 'bold 24px sans-serif', '#dc2626');
-  }
+  d_solid(c, W, H){ const L = rvFake(Lab8L01, {foot:this.foot, m:this.m}); L.W = W; L.H = H; L.layout(); L.d = L.dT; Lab8L01.prototype.draw.call(L, c, W, H); }
   d_liquid(c, W, H){
-    const tx0 = W * .08, tw = W * .36, ty = H * .12, th = H * .78, L = PLIQ[this.liq], py = ty + th * .06 + (th * .9) * this.dep;
-    c.fillStyle = L.col; c.fillRect(tx0, ty + th * .06, tw, th * .94); c.strokeStyle = '#475569'; c.lineWidth = 3; c.beginPath(); c.moveTo(tx0, ty); c.lineTo(tx0, ty + th); c.lineTo(tx0 + tw, ty + th); c.lineTo(tx0 + tw, ty); c.stroke();
-    for (let d = 0; d <= 1.001; d += .2){ const yy = ty + th * .06 + th * .9 * d; c.strokeStyle = '#334155'; c.lineWidth = 1; c.beginPath(); c.moveTo(tx0, yy); c.lineTo(tx0 + 10, yy); c.stroke(); tx(c, d.toFixed(1) + ' м', tx0 + 14, yy + 4, '10px sans-serif', '#334155'); }
-    const px = tx0 + tw * .6; c.strokeStyle = '#334155'; c.lineWidth = 3; c.beginPath(); c.moveTo(px, ty - 20); c.lineTo(px, py); c.stroke();
-    const ang = {down:Math.PI / 2, side:0, up:-Math.PI / 2}[this.dir]; c.save(); c.translate(px, py); c.rotate(ang); c.fillStyle = '#64748b'; c.fillRect(-4, -12, 12, 24); c.fillStyle = '#f59e0b'; c.fillRect(8, -12, 4, 24); c.restore();
-    c.strokeStyle = '#334155'; c.lineWidth = 2; c.beginPath(); c.moveTo(px, ty - 20); c.lineTo(W * .62, ty - 20); c.lineTo(W * .62, H * .3); c.stroke();
-    const mx = W * .68, mw = W * .08, mt = H * .3, mh = H * .55, dh = Math.min(mh * .45, this.pl / 9800 * mh * .45 / .6), base = mt + mh * .5;
-    c.strokeStyle = '#475569'; c.lineWidth = 2; [mx - mw / 2, mx + mw / 2].forEach(x => { c.beginPath(); c.moveTo(x - 6, mt); c.lineTo(x - 6, mt + mh); c.moveTo(x + 6, mt); c.lineTo(x + 6, mt + mh); c.stroke(); });
-    c.beginPath(); c.arc(mx, mt + mh, mw / 2 + 6, 0, Math.PI); c.stroke();
-    c.fillStyle = 'rgba(37,99,235,.6)'; c.fillRect(mx - mw / 2 - 5, base + dh / 2, 10, mt + mh - base - dh / 2); c.fillRect(mx + mw / 2 - 5, base - dh / 2, 10, mt + mh - base + dh / 2);
-    c.lineWidth = 10; c.strokeStyle = 'rgba(37,99,235,.6)'; c.beginPath(); c.arc(mx, mt + mh, mw / 2, 0, Math.PI); c.stroke();
-    c.strokeStyle = '#dc2626'; c.lineWidth = 1.5; c.setLineDash([3, 3]); c.beginPath(); c.moveTo(mx - mw, base + dh / 2); c.lineTo(mx + mw, base + dh / 2); c.moveTo(mx - mw, base - dh / 2); c.lineTo(mx + mw, base - dh / 2); c.stroke(); c.setLineDash([]);
-    tx(c, 'U хоолойт манометр', mx, mt - 10, 'bold 12px sans-serif', '#334155', 'center'); tag(c, 'Δh ≈ ' + Math.round(this.pl / 9.8) + ' мм ус', mx, mt + mh + 40, '#1d4ed8');
-    tag(c, 'p = ' + Math.round(this.pl) + ' Па', px, py + 34, '#b91c1c');
+    const ty = H * .9; labBg(c, W, H, ty); const tx0 = W * .08, tw = W * .36, ty0 = H * .2, th = ty - H * .2 - 4, L = PLIQ[this.liq], s0 = ty0 + th * .06, py = s0 + (th * .9) * this.dep;
+    c.fillStyle = liqG(c, s0, ty0 + th, this.liq === 'brine' ? 'brine' : 'water'); c.fillRect(tx0, s0, tw, ty0 + th - s0); c.fillStyle = 'rgba(255,255,255,.6)'; c.fillRect(tx0, s0, tw, 2);
+    const sh = c.createLinearGradient(0, s0, 0, ty0 + th); sh.addColorStop(0, 'rgba(255,255,255,0)'); sh.addColorStop(1, 'rgba(3,40,80,.25)'); c.fillStyle = sh; c.fillRect(tx0, s0, tw, ty0 + th - s0);
+    glassRect(c, tx0, ty0, tw, th, 4);
+    for (let d = 0; d <= 1.001; d += .1){ const yy = s0 + th * .9 * d, maj = Math.round(d * 10) % 2 === 0; c.strokeStyle = 'rgba(15,23,42,.6)'; c.lineWidth = maj ? 1.3 : .8; c.beginPath(); c.moveTo(tx0 + tw - (maj ? 12 : 7), yy); c.lineTo(tx0 + tw, yy); c.stroke(); if (maj){ c.font = f8(700, 10); c.fillStyle = '#0f172a'; c.textAlign = 'right'; c.fillText(d.toFixed(1) + ' м', tx0 + tw - 15, yy + 4); c.textAlign = 'left'; } }
+    /* мэдрэгч (юүлүүр + мембран) */
+    const px = tx0 + tw * .42, ang = {down:Math.PI / 2, side:0, up:-Math.PI / 2}[this.dir];
+    c.strokeStyle = '#334155'; c.lineWidth = 4; c.lineCap = 'round'; c.beginPath(); c.moveTo(px, ty0 - 24); c.lineTo(px, py); c.stroke(); c.strokeStyle = '#94a3b8'; c.lineWidth = 2; c.beginPath(); c.moveTo(px, ty0 - 24); c.lineTo(px, py); c.stroke(); c.lineCap = 'butt';
+    c.save(); c.translate(px, py); c.rotate(ang); c.fillStyle = metalG(c, 0, -14, 0, 14); c.beginPath(); c.moveTo(-6, -4); c.lineTo(10, -15); c.lineTo(14, -15); c.lineTo(14, 15); c.lineTo(10, 15); c.lineTo(-6, 4); c.closePath(); c.fill(); c.fillStyle = '#f59e0b'; c.fillRect(14, -15, 4, 30); c.restore();
+    const pr = Math.min(1, this.pl / 11300); for (let i = 0; i < 8; i++){ const a = i * Math.PI / 4, ux = Math.cos(a), uy = Math.sin(a); arrowA(c, px + ux * (34 + 18 * pr), py + uy * (34 + 18 * pr), px + ux * 22, py + uy * 22, 2.4 + pr * 2, '#7c3aed', '#c4b5fd'); }
+    /* хоолой → U манометр */
+    const mx = W * .62, mw = W * .07, mt = H * .22, mh = H * .52, dh = Math.min(mh * .42, this.pl / 9800 * mh * .45 / .6), base = mt + mh * .55;
+    c.strokeStyle = '#334155'; c.lineWidth = 4; c.beginPath(); c.moveTo(px, ty0 - 24); c.quadraticCurveTo(px, ty0 - 50, px + 40, ty0 - 50); c.lineTo(mx - mw / 2 - 12, ty0 - 50); c.quadraticCurveTo(mx - mw / 2, ty0 - 50, mx - mw / 2, mt); c.stroke(); c.strokeStyle = '#94a3b8'; c.lineWidth = 2; c.stroke();
+    const red = c => { const g = c.createLinearGradient(0, mt, 0, mt + mh); g.addColorStop(0, '#f87171'); g.addColorStop(1, '#b91c1c'); return g; };
+    c.fillStyle = red(c); c.fillRect(mx - mw / 2 - 6, base + dh / 2, 12, mt + mh - base - dh / 2); c.fillRect(mx + mw / 2 - 6, base - dh / 2, 12, mt + mh - base + dh / 2);
+    c.lineWidth = 12; c.strokeStyle = red(c); c.beginPath(); c.arc(mx, mt + mh, mw / 2, 0, Math.PI); c.stroke();
+    c.strokeStyle = 'rgba(71,85,105,.8)'; c.lineWidth = 1.6; [mx - mw / 2, mx + mw / 2].forEach(x => { c.beginPath(); c.moveTo(x - 7, mt); c.lineTo(x - 7, mt + mh); c.moveTo(x + 7, mt); c.lineTo(x + 7, mt + mh); c.stroke(); });
+    c.beginPath(); c.arc(mx, mt + mh, mw / 2 + 7, 0, Math.PI); c.stroke(); c.beginPath(); c.arc(mx, mt + mh, mw / 2 - 7, 0, Math.PI); c.stroke();
+    c.strokeStyle = '#0f172a'; c.lineWidth = 1; c.setLineDash([3, 3]); c.beginPath(); c.moveTo(mx - mw, base + dh / 2); c.lineTo(mx + mw + 10, base + dh / 2); c.moveTo(mx - mw, base - dh / 2); c.lineTo(mx + mw + 10, base - dh / 2); c.stroke(); c.setLineDash([]);
+    if (dh > 6){ arrowA(c, mx + mw + 6, base + dh / 2 - 1, mx + mw + 6, base - dh / 2 + 1, 1.5, '#0f172a'); arrowA(c, mx + mw + 6, base - dh / 2 + 1, mx + mw + 6, base + dh / 2 - 1, 1.5, '#0f172a'); }
+    pill(c, 'Δh ≈ ' + Math.round(this.pl / 9.8) + ' мм ус', mx + mw + 14, base, '#1d4ed8', {al:'left', s:12}); c.font = f8(700, 12); c.fillStyle = '#334155'; c.textAlign = 'center'; c.fillText('U хоолойт манометр', mx, mt - 12); c.textAlign = 'left';
+    pill(c, 'p = ' + Math.round(this.pl).toLocaleString('ru-RU') + ' Па', px, Math.min(ty - 14, py + 64), '#7c3aed');
+    const bw = Math.min(W * .26, 260), bx = W - bw - 10; card(c, bx, 10, bw, 128); fitTx(c, L.n + ' · ρ = ' + L.rho + ' кг/м³', bx + 14, 34, bw - 28, 700, 13, '#0f172a');
+    let x = bx + 14, y = 86; c.font = f8(600, 15); c.fillStyle = '#334155'; c.fillText('p = ρ·g·h =', x, y - 20); fitTx(c, L.rho + ' · 9.8 · ' + this.dep.toFixed(1), x, y, bw - 28, 600, 14, '#475569'); fitTx(c, '= ' + Math.round(this.pl).toLocaleString('ru-RU') + ' Па', x, y + 30, bw - 28, 800, 20, '#7c3aed');
   }
-  d_air(c, W, H){
-    sky(c, W, H, '#dbeafe', H); c.fillStyle = '#94a3b8'; mountains(c, W * .5, H * .95, H * .3, 3, 2);
-    const bx = W * .66, top = H * .06, bot = H * .9, dish = bot - 20, sc = (dish - top - 20) / 800, col = dish - this.mm * sc;
-    c.fillStyle = '#9ca3af'; c.beginPath(); c.ellipse(bx, dish + 8, W * .1, 14, 0, 0, 7); c.fill(); c.fillStyle = '#cbd5e1'; c.fillRect(bx - W * .1, dish - 4, W * .2, 14);
-    c.fillStyle = 'rgba(255,255,255,.7)'; c.strokeStyle = '#64748b'; c.lineWidth = 2; roundRect(c, bx - 9, top, 18, dish + 4 - top, 8); c.fill(); c.stroke();
-    c.fillStyle = '#6b7280'; c.fillRect(bx - 6, col, 12, dish + 4 - col); tx(c, 'вакуум', bx + 14, top + 24, '11px sans-serif', '#475569');
-    for (let mmv = 0; mmv <= 800; mmv += 100){ const y = dish - mmv * sc; c.strokeStyle = '#334155'; c.lineWidth = 1; c.beginPath(); c.moveTo(bx - 22, y); c.lineTo(bx - 12, y); c.stroke(); tx(c, mmv, bx - 26, y + 4, '10px sans-serif', '#334155', 'right'); }
-    tag(c, this.mm + ' мм', bx + 50, col + 4, '#374151'); for (let i = 0; i < 4; i++){ c.strokeStyle = '#2563eb'; c.lineWidth = 2.5; arrow(c, bx - W * .14 + i * W * .03 + (i > 1 ? W * .14 : 0), dish - 40, bx - W * .14 + i * W * .03 + (i > 1 ? W * .14 : 0), dish - 10); }
-    tx(c, 'Агаарын', bx - W * .125, dish - 62, 'bold 11px sans-serif', '#1d4ed8', 'center'); tx(c, 'даралт', bx - W * .125, dish - 48, 'bold 11px sans-serif', '#1d4ed8', 'center'); tx(c, 'Торричеллийн барометр', bx, H * .98, 'bold 12px sans-serif', '#334155', 'center');
-    tag(c, this.alt + ' м · ' + this.pa.toFixed(1) + ' кПа', W * .25, H * .12, '#1f3c9e');
+  d_air(c, W, H, o){
+    o = o || {}; const a = Math.min(1, this.alt / 9000), sk = c.createLinearGradient(0, 0, 0, H); sk.addColorStop(0, a > .5 ? '#1e3a8a' : '#3b82c4'); sk.addColorStop(1, '#dbeafe'); c.fillStyle = sk; c.fillRect(0, 0, W, H);
+    const gx = W * .5, Ym = h => H * .94 - (H * .84) * h / 9000; /* уулын хэсэг: 0…gx */
+    c.fillStyle = 'rgba(255,255,255,.75)'; [[.12, .14, 1], [.36, .22, .8]].forEach(([u, v, s]) => { const x = W * u, y = H * v, r = 14 * s; c.beginPath(); c.ellipse(x, y, r * 2.6, r * .7, 0, 0, 7); c.ellipse(x - r * .5, y - r * .5, r, r * .8, 0, 0, 7); c.ellipse(x + r * .7, y - r * .6, r * 1.2, r, 0, 0, 7); c.fill(); });
+    const prof = u => { const pk = .42; return u < pk ? 9000 * Math.pow(u / pk, 1.35) * (1 + .03 * Math.sin(u * 40)) : 9000 * Math.pow((1 - u) / (1 - pk), 1.6); };
+    const mg = c.createLinearGradient(0, Ym(9000), 0, H); mg.addColorStop(0, '#e2e8f0'); mg.addColorStop(.25, '#94a3b8'); mg.addColorStop(1, '#64748b'); c.fillStyle = mg; c.beginPath(); c.moveTo(0, H);
+    for (let i = 0; i <= 80; i++){ const u = i / 80; c.lineTo(u * gx, Ym(Math.min(9000, prof(u)))); } c.lineTo(gx, H); c.fill();
+    c.fillStyle = 'rgba(255,255,255,.92)'; c.beginPath(); for (let i = 0; i <= 80; i++){ const u = i / 80, h = prof(u); if (h > 6000) c.lineTo(u * gx, Ym(Math.min(9000, h))); else if (i && prof((i - 1) / 80) > 6000) c.lineTo(u * gx, Ym(6000)); } c.closePath(); c.fill();
+    c.fillStyle = '#86a35a'; c.fillRect(0, H * .94, W, H * .06);
+    c.font = f8(600, 10); c.fillStyle = 'rgba(255,255,255,.9)'; for (let h = 0; h <= 9000; h += 1500){ const y = Ym(h); c.fillRect(0, y, 8, 1); c.fillText(h + ' м', 11, y + 3); }
+    /* байршлын тэмдэг (туг) */
+    let u = 0; for (let i = 0; i <= 400; i++){ const uu = i / 400 * .42; if (prof(uu) <= this.alt) u = uu; } const fx = u * gx, fy = Ym(Math.min(9000, prof(u)));
+    c.strokeStyle = '#1e293b'; c.lineWidth = 2; c.beginPath(); c.moveTo(fx, fy); c.lineTo(fx, fy - 26); c.stroke(); c.fillStyle = '#dc2626'; c.beginPath(); c.moveTo(fx, fy - 26); c.lineTo(fx + 16, fy - 21); c.lineTo(fx, fy - 16); c.fill();
+    pill(c, this.alt + ' м · ' + this.pa.toFixed(1) + ' кПа', Math.max(70, Math.min(gx - 70, fx)), Math.max(16, fy - 42), '#1f3c9e');
+    /* Торричеллийн барометр */
+    const bx = W * (o.bx || .72), top = H * .06, bot = o.bot || H * .9, dish = bot - 22, sc = (dish - top - 26) / 800, col = dish - this.mm * sc;
+    c.fillStyle = '#c89b6d'; roundRect(c, bx - 58, top - 6, 44, dish - top + 10, 6); c.fill(); c.fillStyle = '#fef3c7'; roundRect(c, bx - 54, top, 36, dish - top, 4); c.fill();
+    c.font = f8(600, 10); for (let mmv = 0; mmv <= 800; mmv += 20){ const y = dish - mmv * sc; c.strokeStyle = '#78350f'; c.lineWidth = mmv % 100 ? .7 : 1.3; c.beginPath(); c.moveTo(bx - 18, y); c.lineTo(bx - (mmv % 100 ? 24 : 30), y); c.stroke(); if (!(mmv % 100)){ c.fillStyle = '#78350f'; c.textAlign = 'right'; c.fillText(mmv, bx - 32, y + 3); c.textAlign = 'left'; } }
+    const hg = c.createLinearGradient(bx - 7, 0, bx + 7, 0); hg.addColorStop(0, '#9ca3af'); hg.addColorStop(.45, '#f3f4f6'); hg.addColorStop(1, '#6b7280');
+    c.fillStyle = 'rgba(255,255,255,.35)'; roundRect(c, bx - 9, top, 18, dish + 6 - top, 9); c.fill(); c.fillStyle = hg; c.fillRect(bx - 6, col, 12, dish + 6 - col); c.beginPath(); c.ellipse(bx, col, 6, 3, 0, Math.PI, 0); c.fill();
+    c.strokeStyle = 'rgba(71,85,105,.8)'; c.lineWidth = 1.8; roundRect(c, bx - 9, top, 18, dish + 6 - top, 9); c.stroke(); c.fillStyle = 'rgba(255,255,255,.7)'; c.fillRect(bx - 5, top + 8, 2.5, dish - top - 12);
+    c.font = f8(600, 11); c.fillStyle = '#334155'; c.fillText('вакуум', bx + 14, top + 22);
+    c.fillStyle = hg; c.beginPath(); c.ellipse(bx, dish + 8, W * .1, 10, 0, 0, 7); c.fill(); c.strokeStyle = 'rgba(71,85,105,.7)'; c.lineWidth = 2; c.beginPath(); c.moveTo(bx - W * .11, dish - 6); c.quadraticCurveTo(bx - W * .11, dish + 22, bx, dish + 22); c.quadraticCurveTo(bx + W * .11, dish + 22, bx + W * .11, dish - 6); c.stroke();
+    for (let i = 0; i < 3; i++){ const x = bx + W * (.035 + i * .03); arrowV(c, x, dish - 40, 30, 4, '#2563eb', '#93c5fd'); }
+    c.font = f8(700, 11); c.fillStyle = '#1d4ed8'; c.textAlign = 'center'; c.fillText('Агаарын даралт', bx + W * .12, dish - 56); c.textAlign = 'left';
+    pill(c, this.mm + ' мм м.у.б.', bx + 16, col, '#475569', {al:'left'}); c.font = f8(700, 12); c.fillStyle = '#334155'; c.textAlign = 'center'; c.fillText('Торричеллийн барометр', bx, Math.min(H - 6, bot + 18)); c.textAlign = 'left';
   }
 }
 Lab8Pressure.steps = 8;
@@ -3174,37 +3198,37 @@ class Lab8Circuit extends SimLab{
   renderTable(){ const r = this.calc(), f = v => v.toFixed(2);
     this.table(this.cmode === 'series' ? 'Цуваа холболт' : 'Зэрэгцээ холболт', ['Хэмжүүр', 'Батарей', 'Чийдэн 1 (6 Ом)', 'Чийдэн 2 (' + this.R2 + ' Ом)'],
       [['Гүйдэл I, А (амперметр)', '<b>' + f(r.I) + '</b>', '<b>' + f(r.I1) + '</b>', '<b>' + f(r.I2) + '</b>'], ['Хүчдэл U, В (вольтметр)', this.on ? this.U : 0, '<b>' + f(r.U1) + '</b>', '<b>' + f(r.U2) + '</b>']]); }
-  meter(c, x, y, l, v, u){ c.fillStyle = '#fff'; c.strokeStyle = '#1d2433'; c.lineWidth = 2; c.beginPath(); c.arc(x, y, 14, 0, 7); c.fill(); c.stroke(); tx(c, l, x, y + 5, 'bold 14px sans-serif', '#1d2433', 'center');
-    tag(c, v.toFixed(2) + ' ' + u, x, y - 22, l === 'A' ? '#b91c1c' : '#1d4ed8'); }
+  meter(c, x, y, l, v, u){ const col = l === 'A' ? '#dc2626' : '#2563eb'; c.save(); c.shadowColor = 'rgba(15,23,42,.2)'; c.shadowBlur = 6; c.fillStyle = '#fff'; c.beginPath(); c.arc(x, y, 16, 0, 7); c.fill(); c.restore(); c.strokeStyle = col; c.lineWidth = 2.5; c.beginPath(); c.arc(x, y, 16, 0, 7); c.stroke();
+    c.font = f8(800, 14); c.fillStyle = col; c.textAlign = 'center'; c.fillText(l, x, y + 5); c.textAlign = 'left'; pill(c, v.toFixed(2) + ' ' + u, x, y - 30, col, {s:12}); }
   bulb(c, x, y, P, off){ const g = Math.min(1, P / 1.5); if (!off && g > .02){ const gr = c.createRadialGradient(x, y, 2, x, y, 40); gr.addColorStop(0, 'rgba(253,224,71,' + g + ')'); gr.addColorStop(1, 'rgba(253,224,71,0)'); c.fillStyle = gr; c.beginPath(); c.arc(x, y, 40, 0, 7); c.fill(); }
-    c.fillStyle = off ? '#e5e7eb' : '#fff'; c.strokeStyle = '#1d2433'; c.lineWidth = 2; c.beginPath(); c.arc(x, y, 13, 0, 7); c.fill(); c.stroke(); if (!off){ c.beginPath(); c.moveTo(x - 9, y - 9); c.lineTo(x + 9, y + 9); c.moveTo(x + 9, y - 9); c.lineTo(x - 9, y + 9); c.stroke(); } else tx(c, '✖', x, y + 5, '14px sans-serif', '#94a3b8', 'center'); }
+    c.fillStyle = off ? '#e5e7eb' : g > .02 ? '#fef9c3' : '#fff'; c.strokeStyle = '#1e293b'; c.lineWidth = 2.2; c.beginPath(); c.arc(x, y, 14, 0, 7); c.fill(); c.stroke(); if (!off){ c.beginPath(); c.moveTo(x - 9, y - 9); c.lineTo(x + 9, y + 9); c.moveTo(x + 9, y - 9); c.lineTo(x - 9, y + 9); c.stroke(); } else tx(c, '✖', x, y + 5, '14px sans-serif', '#94a3b8', 'center'); }
   dots(c, pts, I){ if (I <= 0) return; let L = 0; const seg = []; for (let i = 0; i < pts.length - 1; i++){ const l = Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]); seg.push(l); L += l; }
     c.fillStyle = '#f59e0b'; for (let s0 = (this.t * I * 120) % 28; s0 < L; s0 += 28){ let s = s0, i = 0; while (s > seg[i]){ s -= seg[i]; i++; } const k = s / seg[i]; c.beginPath(); c.arc(pts[i][0] + (pts[i + 1][0] - pts[i][0]) * k, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * k, 3, 0, 7); c.fill(); } }
   draw(c, W, H){
-    c.fillStyle = '#f8fafc'; c.fillRect(0, 0, W, H); const r = this.calc(), s = this.cmode === 'series', x0 = W * .07, y0 = H * .2, y1 = H * .84, sy = (y0 + y1) / 2, bx = W * .24;
+    labBg(c, W, H, H, 'circ'); const r = this.calc(), s = this.cmode === 'series', x0 = W * .07, y0 = H * .2, y1 = H * .84, sy = (y0 + y1) / 2, bx = W * .24;
     const xa = s ? W * .42 : W * .52, xb = s ? W * .68 : W * .8, xR = s ? W * .92 : xb;
-    c.strokeStyle = '#1d2433'; c.lineWidth = 2.5; c.beginPath(); c.moveTo(xR, y0); c.lineTo(x0, y0); c.lineTo(x0, y1); c.lineTo(xR, y1); if (s) c.lineTo(xR, y0); c.stroke();
+    c.strokeStyle = '#334155'; c.lineWidth = 3; c.lineJoin = 'round'; c.beginPath(); c.moveTo(xR, y0); c.lineTo(x0, y0); c.lineTo(x0, y1); c.lineTo(xR, y1); if (s) c.lineTo(xR, y0); c.stroke();
     if (!s) [xa, xb].forEach(x => { c.beginPath(); c.moveTo(x, y0); c.lineTo(x, y1); c.stroke(); });
     /* батарей */
     c.fillStyle = '#f8fafc'; c.fillRect(bx - 12, y0 - 20, 24, 40); c.strokeStyle = '#1d2433'; c.lineWidth = 3; c.beginPath(); c.moveTo(bx - 7, y0 - 18); c.lineTo(bx - 7, y0 + 18); c.stroke(); c.lineWidth = 6; c.beginPath(); c.moveTo(bx + 7, y0 - 9); c.lineTo(bx + 7, y0 + 9); c.stroke();
-    tx(c, '+', bx - 19, y0 - 20, 'bold 14px sans-serif', '#dc2626'); tx(c, '−', bx + 12, y0 - 20, 'bold 14px sans-serif', '#1d4ed8'); tx(c, this.U + ' В', bx, y0 + 36, 'bold 12px sans-serif', '#334155', 'center');
+    tx(c, '+', bx - 19, y0 - 20, 'bold 14px sans-serif', '#dc2626'); tx(c, '−', bx + 12, y0 - 20, 'bold 14px sans-serif', '#1d4ed8'); pill(c, this.U + ' В', bx, y0 + 38, '#334155', {s:12});
     /* түлхүүр */
     c.fillStyle = '#f8fafc'; c.fillRect(x0 - 6, sy - 22, 12, 44); c.strokeStyle = '#1d2433'; c.lineWidth = 2.5; c.beginPath(); c.moveTo(x0, sy - 22); c.lineTo(x0 + (this.on ? 0 : 18), sy + 18); c.stroke(); c.fillStyle = '#1d2433'; c.beginPath(); c.arc(x0, sy + 22, 3, 0, 7); c.fill();
-    tx(c, this.on ? 'Залгаатай' : 'Салгаатай', x0 + 8, sy - 26, '11px sans-serif', '#475569');
+    pill(c, this.on ? 'Залгаатай' : 'Салгаатай', x0 + 6, sy - 36, this.on ? '#16a34a' : '#dc2626', {al:'left', s:11});
     const vm = (x, y, u, side) => { const k = side || 1; c.strokeStyle = '#1d4ed8'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(x, y - 30); c.lineTo(x + 40 * k, y - 30); c.lineTo(x + 40 * k, y + 30); c.lineTo(x, y + 30); c.stroke(); this.meter(c, x + 40 * k, y, 'V', u, 'В'); };
     if (s){
       this.dots(c, [[bx - 7, y0], [x0, y0], [x0, y1], [xR, y1], [xR, y0], [bx + 7, y0]], r.I);
       this.meter(c, xR, sy, 'A', r.I, 'А');
-      [[xa, r.P1, this.rm, r.U1, 1], [xb, r.P2, false, r.U2, 2]].forEach(([x, P, off, u, n]) => { this.bulb(c, x, y1, P, off); tx(c, 'Чийдэн ' + n, x, y1 + 30, 'bold 11px sans-serif', '#1d2433', 'center');
+      [[xa, r.P1, this.rm, r.U1, 1], [xb, r.P2, false, r.U2, 2]].forEach(([x, P, off, u, n]) => { this.bulb(c, x, y1, P, off); c.font = f8(700, 12); c.fillStyle = '#0f172a'; c.textAlign = 'center'; c.fillText('Чийдэн ' + n, x, y1 + 32); c.textAlign = 'left';
         c.strokeStyle = '#1d4ed8'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(x - 28, y1); c.lineTo(x - 28, y1 - 55); c.lineTo(x + 28, y1 - 55); c.lineTo(x + 28, y1); c.stroke(); this.meter(c, x, y1 - 55, 'V', u, 'В'); });
     } else {
       const by = sy - H * .08, ay2 = sy + H * .16, xm = (bx + xa) / 2;
       this.dots(c, [[bx - 7, y0], [x0, y0], [x0, y1], [xa, y1]], r.I); this.dots(c, [[xa, y1], [xb, y1]], r.I2);
       this.dots(c, [[xa, y1], [xa, y0]], r.I1); this.dots(c, [[xb, y1], [xb, y0]], r.I2); this.dots(c, [[xb, y0], [xa, y0]], r.I2); this.dots(c, [[xa, y0], [bx + 7, y0]], r.I);
       this.meter(c, xm, y0, 'A', r.I, 'А');
-      [[xa, r.P1, this.rm, r.U1, r.I1, 1], [xb, r.P2, false, r.U2, r.I2, 2]].forEach(([x, P, off, u, i, n]) => { this.bulb(c, x, by, P, off); vm(x, by, u, 1); tag(c, 'Чийдэн ' + n, x, by - 40, '#1d2433'); this.meter(c, x, ay2, 'A', i, 'А'); });
+      [[xa, r.P1, this.rm, r.U1, r.I1, 1], [xb, r.P2, false, r.U2, r.I2, 2]].forEach(([x, P, off, u, i, n]) => { this.bulb(c, x, by, P, off); vm(x, by, u, 1); c.font = f8(700, 12); c.fillStyle = '#0f172a'; c.textAlign = 'right'; c.fillText('Чийдэн ' + n, x - 20, by + 4); c.textAlign = 'left'; this.meter(c, x, ay2, 'A', i, 'А'); });
     }
-    tx(c, '🟠 гүйдлийн чиглэл: + → −', W / 2, H - 6, '11px sans-serif', '#475569', 'center');
+    c.lineJoin = 'miter'; pill(c, '🟠 гүйдлийн чиглэл: + → −', W / 2, H - 16, '#f59e0b', {s:11});
   }
 }
 Lab8Circuit.steps = 7;
@@ -3262,21 +3286,37 @@ class Lab8Solar extends SimLab{
     $('cAp').querySelectorAll('input').forEach(i => i.onchange = () => { i.checked ? this.on.add(i.dataset.k) : this.on.delete(i.dataset.k); ch(); });
     this.btn('bRun', () => this.run());
   }
-  renderTable(){ const r = this.simulate(); this.table('Ашиг үйлийн коэффициент 75 %', ['Үйлдвэрлэл, Вт·ц/хоног', 'Хэрэглээ, Вт·ц/хоног', 'Цахилгаангүй цаг', 'Дүгнэлт'],
+  renderTable(){ const r = this.simulate(); this.table('Үйлдвэрлэл = хавтангийн чадал × бүрэн нарны цаг × 0.75 (утас, аккумулятор, хөрвүүлэгчийн алдагдал)', ['Үйлдвэрлэл, Вт·ц/хоног', 'Хэрэглээ, Вт·ц/хоног', 'Цахилгаангүй цаг', 'Дүгнэлт'],
     [['<b>' + r.prod + '</b>', '<b>' + r.use + '</b>', r.short, r.ok ? '✅ Хүрэлцэнэ' : '⚠️ Хүрэлцэхгүй']]); }
   update(dt){ if (this.hr < 0 || this.hr >= 24) return; const p = this.hr; this.hr = Math.min(24, this.hr + dt * 6);
     if (p < 24 && this.hr >= 24){ const r = this.res; this.emit({type:'solar', P:this.panel, bat:this.bat, sea:this.sea, prod:r.prod, use:r.use, short:r.short, ok:r.ok, old:this.on.has('old')}); } }
   draw(c, W, H){
-    const S = SEAS[this.sea], h = this.hr < 0 ? 13 : this.hr, day = h >= S.d0 && h < S.d1, gy = H * .5; sky(c, W, H, day ? (this.sea === 'winter' ? '#a5c8e8' : '#7cc4fa') : '#0f172a', gy);
-    c.fillStyle = this.sea === 'winter' ? '#f1f5f9' : '#a3b18a'; c.fillRect(0, gy, W, H * .08);
-    if (day){ const k = (h - S.d0) / (S.d1 - S.d0), sx = W * (.1 + .8 * k), sy = gy - Math.sin(Math.PI * k) * H * (this.sea === 'winter' ? .2 : .38); c.fillStyle = '#facc15'; c.beginPath(); c.arc(sx, sy, 14, 0, 7); c.fill(); }
-    ger(c, W * .4, gy + 6, 40); const lit = this.on.has('led') || this.on.has('old'); if (!day && lit && this.hr >= 0){ c.fillStyle = 'rgba(253,224,71,.8)'; c.fillRect(W * .4 - 6, gy - 12, 12, 16); }
-    const n = this.panel / 100; for (let i = 0; i < n; i++){ c.save(); c.translate(W * .56 + i * 34, gy + 2); c.fillStyle = '#334155'; c.fillRect(10, -20, 3, 20); c.transform(1, 0, -.5, 1, 0, 0); c.fillStyle = '#1e3a8a'; c.fillRect(-4, -34, 30, 16); c.restore(); }
-    c.fillStyle = '#16a34a'; c.fillRect(W * .28, gy - 6, 18, 10); tx(c, '🔋', W * .25, gy + 4, '14px serif');
-    const r = this.res || this.simulate(), shown = this.hr < 0 ? [] : r.T.filter(p => p[0] <= this.hr + .01);
-    const P = plot(c, 6, gy + H * .1, W - 12, H * .38, {xmax:24, ymax:this.bat, xl:'цаг', yl:'Аккумулятор, Вт·ц', title:'Аккумуляторын цэнэг', series:[{pts:[[0, this.bat * .6]].concat(shown), col:'#16a34a'}]});
-    if (this.hr >= 24) tag(c, r.ok ? '✅ Хоног бүр хүрэлцэнэ' : '⚠️ ' + (r.short ? r.short + ' цаг цахилгаангүй' : 'Хэрэглээ үйлдвэрлэлээс их'), W / 2, gy + H * .06, r.ok ? '#15803d' : '#b91c1c');
-    tag(c, S.n + ' · өдөрт ' + S.psh + ' цаг бүрэн нар', W * .5, H * .06, '#1f3c9e');
+    const S = SEAS[this.sea], h = this.hr < 0 ? 13 : this.hr, day = h >= S.d0 && h < S.d1, gy = H * .5, win = this.sea === 'winter', k = day ? (h - S.d0) / (S.d1 - S.d0) : 0, dusk = day ? Math.min(1, Math.sin(Math.PI * k) * 3) : 0;
+    const sk = c.createLinearGradient(0, 0, 0, gy); if (day){ sk.addColorStop(0, win ? '#6b9bd1' : '#3b8ee0'); sk.addColorStop(1, dusk < .6 ? '#fbd5a5' : (win ? '#dbe8f5' : '#cfe7fb')); } else { sk.addColorStop(0, '#0b1229'); sk.addColorStop(1, '#1e2b52'); } c.fillStyle = sk; c.fillRect(0, 0, W, gy);
+    if (!day){ const R = mulberry(4); for (let i = 0; i < 70; i++){ c.fillStyle = 'rgba(255,255,255,' + (.3 + R() * .6) + ')'; c.fillRect(R() * W, R() * gy * .9, 1.5, 1.5); } c.fillStyle = '#f8fafc'; c.beginPath(); c.arc(W * .82, gy * .25, 12, 0, 7); c.fill(); c.fillStyle = '#1e2b52'; c.beginPath(); c.arc(W * .82 + 5, gy * .23, 11, 0, 7); c.fill(); }
+    let sx = 0, sy = 0; if (day){ sx = W * (.06 + .88 * k); sy = gy - Math.sin(Math.PI * k) * H * (win ? .2 : .4) - 8; const sg = c.createRadialGradient(sx, sy, 4, sx, sy, 60); sg.addColorStop(0, 'rgba(255,244,200,.9)'); sg.addColorStop(1, 'rgba(255,244,200,0)'); c.fillStyle = sg; c.beginPath(); c.arc(sx, sy, 60, 0, 7); c.fill(); c.fillStyle = '#fde047'; c.beginPath(); c.arc(sx, sy, 15, 0, 7); c.fill(); }
+    c.fillStyle = day ? (win ? '#b6c6d8' : '#9fb48e') : '#27324f'; c.beginPath(); c.moveTo(0, gy - 4); c.bezierCurveTo(W * .25, gy - 44, W * .55, gy - 12, W, gy - 36); c.lineTo(W, gy); c.lineTo(0, gy); c.fill();
+    const gg = c.createLinearGradient(0, gy, 0, gy + H * .08); gg.addColorStop(0, win ? '#f8fafc' : (day ? '#a3c77a' : '#2f3f2a')); gg.addColorStop(1, win ? '#dbe4ee' : (day ? '#7fa65a' : '#253320')); c.fillStyle = gg; c.fillRect(0, gy - 2, W, H * .08);
+    /* гэр */
+    const gx = W * .36, gr = Math.min(W * .07, H * .1); Lab8L01.prototype.ger.call(this, c, gx, gy - gr * .72 + 2, gr); const lit = this.on.has('led') || this.on.has('old');
+    if (!day && lit && this.hr >= 0){ const wg = c.createRadialGradient(gx, gy - gr * .3, 2, gx, gy - gr * .3, gr); wg.addColorStop(0, 'rgba(253,224,71,.55)'); wg.addColorStop(1, 'rgba(253,224,71,0)'); c.fillStyle = wg; c.beginPath(); c.arc(gx, gy - gr * .3, gr, 0, 7); c.fill(); c.fillStyle = '#fde047'; roundRect(c, gx - gr * .17, gy - gr * .5 + 2, gr * .34, gr * .5, 2); c.fill(); }
+    /* хонь */
+    if (!win) [[.12, 1], [.17, .8], [.22, .9]].forEach(([u, s]) => { const x = W * u, y = gy + 10, r = 7 * s; c.fillStyle = day ? '#f8fafc' : '#94a3b8'; c.beginPath(); c.ellipse(x, y, r * 1.6, r, 0, 0, 7); c.fill(); c.fillStyle = '#1e293b'; c.beginPath(); c.ellipse(x + r * 1.6, y - r * .3, r * .55, r * .45, 0, 0, 7); c.fill(); c.fillRect(x - r, y + r * .6, 2, r * .8); c.fillRect(x + r * .8, y + r * .6, 2, r * .8); });
+    /* нарны хавтангууд */
+    const n = this.panel / 100, pw = Math.min(54, W * .055), px0 = W * .55;
+    for (let i = 0; i < n; i++){ const x = px0 + i * (pw + 12), y = gy - 6; c.fillStyle = '#475569'; c.fillRect(x + pw * .45, y - pw * .5, 3, pw * .5 + 6); c.save(); c.translate(x, y - pw * .5); c.transform(1, 0, -.45, 1, 0, 0);
+      const pg = c.createLinearGradient(0, -pw * .6, pw, 0); pg.addColorStop(0, '#1e3a8a'); pg.addColorStop(.5, '#2563eb'); pg.addColorStop(1, '#1e3a8a'); c.fillStyle = pg; c.fillRect(0, -pw * .6, pw, pw * .6);
+      c.strokeStyle = 'rgba(191,219,254,.6)'; c.lineWidth = .8; for (let a = 1; a < 4; a++){ c.beginPath(); c.moveTo(pw * a / 4, -pw * .6); c.lineTo(pw * a / 4, 0); c.stroke(); } for (let b = 1; b < 3; b++){ c.beginPath(); c.moveTo(0, -pw * .6 * b / 3); c.lineTo(pw, -pw * .6 * b / 3); c.stroke(); }
+      if (day){ c.fillStyle = 'rgba(255,255,255,' + (.15 + .25 * Math.sin(Math.PI * k)) + ')'; c.beginPath(); c.moveTo(pw * .1, -pw * .6); c.lineTo(pw * .35, -pw * .6); c.lineTo(pw * .15, 0); c.lineTo(0, 0); c.fill(); } c.strokeStyle = '#cbd5e1'; c.lineWidth = 1.5; c.strokeRect(0, -pw * .6, pw, pw * .6); c.restore(); }
+    /* аккумулятор ба кабель */
+    const bx = gx + gr + 18, by = gy - 18; c.strokeStyle = '#1f2937'; c.lineWidth = 2.5; c.beginPath(); c.moveTo(px0 + pw * .45, gy); c.quadraticCurveTo((px0 + bx) / 2, gy + 10, bx + 30, by + 10); c.stroke(); c.beginPath(); c.moveTo(bx, by + 8); c.quadraticCurveTo(bx - 10, gy + 6, gx + gr * .3, gy - 4); c.stroke();
+    const r = this.res || this.simulate(), cur = this.hr < 0 ? r.start : (r.T[Math.min(23, Math.floor(this.hr))] || [0, r.start])[1], lev = cur / this.bat;
+    c.fillStyle = metalG(c, 0, by - 4, 0, by + 20, true); roundRect(c, bx, by - 4, 30, 24, 4); c.fill(); c.fillStyle = '#0f172a'; roundRect(c, bx + 4, by + 2, 22, 12, 2); c.fill(); c.fillStyle = lev > .3 ? '#22c55e' : lev > .1 ? '#f59e0b' : '#ef4444'; roundRect(c, bx + 5, by + 3, 20 * lev, 10, 2); c.fill(); c.fillStyle = '#e2e8f0'; c.fillRect(bx + 8, by - 8, 5, 4); c.fillRect(bx + 18, by - 8, 5, 4);
+    if (day && this.hr >= 0){ for (let i = 0; i < 4; i++){ const u = ((this.t * .6 + i / 4) % 1), x = px0 + pw * .45 + (bx + 30 - px0 - pw * .45) * u, y = gy + Math.sin(Math.PI * u) * 8 - u * (gy - by - 10); c.fillStyle = '#fde047'; c.beginPath(); c.arc(x, y, 3, 0, 7); c.fill(); } }
+    pill(c, S.n + ' · өдөрт ' + S.psh + ' цаг бүрэн нар' + (this.hr >= 0 ? ' · ' + String(Math.floor(h)).padStart(2, '0') + ':00' : ''), W * .5, 22, '#d97706', {s:13});
+    if (this.hr >= 24) pill(c, r.ok ? '✅ Хоног бүр хүрэлцэнэ' : '⚠️ ' + (r.short ? r.short + ' цаг цахилгаангүй' : 'Хэрэглээ үйлдвэрлэлээс их'), W / 2, gy + H * .045, r.ok ? '#16a34a' : '#dc2626', {s:13});
+    const shown = this.hr < 0 ? [] : r.T.filter(p => p[0] <= this.hr + .01);
+    plot(c, 8, gy + H * .1, W - 16, H * .38, {xmax:24, ymax:this.bat, xl:'цаг', yl:'Аккумулятор, Вт·ц', title:'Аккумуляторын цэнэг (хоног)', series:[{pts:[[0, this.bat * .6]].concat(shown), col:'#16a34a', w:3}]});
   }
 }
 Lab8Solar.steps = 6;
@@ -4006,18 +4046,32 @@ class Lab8Hooke extends SimLab{
     this.rows.map(r => [SPR8[r.sp].n, Math.round(r.m * 1000), r.F.toFixed(2), '<b>' + (r.x * 100).toFixed(1) + '</b>', (r.F / r.x).toFixed(1)])); }
   update(dt){ this.xs += (this.x - this.xs) * Math.min(1, dt * 6); }
   draw(c, W, H){
-    c.fillStyle = '#f8fafc'; c.fillRect(0, 0, W, H); const x = W * .2, top = H * .06, cm = H * .028, L0 = H * .18, s = SPR8[this.sp], len = L0 + this.xs * 100 * cm;
-    c.fillStyle = '#334155'; c.fillRect(x - 60, top, 120, 8);
+    const ty = H * .94; labBg(c, W, H, ty); const x = W * .19, top = H * .07, L0 = H * .15, cm = (ty - top - L0 - 120) / 31, s = SPR8[this.sp], len = L0 + this.xs * 100 * cm;
+    /* график */
+    const gx = W * .42, gy = H * .1, gw = W * .55, gh = H * .78; card(c, gx - 8, gy - 8, gw + 16, gh + 16);
+    const series = ['soft', 'stiff'].map(k => ({pts:[[0, 0]].concat(this.pts.filter(p => p.sp === k).map(p => [p.x * 100, p.F]).sort((a, b) => a[0] - b[0])), col:SPR8[k].col, w:2.5}));
+    const P = plot(c, gx, gy, gw, gh, {xmax:32, ymax:6, xl:'x, см', yl:'F, Н', title:'F – x график (Гукийн хууль)', series:series.map(s => s.pts.length > 1 ? s : {pts:[], col:s.col})});
+    this.pts.forEach(p => { c.fillStyle = '#fff'; c.beginPath(); c.arc(P.X(Math.min(32, p.x * 100)), P.Y(Math.min(6, p.F)), 5.5, 0, 7); c.fill(); c.fillStyle = SPR8[p.sp].col; c.beginPath(); c.arc(P.X(Math.min(32, p.x * 100)), P.Y(Math.min(6, p.F)), 4, 0, 7); c.fill(); });
+    Object.entries(SPR8).forEach(([k, v], i) => { c.fillStyle = v.col; c.fillRect(gx + gw - 150, gy + 36 + i * 18, 14, 4); c.font = f8(600, 11); c.fillStyle = '#334155'; c.fillText(v.n + ' (k = ' + v.k + ')', gx + gw - 130, gy + 41 + i * 18); });
+    /* штатив */
+    c.fillStyle = '#334155'; roundRect(c, x - 70, ty - 8, 150, 9, 4); c.fill(); c.fillStyle = metalG(c, x - 64, 0, x - 56, 0, true); c.fillRect(x - 64, top - 6, 8, ty - top);
+    c.fillStyle = metalG(c, 0, top - 2, 0, top + 8); roundRect(c, x - 66, top - 2, 88, 10, 3); c.fill(); c.fillStyle = '#1e293b'; roundRect(c, x - 70, top - 6, 14, 18, 3); c.fill();
     /* линейк */
-    c.fillStyle = '#fde68a'; c.fillRect(x + 40, top + 8, 34, H * .86); for (let i = 0; i <= 28; i++){ const y = top + 8 + L0 + i * cm; if (y > H * .93) break; c.strokeStyle = '#1d2433'; c.lineWidth = 1; c.beginPath(); c.moveTo(x + 40, y); c.lineTo(x + 40 + (i % 5 ? 8 : 16), y); c.stroke(); if (i % 5 === 0) tx(c, i, x + 60, y + 4, '10px sans-serif', '#1d2433'); }
-    tx(c, 'см', x + 56, top + L0, '10px sans-serif', '#475569');
-    c.strokeStyle = s.col; c.lineWidth = 2.5; c.beginPath(); c.moveTo(x, top + 8); const n = 18; for (let i = 1; i < n; i++) c.lineTo(x + (i % 2 ? 14 : -14), top + 8 + len * i / n); c.lineTo(x, top + 8 + len); c.stroke();
-    const yb = top + 8 + len; c.strokeStyle = '#dc2626'; c.setLineDash([3, 3]); c.beginPath(); c.moveTo(x, yb); c.lineTo(x + 40, yb); c.stroke(); c.setLineDash([]);
-    if (this.m){ const k = Math.sqrt(this.m / .5); c.fillStyle = '#475569'; roundRect(c, x - 16 * k - 6, yb + 4, 32 * k + 12, 26 * k + 10, 4); c.fill(); tx(c, Math.round(this.m * 1000) + ' г', x, yb + 22 * k + 6, 'bold 11px sans-serif', '#fff', 'center'); }
-    if (this.set[this.sp] > .001) tag(c, '⚠️ Уян хатан хязгаар хэтэрсэн — үлдэх суналт ' + (this.set[this.sp] * 100).toFixed(1) + ' см', W * .62, H * .06, '#b91c1c');
-    const series = ['soft', 'stiff'].map(k => ({pts:[[0, 0]].concat(this.pts.filter(p => p.sp === k).map(p => [p.x * 100, p.F]).sort((a, b) => a[0] - b[0])), col:SPR8[k].col, w:2}));
-    const P = plot(c, W * .4, H * .12, W * .58, H * .82, {xmax:32, ymax:6, xl:'x, см', yl:'F, Н', title:'F – x график', series:series.map(s => s.pts.length > 1 ? s : {pts:[], col:s.col})});
-    this.pts.forEach(p => { c.fillStyle = SPR8[p.sp].col; c.beginPath(); c.arc(P.X(Math.min(32, p.x * 100)), P.Y(Math.min(6, p.F)), 4, 0, 7); c.fill(); });
+    const rx = x + 34, rw = 36, rt = top + 8; c.fillStyle = 'rgba(254,243,199,.97)'; roundRect(c, rx, rt, rw, ty - rt - 14, 4); c.fill(); c.strokeStyle = 'rgba(146,64,14,.5)'; c.lineWidth = 1; c.stroke();
+    for (let i = 0; i <= 300; i++){ const y = rt + 4 + L0 + i * cm / 10; if (y > ty - 18) break; const maj = i % 10 === 0, mid = i % 5 === 0; if (!maj && cm < 18 && !mid) continue; c.strokeStyle = '#78350f'; c.lineWidth = maj ? 1.2 : .7; c.beginPath(); c.moveTo(rx, y); c.lineTo(rx + (maj ? 14 : mid ? 9 : 5), y); c.stroke(); if (maj && (i / 10) % 5 === 0){ c.font = f8(700, 10); c.fillStyle = '#78350f'; c.fillText(i / 10, rx + 17, y + 4); } }
+    c.font = f8(700, 9); c.fillStyle = '#78350f'; c.fillText('см', rx + 16, rt + L0 - 8);
+    /* пүрш (ороомог) */
+    const n = 16, A = 13, pt = len / n, y0 = top + 8; c.strokeStyle = '#334155'; c.lineWidth = 2; c.beginPath(); c.moveTo(x, y0); c.lineTo(x, y0 + 4); c.stroke();
+    const dk = s.col, lt = this.sp === 'soft' ? '#93c5fd' : '#fca5a5'; c.lineWidth = 3; c.strokeStyle = dk; for (let i = 0; i < n; i++){ c.beginPath(); c.ellipse(x, y0 + 4 + pt * (i + .5), A, Math.min(pt * .45, 5), -.12, Math.PI, 0, true); c.stroke(); }
+    c.strokeStyle = lt; c.lineWidth = 3.5; for (let i = 0; i < n; i++){ c.beginPath(); c.ellipse(x, y0 + 4 + pt * (i + .5), A, Math.min(pt * .45, 5), -.12, 0, Math.PI, true); c.stroke(); }
+    const yb = y0 + 4 + len; c.strokeStyle = '#334155'; c.lineWidth = 2; c.beginPath(); c.moveTo(x, yb - 2); c.lineTo(x, yb + 8); c.stroke(); c.beginPath(); c.arc(x, yb + 12, 4, -Math.PI / 2, Math.PI); c.stroke();
+    c.strokeStyle = '#dc2626'; c.lineWidth = 1.5; c.setLineDash([4, 3]); c.beginPath(); c.moveTo(x + 6, yb); c.lineTo(rx, yb); c.stroke(); c.setLineDash([]); c.fillStyle = '#dc2626'; c.beginPath(); c.moveTo(rx, yb); c.lineTo(rx - 7, yb - 4); c.lineTo(rx - 7, yb + 4); c.fill();
+    /* ачаа: 50 г-ийн ховилтой дискүүд */
+    if (this.m){ const nd = Math.round(this.m / .05), hy = yb + 16; c.fillStyle = '#475569'; c.fillRect(x - 2, hy, 4, 10 + nd * 7); roundRect(c, x - 16, hy + 10 + nd * 7, 32, 5, 2); c.fill();
+      for (let i = 0; i < nd; i++){ const dy = hy + 10 + nd * 7 - (i + 1) * 7, g = c.createLinearGradient(x - 18, 0, x + 18, 0); g.addColorStop(0, '#a16207'); g.addColorStop(.45, '#fde68a'); g.addColorStop(1, '#854d0e'); c.fillStyle = g; roundRect(c, x - 18, dy, 36, 6, 2); c.fill(); c.fillStyle = 'rgba(0,0,0,.25)'; c.fillRect(x - 18, dy + 5, 36, 1); }
+      pill(c, Math.round(this.m * 1000) + ' г · F = ' + this.F.toFixed(2) + ' Н', x - 26, hy + 18 + nd * 7 + 16, '#dc2626', {s:11}); }
+    pill(c, 'x = ' + (this.xs * 100).toFixed(1) + ' см', rx + rw + 8, yb, '#2563eb', {al:'left', s:12});
+    if (this.set[this.sp] > .001) pill(c, '⚠️ Уян хатан хязгаар хэтэрсэн — үлдэх суналт ' + (this.set[this.sp] * 100).toFixed(1) + ' см', W * .68, 20, '#dc2626', {s:12});
   }
 }
 Lab8Hooke.steps = 7;
@@ -4067,27 +4121,46 @@ class Lab8Lever extends SimLab{
     else this.table('Чулуу 600 Н, богино мөр 0.2 м', ['Урт мөр, м', 'Хэрэгтэй хүч, Н', 'Хүчинд хожих', 'Чулуу 5 см өргөхөд гар хөдлөх, см'], [[this.arm.toFixed(1), '<b>' + Math.round(this.Fc) + '</b>', Math.round(600 / this.Fc * 10) / 10 + ' дахин', Math.round(5 * this.arm / .2)]]);
   }
   update(dt){ const d = this.scene === 'beam' ? Math.max(-1, Math.min(1, (this.MR - this.ML) * 3)) : 0; this.tilt += (d - this.tilt) * Math.min(1, dt * 3); }
-  draw(c, W, H){ c.fillStyle = '#f8fafc'; c.fillRect(0, 0, W, H); this.scene === 'beam' ? this.dBeam(c, W, H) : this.dCrow(c, W, H); }
+  draw(c, W, H){ this.scene === 'beam' ? this.dBeam(c, W, H) : this.dCrow(c, W, H); }
   dBeam(c, W, H){
-    const cx = W / 2, cy = H * .35, a = this.tilt * .18, hw = W * .42, st = hw / 6.5, P = k => [cx + Math.cos(a) * k * st, cy + Math.sin(a) * k * st];
-    c.fillStyle = '#64748b'; c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx - 24, H * .9); c.lineTo(cx + 24, H * .9); c.fill(); c.fillRect(cx - 70, H * .9, 140, 8);
-    c.save(); c.translate(cx, cy); c.rotate(a); c.fillStyle = '#b45309'; roundRect(c, -hw, -7, hw * 2, 14, 4); c.fill();
-    for (let k = -6; k <= 6; k++){ if (!k) continue; c.fillStyle = '#fff'; c.beginPath(); c.arc(k * st, 0, 3, 0, 7); c.fill(); tx(c, Math.abs(k), k * st, -11, '10px sans-serif', '#7c2d12', 'center'); } c.restore();
-    c.fillStyle = '#1d2433'; c.beginPath(); c.arc(cx, cy, 5, 0, 7); c.fill();
-    [[-this.pL, this.nL], [this.pR, this.nR]].forEach(([k, n]) => { const [x, y] = P(k); c.strokeStyle = '#334155'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(x, y); c.lineTo(x, y + 24); c.stroke();
-      for (let i = 0; i < n; i++){ c.fillStyle = '#475569'; roundRect(c, x - 11, y + 24 + i * 17, 22, 15, 3); c.fill(); } tx(c, n + ' Н', x, y + 24 + n * 17 + 14, 'bold 12px sans-serif', '#1d2433', 'center'); });
-    tag(c, 'M₁ = ' + this.ML.toFixed(2) + ' Н·м   M₂ = ' + this.MR.toFixed(2) + ' Н·м', W / 2, H * .08, '#1f3c9e');
-    tag(c, this.bal ? '⚖️ Тэнцвэрт байна' : this.ML > this.MR ? '↺ Зүүн тал доошилж байна' : '↻ Баруун тал доошилж байна', W / 2, H * .97 - 8, this.bal ? '#15803d' : '#b91c1c');
+    const ty = H * .9; labBg(c, W, H, ty); const cx = W / 2, cy = H * .33, a = this.tilt * .18, hw = W * .42, st = hw / 6.5, P = k => [cx + Math.cos(a) * k * st, cy + Math.sin(a) * k * st];
+    /* тулгуур */
+    c.fillStyle = metalG(c, cx - 30, 0, cx + 30, 0, true); c.beginPath(); c.moveTo(cx, cy + 4); c.lineTo(cx - 30, ty - 8); c.lineTo(cx + 30, ty - 8); c.closePath(); c.fill(); c.fillStyle = '#334155'; roundRect(c, cx - 80, ty - 9, 160, 10, 4); c.fill();
+    /* мод ороолт */
+    c.save(); c.translate(cx, cy); c.rotate(a); const wg = c.createLinearGradient(0, -9, 0, 9); wg.addColorStop(0, '#e2b07a'); wg.addColorStop(1, '#a0682f'); c.fillStyle = wg; roundRect(c, -hw, -9, hw * 2, 18, 5); c.fill();
+    c.strokeStyle = 'rgba(92,58,30,.25)'; c.lineWidth = 1; for (let i = 0; i < 3; i++){ c.beginPath(); for (let x = -hw + 4; x < hw - 4; x += 10) c.lineTo(x, -5 + i * 5 + Math.sin(x * .05 + i) * 1.2); c.stroke(); }
+    for (let k = -6; k <= 6; k++){ if (!k) continue; c.fillStyle = '#3f2a17'; c.beginPath(); c.arc(k * st, 0, 3.2, 0, 7); c.fill(); c.font = f8(700, 10); c.fillStyle = '#7c2d12'; c.textAlign = 'center'; c.fillText(Math.abs(k), k * st, -13); } c.textAlign = 'left'; c.restore();
+    c.fillStyle = metalG(c, cx - 7, cy - 7, cx + 7, cy + 7); c.beginPath(); c.arc(cx, cy, 7, 0, 7); c.fill(); c.fillStyle = '#1e293b'; c.beginPath(); c.arc(cx, cy, 2.5, 0, 7); c.fill();
+    /* ачаа: 1 Н-ийн дискүүд */
+    [[-this.pL, this.nL, '#2563eb'], [this.pR, this.nR, '#ea580c']].forEach(([k, n, col]) => { const [x, y] = P(k); c.strokeStyle = '#334155'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(x, y + 3); c.lineTo(x, y + 26); c.stroke(); c.beginPath(); c.arc(x, y + 3, 4, Math.PI, 0); c.stroke();
+      for (let i = 0; i < n; i++){ const dy = y + 26 + i * 15, g = c.createLinearGradient(x - 15, 0, x + 15, 0); g.addColorStop(0, '#a16207'); g.addColorStop(.45, '#fde68a'); g.addColorStop(1, '#854d0e'); c.fillStyle = g; roundRect(c, x - 15, dy, 30, 13, 3); c.fill(); c.fillStyle = 'rgba(0,0,0,.2)'; c.fillRect(x - 15, dy + 12, 30, 1); }
+      pill(c, n + ' Н × ' + Math.abs(k) * 5 + ' см', x, y + 26 + n * 15 + 18, col, {s:12}); });
+    /* моментын нум сумнууд */
+    const arc = (s, M, col) => { if (!M) return; const r = 44 + M * 40, a0 = s < 0 ? Math.PI * 1.15 : -Math.PI * .15, a1 = s < 0 ? Math.PI * .85 : Math.PI * .15; c.strokeStyle = col; c.globalAlpha = .7; c.lineWidth = 3; c.beginPath(); c.arc(cx, cy, r, a0, a1, s > 0 ? false : true); c.stroke(); c.globalAlpha = 1;
+      const ex = cx + Math.cos(a1) * r, ey = cy + Math.sin(a1) * r, tg = s < 0 ? a1 - Math.PI / 2 : a1 + Math.PI / 2; arrowA(c, ex - Math.cos(tg) * 10, ey - Math.sin(tg) * 10, ex, ey, 3, col); };
+    const bw = Math.min(W * .6, 420), bx = cx - bw / 2; card(c, bx, 8, bw, 40); c.font = f8(700, 14); c.textAlign = 'center'; c.fillStyle = '#2563eb'; c.fillText('M₁ = ' + this.ML.toFixed(2) + ' Н·м', bx + bw * .25, 34); c.fillStyle = '#ea580c'; c.fillText('M₂ = ' + this.MR.toFixed(2) + ' Н·м', bx + bw * .75, 34);
+    c.fillStyle = '#334155'; c.fillText(this.bal ? '=' : this.ML > this.MR ? '>' : '<', cx, 34); c.textAlign = 'left';
+    pill(c, this.bal ? '⚖️ Тэнцвэрт байна' : this.ML > this.MR ? '↺ Зүүн тал доошилж байна' : '↻ Баруун тал доошилж байна', cx, ty + (H - ty) / 2, this.bal ? '#16a34a' : '#dc2626');
   }
   dCrow(c, W, H){
-    const gy = H * .72, fx = W * .28, sc = W * .3, L = this.arm, a = -.18, ux = Math.cos(a), uy = Math.sin(a);
-    c.fillStyle = '#a3b18a'; c.fillRect(0, gy, W, H - gy); c.fillStyle = '#57534e'; c.beginPath(); c.moveTo(fx - 14, gy); c.lineTo(fx, gy - 22); c.lineTo(fx + 14, gy); c.fill();
+    const gy = H * .74, fx = W * .3, sc = W * .3, L = this.arm, a = -.18, ux = Math.cos(a), uy = Math.sin(a);
+    const sk = c.createLinearGradient(0, 0, 0, gy); sk.addColorStop(0, '#7fb2e0'); sk.addColorStop(1, '#e8f3fb'); c.fillStyle = sk; c.fillRect(0, 0, W, gy);
+    c.fillStyle = '#b7c9a0'; c.beginPath(); c.moveTo(0, gy); c.bezierCurveTo(W * .3, gy - 50, W * .6, gy - 20, W, gy - 40); c.lineTo(W, gy); c.fill();
+    const gg = c.createLinearGradient(0, gy, 0, H); gg.addColorStop(0, '#a3cf72'); gg.addColorStop(1, '#6c9a45'); c.fillStyle = gg; c.fillRect(0, gy, W, H - gy);
     const p0 = [fx, gy - 22], A = [fx - ux * .2 * sc, gy - 22 - uy * .2 * sc], B = [fx + ux * L * sc, gy - 22 + uy * L * sc];
-    c.fillStyle = '#78716c'; c.beginPath(); c.ellipse(A[0] - 30, A[1] - 6, 42, 30, 0, 0, 7); c.fill(); tx(c, '600 Н', A[0] - 30, A[1] - 2, 'bold 13px sans-serif', '#fff', 'center');
-    c.strokeStyle = '#1f2937'; c.lineWidth = 6; c.beginPath(); c.moveTo(A[0], A[1]); c.lineTo(B[0], B[1]); c.stroke();
-    c.strokeStyle = '#dc2626'; c.lineWidth = 3; const fl = Math.min(80, this.Fc / 4); arrow(c, B[0], B[1] - fl - 8, B[0], B[1] - 6); tag(c, 'F = ' + Math.round(this.Fc) + ' Н', B[0], B[1] - fl - 18, '#b91c1c');
-    tx(c, '0.2 м', (A[0] + fx) / 2, gy + 22, 'bold 11px sans-serif', '#1d2433', 'center'); tx(c, L.toFixed(1) + ' м', (fx + B[0]) / 2, gy + 22, 'bold 11px sans-serif', '#1d2433', 'center');
-    tx(c, 'Тулгуур', fx, gy + 40, '11px sans-serif', '#475569', 'center');
+    /* тулгуур чулуу */
+    const sg = c.createLinearGradient(0, gy - 24, 0, gy); sg.addColorStop(0, '#a8a29e'); sg.addColorStop(1, '#57534e'); c.fillStyle = sg; c.beginPath(); c.moveTo(fx - 22, gy + 2); c.quadraticCurveTo(fx - 16, gy - 20, fx, gy - 23); c.quadraticCurveTo(fx + 16, gy - 20, fx + 22, gy + 2); c.fill();
+    /* том чулуу */
+    const rg = c.createRadialGradient(A[0] - 44, A[1] - 26, 6, A[0] - 32, A[1] - 6, 56); rg.addColorStop(0, '#d6d3d1'); rg.addColorStop(.6, '#78716c'); rg.addColorStop(1, '#44403c'); c.fillStyle = rg;
+    c.beginPath(); c.moveTo(A[0] - 76, gy + 2); c.bezierCurveTo(A[0] - 86, A[1] - 40, A[0] - 30, A[1] - 52, A[0] + 4, A[1] - 22); c.bezierCurveTo(A[0] + 14, A[1] - 6, A[0] + 6, gy, A[0] - 4, gy + 2); c.closePath(); c.fill();
+    c.font = f8(800, 14); c.fillStyle = '#fff'; c.textAlign = 'center'; c.fillText('600 Н', A[0] - 38, A[1] - 12); c.textAlign = 'left';
+    /* лом */
+    c.save(); c.translate(A[0], A[1]); c.rotate(a); const lg = c.createLinearGradient(0, -4, 0, 4); lg.addColorStop(0, '#94a3b8'); lg.addColorStop(.5, '#e2e8f0'); lg.addColorStop(1, '#334155'); c.fillStyle = lg; roundRect(c, -6, -4, (L + .2) * sc + 6, 8, 4); c.fill(); c.restore();
+    const fl = Math.min(90, 20 + this.Fc / 4); hand(c, B[0] - 2, B[1] - 12, .9, 1); arrowV(c, B[0] + 26, B[1] - fl - 10, fl, 7, '#dc2626', '#f87171'); pill(c, 'F = ' + Math.round(this.Fc) + ' Н', B[0] + 26, B[1] - fl - 26, '#dc2626');
+    const dim = (x1, x2, y, s) => { c.strokeStyle = '#1e293b'; c.lineWidth = 1; c.beginPath(); c.moveTo(x1, y); c.lineTo(x2, y); c.moveTo(x1, y - 5); c.lineTo(x1, y + 5); c.moveTo(x2, y - 5); c.lineTo(x2, y + 5); c.stroke(); pill(c, s, (x1 + x2) / 2, y + 16, '#334155', {s:11}); };
+    dim(A[0], fx, gy + 18, '0.2 м'); dim(fx, B[0], gy + 18, L.toFixed(1) + ' м');
+    const bw = Math.min(W * .34, 300), bx = W - bw - 10; card(c, bx, 10, bw, 92); fitTx(c, 'F · l₂ = P · l₁', bx + 14, 34, bw - 28, 700, 14, '#0f172a');
+    fitTx(c, 'F = 600 · 0.2 / ' + L.toFixed(1) + ' = ' + Math.round(this.Fc) + ' Н', bx + 14, 60, bw - 28, 700, 14, '#dc2626'); fitTx(c, 'Хүчинд ' + (Math.round(600 / this.Fc * 10) / 10) + ' дахин хожив', bx + 14, 84, bw - 28, 600, 13, '#16a34a');
   }
 }
 Lab8Lever.steps = 6;
@@ -4134,26 +4207,48 @@ class Lab8Hydro extends SimLab{
     else this.table('F₂ / F₁ = S₂ / S₁ · Машин 1000 кг → 9800 Н', ['F₁, Н', 'S₁, см²', 'S₂, см²', 'Даралт p, кПа', 'F₂, Н', 'Машин'], [[this.F1, 2, this.S2, (this.F1 / 2e-4 / 1000).toFixed(0), '<b>' + this.F2 + '</b>', this.F2 >= 9800 ? '✅ өргөгдөнө' : '❌ хүрэлцэхгүй']]);
   }
   update(dt){ for (let i = 0; i < 3; i++) this.lv[i] += (this.tg[i] - this.lv[i]) * Math.min(1, dt * 3); if (this.stT > 0){ this.stT -= dt * .8; this.st = Math.sin(Math.max(0, this.stT) * Math.PI); } }
-  draw(c, W, H){ c.fillStyle = '#f8fafc'; c.fillRect(0, 0, W, H); this.scene === 'ves' ? this.dVes(c, W, H) : this.dPress(c, W, H); }
+  draw(c, W, H){ labBg(c, W, H, H * .88); this.scene === 'ves' ? this.dVes(c, W, H) : this.dPress(c, W, H); }
   dVes(c, W, H){
-    const bot = H * .8, top = H * .1, hh = bot - top, Y = v => bot - v * hh, col = 'rgba(56,189,248,.55)';
-    c.fillStyle = col; c.fillRect(W * .1, bot, W * .75, 20); c.strokeStyle = '#475569'; c.lineWidth = 2.5; c.strokeRect(W * .1, bot, W * .75, 20);
-    const vs = [[W * .14, W * .05], [W * .4, W * .2], [W * .74, W * .08]];
-    vs.forEach(([x, w], i) => { c.fillStyle = col; if (i === 2){ c.beginPath(); c.moveTo(x - w / 2, bot); c.lineTo(x - w / 2 + (bot - Y(this.lv[i])) * .4, Y(this.lv[i])); c.lineTo(x + w / 2 + (bot - Y(this.lv[i])) * .4, Y(this.lv[i])); c.lineTo(x + w / 2, bot); c.fill();
-        c.beginPath(); c.moveTo(x - w / 2, bot); c.lineTo(x - w / 2 + hh * .4, top); c.moveTo(x + w / 2, bot); c.lineTo(x + w / 2 + hh * .4, top); c.stroke(); }
-      else { c.fillRect(x - w / 2, Y(this.lv[i]), w, bot - Y(this.lv[i])); c.beginPath(); c.moveTo(x - w / 2, top); c.lineTo(x - w / 2, bot); c.moveTo(x + w / 2, top); c.lineTo(x + w / 2, bot); c.stroke(); }
-      tx(c, i + 1, x, bot + 40, 'bold 13px sans-serif', '#1d2433', 'center'); });
-    if (!this.valve){ [W * .25, W * .58].forEach(x => { c.fillStyle = '#dc2626'; c.fillRect(x - 4, bot - 4, 8, 28); }); tx(c, '🔒 Хаалттай', W * .42, bot + 56, 'bold 12px sans-serif', '#b91c1c', 'center'); }
-    c.strokeStyle = 'rgba(220,38,38,.5)'; c.setLineDash([5, 4]); c.beginPath(); c.moveTo(W * .05, Y(this.lv[1])); c.lineTo(W * .95, Y(this.lv[1])); c.stroke(); c.setLineDash([]);
+    const ty = H * .88, bot = H * .74, top = H * .1, hh = bot - top, Y = v => bot - v * hh, pipe = 18, vs = [[W * .14, W * .05], [W * .4, W * .2], [W * .7, W * .08]];
+    /* доод холбох хоолой */
+    c.fillStyle = liqG(c, bot, bot + pipe, 'water'); c.fillRect(W * .1, bot, W * .72, pipe); glassRect(c, W * .1, bot, W * .72, pipe, 6);
+    [W * .1 + 10, W * .82 - 10].forEach(x => { c.fillStyle = metalG(c, x - 3, 0, x + 3, 0, true); c.fillRect(x - 3, bot + pipe, 6, ty - bot - pipe); c.fillStyle = '#334155'; roundRect(c, x - 18, ty - 6, 36, 7, 3); c.fill(); });
+    vs.forEach(([x, w], i) => { const ly = Y(this.lv[i]);
+      if (i === 2){ const sl = .3; c.fillStyle = liqG(c, ly, bot, 'water'); c.beginPath(); c.moveTo(x - w / 2, bot); c.lineTo(x - w / 2 + (bot - ly) * sl, ly); c.lineTo(x + w / 2 + (bot - ly) * sl, ly); c.lineTo(x + w / 2, bot); c.fill();
+        c.fillStyle = 'rgba(224,242,254,.25)'; c.beginPath(); c.moveTo(x - w / 2, bot); c.lineTo(x - w / 2 + hh * sl, top); c.lineTo(x + w / 2 + hh * sl, top); c.lineTo(x + w / 2, bot); c.fill();
+        c.strokeStyle = 'rgba(71,85,105,.75)'; c.lineWidth = 2; c.beginPath(); c.moveTo(x - w / 2, bot); c.lineTo(x - w / 2 + hh * sl, top); c.moveTo(x + w / 2, bot); c.lineTo(x + w / 2 + hh * sl, top); c.stroke();
+        c.strokeStyle = 'rgba(255,255,255,.7)'; c.lineWidth = 2.5; c.beginPath(); c.moveTo(x - w / 2 + 6, bot - 6); c.lineTo(x - w / 2 + 6 + (hh - 12) * sl, top + 6); c.stroke(); }
+      else { c.fillStyle = liqG(c, ly, bot, 'water'); c.fillRect(x - w / 2, ly, w, bot - ly + 2); c.fillStyle = 'rgba(255,255,255,.55)'; c.fillRect(x - w / 2, ly, w, 2); glassRect(c, x - w / 2, top, w, bot - top + 2, 3); }
+      c.fillStyle = '#334155'; c.beginPath(); c.arc(x, bot + pipe + 22, 11, 0, 7); c.fill(); c.font = f8(700, 12); c.fillStyle = '#fff'; c.textAlign = 'center'; c.fillText(i + 1, x, bot + pipe + 26); c.textAlign = 'left'; });
+    /* хаалт (кран) */
+    [W * .25, W * .58].forEach(x => { c.fillStyle = metalG(c, x - 9, 0, x + 9, 0, true); roundRect(c, x - 9, bot - 6, 18, pipe + 12, 4); c.fill(); c.save(); c.translate(x, bot - 10); c.rotate(this.valve ? 0 : Math.PI / 2); c.fillStyle = this.valve ? '#16a34a' : '#dc2626'; roundRect(c, -14, -4, 28, 8, 4); c.fill(); c.restore(); c.fillStyle = '#1e293b'; c.beginPath(); c.arc(x, bot - 10, 3, 0, 7); c.fill(); });
+    pill(c, this.valve ? '🔓 Хаалт нээлттэй' : '🔒 Хаалттай', W * .42, bot + pipe + 52, this.valve ? '#16a34a' : '#dc2626');
+    /* түвшний шугам ба линейк */
+    const ly = Y(this.lv[1]); c.strokeStyle = 'rgba(220,38,38,.55)'; c.setLineDash([6, 5]); c.lineWidth = 1.5; c.beginPath(); c.moveTo(W * .06, ly); c.lineTo(W * .9, ly); c.stroke(); c.setLineDash([]);
+    const rx = W * .93, rw = 24; c.fillStyle = 'rgba(254,243,199,.97)'; roundRect(c, rx - rw / 2, top - 4, rw, bot - top + 8, 4); c.fill(); c.strokeStyle = 'rgba(146,64,14,.5)'; c.lineWidth = 1; c.stroke();
+    for (let cm = 0; cm <= 30; cm++){ const y = bot - cm / 30 * hh; c.strokeStyle = '#78350f'; c.lineWidth = cm % 5 ? .7 : 1.3; c.beginPath(); c.moveTo(rx - rw / 2, y); c.lineTo(rx - rw / 2 + (cm % 5 ? 4 : 9), y); c.stroke(); if (!(cm % 10)){ c.font = f8(700, 9); c.fillStyle = '#78350f'; c.fillText(cm, rx, y + 3); } }
+    pill(c, 'h ≈ ' + Math.round(this.lv[1] * 30) + ' см', rx - rw / 2 - 6, ly, '#dc2626', {al:'right', s:12});
   }
   dPress(c, W, H){
-    const bot = H * .85, x1 = W * .18, x2 = W * .6, w1 = W * .05, w2 = W * .05 * Math.sqrt(this.S2 / 2) * .45, d1 = this.st * H * .15, d2 = d1 * 2 / this.S2, lift = this.F2 >= 9800, base = H * .45;
-    c.fillStyle = 'rgba(234,179,8,.45)'; c.fillRect(x1 - w1 / 2, base + d1, w1, bot - base - d1); c.fillRect(x2 - w2 / 2, base - (lift ? d2 * 8 : 0), w2, bot - base + (lift ? d2 * 8 : 0)); c.fillRect(x1, bot - 16, x2 - x1, 16);
-    c.fillStyle = '#334155'; c.fillRect(x1 - w1 / 2, base + d1 - 10, w1, 10); const pt = base - (lift ? d2 * 8 : 0); c.fillRect(x2 - w2 / 2, pt - 10, w2, 10);
-    c.strokeStyle = '#dc2626'; c.lineWidth = 3; arrow(c, x1, base + d1 - 60, x1, base + d1 - 14); tag(c, 'F₁ = ' + this.F1 + ' Н', x1, base + d1 - 70, '#b91c1c');
-    const cs = Math.min(46, w2 * .8); tx(c, '🚗', x2, pt - 12, cs + 'px serif', '#000', 'center'); tag(c, 'F₂ = ' + this.F2 + ' Н', x2 + w2 / 2 + 50, pt - 20, '#15803d');
-    tx(c, 'S₁ = 2 см²', x1, bot + 18, '11px sans-serif', '#334155', 'center'); tx(c, 'S₂ = ' + this.S2 + ' см²', x2, bot + 18, '11px sans-serif', '#334155', 'center');
-    tag(c, lift ? '✅ Машин өргөгдөж байна' : 'Машин (9800 Н) өргөгдөхгүй', W * .5, H * .06, lift ? '#15803d' : '#b91c1c');
+    const ty = H * .9, bot = H * .8, x1 = W * .2, x2 = W * .6, w1 = W * .045, w2 = W * .045 * Math.sqrt(this.S2 / 2) * .45, d1 = this.st * H * .15, d2 = d1 * 2 / this.S2, lift = this.F2 >= 9800, base = H * .5, oil = c => { const g = c.createLinearGradient(0, base, 0, bot); g.addColorStop(0, '#fcd34d'); g.addColorStop(1, '#d97706'); return g; };
+    const pt = base - (lift ? d2 * 8 : 0);
+    /* их бие (метал) ба тос */
+    c.fillStyle = oil(c); c.fillRect(x1 - w1 / 2, base + d1, w1, bot - base - d1); c.fillRect(x2 - w2 / 2, pt, w2, bot - pt); c.fillRect(x1, bot - 18, x2 - x1, 18);
+    [[x1, w1, base - H * .12], [x2, w2, base - H * .2]].forEach(([x, w, t]) => { glassRect(c, x - w / 2 - 2, t, w + 4, bot - t, 3); }); glassRect(c, x1 + w1 / 2, bot - 20, x2 - x1 - w1 / 2 - w2 / 2, 20, 3);
+    c.fillStyle = metalG(c, 0, bot, 0, ty, true); roundRect(c, x1 - w1, bot, x2 - x1 + w1 + w2, ty - bot, 6); c.fill();
+    /* поршенууд */
+    c.fillStyle = metalG(c, 0, base + d1 - 12, 0, base + d1, true); roundRect(c, x1 - w1 / 2, base + d1 - 12, w1, 12, 3); c.fill(); c.fillStyle = metalG(c, x1 - 3, 0, x1 + 3, 0); c.fillRect(x1 - 3, base + d1 - 50, 6, 38); roundRect(c, x1 - 14, base + d1 - 56, 28, 8, 4); c.fill();
+    c.fillStyle = metalG(c, 0, pt - 12, 0, pt, true); roundRect(c, x2 - w2 / 2, pt - 12, w2, 12, 3); c.fill();
+    /* машин */
+    const s = Math.max(14, Math.min(w2 * .5, H * .055)); c.save(); c.translate(0, 0); Lab8PCalc.prototype.dCar.call(this, c, x2, pt - 12, s); c.restore();
+    /* хүчнүүд */
+    arrowV(c, x1, base + d1 - 112, 50, 8, '#dc2626', '#f87171'); pill(c, 'F₁ = ' + this.F1 + ' Н', x1, base + d1 - 126, '#dc2626');
+    arrowA(c, x2 + w2 / 2 + 26, pt + 46, x2 + w2 / 2 + 26, pt - 10, 8, '#16a34a', '#86efac'); pill(c, 'F₂ = ' + this.F2.toLocaleString('ru-RU') + ' Н', x2 + w2 / 2 + 40, pt + 24, '#16a34a', {al:'left'});
+    pill(c, 'S₁ = 2 см²', x1, ty + (H - ty) / 2, '#475569', {s:11}); pill(c, 'S₂ = ' + this.S2 + ' см²', x2, ty + (H - ty) / 2, '#475569', {s:11});
+    gauge(c, (x1 + x2) / 2, bot - 18 - H * .17, Math.min(28, H * .065), this.F1 / 2e-4 / 1000, 500, 'кПа'); c.fillStyle = metalG(c, (x1 + x2) / 2 - 3, 0, (x1 + x2) / 2 + 3, 0, true); c.fillRect((x1 + x2) / 2 - 3, bot - 18 - H * .17 + Math.min(28, H * .065), 6, H * .17 - Math.min(28, H * .065));
+    const cx = W * .86, bw = W * .25; card(c, W - bw - 10, 10, bw, H * .3); fitTx(c, 'F₂ / F₁ = S₂ / S₁', W - bw + 4, 34, bw - 28, 700, 14, '#0f172a');
+    fitTx(c, 'F₂ = ' + this.F1 + ' · ' + this.S2 + ' / 2 = ' + this.F2.toLocaleString('ru-RU') + ' Н', W - bw + 4, 60, bw - 28, 600, 13, '#16a34a'); fitTx(c, 'Машин: 1000 кг · 9.8 = 9 800 Н', W - bw + 4, 84, bw - 28, 500, 12, '#475569');
+    fitTx(c, lift ? '✅ Машин өргөгдөнө' : '❌ Хүч хүрэлцэхгүй', W - bw + 4, 112, bw - 28, 800, 15, lift ? '#16a34a' : '#dc2626');
   }
 }
 Lab8Hydro.steps = 6;
@@ -4358,6 +4453,35 @@ class Lab8L01 extends SimLab{
     c.font = f8(500, 10); c.fillStyle = '#94a3b8'; [0, 10000, 20000, 30000].forEach(v => { c.textAlign = v ? 'center' : 'left'; c.fillText(v / 1000 + ' кПа', bx + bw * v / max, by + 27); }); c.textAlign = 'left';
   }
 }
+/* ---------- Загварын нийтлэг хэв маяг (лабораторийн өрөө, шил, металл, сум) ---------- */
+const BGC8 = new Map();
+function labBg(c, W, H, ty, key){ /* ty — ширээний дээд ирмэг */ const k = (key || 'lab') + W + 'x' + H + ':' + Math.round(ty); let cv = BGC8.get(k);
+  if (!cv){ const r = window.devicePixelRatio || 1; cv = document.createElement('canvas'); cv.width = Math.ceil(W * r); cv.height = Math.ceil(H * r); const g = cv.getContext('2d'); g.setTransform(r, 0, 0, r, 0, 0);
+    const wall = g.createLinearGradient(0, 0, 0, ty); wall.addColorStop(0, '#e9f0f8'); wall.addColorStop(1, '#f7f9fc'); g.fillStyle = wall; g.fillRect(0, 0, W, ty);
+    g.strokeStyle = 'rgba(148,163,184,.12)'; g.lineWidth = 1; for (let x = 24; x < W; x += 24){ g.beginPath(); g.moveTo(x + .5, 0); g.lineTo(x + .5, ty); g.stroke(); } for (let y = 24; y < ty; y += 24){ g.beginPath(); g.moveTo(0, y + .5); g.lineTo(W, y + .5); g.stroke(); }
+    const lt = g.createRadialGradient(W * .5, -H * .2, 10, W * .5, -H * .2, H * 1.1); lt.addColorStop(0, 'rgba(255,255,255,.7)'); lt.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = lt; g.fillRect(0, 0, W, ty);
+    const tb = g.createLinearGradient(0, ty, 0, H); tb.addColorStop(0, '#c89b6d'); tb.addColorStop(.08, '#b98a5c'); tb.addColorStop(1, '#9c6f45'); g.fillStyle = tb; g.fillRect(0, ty, W, H - ty);
+    const R = mulberry(7); g.strokeStyle = 'rgba(92,58,30,.18)'; for (let i = 0; i < 9; i++){ const y = ty + 6 + R() * (H - ty - 8); g.lineWidth = .8 + R(); g.beginPath(); g.moveTo(0, y); for (let x = 0; x <= W; x += 30) g.lineTo(x, y + Math.sin(x * .02 + i) * 2); g.stroke(); }
+    g.fillStyle = 'rgba(255,255,255,.35)'; g.fillRect(0, ty, W, 2); g.fillStyle = 'rgba(0,0,0,.08)'; g.fillRect(0, ty + 2, W, 3); BGC8.set(k, cv); if (BGC8.size > 40) BGC8.delete(BGC8.keys().next().value); }
+  c.drawImage(cv, 0, 0, W, H); }
+function metalG(c, x0, y0, x1, y1, dark){ const g = c.createLinearGradient(x0, y0, x1, y1); if (dark){ g.addColorStop(0, '#475569'); g.addColorStop(.45, '#94a3b8'); g.addColorStop(1, '#334155'); } else { g.addColorStop(0, '#94a3b8'); g.addColorStop(.4, '#f1f5f9'); g.addColorStop(1, '#64748b'); } return g; }
+function glassRect(c, x, y, w, h, r){ c.save(); c.fillStyle = 'rgba(224,242,254,.25)'; roundRect(c, x, y, w, h, r || 0); c.fill(); c.strokeStyle = 'rgba(71,85,105,.75)'; c.lineWidth = 2; roundRect(c, x, y, w, h, r || 0); c.stroke();
+  c.fillStyle = 'rgba(255,255,255,.55)'; c.fillRect(x + Math.min(6, w * .1), y + 4, Math.max(2, Math.min(5, w * .06)), h - 8); c.restore(); }
+function liqG(c, y0, y1, col){ const L = {water:['#7dd3fc', '#0284c7'], oil:['#fde68a', '#d97706'], brine:['#a5f3fc', '#0e7490'], milk:['#ffffff', '#e2e8f0'], honey:['#fcd34d', '#b45309'], mercury:['#e5e7eb', '#6b7280'], spirit:['#e0f2fe', '#7dd3fc']}[col] || [col, col];
+  const g = c.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, L[0]); g.addColorStop(1, L[1]); return g; }
+function arrowA(c, x1, y1, x2, y2, wd, col, col2){ const L = Math.hypot(x2 - x1, y2 - y1); if (L < 2) return; c.save(); c.translate(x1, y1); c.rotate(Math.atan2(y2 - y1, x2 - x1));
+  const hd = Math.min(L * .55, wd * 2.4), hw = wd * 1.25, g = c.createLinearGradient(0, 0, L, 0); g.addColorStop(0, col2 || col); g.addColorStop(1, col); c.fillStyle = g;
+  c.beginPath(); c.moveTo(0, -wd / 2); c.lineTo(L - hd, -wd / 2); c.lineTo(L - hd, -hw); c.lineTo(L, 0); c.lineTo(L - hd, hw); c.lineTo(L - hd, wd / 2); c.lineTo(0, wd / 2); c.closePath(); c.fill(); c.restore(); }
+function gauge(c, x, y, r, v, max, unit, lbl){ /* дугуй манометр */ c.save(); c.shadowColor = 'rgba(15,23,42,.2)'; c.shadowBlur = 8; c.shadowOffsetY = 2; c.fillStyle = metalG(c, x - r, y - r, x + r, y + r); c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); c.restore();
+  c.fillStyle = '#fff'; c.beginPath(); c.arc(x, y, r * .84, 0, 7); c.fill(); const a0 = Math.PI * .75, a1 = Math.PI * 2.25;
+  for (let i = 0; i <= 10; i++){ const a = a0 + (a1 - a0) * i / 10, L = i % 5 ? r * .1 : r * .18; c.strokeStyle = '#334155'; c.lineWidth = i % 5 ? 1 : 1.8; c.beginPath(); c.moveTo(x + Math.cos(a) * r * .8, y + Math.sin(a) * r * .8); c.lineTo(x + Math.cos(a) * (r * .8 - L), y + Math.sin(a) * (r * .8 - L)); c.stroke();
+    if (!(i % 5)){ c.font = f8(600, Math.max(8, r * .2)); c.fillStyle = '#334155'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(max < 5 ? +(max * i / 10).toFixed(2) : Math.round(max * i / 10)), x + Math.cos(a) * r * .52, y + Math.sin(a) * r * .52 + (i === 5 ? r * .04 : 0)); } }
+  c.textBaseline = 'alphabetic'; c.font = f8(700, Math.max(8, r * .17)); c.fillStyle = '#64748b'; c.fillText(unit, x, y - r * .22);
+  const a = a0 + (a1 - a0) * Math.max(0, Math.min(1, v / max)); c.strokeStyle = '#dc2626'; c.lineWidth = 2.5; c.lineCap = 'round'; c.beginPath(); c.moveTo(x - Math.cos(a) * r * .12, y - Math.sin(a) * r * .12); c.lineTo(x + Math.cos(a) * r * .72, y + Math.sin(a) * r * .72); c.stroke(); c.lineCap = 'butt';
+  c.fillStyle = '#1e293b'; c.beginPath(); c.arc(x, y, r * .08, 0, 7); c.fill(); c.textAlign = 'left'; if (lbl) pill(c, lbl, x, y + r + 16, '#dc2626', {s:12}); }
+function hand(c, x, y, s, dir){ /* түлхэж буй гар: dir 1 — баруун тийш */ c.save(); c.translate(x, y); c.scale(dir * s, s); c.fillStyle = '#eab38a'; c.strokeStyle = '#c2865a'; c.lineWidth = 1 / s;
+  c.beginPath(); c.moveTo(-40, -9); c.lineTo(-6, -11); c.quadraticCurveTo(6, -12, 6, -3); c.lineTo(6, 6); c.quadraticCurveTo(6, 12, -4, 12); c.lineTo(-40, 10); c.closePath(); c.fill(); c.stroke();
+  c.fillStyle = '#2563eb'; c.fillRect(-62, -12, 24, 25); c.restore(); }
 Lab8L01.steps = 5;
 Lab8L01.qs = ['Таамаглал: 30 ба 80 кг', 'Хүч ба шигдэлт', 'Таамаглал: 1 хөл, цана', 'Талбай ба шигдэлт', 'Үр дүн юунаас хамаарах', 'Паскаль (Па) нэгж', 'Тэмээ яагаад шигддэггүй', 'Даралт ихэсгэх жишээ'];
 Lab8L01.free = [
@@ -4396,14 +4520,17 @@ const OBJ8 = {
   own:{n:'Өөрийн тооцоо', e:'🧮'},
 };
 function fmtP(p){ return p >= 1e6 ? (p / 1e6).toFixed(p >= 1e8 ? 0 : 1) + ' МПа' : p >= 1e4 ? (p / 1000).toFixed(1) + ' кПа' : Math.round(p) + ' Па'; }
+function tLeg(c, pts, col){ /* pts: [[x, y, w], ...] — дээрээс доош */ c.fillStyle = col; c.beginPath(); pts.forEach(([x, y, w], i) => i ? c.lineTo(x + w / 2, y) : c.moveTo(x + w / 2, y)); for (let i = pts.length - 1; i >= 0; i--){ const [x, y, w] = pts[i]; c.lineTo(x - w / 2, y); } c.closePath(); c.fill(); pts.slice(1, -1).forEach(([x, y, w]) => { c.beginPath(); c.arc(x, y, w * .55, 0, 7); c.fill(); }); }
 class Lab8PCalc extends SimLab{
-  init(){ this.k = 'kid'; this.hide = false; this.Fo = 50; this.So = 100; this.seen = ['kid']; }
+  init(){ this.k = 'kid'; this.hide = false; this.Fo = 50; this.So = 100; this.seen = ['kid']; this.ap = 1; }
+  get aspect(){ return .72; }
   get o(){ return OBJ8[this.k]; }
   get F(){ return this.k === 'own' ? this.Fo : this.o.F || this.o.m * 9.8; }
   get S(){ return this.k === 'own' ? this.So / 1e4 : this.o.S; }
   get p(){ return this.F / this.S; }
+  layout(){ this.sx = this.W * (this.W < 560 ? 1 : .58); this.gy = this.H * .8; this.bg = null; }
   setHide(h){ this.hide = h; this.renderTable(); }
-  pick(k){ this.k = k; if (k !== 'own' && !this.seen.includes(k)) this.seen.push(k); this.buildCtrl(); this.renderTable(); this.setMode(this.mode); this.emit({type:'obj', k, F:this.F, S:this.S, p:this.p}); }
+  pick(k){ this.k = k; this.ap = 0; if (k !== 'own' && !this.seen.includes(k)) this.seen.push(k); this.buildCtrl(); this.renderTable(); this.setMode(this.mode); this.emit({type:'obj', k, F:this.F, S:this.S, p:this.p}); }
   buildCtrl(){
     this.panels('<div class="panel"><div class="ptitle">Юуны даралт</div><div class="row" id="cO"></div></div>' + (this.k === 'own' ? '<div class="panel"><div id="sFo"></div><div id="sSo"></div></div>' : ''));
     this.choice('cO', Object.entries(OBJ8).map(([k, v]) => [k, v.e + ' ' + v.n]), this.k, k => this.pick(k));
@@ -4416,23 +4543,118 @@ class Lab8PCalc extends SimLab{
     if (this.k === 'own') rows.push(['🧮 Өөрийн', '—', this.Fo, +(this.So / 1e4).toFixed(4) + ' м²', '<b>' + fmtP(this.p) + '</b>']);
     this.table('p = F / S,   F = mg (g = 9.8 Н/кг) · утгууд ойролцоо', ['Юу', 'Масс', 'F, Н', 'S', 'Даралт p'], rows);
   }
+  update(dt){ this.ap = Math.min(1, this.ap + dt * 2.5); }
+  backdrop(){ const {sx, gy, H} = this, r = window.devicePixelRatio || 1, cv = document.createElement('canvas'); cv.width = Math.ceil(sx * r); cv.height = Math.ceil(H * r); const c = cv.getContext('2d'); c.setTransform(r, 0, 0, r, 0, 0);
+    const sk = c.createLinearGradient(0, 0, 0, gy); sk.addColorStop(0, '#6aa6da'); sk.addColorStop(.6, '#b9d8f0'); sk.addColorStop(1, '#f3e9d2'); c.fillStyle = sk; c.fillRect(0, 0, sx, gy);
+    const sun = c.createRadialGradient(sx * .15, gy * .18, 3, sx * .15, gy * .18, sx * .3); sun.addColorStop(0, 'rgba(255,250,225,.95)'); sun.addColorStop(.15, 'rgba(255,240,200,.45)'); sun.addColorStop(1, 'rgba(255,240,200,0)'); c.fillStyle = sun; c.fillRect(0, 0, sx, gy); c.fillStyle = '#fffbe8'; c.beginPath(); c.arc(sx * .15, gy * .18, 10, 0, 7); c.fill();
+    const hill = (base, amp, seed, col) => { const Q = mulberry(seed); c.fillStyle = col; c.beginPath(); c.moveTo(0, gy); let y0 = base - amp * Q(); c.lineTo(0, y0); for (let i = 1; i <= 6; i++){ const x = sx * i / 6, y = base - amp * (.3 + .7 * Q()); c.quadraticCurveTo(x - sx / 12, Math.min(y, y0) - amp * .25, x, y); y0 = y; } c.lineTo(sx, gy); c.fill(); };
+    hill(gy - H * .1, H * .12, 4, '#c9b58f'); hill(gy - H * .03, H * .06, 9, '#dcc79c');
+    const g = c.createLinearGradient(0, gy, 0, H); g.addColorStop(0, '#e7cf98'); g.addColorStop(1, '#c9a96a'); c.fillStyle = g; c.fillRect(0, gy, sx, H - gy);
+    const R = mulberry(21); for (let i = 0; i < 70; i++){ c.fillStyle = 'rgba(120,90,40,' + (.12 + R() * .15) + ')'; c.beginPath(); c.ellipse(R() * sx, gy + 4 + R() * (H - gy - 6), 1 + R() * 2.2, .8 + R(), 0, 0, 7); c.fill(); }
+    c.strokeStyle = 'rgba(132,112,48,.7)'; c.lineWidth = 1.2; for (let i = 0; i < 14; i++){ const x = R() * sx, y = gy + R() * 4; for (let j = -2; j <= 2; j++){ c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + j * 2, y - 5, x + j * 3.5, y - 7 - R() * 3); c.stroke(); } }
+    c.fillStyle = 'rgba(255,255,255,.55)'; c.fillRect(0, gy - .5, sx, 1); return cv; }
+  /* ---- биеүүд: x — төв, s — пиксел/м; [{x0, x1}] тулгуурын хэсгүүдийг (м) буцаана ---- */
+  dKid(c, x, gy, s){ Lab8L01.prototype.person.call({}, c, x, gy, PPL8[50], s, 'boot'); return [[-.12, .22]]; }
+  dCamel(c, x, gy, s){
+    const col = '#b5834f', dk = '#8a5d33', lt = '#d2a46f', L = (ax, top, kx, cl) => { const X = v => x + v * s, Y = v => gy - v * s; tLeg(c, [[X(ax + kx * .3), Y(top), .3 * s], [X(ax + kx * .2), Y(1.0), .17 * s], [X(ax + kx), Y(.6), .14 * s], [X(ax), Y(.12), .09 * s]], cl || dk); c.fillStyle = '#5b3a1e'; c.beginPath(); c.ellipse(X(ax), Y(.06), .14 * s, .065 * s, 0, 0, 7); c.fill(); };
+    L(-.95, 1.35, .05); L(.75, 1.35, -.05);
+    const bg = c.createLinearGradient(0, gy - 2.1 * s, 0, gy - 1.1 * s); bg.addColorStop(0, lt); bg.addColorStop(1, col); c.fillStyle = bg;
+    c.beginPath(); c.ellipse(x - .1 * s, gy - 1.45 * s, 1.15 * s, .42 * s, 0, 0, 7); c.fill();
+    [[-.55, 2.05], [.3, 2.0]].forEach(([hx, ht]) => { c.beginPath(); c.moveTo(x + (hx - .32) * s, gy - 1.6 * s); c.quadraticCurveTo(x + (hx - .12) * s, gy - (ht + .12) * s, x + hx * s, gy - ht * s); c.quadraticCurveTo(x + (hx + .14) * s, gy - (ht + .1) * s, x + (hx + .32) * s, gy - 1.6 * s); c.fill();
+      c.fillStyle = '#7a4f2a'; for (let i = 0; i < 6; i++){ c.beginPath(); c.ellipse(x + (hx - .08 + i * .03) * s, gy - (ht + .02 - Math.abs(i - 2.5) * .03) * s, .05 * s, .025 * s, -.6 + i * .25, 0, 7); c.fill(); } c.fillStyle = bg; });
+    c.fillStyle = col; c.beginPath(); c.moveTo(x + .85 * s, gy - 1.6 * s); c.quadraticCurveTo(x + 1.35 * s, gy - 1.45 * s, x + 1.35 * s, gy - 2.05 * s); c.lineTo(x + 1.15 * s, gy - 2.1 * s); c.quadraticCurveTo(x + 1.1 * s, gy - 1.7 * s, x + .75 * s, gy - 1.3 * s); c.fill();
+    c.beginPath(); c.ellipse(x + 1.38 * s, gy - 2.12 * s, .26 * s, .13 * s, .15, 0, 7); c.fill(); c.fillStyle = '#3f2a17'; c.beginPath(); c.arc(x + 1.42 * s, gy - 2.18 * s, .025 * s, 0, 7); c.fill();
+    c.fillStyle = dk; c.beginPath(); c.ellipse(x + 1.25 * s, gy - 2.3 * s, .04 * s, .07 * s, -.3, 0, 7); c.fill();
+    c.fillStyle = '#7a4f2a'; for (let i = 0; i < 7; i++){ c.beginPath(); c.ellipse(x + (1.0 + i * .05) * s, gy - (1.45 + i * .04) * s, .06 * s, .03 * s, 1.1, 0, 7); c.fill(); }
+    L(-.75, 1.35, .05, col); L(.95, 1.35, -.05, col);
+    c.strokeStyle = dk; c.lineWidth = .04 * s; c.beginPath(); c.moveTo(x - 1.22 * s, gy - 1.5 * s); c.quadraticCurveTo(x - 1.35 * s, gy - 1.2 * s, x - 1.3 * s, gy - .95 * s); c.stroke(); c.lineCap = 'butt';
+    return [[-1.08, -.82], [-.88, -.62], [.62, .88], [.82, 1.08]]; }
+  dHorse(c, x, gy, s){
+    const col = '#8b4a2b', dk = '#5c2e18', lt = '#a8623b', L = (ax, kx, d) => { const X = v => x + v * s, Y = v => gy - v * s; tLeg(c, [[X(ax + kx * .5), Y(1.08), .2 * s], [X(ax + kx), Y(.62), .1 * s], [X(ax + kx * .3), Y(.3), .075 * s], [X(ax), Y(.1), .08 * s]], d ? dk : col); c.fillStyle = '#1f1410'; c.beginPath(); c.moveTo(X(ax - .06), Y(0)); c.lineTo(X(ax + .07), Y(0)); c.lineTo(X(ax + .05), Y(.1)); c.lineTo(X(ax - .05), Y(.1)); c.fill(); };
+    L(-.62, .04, 1); L(.5, -.03, 1);
+    const g = c.createLinearGradient(0, gy - 1.4 * s, 0, gy - .8 * s); g.addColorStop(0, lt); g.addColorStop(1, col); c.fillStyle = g; c.beginPath(); c.ellipse(x - .05 * s, gy - 1.08 * s, .78 * s, .3 * s, 0, 0, 7); c.fill();
+    c.beginPath(); c.moveTo(x + .45 * s, gy - 1.25 * s); c.quadraticCurveTo(x + .7 * s, gy - 1.55 * s, x + .78 * s, gy - 1.68 * s); c.lineTo(x + .98 * s, gy - 1.5 * s); c.quadraticCurveTo(x + .8 * s, gy - 1.2 * s, x + .7 * s, gy - .95 * s); c.fill();
+    c.beginPath(); c.moveTo(x + .78 * s, gy - 1.7 * s); c.lineTo(x + 1.1 * s, gy - 1.38 * s); c.quadraticCurveTo(x + 1.15 * s, gy - 1.3 * s, x + 1.05 * s, gy - 1.28 * s); c.lineTo(x + .88 * s, gy - 1.4 * s); c.fill();
+    c.fillStyle = '#1f1410'; c.beginPath(); c.arc(x + .88 * s, gy - 1.6 * s, .025 * s, 0, 7); c.fill(); c.beginPath(); c.moveTo(x + .78 * s, gy - 1.72 * s); c.lineTo(x + .74 * s, gy - 1.84 * s); c.lineTo(x + .84 * s, gy - 1.74 * s); c.fill();
+    c.fillStyle = '#2b1a12'; c.beginPath(); c.moveTo(x + .76 * s, gy - 1.72 * s); c.quadraticCurveTo(x + .5 * s, gy - 1.55 * s, x + .4 * s, gy - 1.28 * s); c.lineTo(x + .55 * s, gy - 1.3 * s); c.quadraticCurveTo(x + .66 * s, gy - 1.5 * s, x + .8 * s, gy - 1.62 * s); c.fill();
+    c.beginPath(); c.moveTo(x - .8 * s, gy - 1.15 * s); c.quadraticCurveTo(x - 1.05 * s, gy - 1.0 * s, x - 1.0 * s, gy - .55 * s); c.quadraticCurveTo(x - .9 * s, gy - .8 * s, x - .78 * s, gy - 1.02 * s); c.fill();
+    c.fillStyle = '#b91c1c'; roundRect(c, x - .3 * s, gy - 1.42 * s, .45 * s, .12 * s, .04 * s); c.fill(); c.fillStyle = '#1e3a8a'; c.fillRect(x - .12 * s, gy - 1.3 * s, .08 * s, .35 * s);
+    L(-.45, .04); L(.62, -.03); c.lineCap = 'butt';
+    return [[-.68, -.56], [-.51, -.39], [.44, .56], [.56, .68]]; }
+  dTractor(c, x, gy, s){
+    const tl = 3.2, th = .62, ty = gy - th * s; c.fillStyle = '#1f2937'; roundRect(c, x - tl / 2 * s, ty, tl * s, th * s, th / 2 * s); c.fill();
+    c.fillStyle = '#374151'; for (let i = 0; i < 26; i++){ const u = i / 26 * tl; c.fillRect(x + (-tl / 2 + u) * s, gy - .06 * s, .07 * s, .06 * s); c.fillRect(x + (-tl / 2 + u) * s, ty, .07 * s, .05 * s); }
+    [-1.3, -.65, 0, .65, 1.3].forEach(u => { c.fillStyle = '#6b7280'; c.beginPath(); c.arc(x + u * s, gy - th / 2 * s, .22 * s, 0, 7); c.fill(); c.fillStyle = '#9ca3af'; c.beginPath(); c.arc(x + u * s, gy - th / 2 * s, .08 * s, 0, 7); c.fill(); });
+    const by = ty - .75 * s, g = c.createLinearGradient(0, by, 0, ty); g.addColorStop(0, '#fbbf24'); g.addColorStop(1, '#d97706'); c.fillStyle = g; roundRect(c, x - 1.55 * s, by, 3.0 * s, .78 * s, .08 * s); c.fill();
+    c.fillStyle = '#b45309'; for (let i = 0; i < 5; i++) c.fillRect(x + (.55 + i * .17) * s, by + .15 * s, .08 * s, .45 * s);
+    const cy = by - 1.0 * s; c.fillStyle = g; roundRect(c, x - 1.45 * s, cy, 1.25 * s, 1.02 * s, .1 * s); c.fill(); c.fillStyle = '#bfe3f7'; roundRect(c, x - 1.33 * s, cy + .12 * s, 1.0 * s, .52 * s, .06 * s); c.fill(); c.fillStyle = 'rgba(255,255,255,.6)'; c.beginPath(); c.moveTo(x - 1.25 * s, cy + .6 * s); c.lineTo(x - 1.0 * s, cy + .16 * s); c.lineTo(x - .88 * s, cy + .16 * s); c.lineTo(x - 1.13 * s, cy + .6 * s); c.fill();
+    c.fillStyle = '#374151'; c.fillRect(x + .9 * s, by - .7 * s, .1 * s, .7 * s); c.fillStyle = 'rgba(100,116,139,.35)'; [[.98, .95, .12], [1.08, 1.2, .16]].forEach(([a, b, r]) => { c.beginPath(); c.arc(x + a * s, by - b * s, r * s, 0, 7); c.fill(); });
+    c.fillStyle = '#475569'; c.beginPath(); c.moveTo(x + 1.45 * s, by + .1 * s); c.lineTo(x + 2.0 * s, gy - .05 * s); c.lineTo(x + 1.7 * s, gy - .05 * s); c.lineTo(x + 1.45 * s, by + .5 * s); c.fill();
+    return [[-1.55, 1.55]]; }
+  dCar(c, x, gy, s){
+    const r = .38, wy = gy - r * s, g = c.createLinearGradient(0, gy - 1.9 * s, 0, wy); g.addColorStop(0, '#4d7c0f'); g.addColorStop(1, '#365314'); c.fillStyle = g;
+    c.beginPath(); c.moveTo(x - 1.95 * s, wy - .05 * s); c.lineTo(x - 1.95 * s, gy - 1.85 * s); c.quadraticCurveTo(x - 1.95 * s, gy - 1.95 * s, x - 1.8 * s, gy - 1.95 * s); c.lineTo(x + .55 * s, gy - 1.95 * s); c.lineTo(x + .95 * s, gy - 1.3 * s); c.lineTo(x + 1.9 * s, gy - 1.22 * s); c.quadraticCurveTo(x + 2.0 * s, gy - 1.2 * s, x + 2.0 * s, gy - 1.05 * s); c.lineTo(x + 2.0 * s, wy - .05 * s); c.closePath(); c.fill();
+    c.fillStyle = '#cfe8f7'; roundRect(c, x - 1.75 * s, gy - 1.8 * s, .95 * s, .45 * s, .05 * s); c.fill(); roundRect(c, x - .7 * s, gy - 1.8 * s, 1.05 * s, .45 * s, .05 * s); c.fill(); c.beginPath(); c.moveTo(x + .45 * s, gy - 1.8 * s); c.lineTo(x + .8 * s, gy - 1.35 * s); c.lineTo(x + .45 * s, gy - 1.35 * s); c.fill();
+    c.strokeStyle = 'rgba(0,0,0,.25)'; c.lineWidth = 1; c.beginPath(); c.moveTo(x - .75 * s, gy - 1.3 * s); c.lineTo(x - .75 * s, wy); c.moveTo(x + .45 * s, gy - 1.3 * s); c.lineTo(x + .45 * s, wy); c.stroke();
+    c.fillStyle = '#fde68a'; c.beginPath(); c.ellipse(x + 1.95 * s, gy - 1.0 * s, .05 * s, .09 * s, 0, 0, 7); c.fill(); c.fillStyle = '#1f2937'; c.fillRect(x - 2.0 * s, wy - .12 * s, 4.05 * s, .1 * s);
+    [-1.2, 1.25].forEach(u => { c.fillStyle = '#111827'; c.beginPath(); c.arc(x + u * s, wy, r * s, 0, 7); c.fill(); c.fillStyle = '#9ca3af'; c.beginPath(); c.arc(x + u * s, wy, r * .5 * s, 0, 7); c.fill(); c.fillStyle = '#4b5563'; c.beginPath(); c.arc(x + u * s, wy, r * .18 * s, 0, 7); c.fill(); c.fillStyle = '#111827'; c.fillRect(x + (u - .08) * s, gy - .03 * s, .16 * s, .03 * s); });
+    return [[-1.3, -1.1], [1.15, 1.35]]; }
+  dNail(c, x, gy, s){
+    const L = .1, hw = .012; c.fillStyle = '#c08a52'; c.fillRect(x - .2 * s, gy, .4 * s, .05 * s);
+    const g = c.createLinearGradient(x - .004 * s, 0, x + .004 * s, 0); g.addColorStop(0, '#94a3b8'); g.addColorStop(.5, '#e2e8f0'); g.addColorStop(1, '#64748b'); c.fillStyle = g;
+    c.beginPath(); c.moveTo(x - .0035 * s, gy - L * s); c.lineTo(x + .0035 * s, gy - L * s); c.lineTo(x + .0035 * s, gy - .008 * s); c.lineTo(x, gy + .004 * s); c.lineTo(x - .0035 * s, gy - .008 * s); c.closePath(); c.fill();
+    c.fillStyle = '#64748b'; roundRect(c, x - hw * s, gy - (L + .004) * s, 2 * hw * s, .004 * s, .002 * s); c.fill();
+    const hy = gy - (L + .004) * s, a = Math.sin(this.t * 3) * .04; c.save(); c.translate(x, hy - .012 * s); c.rotate(a); c.fillStyle = '#78350f'; c.fillRect(.01 * s, -.01 * s, .14 * s, .014 * s); const hg = c.createLinearGradient(0, -.03 * s, 0, .0); hg.addColorStop(0, '#94a3b8'); hg.addColorStop(1, '#475569'); c.fillStyle = hg; roundRect(c, -.018 * s, -.045 * s, .036 * s, .045 * s, .004 * s); c.fill(); c.restore();
+    return [[-.0015, .0015]]; }
+  dOwn(c, x, gy, s){ const a = Math.sqrt(this.So) / 100, bw = Math.max(.02, a), bh = .06; const g = c.createLinearGradient(0, gy - bh * s * 1.8, 0, gy); g.addColorStop(0, '#2563eb'); g.addColorStop(1, '#1e40af');
+    c.fillStyle = '#c08a52'; c.fillRect(x - .32 * s, gy, .64 * s, .03 * s); c.fillStyle = '#93c5fd'; c.beginPath(); c.moveTo(x - bw / 2 * s, gy - bh * 1.6 * s); c.lineTo(x - bw / 2 * s + bw * .25 * s, gy - bh * 1.6 * s - bw * .18 * s); c.lineTo(x + bw / 2 * s + bw * .25 * s, gy - bh * 1.6 * s - bw * .18 * s); c.lineTo(x + bw / 2 * s, gy - bh * 1.6 * s); c.fill();
+    c.fillStyle = '#1e3a8a'; c.beginPath(); c.moveTo(x + bw / 2 * s, gy); c.lineTo(x + bw / 2 * s + bw * .25 * s, gy - bw * .18 * s); c.lineTo(x + bw / 2 * s + bw * .25 * s, gy - bh * 1.6 * s - bw * .18 * s); c.lineTo(x + bw / 2 * s, gy - bh * 1.6 * s); c.fill();
+    c.fillStyle = g; c.fillRect(x - bw / 2 * s, gy - bh * 1.6 * s, bw * s, bh * 1.6 * s); c.fillStyle = '#f8fafc'; c.font = f8(800, Math.max(8, Math.min(22, bw * s * .14))); c.textAlign = 'center'; c.fillText('ФИЗИК 8', x, gy - bh * .7 * s); c.textAlign = 'left';
+    return [[-bw / 2, bw / 2]]; }
   draw(c, W, H){
-    const gy = H * .7; sky(c, W, H, '#dbeafe', gy); c.fillStyle = '#e8d8b0'; c.fillRect(0, gy, W, H - gy);
-    for (let i = 0; i < 40; i++){ c.fillStyle = 'rgba(146,118,70,.25)'; c.fillRect((i * 97) % W, gy + 6 + (i * 37) % (H - gy - 10), 3, 2); }
-    const o = this.o, x = W * .25, fs = Math.min(110, H * .3);
-    if (this.k === 'nail'){ c.fillStyle = '#64748b'; c.fillRect(x - 3, gy - fs * .9, 6, fs * .9); c.beginPath(); c.moveTo(x - 3, gy); c.lineTo(x + 3, gy); c.lineTo(x, gy + 14); c.fill(); c.fillRect(x - 16, gy - fs * .9 - 6, 32, 6);
-      c.fillStyle = '#b45309'; c.save(); c.translate(x, gy - fs * .9 - 30); c.rotate(-.3); c.fillRect(-6, -40, 12, 40); c.fillStyle = '#475569'; c.fillRect(-22, -52, 44, 16); c.restore(); }
-    else tx(c, o.e, x, gy - 4, fs + 'px serif', '#000', 'center');
-    c.strokeStyle = '#dc2626'; c.lineWidth = 4; arrow(c, x, gy - fs - 46, x, gy - fs - 6); tag(c, 'F = ' + Math.round(this.F) + ' Н', x, gy - fs - 52, '#b91c1c');
-    c.fillStyle = 'rgba(37,99,235,.35)'; const sw = Math.max(8, Math.min(W * .3, Math.sqrt(this.S) * W * .2)); c.fillRect(x - sw / 2, gy, sw, 8); tag(c, 'S = ' + this.S + ' м²', x, gy + 34, '#1d4ed8');
-    const bx = W * .5, by = H * .07, bw = W * .47, bh = H * .55; c.fillStyle = '#fff'; c.strokeStyle = '#cbd5e1'; c.lineWidth = 1; roundRect(c, bx, by, bw, bh, 10); c.fill(); c.stroke();
-    tx(c, 'Даралтын харьцуулалт (лог хуваарь)', bx + 12, by + 22, 'bold 12px sans-serif', '#1f3c9e');
-    const list = this.seen.slice(), lg = p => Math.max(0, Math.log10(p) - 2) / 7; /* 100 Па … 1 ГПа */
-    list.forEach((k, i) => { const ob = OBJ8[k], p = (ob.F || ob.m * 9.8) / ob.S, y = by + 40 + i * (bh - 50) / 6, hidden = this.hide && k === this.k;
-      tx(c, ob.e + ' ' + ob.n, bx + 10, y + 13, '12px sans-serif', '#1d2433'); const bw2 = (bw - 140) * (hidden ? 0 : lg(p));
-      c.fillStyle = k === this.k ? '#dc2626' : '#94a3b8'; roundRect(c, bx + 128, y + 2, Math.max(3, bw2), 14, 4); c.fill();
-      tx(c, hidden ? '?' : fmtP(p), bx + 134 + bw2, y + 13, 'bold 11px sans-serif', '#1d2433'); });
-    tx(c, 'p = F / S = ' + (this.hide ? '?' : fmtP(this.p)), x, H * .96, 'bold 17px sans-serif', '#dc2626', 'center');
+    const {sx, gy} = this, k = this.k; if (!this.bg) this.bg = this.backdrop(); c.drawImage(this.bg, 0, 0, sx, H);
+    const mini = sx >= W - 1, SZ = {kid:[1.7, 1.2], camel:[2.4, 3.2], horse:[1.9, 2.4], tractor:[3.1, 4.3], car:[2.0, 4.3], nail:[.15, .2], own:[.25, .5]}[k], s = Math.min((gy - (mini ? 122 : H * .14)) / SZ[0], sx * .78 / SZ[1]), x = sx * (mini ? .4 : .5);
+    c.save(); c.beginPath(); c.rect(0, 0, sx, H); c.clip(); c.globalAlpha = .4 + .6 * this.ap;
+    c.fillStyle = 'rgba(60,40,10,.18)'; c.beginPath(); c.ellipse(x, gy + 2, SZ[1] * s * .45, 5, 0, 0, 7); c.fill();
+    const con = this['d' + {kid:'Kid', camel:'Camel', horse:'Horse', tractor:'Tractor', car:'Car', nail:'Nail', own:'Own'}[k]](c, x, gy, s); c.globalAlpha = 1;
+    const lg = Math.log10(this.p), Lp = Math.max(8, Math.min(H * .14, 6 + (lg - 3) * H * .028));
+    con.forEach(([a, b]) => { const x0 = x + a * s, x1 = x + b * s, w = Math.max(4, x1 - x0); c.fillStyle = 'rgba(124,58,237,.35)'; c.fillRect(x0, gy, w, 3); const n = Math.max(1, Math.round(w / 12));
+      for (let i = 0; i < n; i++) arrowV(c, x0 + w * (i + .5) / n, gy + 4, Lp, 2.4, '#7c3aed', '#c4b5fd'); });
+    pill(c, 'p = ' + (this.hide ? '?' : fmtP(this.p)), x, Math.min(H - 14, gy + Lp + 20), '#7c3aed');
+    const LF = Math.max(16, Math.min(H * .2, 12 + Math.log10(this.F / 10) * H * .035)), fy0 = gy - SZ[0] * s * (k === 'nail' ? .45 : k === 'own' ? .3 : .55), fx = x + (k === 'nail' ? 0 : SZ[1] * s * .06);
+    c.save(); c.shadowColor = 'rgba(255,255,255,.9)'; c.shadowBlur = 6; c.fillStyle = '#dc2626'; c.beginPath(); c.arc(fx, fy0, 5, 0, 7); c.fill(); arrowV(c, fx, fy0, LF, 7, '#dc2626', '#f87171'); c.restore();
+    pill(c, 'F = ' + Math.round(this.F).toLocaleString('ru-RU') + ' Н', fx + 14, fy0 + LF * .45, '#dc2626', {al:'left'});
+    const sm = k === 'nail' ? .01 : k === 'own' ? .1 : 1, sl = sm * s, slab = k === 'nail' ? '1 см' : k === 'own' ? '10 см' : '1 м'; c.strokeStyle = '#334155'; c.lineWidth = 2; c.beginPath(); c.moveTo(14, H - 16); c.lineTo(14 + sl, H - 16); c.moveTo(14, H - 21); c.lineTo(14, H - 11); c.moveTo(14 + sl, H - 21); c.lineTo(14 + sl, H - 11); c.stroke();
+    c.font = f8(700, 11); c.fillStyle = '#334155'; c.fillText(slab, 18 + sl, H - 12);
+    if (k === 'nail') pill(c, '🔍 Томруулсан · үзүүр 0.1 мм²', sx / 2, H * .06 + 6, '#0ea5e9', {s:12});
+    c.restore();
+    if (mini){ const bw = Math.min(250, W * .6); this.calc(c, W - bw - 8, 8, bw, 108, true); return; }
+    c.fillStyle = '#f6f8fb'; c.fillRect(sx, 0, W - sx, H);
+    this.calc(c, sx + 12, 12, W - sx - 24, H * .43 - 16); this.ladder(c, sx + 12, H * .43 + 4, W - sx - 24, H * .57 - 16);
+  }
+  sExpr(){ return {kid:'2 × 0.025 м² = 0.05 м²', camel:'4 × 0.03 м² = 0.12 м²', horse:'4 × 0.0125 м² = 0.05 м²', tractor:'2 × 0.75 м² = 1.5 м²', car:'4 × 0.02 м² = 0.08 м²', nail:'0.1 мм² = 0.0000001 м²', own:this.So + ' см² = ' + +(this.So / 1e4).toFixed(4) + ' м²'}[this.k]; }
+  calc(c, x, y, w, h, mini){
+    card(c, x, y, w, h); const o = this.o, F = Math.round(this.F), sc = mini ? .8 : Math.max(.85, Math.min(1.12, w / 310)), s = v => Math.round(v * sc);
+    let yy = y + s(24); fitTx(c, (this.k === 'own' ? '🧮 Өөрийн тооцоо' : o.e + ' ' + o.n) + (o.m ? ' · ' + o.m + ' кг' : ''), x + 14, yy, w - 28, 700, s(14), '#0f172a');
+    yy += s(24); fitTx(c, o.m ? 'F = m·g = ' + o.m + ' · 9.8 = ' + F.toLocaleString('ru-RU') + ' Н' : 'F = ' + F + ' Н (дарах хүч)', x + 14, yy, w - 28, 600, s(13), '#dc2626');
+    if (!mini){ yy += s(22); fitTx(c, 'S = ' + this.sExpr(), x + 14, yy, w - 28, 600, s(13), '#6d28d9'); }
+    yy += s(mini ? 32 : 40); let xx = x + 14; c.font = f8(600, s(16)); c.fillStyle = '#334155'; c.fillText('p =', xx, yy); xx += c.measureText('p = ').width + 2;
+    c.font = f8(600, s(13)); const t1 = F.toLocaleString('ru-RU') + ' Н', t2 = (this.k === 'nail' ? '0.0000001' : this.S) + ' м²', fw = Math.max(c.measureText(t1).width, c.measureText(t2).width) + 8; c.textAlign = 'center'; c.fillStyle = '#dc2626'; c.fillText(t1, xx + fw / 2, yy - s(9)); c.fillStyle = '#6d28d9'; c.fillText(t2, xx + fw / 2, yy + s(13));
+    c.strokeStyle = '#334155'; c.lineWidth = 1.4; c.beginPath(); c.moveTo(xx, yy - s(4)); c.lineTo(xx + fw, yy - s(4)); c.stroke(); c.textAlign = 'left'; xx += fw + 8;
+    fitTx(c, '= ' + (this.hide ? '?' : Math.round(this.p).toLocaleString('ru-RU') + ' Па'), xx, yy + s(3), x + w - 10 - xx, 800, s(mini ? 17 : 21), '#6d28d9');
+    if (this.hide && !mini) fitTx(c, '✏️ Дэвтэртээ бодоод Ухаанад хариул', x + 14, y + h - 12, w - 28, 600, 12, '#d97706');
+  }
+  ladder(c, x, y, w, h){
+    card(c, x, y, w, h); fitTx(c, 'Даралтын шат (лог хуваарь)', x + 14, y + 22, w - 28, 700, 13, '#0f172a');
+    const L = x + 14, R = x + w - 14, top = y + 38, bot = y + h - 26, X = p => L + (R - L) * Math.max(0, Math.min(1, (Math.log10(p) - 2) / 7)), rows = this.seen.slice(0, 7), rh = Math.min(30, (bot - top) / Math.max(4, rows.length));
+    c.strokeStyle = '#eef2f7'; c.lineWidth = 1; c.font = f8(500, 10); c.fillStyle = '#94a3b8'; c.textAlign = 'center';
+    [[1e2, '100 Па'], [1e3, ''], [1e4, '10 кПа'], [1e5, ''], [1e6, '1 МПа'], [1e7, ''], [1e8, '100 МПа'], [1e9, '']].forEach(([p, t], i) => { const xx = X(p); c.beginPath(); c.moveTo(xx, top - 4); c.lineTo(xx, bot); c.stroke(); if (t){ c.textAlign = i ? 'center' : 'left'; c.fillText(t, xx, bot + 14); } });
+    c.textAlign = 'left';
+    rows.forEach((k, i) => { const ob = OBJ8[k], p = (ob.F || ob.m * 9.8) / ob.S, yy = top + i * rh, cur = k === this.k, hid = this.hide && cur, bw = hid ? 0 : X(p) - L;
+      if (cur){ c.fillStyle = 'rgba(124,58,237,.07)'; roundRect(c, L - 6, yy - 2, R - L + 12, rh - 2, 8); c.fill(); }
+      const g = c.createLinearGradient(L, 0, R, 0); g.addColorStop(0, cur ? '#c4b5fd' : '#e2e8f0'); g.addColorStop(1, cur ? '#6d28d9' : '#94a3b8'); c.fillStyle = g; roundRect(c, L, yy + rh * .5, Math.max(6, bw), Math.max(6, rh * .32), 4); c.fill();
+      c.font = f8(cur ? 700 : 500, Math.min(12, rh * .42)); c.fillStyle = cur ? '#4c1d95' : '#475569'; c.fillText(ob.e + ' ' + ob.n, L, yy + rh * .42);
+      c.textAlign = 'right'; c.fillText(hid ? '?' : fmtP(p), R, yy + rh * .42); c.textAlign = 'left'; });
   }
 }
 Lab8PCalc.steps = 9;
@@ -4489,7 +4711,7 @@ class Lab8Pascal extends SimLab{
     const rows = Object.entries(this.seen).map(([k, v]) => [MEDS8[k], k === 'balloon' ? this.np + ' удаа' : v + ' Н', k === 'balloon' ? '—' : Math.round(v / 5e-4 / 1000) + ' кПа', '<b>' + MED_HOW[k] + '</b>']);
     this.table(rows.length ? 'Поршены талбай 5 см² · p = F / S' : 'Хүчийг сонгож туршаад ажигла', ['Юу', 'Хүч / хийлсэн', 'Даралт', 'Даралт (хүч) хаашаа дамжив'], rows);
   }
-  geo(){ const {W, H} = this; return {cy:H * .46, x0:W * .05, x1:W * .42, ch:H * .14, cx:W * .64, R:Math.min(H * .2, W * .15)}; }
+  geo(){ const {W, H} = this; return {cy:H * .46, x0:W * .17, x1:W * .45, ch:H * .14, cx:W * .67, R:Math.min(H * .2, W * .14)}; }
   holes(){ return [0, 45, 90, 135, 225, 270, 315].map(a => a * Math.PI / 180); }
   update(dt){
     this.Fs += (this.F - this.Fs) * Math.min(1, dt * 5); this.br += (this.brT - this.br) * Math.min(1, dt * 3);
@@ -4504,33 +4726,49 @@ class Lab8Pascal extends SimLab{
     this.parts = this.parts.filter(q => q.t < (this.med === 'water' ? 1.6 : 1.3) && q.y < this.H + 10 && q.x > -10 && q.x < this.W + 10).slice(-900);
   }
   draw(c, W, H){
-    c.fillStyle = '#f8fafc'; c.fillRect(0, 0, W, H); const g = this.geo(), push = Math.min(1, this.Fs / 40);
-    const fill = {water:'rgba(56,189,248,.55)', smoke:'rgba(148,163,184,.45)', balloon:'rgba(226,232,240,.6)', solid:'#d6a76c'}[this.med];
-    /* цилиндр */
-    c.fillStyle = this.med === 'solid' ? '#f1f5f9' : fill; c.fillRect(g.x0 + 30 + push * 20, g.cy - g.ch / 2, g.x1 - g.x0 - 30 - push * 20, g.ch);
-    c.strokeStyle = '#475569'; c.lineWidth = 3; c.beginPath(); c.moveTo(g.x0, g.cy - g.ch / 2); c.lineTo(g.x1, g.cy - g.ch / 2); c.moveTo(g.x0, g.cy + g.ch / 2); c.lineTo(g.x1, g.cy + g.ch / 2); c.stroke();
-    const px = g.x0 + 22 + push * 20; c.fillStyle = '#64748b'; c.fillRect(px, g.cy - g.ch / 2 + 2, 10, g.ch - 4); c.fillRect(px - 60, g.cy - 4, 62, 8);
-    if (this.med !== 'balloon'){ c.strokeStyle = '#dc2626'; c.lineWidth = 4; arrow(c, Math.max(4, px - 110), g.cy, px - 66, g.cy); tag(c, 'F = ' + this.F + ' Н', Math.max(48, px - 88), g.cy - 22, '#b91c1c'); }
-    else { tx(c, 'Насос', g.x0 + 40, g.cy + g.ch / 2 + 20, 'bold 12px sans-serif', '#334155'); }
-    if (this.med === 'solid'){
-      c.fillStyle = '#b7844f'; c.fillRect(px + 10, g.cy - g.ch / 2 + 6, g.cx + g.R - px - 10, g.ch - 12); c.strokeStyle = '#7c4a1d'; c.lineWidth = 1; for (let x = px + 30; x < g.cx + g.R; x += 26){ c.beginPath(); c.moveTo(x, g.cy - g.ch / 2 + 6); c.lineTo(x + 10, g.cy + g.ch / 2 - 6); c.stroke(); }
-      const ex = g.cx + g.R; if (this.Fs > .5){ c.strokeStyle = '#dc2626'; c.lineWidth = 4; arrow(c, ex + 4, g.cy, ex + 14 + this.Fs * 2.2, g.cy); }
-      [[0, -1], [0, 1]].forEach(([dx, dy]) => { c.strokeStyle = '#cbd5e1'; c.lineWidth = 2; c.setLineDash([4, 4]); c.beginPath(); c.moveTo(g.cx, g.cy + dy * (g.ch / 2 + 4)); c.lineTo(g.cx, g.cy + dy * (g.ch / 2 + 40)); c.stroke(); c.setLineDash([]); });
-      tag(c, 'Хажуу тийш: 0', g.cx, g.cy - g.ch / 2 - 48, '#64748b'); tag(c, this.Fs > .5 ? 'Хүч зөвхөн урагш ➡' : 'Хүч өгөөд үз', g.cx, g.cy + g.ch / 2 + 62, '#b91c1c');
-    } else if (this.med === 'balloon'){
-      const r = g.R * (.35 + .75 * this.br); c.fillStyle = 'rgba(239,68,68,.75)'; c.beginPath(); c.arc(g.cx, g.cy, r, 0, 7); c.fill(); c.fillStyle = 'rgba(255,255,255,.35)'; c.beginPath(); c.arc(g.cx - r * .35, g.cy - r * .35, r * .25, 0, 7); c.fill();
-      c.fillStyle = '#b91c1c'; c.fillRect(g.x1, g.cy - 5, g.cx - r - g.x1 + 2, 10);
-      if (this.br > .05) for (let i = 0; i < 12; i++){ const a = i * Math.PI / 6, ux = Math.cos(a), uy = Math.sin(a); c.strokeStyle = '#2563eb'; c.lineWidth = 2.5; arrow(c, g.cx + ux * r * .45, g.cy + uy * r * .45, g.cx + ux * r * .9, g.cy + uy * r * .9); }
-      tag(c, 'Бүх чиглэлд ижил томорч байна', g.cx, g.cy + g.R * 1.25 + 26, '#1d4ed8');
+    const g = this.geo(), push = Math.min(1, this.Fs / 40), ty = H * .86, med = this.med; labBg(c, W, H, ty);
+    const top = g.cy - g.ch / 2, bot = g.cy + g.ch / 2, px = g.x0 + 22 + push * 20;
+    /* тавиур */
+    [[g.x0 + (g.x1 - g.x0) * .55], [g.cx]].forEach(([x]) => { c.fillStyle = metalG(c, x - 4, 0, x + 4, 0, true); c.fillRect(x - 3, (x === g.cx ? g.cy + g.R : bot), 6, ty - (x === g.cx ? g.cy + g.R : bot)); c.fillStyle = '#334155'; roundRect(c, x - 26, ty - 6, 52, 7, 3); c.fill(); });
+    /* цилиндр (шил) ба доторх орчин */
+    const fillC = {water:liqG(c, top, bot, 'water'), smoke:'rgba(148,163,184,.55)', balloon:'rgba(226,232,240,.35)', solid:'rgba(241,245,249,.4)'}[med];
+    c.fillStyle = fillC; c.fillRect(px + 8, top + 2, g.x1 - px - 8, g.ch - 4);
+    if (med === 'smoke'){ const R = mulberry(3); for (let i = 0; i < 26; i++){ c.fillStyle = 'rgba(100,116,139,.22)'; c.beginPath(); c.arc(px + 12 + R() * (g.x1 - px - 16), top + 6 + R() * (g.ch - 12), 4 + R() * 6, 0, 7); c.fill(); } }
+    glassRect(c, g.x0, top, g.x1 - g.x0 + 2, g.ch, 4);
+    /* поршень, иш, гар */
+    c.fillStyle = metalG(c, px, 0, px + 12, 0, true); roundRect(c, px, top + 3, 12, g.ch - 6, 3); c.fill(); c.fillStyle = '#1e293b'; c.fillRect(px + 2, top + 3, 2, g.ch - 6);
+    c.fillStyle = metalG(c, 0, g.cy - 4, 0, g.cy + 4); c.fillRect(px - 70, g.cy - 4, 70, 8); c.fillStyle = metalG(c, px - 80, 0, px - 66, 0, true); roundRect(c, px - 82, g.cy - 18, 14, 36, 4); c.fill();
+    if (med !== 'balloon'){ if (this.F > 0){ hand(c, px - 84, g.cy, Math.max(.7, g.ch / 60), 1); arrowA(c, Math.max(6, px - 150), g.cy - g.ch * .62, px - 92, g.cy - g.ch * .62, 6 + push * 4, '#dc2626', '#f87171'); }
+      pill(c, 'F = ' + this.F + ' Н', Math.max(46, px - 120), g.cy - g.ch * .62 - 20, '#dc2626');
+      /* манометр */
+      const mx = g.x0 + (g.x1 - g.x0) * .78, my = top - g.ch * .95; c.fillStyle = metalG(c, mx - 3, 0, mx + 3, 0, true); c.fillRect(mx - 3, my, 6, top - my); gauge(c, mx, my, Math.min(30, g.ch * .55), this.Fs / 5e-4 / 1000, 100, 'кПа'); }
+    else { c.font = f8(700, 12); c.fillStyle = '#334155'; c.fillText('Насос', g.x0 + 8, bot + 20); }
+    if (med === 'solid'){
+      const rx0 = px + 12, rx1 = g.cx + g.R; c.save(); c.beginPath(); c.rect(rx0, top + 6, rx1 - rx0, g.ch - 12); c.clip(); const wg = c.createLinearGradient(0, top + 6, 0, bot - 6); wg.addColorStop(0, '#d6a46b'); wg.addColorStop(1, '#9a6b3c'); c.fillStyle = wg; c.fillRect(rx0, top + 6, rx1 - rx0, g.ch - 12);
+      c.strokeStyle = 'rgba(92,58,30,.35)'; c.lineWidth = 1; for (let i = 0; i < 4; i++){ c.beginPath(); for (let x = rx0; x <= rx1; x += 12) c.lineTo(x, top + 10 + i * (g.ch - 20) / 3 + Math.sin(x * .05 + i) * 2); c.stroke(); } c.restore();
+      c.strokeStyle = 'rgba(92,58,30,.6)'; c.lineWidth = 1; c.strokeRect(rx0, top + 6, rx1 - rx0, g.ch - 12);
+      const ex = rx1 + 2; if (this.Fs > .5) arrowA(c, ex + 2, g.cy, ex + 18 + this.Fs * 2.2, g.cy, 7, '#dc2626', '#f87171');
+      [-1, 1].forEach(dy => { c.strokeStyle = '#cbd5e1'; c.lineWidth = 2; c.setLineDash([4, 4]); c.beginPath(); c.moveTo(g.cx, g.cy + dy * (g.ch / 2 + 4)); c.lineTo(g.cx, g.cy + dy * (g.ch / 2 + 40)); c.stroke(); c.setLineDash([]); });
+      pill(c, 'Хажуу тийш: 0', g.cx, top - 52, '#94a3b8'); pill(c, this.Fs > .5 ? 'Хүч зөвхөн урагш ➡' : 'Хүч өгөөд үз', g.cx, bot + 62, '#dc2626');
+    } else if (med === 'balloon'){
+      const r = g.R * (.35 + .75 * this.br), bg = c.createRadialGradient(g.cx - r * .35, g.cy - r * .4, r * .1, g.cx, g.cy, r); bg.addColorStop(0, '#fca5a5'); bg.addColorStop(.5, '#ef4444'); bg.addColorStop(1, '#991b1b');
+      c.fillStyle = '#b91c1c'; c.fillRect(g.x1, g.cy - 5, Math.max(0, g.cx - r - g.x1 + 4), 10); c.beginPath(); c.moveTo(g.cx - r + 2, g.cy - 7); c.lineTo(g.cx - r - 8, g.cy - 3); c.lineTo(g.cx - r - 8, g.cy + 3); c.lineTo(g.cx - r + 2, g.cy + 7); c.fill();
+      c.fillStyle = bg; c.beginPath(); c.arc(g.cx, g.cy, r, 0, 7); c.fill(); c.fillStyle = 'rgba(255,255,255,.55)'; c.beginPath(); c.ellipse(g.cx - r * .38, g.cy - r * .42, r * .2, r * .12, -.7, 0, 7); c.fill();
+      if (this.br > .05) for (let i = 0; i < 12; i++){ const a = i * Math.PI / 6, ux = Math.cos(a), uy = Math.sin(a); arrowA(c, g.cx + ux * r * .4, g.cy + uy * r * .4, g.cx + ux * r * .88, g.cy + uy * r * .88, 3, '#1d4ed8', '#93c5fd'); }
+      pill(c, 'Бүх чиглэлд ижил томорч байна', g.cx, Math.min(ty - 18, g.cy + g.R * 1.15 + 26), '#2563eb');
     } else {
-      c.fillStyle = fill; c.beginPath(); c.arc(g.cx, g.cy, g.R, 0, 7); c.fill(); c.strokeStyle = '#475569'; c.lineWidth = 3; c.stroke();
-      c.fillStyle = fill; c.fillRect(g.x1 - 2, g.cy - g.ch / 2 + 2, g.cx - g.R * .9 - g.x1 + 4, g.ch - 4);
-      this.holes().forEach(a => { c.fillStyle = '#1d2433'; c.beginPath(); c.arc(g.cx + Math.cos(a) * g.R, g.cy - Math.sin(a) * g.R, 4, 0, 7); c.fill(); });
-      this.parts.forEach(q => { if (this.med === 'water'){ c.fillStyle = 'rgba(37,99,235,.75)'; c.beginPath(); c.arc(q.x, q.y, 2.6, 0, 7); c.fill(); }
-        else { c.fillStyle = 'rgba(100,116,139,' + (.5 * (1 - q.t / 1.3)) + ')'; c.beginPath(); c.arc(q.x, q.y, 3 + q.t * 10, 0, 7); c.fill(); } });
-      tag(c, this.Fs > .5 ? '7 нүх бүгдээс ижил хүчтэй гарч байна' : 'Поршенд хүч өгөөд үз', g.cx, H * .95, '#1d4ed8');
+      c.fillStyle = fillC; c.fillRect(g.x1 - 2, top + 2, g.cx - g.R * .9 - g.x1 + 4, g.ch - 4);
+      c.strokeStyle = 'rgba(71,85,105,.75)'; c.lineWidth = 2; c.beginPath(); c.moveTo(g.x1, top); c.lineTo(g.cx - g.R * .95, top); c.moveTo(g.x1, bot); c.lineTo(g.cx - g.R * .95, bot); c.stroke();
+      const sg = c.createRadialGradient(g.cx - g.R * .35, g.cy - g.R * .4, g.R * .1, g.cx, g.cy, g.R); if (med === 'water'){ sg.addColorStop(0, '#bae6fd'); sg.addColorStop(1, '#0284c7'); } else { sg.addColorStop(0, '#e2e8f0'); sg.addColorStop(1, '#94a3b8'); }
+      c.fillStyle = sg; c.beginPath(); c.arc(g.cx, g.cy, g.R, 0, 7); c.fill(); c.strokeStyle = 'rgba(71,85,105,.8)'; c.lineWidth = 2; c.stroke();
+      c.fillStyle = 'rgba(255,255,255,.5)'; c.beginPath(); c.ellipse(g.cx - g.R * .4, g.cy - g.R * .45, g.R * .22, g.R * .12, -.7, 0, 7); c.fill();
+      this.holes().forEach(a => { const ux = Math.cos(a), uy = -Math.sin(a); c.save(); c.translate(g.cx + ux * g.R, g.cy + uy * g.R); c.rotate(Math.atan2(uy, ux)); c.fillStyle = metalG(c, 0, -4, 0, 4); roundRect(c, -3, -4, 9, 8, 2); c.fill(); c.restore(); });
+      this.parts.forEach(q => { if (med === 'water'){ const sp = Math.hypot(q.vx, q.vy), ux = q.vx / sp, uy = q.vy / sp; c.strokeStyle = 'rgba(14,116,186,' + (.85 - q.t * .35) + ')'; c.lineWidth = 3; c.lineCap = 'round'; c.beginPath(); c.moveTo(q.x, q.y); c.lineTo(q.x - ux * 11, q.y - uy * 11); c.stroke(); c.lineCap = 'butt'; }
+        else { c.fillStyle = 'rgba(100,116,139,' + (.45 * (1 - q.t / 1.3)) + ')'; c.beginPath(); c.arc(q.x, q.y, 3 + q.t * 11, 0, 7); c.fill(); } });
+      if (med === 'water'){ c.fillStyle = 'rgba(56,189,248,.25)'; c.beginPath(); c.ellipse(g.cx, ty + 2, g.R * 1.6 * Math.min(1, this.Fs / 15), 5, 0, 0, 7); c.fill(); }
+      pill(c, this.Fs > .5 ? '7 нүх бүгдээс ижил хүчтэй гарч байна' : 'Поршенд хүч өгөөд үз', g.cx, Math.min(H - 14, ty + (H - ty) / 2), '#2563eb');
     }
-    tx(c, MEDS8[this.med], W * .05, H * .1, 'bold 15px sans-serif', '#1f3c9e');
+    pill(c, MEDS8[med], 10, 22, '#1f3c9e', {al:'left', s:14});
   }
 }
 Lab8Pascal.steps = 8;
@@ -4643,22 +4881,33 @@ class Lab8L05 extends Lab8Pressure{
   update(dt){ super.update(dt); this.oa += ((this.off ? 1 : 0) - this.oa) * Math.min(1, dt * 4); }
   draw(c, W, H){ if (this.scene !== 'cup') return super.draw(c, W, H); this.d_cup(c, W, H); }
   d_cup(c, W, H){
-    c.fillStyle = '#f8fafc'; c.fillRect(0, 0, W, H); const wx = W * .22, cy = H * .45, r = Math.min(H * .2, 30 + this.cd * 9), sh = this.oa * W * .12;
-    c.fillStyle = 'rgba(186,230,253,.6)'; c.fillRect(wx - 26, 0, 26, H); c.strokeStyle = '#7dd3fc'; c.lineWidth = 2; c.strokeRect(wx - 26, -2, 26, H + 4); tx(c, 'Гөлгөр шил', wx - 13, H * .97, 'bold 11px sans-serif', '#0369a1', 'center');
+    labBg(c, W, H, H * .92, 'cup'); const wx = W * .2, cy = H * .45, r = Math.min(H * .2, 30 + this.cd * 9), sh = this.oa * W * .12;
+    /* цонхны шил */
+    c.fillStyle = metalG(c, wx - 40, 0, wx - 26, 0, true); c.fillRect(wx - 42, 0, 14, H * .92); const gl = c.createLinearGradient(wx - 28, 0, wx, 0); gl.addColorStop(0, 'rgba(186,230,253,.85)'); gl.addColorStop(1, 'rgba(224,242,254,.6)'); c.fillStyle = gl; c.fillRect(wx - 28, 0, 28, H * .92);
+    c.strokeStyle = 'rgba(255,255,255,.8)'; c.lineWidth = 3; c.beginPath(); c.moveTo(wx - 20, H * .1); c.lineTo(wx - 10, H * .02); c.moveTo(wx - 20, H * .2); c.lineTo(wx - 6, H * .06); c.stroke();
+    c.font = f8(700, 11); c.fillStyle = '#0369a1'; c.save(); c.translate(wx - 12, H * .78); c.rotate(-Math.PI / 2); c.fillText('Гөлгөр шил', 0, 0); c.restore();
+    /* гадна агаарын молекулууд */
+    const R0 = mulberry(9); for (let i = 0; i < 46; i++){ const x = wx + 10 + R0() * (W * .5), y = R0() * H * .9, j = Math.sin(this.t * 4 + i) * 2; c.fillStyle = 'rgba(37,99,235,.35)'; c.beginPath(); c.arc(x + j, y + Math.cos(this.t * 3 + i) * 2, 2.6, 0, 7); c.fill(); }
+    /* бумба */
     const x0 = wx + sh; c.save(); c.translate(x0, cy); c.rotate(this.oa * .5);
-    c.fillStyle = '#ef4444'; c.beginPath(); c.ellipse(0, 0, r * .55, r, 0, -Math.PI / 2, Math.PI / 2); c.fill(); c.fillStyle = '#b91c1c'; c.fillRect(r * .5, -8, r * .9, 16);
-    const n = Math.round(14 * (1 - this.ev * (1 - this.oa))); c.fillStyle = '#1d4ed8'; const R = mulberry(5);
-    for (let i = 0; i < n; i++){ const a = (R() - .5) * Math.PI * .9, rr = R() * .8; c.beginPath(); c.arc(Math.cos(a) * r * .5 * rr, Math.sin(a) * r * .9 * rr, 2.5, 0, 7); c.fill(); }
+    const rg = c.createRadialGradient(r * .1, -r * .3, r * .1, 0, 0, r * 1.1); rg.addColorStop(0, '#fca5a5'); rg.addColorStop(.6, '#ef4444'); rg.addColorStop(1, '#991b1b');
+    c.fillStyle = 'rgba(254,226,226,.5)'; c.beginPath(); c.ellipse(0, 0, r * .5, r * .95, 0, -Math.PI / 2, Math.PI / 2); c.fill();
+    c.fillStyle = rg; c.beginPath(); c.moveTo(0, -r); c.quadraticCurveTo(r * .62, -r * .9, r * .62, 0); c.quadraticCurveTo(r * .62, r * .9, 0, r); c.lineTo(2, r * .92); c.quadraticCurveTo(r * .52, r * .8, r * .52, 0); c.quadraticCurveTo(r * .52, -r * .8, 2, -r * .92); c.closePath(); c.fill();
+    c.beginPath(); c.moveTo(0, -r); c.quadraticCurveTo(r * .62, -r * .9, r * .62, 0); c.quadraticCurveTo(r * .62, r * .9, 0, r); c.closePath(); c.fill();
+    c.fillStyle = metalG(c, 0, -9, 0, 9, true); roundRect(c, r * .58, -7, r * .9, 14, 7); c.fill(); c.fillStyle = 'rgba(255,255,255,.45)'; c.beginPath(); c.ellipse(r * .25, -r * .45, r * .08, r * .25, -.3, 0, 7); c.fill();
+    const n = Math.round(14 * (1 - this.ev * (1 - this.oa))), R = mulberry(5); c.fillStyle = 'rgba(37,99,235,.8)'; for (let i = 0; i < n; i++){ const a = (R() - .5) * Math.PI * .9, rr = R() * .75; c.beginPath(); c.arc(Math.cos(a) * r * .45 * rr, Math.sin(a) * r * .85 * rr, 2.4, 0, 7); c.fill(); }
     c.restore();
-    for (let i = 0; i < 9; i++){ const a = -Math.PI / 2 + i * Math.PI / 8, ux = Math.cos(a), uy = Math.sin(a), bx = x0 + ux * r * .55 * 1.9 + 14, by = cy + uy * r * 1.25;
-      c.strokeStyle = '#2563eb'; c.lineWidth = 2.5; arrow(c, bx + ux * 22, by + uy * 16, bx, by); }
-    const hx = x0 + r * 1.45, sl = 40 + Math.min(160, this.pull * .4) * (1 - this.oa); c.strokeStyle = '#475569'; c.lineWidth = 2; c.beginPath(); c.moveTo(hx, cy); for (let i = 1; i <= 14; i++) c.lineTo(hx + sl * i / 14, cy + (i % 2 ? 7 : -7)); c.stroke();
-    c.fillStyle = '#f2c79b'; c.beginPath(); c.arc(hx + sl + 16, cy, 14, 0, 7); c.fill(); c.strokeStyle = '#dc2626'; c.lineWidth = 4; if (this.pull) arrow(c, hx + sl + 34, cy, hx + sl + 80, cy);
-    tag(c, 'Татах хүч ' + this.pull + ' Н', hx + sl + 40, cy - 26, '#b91c1c');
-    const bx = W * .55, by = H * .62; c.fillStyle = '#fff'; c.strokeStyle = '#cbd5e1'; c.lineWidth = 1; roundRect(c, bx, by, W * .42, H * .34, 10); c.fill(); c.stroke();
-    tx(c, 'Гаднах агаар p₀ ≈ 100 кПа', bx + 12, by + 24, 'bold 13px sans-serif', '#1d4ed8'); tx(c, 'Доторх ≈ ' + Math.round(100 * (1 - this.ev)) + ' кПа', bx + 12, by + 46, 'bold 13px sans-serif', '#1d2433');
-    tx(c, 'Барих хүч ≈ ' + Math.round(this.hold) + ' Н  (≈ ' + Math.round(this.hold / 9.8) + ' кг ачаа)', bx + 12, by + 72, 'bold 14px sans-serif', '#15803d');
-    tx(c, this.off ? '❌ Бумба ховхорлоо' : '✅ Бумба тогтож байна', bx + 12, by + 98, 'bold 14px sans-serif', this.off ? '#b91c1c' : '#15803d');
+    for (let i = 0; i < 9; i++){ const a = -Math.PI / 2 + i * Math.PI / 8, ux = Math.cos(a), uy = Math.sin(a), ex = x0 + ux * r * .7 + 6, ey = cy + uy * r * 1.08; arrowA(c, ex + ux * 26, ey + uy * 20, ex + ux * 4, ey + uy * 3, 3, '#2563eb', '#93c5fd'); }
+    /* динамометр ба гар */
+    const hx = x0 + r * 1.45, sl = 46 + Math.min(150, this.pull * .36) * (1 - this.oa); c.fillStyle = metalG(c, 0, cy - 14, 0, cy + 14); roundRect(c, hx + sl, cy - 14, 90, 28, 6); c.fill();
+    c.strokeStyle = '#475569'; c.lineWidth = 2; c.beginPath(); c.moveTo(hx, cy); for (let i = 1; i <= 16; i++) c.lineTo(hx + sl * i / 16, cy + (i % 2 ? 6 : -6)); c.stroke();
+    c.fillStyle = '#fff'; roundRect(c, hx + sl + 8, cy - 9, 74, 18, 3); c.fill(); c.fillStyle = '#dc2626'; c.fillRect(hx + sl + 8 + Math.min(70, this.pull / 500 * 70), cy - 9, 2, 18); c.font = f8(600, 8); c.fillStyle = '#334155'; [0, 250, 500].forEach((v, i) => c.fillText(v, hx + sl + 9 + i * 33, cy + 4));
+    if (this.pull) { hand(c, hx + sl + 156, cy, .9, -1); arrowA(c, hx + sl + 100, cy - 30, hx + sl + 160, cy - 30, 7, '#dc2626', '#f87171'); }
+    pill(c, 'Татах хүч ' + this.pull + ' Н', hx + sl + 120, cy - 52, '#dc2626');
+    const bx = W * .56, by = H * .6, bw = W * .41, bh = H * .3; card(c, bx, by, bw, bh); const fs = Math.max(11, Math.min(14, bw / 26));
+    fitTx(c, 'Гаднах агаар p₀ ≈ 100 кПа', bx + 14, by + 26, bw - 28, 700, fs, '#1d4ed8'); fitTx(c, 'Доторх ≈ ' + Math.round(100 * (1 - this.ev)) + ' кПа', bx + 14, by + 26 + fs * 1.7, bw - 28, 600, fs, '#334155');
+    fitTx(c, 'Барих хүч ≈ ' + Math.round(this.hold) + ' Н (≈ ' + Math.round(this.hold / 9.8) + ' кг ачаа)', bx + 14, by + 26 + fs * 3.6, bw - 28, 700, fs + 1, '#15803d');
+    fitTx(c, this.off ? '❌ Бумба ховхорлоо' : '✅ Бумба тогтож байна', bx + 14, by + 26 + fs * 5.6, bw - 28, 800, fs + 2, this.off ? '#dc2626' : '#16a34a');
   }
 }
 Lab8L05.steps = 8;
@@ -4709,16 +4958,26 @@ class Lab8L06 extends Lab8Pressure{
   }
   renderTable(){ this.table('Ус буцлах температур ба битүүмжилсэн уутны эзэлхүүн нь даралтаас хамаарна · утга ойролцоо', ['Өндөр, м', 'Мөнгөн ус, мм', 'p, кПа', 'Ус буцлах, °C', 'Битүү уут'],
     this.seenA.map(h => { const pa = 101.3 * Math.exp(-h / 8400), tb = 1 / (1 / 373.15 - 8.314 * Math.log(pa / 101.325) / 40660) - 273.15; return [h, '<b>' + Math.round(pa / 101.3 * 760) + '</b>', pa.toFixed(1), '<b>' + tb.toFixed(1) + '</b>', '×' + (101.3 / pa).toFixed(2)]; })); }
-  draw(c, W, H){ c.fillStyle = '#f8fafc'; c.fillRect(0, 0, W, H); this.d_air(c, W, H);
-    const bx = W * .03, by = H * .5, bw = W * .44, bh = H * .46; c.fillStyle = 'rgba(255,255,255,.95)'; c.strokeStyle = '#cbd5e1'; c.lineWidth = 1; roundRect(c, bx, by, bw, bh, 10); c.fill(); c.stroke();
-    const px = bx + bw * .25, py = by + bh * .72; c.fillStyle = '#475569'; roundRect(c, px - 34, py - 30, 68, 36, 6); c.fill(); c.fillStyle = 'rgba(56,189,248,.8)'; c.fillRect(px - 30, py - 26, 60, 10);
-    for (let i = 0; i < 5; i++){ const yy = py - 32 - ((this.t * 40 + i * 13) % 50); c.strokeStyle = 'rgba(148,163,184,.8)'; c.lineWidth = 2; c.beginPath(); c.arc(px - 20 + i * 10, yy, 4, 0, 7); c.stroke(); }
-    c.fillStyle = '#f97316'; c.beginPath(); c.moveTo(px - 20, py + 18); c.lineTo(px - 12, py + 6); c.lineTo(px - 4, py + 18); c.moveTo(px + 4, py + 18); c.lineTo(px + 12, py + 6); c.lineTo(px + 20, py + 18); c.fill();
-    tx(c, 'Ус буцлах: ' + this.Tb.toFixed(1) + ' °C', px, by + 22, 'bold 14px sans-serif', '#b45309', 'center');
-    const tx0 = bx + bw * .5, th = bh * .55, ty = by + bh * .32, k = (this.Tb - 60) / 45; c.fillStyle = '#fff'; c.strokeStyle = '#94a3b8'; roundRect(c, tx0 - 5, ty, 10, th, 5); c.fill(); c.stroke();
-    c.fillStyle = '#dc2626'; c.fillRect(tx0 - 3, ty + th * (1 - k), 6, th * k); c.beginPath(); c.arc(tx0, ty + th + 6, 8, 0, 7); c.fill();
-    const gx = bx + bw * .8, gy = by + bh * .6, s = Math.cbrt(this.bag); c.fillStyle = '#fbbf24'; roundRect(c, gx - 26 * s, gy - 34 * s, 52 * s, 68 * s, 14 * s); c.fill(); tx(c, 'Чипс', gx, gy + 4, 'bold 11px sans-serif', '#7c2d12', 'center');
-    tx(c, 'Битүү уут ×' + this.bag.toFixed(2), gx, by + 22, 'bold 12px sans-serif', '#92400e', 'center');
+  draw(c, W, H){ this.d_air(c, W, H, {bot:H * .58, bx:.76});
+    const bx = W * .52, by = H * .645, bw = W * .46, bh = H * .34; card(c, bx, by, bw, bh);
+    const px = bx + bw * .22, py = by + bh * .74, pw = Math.min(70, bw * .26);
+    /* хийн түлш ба тогоо */
+    c.fillStyle = '#334155'; roundRect(c, px - pw * .7, py + 10, pw * 1.4, 10, 4); c.fill();
+    for (let i = 0; i < 5; i++){ const fx = px - pw * .4 + i * pw * .2, fh = 10 + Math.sin(this.t * 12 + i) * 3; const fg = c.createLinearGradient(0, py + 10 - fh, 0, py + 10); fg.addColorStop(0, 'rgba(96,165,250,.2)'); fg.addColorStop(1, '#2563eb'); c.fillStyle = fg; c.beginPath(); c.moveTo(fx - 4, py + 10); c.quadraticCurveTo(fx, py + 10 - fh * 1.6, fx + 4, py + 10); c.fill(); }
+    c.fillStyle = metalG(c, px - pw / 2, 0, px + pw / 2, 0, true); roundRect(c, px - pw / 2, py - pw * .55, pw, pw * .6, 6); c.fill(); c.fillStyle = '#1e293b'; roundRect(c, px - pw / 2 - 6, py - pw * .58, pw + 12, 5, 2); c.fill();
+    c.fillStyle = liqG(c, py - pw * .5, py, 'water'); c.fillRect(px - pw / 2 + 4, py - pw * .5, pw - 8, 6);
+    for (let i = 0; i < 6; i++){ const yy = py - pw * .62 - ((this.t * 30 + i * 11) % 44); c.fillStyle = 'rgba(203,213,225,' + (.7 - ((this.t * 30 + i * 11) % 44) / 70) + ')'; c.beginPath(); c.arc(px - pw * .3 + (i % 3) * pw * .3 + Math.sin(this.t * 3 + i) * 3, yy, 5 + ((this.t * 30 + i * 11) % 44) / 8, 0, 7); c.fill(); }
+    fitTx(c, 'Ус буцлах: ' + this.Tb.toFixed(1) + ' °C', bx + 12, by + 24, bw * .62, 700, 14, '#b45309');
+    /* термометр */
+    const tx0 = bx + bw * .52, th = bh * .58, ty = by + bh * .3, k = Math.max(0, Math.min(1, (this.Tb - 60) / 45)); c.fillStyle = '#fff'; c.strokeStyle = '#94a3b8'; c.lineWidth = 1.2; roundRect(c, tx0 - 6, ty, 12, th, 6); c.fill(); c.stroke();
+    c.fillStyle = '#dc2626'; c.fillRect(tx0 - 3, ty + th * (1 - k), 6, th * k); c.beginPath(); c.arc(tx0, ty + th + 7, 9, 0, 7); c.fill();
+    c.font = f8(600, 9); c.fillStyle = '#475569'; [60, 80, 100].forEach(v => { const y = ty + th * (1 - (v - 60) / 45); c.fillRect(tx0 + 7, y, 5, 1); c.fillText(v + '°', tx0 + 14, y + 3); });
+    /* битүүмжилсэн чипсны уут */
+    const gx = bx + bw * .82, gy = by + bh * .6, s = Math.cbrt(this.bag), w = 46 * s * (bw / 300), h = 64 * s * (bw / 300); const fg = c.createLinearGradient(gx - w / 2, 0, gx + w / 2, 0); fg.addColorStop(0, '#f59e0b'); fg.addColorStop(.45, '#fde68a'); fg.addColorStop(1, '#d97706');
+    c.fillStyle = fg; c.beginPath(); c.moveTo(gx - w / 2, gy - h / 2); c.lineTo(gx + w / 2, gy - h / 2); c.quadraticCurveTo(gx + w / 2 + 6 * s, gy, gx + w / 2, gy + h / 2); c.lineTo(gx - w / 2, gy + h / 2); c.quadraticCurveTo(gx - w / 2 - 6 * s, gy, gx - w / 2, gy - h / 2); c.fill();
+    c.fillStyle = '#b45309'; [gy - h / 2, gy + h / 2 - 5].forEach(y => { for (let x = gx - w / 2; x < gx + w / 2; x += 5) c.fillRect(x, y, 3, 5); });
+    c.fillStyle = '#dc2626'; c.beginPath(); c.ellipse(gx, gy, w * .3, h * .16, 0, 0, 7); c.fill(); c.font = f8(800, Math.max(9, 11 * s)); c.fillStyle = '#fff'; c.textAlign = 'center'; c.fillText('ЧИПС', gx, gy + 4); c.textAlign = 'left';
+    fitTx(c, 'Битүү уут ×' + this.bag.toFixed(2), gx - bw * .16, by + 24, bw * .34, 700, 12, '#92400e');
   }
 }
 Lab8L06.steps = 6;
@@ -4786,23 +5045,40 @@ class Lab8Deform extends SimLab{
   renderTable(){ this.table(this.rows.length ? 'Хүч өгөөд "✋ Хүчийг авах" дарж ажигла' : 'Бие, үйлчлэлээ сонгоод хүч өг', ['Бие', 'Деформаци', 'F, Н', 'Хүчтэй үед', 'Хүчийг авсны дараа', 'Төрөл'], this.rows); }
   update(dt){ const tgt = Math.max(this.d, this.set); this.ds += (tgt - this.ds) * Math.min(1, dt * 6); }
   draw(c, W, H){
-    c.fillStyle = '#f8fafc'; c.fillRect(0, 0, W, H); const M = this.M, cx = W * .5, cy = H * .45, L0 = W * .4, T0 = H * .12, k = this.ds;
+    const ty = H * .84; labBg(c, W, H, ty); const M = this.M, cx = W * .5, cy = H * .42, L0 = W * .4, T0 = H * .11, k = this.ds;
     let L = L0, T = T0; if (this.act === 'stretch'){ L = L0 * (1 + .6 * k); T = T0 * (1 - .3 * k); } if (this.act === 'compress'){ L = L0 * (1 - .4 * k); T = T0 * (1 + .35 * k); }
-    c.fillStyle = '#475569'; c.fillRect(cx - L / 2 - 26, cy - T0 * 1.1, 22, T0 * 2.2); c.fillRect(cx + L / 2 + 4, cy - T0 * 1.1, 22, T0 * 2.2);
-    if (this.broken){ c.fillStyle = M.col; c.strokeStyle = '#94a3b8'; c.lineWidth = 1.5; c.save(); c.translate(cx - L / 4, cy + 10); c.rotate(.25); c.fillRect(-L / 4, -T / 2, L / 2 - 4, T); c.strokeRect(-L / 4, -T / 2, L / 2 - 4, T); c.restore();
-      c.save(); c.translate(cx + L / 4, cy + 10); c.rotate(-.25); c.fillRect(-L / 4 + 4, -T / 2, L / 2 - 4, T); c.strokeRect(-L / 4 + 4, -T / 2, L / 2 - 4, T); c.restore(); }
-    else if (this.mat === 'spring'){ c.strokeStyle = M.col; c.lineWidth = 3; c.beginPath(); const n = 16; c.moveTo(cx - L / 2, cy); for (let i = 1; i < n; i++) c.lineTo(cx - L / 2 + L * i / n, cy + (i % 2 ? -T0 * .7 : T0 * .7)); c.lineTo(cx + L / 2, cy); c.stroke(); }
-    else if (this.act === 'bend'){ const sag = k * H * .22; c.strokeStyle = M.col; c.lineWidth = T; c.lineCap = 'butt'; c.beginPath(); c.moveTo(cx - L / 2, cy); c.quadraticCurveTo(cx, cy + sag * 2, cx + L / 2, cy); c.stroke(); c.lineWidth = 1; }
-    else { c.fillStyle = M.col; roundRect(c, cx - L / 2, cy - T / 2, L, T, 4); c.fill(); c.strokeStyle = 'rgba(0,0,0,.25)'; c.lineWidth = 1.5;
-      for (let i = 1; i < 10; i++){ const x = cx - L / 2 + L * i / 10, sk = this.act === 'twist' ? k * L * .08 : 0; c.beginPath(); c.moveTo(x - sk, cy - T / 2); c.lineTo(x + sk, cy + T / 2); c.stroke(); } }
-    if (this.F){ c.strokeStyle = '#dc2626'; c.lineWidth = 4;
-      if (this.act === 'stretch'){ arrow(c, cx - L / 2 - 30, cy, cx - L / 2 - 80, cy); arrow(c, cx + L / 2 + 30, cy, cx + L / 2 + 80, cy); }
-      if (this.act === 'compress'){ arrow(c, cx - L / 2 - 80, cy, cx - L / 2 - 30, cy); arrow(c, cx + L / 2 + 80, cy, cx + L / 2 + 30, cy); }
-      if (this.act === 'bend') arrow(c, cx, cy - T0 - 70, cx, cy - T0 - 14);
-      if (this.act === 'twist'){ tx(c, '⟲', cx - L / 2 - 50, cy + 10, 'bold 30px sans-serif', '#dc2626', 'center'); tx(c, '⟳', cx + L / 2 + 50, cy + 10, 'bold 30px sans-serif', '#dc2626', 'center'); } }
-    tag(c, M.n + ' · ' + ACT_N[this.act] + (this.F ? ' · F = ' + this.F + ' Н' : ''), cx, H * .1, '#1f3c9e');
-    const st = this.broken ? '💥 Хугарсан — хэврэг бие' : this.held ? 'Хүч үйлчилж байна: деформаци ' + Math.round(this.d * 100) + ' %' : this.set > .005 ? '🔸 Хүчийг авсан ч хэлбэр нь өөрчлөгдсөн хэвээр (пластик)' : this.rows.length ? '🔹 Анхны хэлбэртээ буцсан (уян)' : 'Хүч өгөөд үз';
-    tag(c, st, cx, H * .9, this.broken || this.set > .005 ? '#b45309' : '#15803d');
+    if (this.mat === 'wire'){ T = Math.max(8, T * .35); } if (this.mat === 'chalk') T = T * .8;
+    /* бэхэлгээ (хавчаар) */
+    const clamp = x => { c.fillStyle = metalG(c, x - 14, 0, x + 14, 0, true); roundRect(c, x - 13, cy - T0 * 1.2, 26, T0 * 2.4, 5); c.fill(); c.fillStyle = metalG(c, 0, cy - T0 * 1.2, 0, cy - T0 * 1.2 + 8); c.fillRect(x - 17, cy - T0 * 1.25, 34, 8); c.fillRect(x - 17, cy + T0 * 1.25 - 8, 34, 8);
+      c.fillStyle = '#334155'; c.fillRect(x - 3, cy + T0 * 1.25, 6, ty - cy - T0 * 1.25); roundRect(c, x - 22, ty - 6, 44, 7, 3); c.fill(); };
+    clamp(cx - L / 2 - 15); clamp(cx + L / 2 + 15);
+    const grad = (y0, y1) => { const g = c.createLinearGradient(0, y0, 0, y1); const C = {rubber:['#fcd34d', '#d97706'], clay:['#86efac', '#15803d'], wire:['#fdba74', '#9a3412'], chalk:['#ffffff', '#cbd5e1'], spring:['#93c5fd', '#1d4ed8']}[this.mat]; g.addColorStop(0, C[0]); g.addColorStop(1, C[1]); return g; };
+    if (this.broken){ const R = mulberry(4); [[-1, .25], [1, -.25]].forEach(([s, a]) => { c.save(); c.translate(cx + s * L / 4, cy + 14); c.rotate(a); c.fillStyle = grad(-T / 2, T / 2); c.beginPath(); c.moveTo(-L / 4 + (s > 0 ? 4 : 0), -T / 2); c.lineTo(L / 4 - (s < 0 ? 4 : 0), -T / 2);
+      if (s < 0){ c.lineTo(L / 4 - 8, -T / 6); c.lineTo(L / 4, T / 6); c.lineTo(L / 4 - 6, T / 2); } else c.lineTo(L / 4, T / 2); c.lineTo(-L / 4, T / 2); if (s > 0){ c.lineTo(-L / 4 + 6, T / 6); c.lineTo(-L / 4 - 2, -T / 6); } c.closePath(); c.fill(); c.restore(); });
+      for (let i = 0; i < 22; i++){ c.fillStyle = 'rgba(241,245,249,.9)'; c.beginPath(); c.arc(cx + (R() - .5) * 40, cy + 20 + R() * (ty - cy - 24), 1.5 + R() * 2, 0, 7); c.fill(); } }
+    else if (this.mat === 'spring'){ const n = 12, A = T0 * .75, x0 = cx - L / 2, pt = L / n; c.lineWidth = 3.5; c.strokeStyle = '#1e3a8a'; for (let i = 0; i < n; i++){ c.beginPath(); c.ellipse(x0 + pt * (i + .5), cy, Math.min(pt * .4, 8), A, .15, -Math.PI / 2, Math.PI / 2); c.stroke(); }
+      c.strokeStyle = '#60a5fa'; c.lineWidth = 4; for (let i = 0; i < n; i++){ c.beginPath(); c.ellipse(x0 + pt * (i + .5), cy, Math.min(pt * .4, 8), A, .15, Math.PI / 2, Math.PI * 1.5); c.stroke(); } c.strokeStyle = 'rgba(255,255,255,.6)'; c.lineWidth = 1.2; for (let i = 0; i < n; i++){ c.beginPath(); c.ellipse(x0 + pt * (i + .5), cy, Math.min(pt * .36, 7), A * .9, .15, Math.PI * .8, Math.PI * 1.2); c.stroke(); } }
+    else if (this.act === 'bend'){ const sag = k * H * .2, steps = 30; c.fillStyle = grad(cy - T / 2, cy + T / 2 + sag); c.beginPath();
+      for (let i = 0; i <= steps; i++){ const u = i / steps, x = cx - L / 2 + L * u, y = cy + sag * 4 * u * (1 - u) - T / 2; i ? c.lineTo(x, y) : c.moveTo(x, y); } for (let i = steps; i >= 0; i--){ const u = i / steps, x = cx - L / 2 + L * u, y = cy + sag * 4 * u * (1 - u) + T / 2; c.lineTo(x, y); } c.closePath(); c.fill();
+      c.strokeStyle = 'rgba(255,255,255,.45)'; c.lineWidth = 2; c.beginPath(); for (let i = 0; i <= steps; i++){ const u = i / steps; c.lineTo(cx - L / 2 + L * u, cy + sag * 4 * u * (1 - u) - T / 2 + 4); } c.stroke(); }
+    else { c.fillStyle = grad(cy - T / 2, cy + T / 2); roundRect(c, cx - L / 2, cy - T / 2, L, T, Math.min(8, T / 2)); c.fill(); c.fillStyle = 'rgba(255,255,255,.35)'; roundRect(c, cx - L / 2 + 6, cy - T / 2 + 3, L - 12, Math.max(2, T * .15), 2); c.fill();
+      c.strokeStyle = 'rgba(0,0,0,.18)'; c.lineWidth = 1.5; for (let i = 1; i < 12; i++){ const x = cx - L / 2 + L * i / 12, sk = this.act === 'twist' ? k * L * .09 : 0; c.beginPath(); c.moveTo(x - sk, cy - T / 2 + 2); c.quadraticCurveTo(x, cy, x + sk, cy + T / 2 - 2); c.stroke(); }
+      if (this.mat === 'clay'){ const R = mulberry(2); c.fillStyle = 'rgba(20,83,45,.25)'; for (let i = 0; i < 18; i++){ c.beginPath(); c.arc(cx - L / 2 + R() * L, cy - T / 2 + R() * T, 1.5 + R() * 2.5, 0, 7); c.fill(); } } }
+    /* хүч */
+    if (this.F){ const w = 5 + this.F * .5;
+      if (this.act === 'stretch'){ arrowA(c, cx - L / 2 - 34, cy, cx - L / 2 - 90, cy, w, '#dc2626', '#f87171'); arrowA(c, cx + L / 2 + 34, cy, cx + L / 2 + 90, cy, w, '#dc2626', '#f87171'); }
+      if (this.act === 'compress'){ arrowA(c, cx - L / 2 - 90, cy, cx - L / 2 - 34, cy, w, '#dc2626', '#f87171'); arrowA(c, cx + L / 2 + 90, cy, cx + L / 2 + 34, cy, w, '#dc2626', '#f87171'); }
+      if (this.act === 'bend') arrowV(c, cx, cy - T0 - 76, 60, w, '#dc2626', '#f87171');
+      if (this.act === 'twist') [-1, 1].forEach(s => { const x = cx + s * (L / 2 + 52), r = T0 * .9; c.strokeStyle = '#dc2626'; c.lineWidth = 4; c.beginPath(); c.arc(x, cy, r, -Math.PI * .8 * s, Math.PI * .6 * s, s < 0); c.stroke(); const a = Math.PI * .6 * s; arrowA(c, x + Math.cos(a - .3 * s) * r, cy + Math.sin(a - .3 * s) * r, x + Math.cos(a) * r, cy + Math.sin(a) * r, 4, '#dc2626'); });
+      pill(c, 'F = ' + this.F + ' Н', cx, cy - T0 * 1.2 - 92, '#dc2626'); }
+    pill(c, M.n + ' · ' + ACT_N[this.act], 12, 22, '#1f3c9e', {al:'left', s:14});
+    /* деформацийн хэмжүүр */
+    const bw = Math.min(W * .5, 360), bx = cx - bw / 2, by = ty + (H - ty) * .28; c.fillStyle = 'rgba(255,255,255,.92)'; roundRect(c, bx - 10, by - 8, bw + 20, (H - ty) * .6, 10); c.fill();
+    c.fillStyle = '#e2e8f0'; roundRect(c, bx, by + 8, bw, 10, 5); c.fill(); const g = c.createLinearGradient(bx, 0, bx + bw, 0); g.addColorStop(0, '#93c5fd'); g.addColorStop(1, '#1d4ed8'); c.fillStyle = g; roundRect(c, bx, by + 8, Math.max(4, bw * Math.min(1, this.ds)), 10, 5); c.fill();
+    if (this.set > .005){ c.fillStyle = '#d97706'; c.fillRect(bx + bw * this.set - 1.5, by + 3, 3, 20); }
+    c.font = f8(600, 11); c.fillStyle = '#334155'; c.fillText('Деформаци ' + Math.round(this.ds * 100) + ' %', bx, by + 2);
+    const st = this.broken ? '💥 Хугарсан — хэврэг бие' : this.held ? 'Хүч үйлчилж байна' : this.set > .005 ? '🔸 Хүчийг авсан ч хэлбэр хэвээр (пластик)' : this.rows.length ? '🔹 Анхны хэлбэртээ буцсан (уян)' : 'Хүч өгөөд үз';
+    pill(c, st, cx, Math.max(cy + T0 * 1.6 + 24, ty - 22), this.broken || this.set > .005 ? '#d97706' : '#16a34a');
   }
 }
 Lab8Deform.steps = 11;
@@ -5011,10 +5287,10 @@ class Lab8Review extends SimLab{
   show(k, cap){ const b = RV_PICS[k]; this.pic = b ? b(this.W, this.H) : null; this.cap = cap || ''; this.n++; this.renderTable(); }
   renderTable(){ this.table(this.tot ? 'Асуулт бүрийн зургийг сайн ажигла' : '', ['Явц'], this.tot ? [['Асуулт ' + Math.min(this.n, this.tot) + ' / ' + this.tot]] : []); }
   update(dt){ if (this.pic && this.pic.update && this.pic instanceof Lab8Pascal) this.pic.update(dt); }
-  draw(c, W, H){ c.fillStyle = '#f8fafc'; c.fillRect(0, 0, W, H);
+  draw(c, W, H){ labBg(c, W, H, H, 'rv');
     if (this.pic){ c.save(); try{ this.pic.W = W; this.pic.H = H; this.pic.draw(c, W, H); }catch(e){} c.restore(); }
     else tx(c, '📝', W / 2, H * .55, '80px serif', '#000', 'center');
-    if (this.cap) tag(c, this.cap, W / 2, 26, '#1f3c9e', 'rgba(255,255,255,.95)', 'bold 14px sans-serif'); }
+    if (this.cap) pill(c, this.cap, 10, H - 20, '#1f3c9e', {s:14, al:'left'}); }
 }
 async function rvRun(bot, lab, list, intro, outro){
   bot.mix = true; lab.tot = list.length; lab.renderTable();
@@ -5542,27 +5818,47 @@ class Lab8Work extends SimLab{
       if (this.cx >= 6){ this.crun = false; const A = this.F * this.s, v = Math.sqrt(2 * A / 2); this.rows.unshift({w:0, c:[this.F, this.s, '<b>' + A + '</b>', '<b>' + v.toFixed(2) + '</b>', A]}); this.rows = this.rows.slice(0, 10); this.renderTable(); this.emit({type:'push', F:this.F, s:this.s, A, v}); } }
   }
   draw(c, W, H){
-    sky(c, W, H, '#dbeafe', H * .55); c.fillStyle = '#a3b18a'; c.fillRect(0, H * .55, W, H * .45);
     if (this.scene === 'well'){
-      const wx = W * .28, gy = H * .55, depth = H * .4, ww = 60; c.fillStyle = '#57534e'; c.fillRect(wx - ww / 2 - 10, gy, ww + 20, depth + 10); c.fillStyle = '#1e293b'; c.fillRect(wx - ww / 2, gy, ww, depth);
-      c.fillStyle = 'rgba(56,189,248,.6)'; c.fillRect(wx - ww / 2, gy + depth - 14, ww, 14);
-      c.fillStyle = '#92400e'; c.fillRect(wx - ww / 2 - 18, gy - 70, 8, 70); c.fillRect(wx + ww / 2 + 10, gy - 70, 8, 70); c.fillRect(wx - ww / 2 - 18, gy - 74, ww + 36, 8);
-      const by = gy + depth - 30 - (depth - 10) * this.y / this.h; c.strokeStyle = '#78350f'; c.lineWidth = 2; c.beginPath(); c.moveTo(wx, gy - 70); c.lineTo(wx, by); c.stroke();
-      c.fillStyle = '#64748b'; c.beginPath(); c.moveTo(wx - 16, by); c.lineTo(wx + 16, by); c.lineTo(wx + 12, by + 26); c.lineTo(wx - 12, by + 26); c.fill(); c.fillStyle = 'rgba(56,189,248,.8)'; c.fillRect(wx - 13, by + 4, 26, 6);
-      if (this.how === 'hand') tx(c, '🧑', wx + ww / 2 + 46, gy - 6, '40px serif', '#000', 'center'); else tx(c, '⚙️', wx + ww / 2 + 46, gy - 20, '34px serif', '#000', 'center');
-      tag(c, (this.h * this.y / this.h).toFixed(1) + ' / ' + this.h + ' м', wx, gy - 90, '#1f3c9e');
-      const bx = W * .55, by2 = H * .08, A = this.m * 9.8 * this.y; c.fillStyle = '#fff'; c.strokeStyle = '#cbd5e1'; roundRect(c, bx, by2, W * .42, H * .44, 10); c.fill(); c.stroke();
-      tx(c, 'F = mg = ' + Math.round(this.m * 9.8) + ' Н', bx + 12, by2 + 28, 'bold 14px sans-serif'); tx(c, 'Хийсэн ажил A = F · s = ' + Math.round(A) + ' Ж', bx + 12, by2 + 54, 'bold 14px sans-serif', '#15803d');
-      tx(c, 'Хугацаа t = ' + this.tm.toFixed(1) + ' с', bx + 12, by2 + 80, 'bold 14px sans-serif', '#1d4ed8'); tx(c, 'Чадал N = A / t' + (this.tm > .1 ? ' ≈ ' + Math.round(A / this.tm) + ' Вт' : ''), bx + 12, by2 + 106, 'bold 14px sans-serif', '#b45309');
-      c.fillStyle = '#e2e8f0'; c.fillRect(bx + 12, by2 + 124, W * .38, 14); c.fillStyle = '#2563eb'; c.fillRect(bx + 12, by2 + 124, W * .38 * A / (15 * 9.8 * 20), 14); tx(c, 'Хувины байрлалын энерги нэмэгдэж байна', bx + 12, by2 + 156, '11px sans-serif', '#475569');
+      const gy = H * .5, sk = c.createLinearGradient(0, 0, 0, gy); sk.addColorStop(0, '#7fb2e0'); sk.addColorStop(1, '#e8f3fb'); c.fillStyle = sk; c.fillRect(0, 0, W, gy);
+      c.fillStyle = '#b9c9a7'; c.beginPath(); c.moveTo(0, gy); c.bezierCurveTo(W * .25, gy - 46, W * .5, gy - 14, W, gy - 34); c.lineTo(W, gy); c.fill(); ger(c, W * .48, gy - 4, H * .06);
+      const sg = c.createLinearGradient(0, gy, 0, H); sg.addColorStop(0, '#8b6b4a'); sg.addColorStop(1, '#5b4330'); c.fillStyle = sg; c.fillRect(0, gy, W, H - gy); c.fillStyle = '#86a35a'; c.fillRect(0, gy - 3, W, 7);
+      const R = mulberry(3); c.fillStyle = 'rgba(0,0,0,.12)'; for (let i = 0; i < 50; i++){ c.beginPath(); c.ellipse(R() * W, gy + 8 + R() * (H - gy), 2 + R() * 3, 1.2 + R() * 2, 0, 0, 7); c.fill(); }
+      const wx = W * .22, depth = H * .44, ww = Math.min(70, W * .07), bot = gy + depth;
+      c.fillStyle = '#44403c'; c.fillRect(wx - ww / 2 - 10, gy, ww + 20, depth + 8); const sh = c.createLinearGradient(wx - ww / 2, 0, wx + ww / 2, 0); sh.addColorStop(0, '#0f172a'); sh.addColorStop(.5, '#1e293b'); sh.addColorStop(1, '#0f172a'); c.fillStyle = sh; c.fillRect(wx - ww / 2, gy, ww, depth);
+      for (let y = gy + 6; y < bot; y += 14) for (let s = -1; s <= 1; s += 2){ c.fillStyle = '#57534e'; roundRect(c, wx + s * (ww / 2 + 5) - 5, y + (s > 0 ? 7 : 0), 10, 12, 2); c.fill(); }
+      c.fillStyle = liqG(c, bot - 16, bot, 'water'); c.fillRect(wx - ww / 2, bot - 16, ww, 16);
+      /* хүрд */
+      const py = gy - H * .2, pg = c.createLinearGradient(0, py - 6, 0, py + 6); c.fillStyle = '#92400e'; c.fillRect(wx - ww / 2 - 22, py - 4, 9, gy - py + 4); c.fillRect(wx + ww / 2 + 13, py - 4, 9, gy - py + 4);
+      pg.addColorStop(0, '#d6a46b'); pg.addColorStop(1, '#8b5a2b'); c.fillStyle = pg; roundRect(c, wx - ww / 2 - 18, py - 9, ww + 36, 18, 9); c.fill(); c.strokeStyle = '#78350f'; c.lineWidth = 1; for (let i = 0; i < 6; i++){ const x = wx - ww / 2 - 10 + i * (ww + 20) / 5; c.beginPath(); c.moveTo(x, py - 8); c.lineTo(x + 4, py + 8); c.stroke(); }
+      const ca = this.run ? this.tm * this.speed * 3 : 0; c.strokeStyle = '#475569'; c.lineWidth = 3; c.beginPath(); c.moveTo(wx + ww / 2 + 22, py); c.lineTo(wx + ww / 2 + 22 + Math.cos(ca) * 18, py + Math.sin(ca) * 18); c.stroke();
+      const by = bot - 34 - (depth - 22) * this.y / this.h; c.strokeStyle = '#a16207'; c.lineWidth = 2; c.beginPath(); c.moveTo(wx, py + 9); c.lineTo(wx, by); c.stroke();
+      const bg = c.createLinearGradient(wx - 16, 0, wx + 16, 0); bg.addColorStop(0, '#64748b'); bg.addColorStop(.45, '#e2e8f0'); bg.addColorStop(1, '#475569'); c.fillStyle = bg; c.beginPath(); c.moveTo(wx - 15, by + 6); c.lineTo(wx + 15, by + 6); c.lineTo(wx + 11, by + 30); c.lineTo(wx - 11, by + 30); c.fill();
+      c.strokeStyle = '#334155'; c.lineWidth = 1.5; c.beginPath(); c.arc(wx, by + 6, 15, Math.PI, 0); c.stroke(); c.fillStyle = liqG(c, by + 7, by + 14, 'water'); c.fillRect(wx - 13, by + 7, 26, 5);
+      if (this.how === 'hand') Lab8L01.prototype.person.call({}, c, wx + ww / 2 + 66, gy, PPL8[50], H * .14, 'boot');
+      else { const mx = wx + ww / 2 + 60, mg = metalG(c, 0, gy - 44, 0, gy, true); c.fillStyle = mg; roundRect(c, mx - 30, gy - 44, 60, 44, 6); c.fill(); c.fillStyle = '#2563eb'; roundRect(c, mx - 22, gy - 36, 44, 14, 3); c.fill(); c.font = f8(800, 9); c.fillStyle = '#fff'; c.textAlign = 'center'; c.fillText('⚡ 4 м/с', mx, gy - 26); c.textAlign = 'left';
+        c.strokeStyle = '#1e293b'; c.lineWidth = 2; c.beginPath(); c.moveTo(mx - 30, gy - 24); c.lineTo(wx + ww / 2 + 22, py); c.stroke(); }
+      /* гүний шугам */
+      const rx = wx - ww / 2 - 34; c.strokeStyle = '#f8fafc'; c.lineWidth = 1; c.beginPath(); c.moveTo(rx, gy); c.lineTo(rx, bot - 20); c.stroke(); c.font = f8(600, 10); c.fillStyle = '#f8fafc'; c.textAlign = 'right';
+      [0, .5, 1].forEach(u => { const y = gy + (bot - 20 - gy) * u; c.fillRect(rx - 4, y, 8, 1); c.fillText(Math.round(this.h * (1 - u)) + ' м', rx - 6, y + 3); }); c.textAlign = 'left';
+      pill(c, this.y.toFixed(1) + ' / ' + this.h + ' м', wx, py - 26, '#1f3c9e');
+      const cw = Math.min(W * .4, 380), bx = W - cw - 12, by2 = 12, A = this.m * 9.8 * this.y, s = Math.max(.85, Math.min(1.1, cw / 340)); card(c, bx, by2, cw, H * .5 - 18);
+      const L = (t, col, i, big) => fitTx(c, t, bx + 16, by2 + 30 + i * 28 * s, cw - 32, big ? 800 : 700, (big ? 16 : 14) * s, col);
+      L('F = m·g = ' + this.m + ' · 9.8 = ' + Math.round(this.m * 9.8) + ' Н', '#dc2626', 0); L('Ажил A = F · h = ' + Math.round(A) + ' Ж', '#16a34a', 1); L('Хугацаа t = ' + this.tm.toFixed(1) + ' с', '#2563eb', 2); L('Чадал N = A / t' + (this.tm > .1 ? ' ≈ ' + Math.round(A / this.tm) + ' Вт' : ''), '#d97706', 3, 1);
+      const pb = by2 + 30 + 4 * 28 * s, pw = cw - 32; c.fillStyle = '#eef2f7'; roundRect(c, bx + 16, pb - 6, pw, 12, 6); c.fill(); const gg = c.createLinearGradient(bx + 16, 0, bx + 16 + pw, 0); gg.addColorStop(0, '#93c5fd'); gg.addColorStop(1, '#2563eb'); c.fillStyle = gg; roundRect(c, bx + 16, pb - 6, Math.max(8, pw * A / (15 * 9.8 * 20)), 12, 6); c.fill();
+      fitTx(c, 'Хувины байрлалын энерги нэмэгдэж байна', bx + 16, pb + 22, pw, 500, 11, '#64748b');
     } else {
-      const ty = H * .72, x0 = W * .08, sc = W * .84 / 6; c.fillStyle = '#64748b'; c.fillRect(x0, ty, W * .84, 6);
-      c.fillStyle = 'rgba(220,38,38,.15)'; c.fillRect(x0, ty - 70, this.s * sc, 70); tx(c, 'Хүч үйлчлэх зам s = ' + this.s + ' м', x0 + 6, ty - 76, 'bold 12px sans-serif', '#b91c1c');
-      for (let m = 0; m <= 6; m++){ tx(c, m + ' м', x0 + m * sc, ty + 22, '11px sans-serif', '#1d2433', 'center'); }
-      const cx = x0 + Math.min(6, this.cx) * sc; c.fillStyle = '#2563eb'; roundRect(c, cx - 30, ty - 34, 60, 28, 6); c.fill(); c.fillStyle = '#1d2433'; c.beginPath(); c.arc(cx - 18, ty - 4, 7, 0, 7); c.arc(cx + 18, ty - 4, 7, 0, 7); c.fill();
-      if (this.crun && this.cx < this.s){ c.strokeStyle = '#dc2626'; c.lineWidth = 4; arrow(c, cx - 80, ty - 20, cx - 34, ty - 20); }
-      tag(c, 'v = ' + this.vel.toFixed(2) + ' м/с   Eх = ' + (this.vel * this.vel).toFixed(1) + ' Ж', W * .5, H * .12, '#1f3c9e');
-      tx(c, 'Хүч хийсэн ажил A = F · s → кинетик энерги болно', W * .5, H * .22, '13px sans-serif', '#475569', 'center');
+      const ty = H * .76; labBg(c, W, H, ty, 'work'); const x0 = W * .08, sc = W * .84 / 6;
+      c.fillStyle = metalG(c, 0, ty - 6, 0, ty, true); c.fillRect(x0 - 10, ty - 6, W * .84 + 20, 6);
+      const zg = c.createLinearGradient(0, ty - 90, 0, ty); zg.addColorStop(0, 'rgba(220,38,38,0)'); zg.addColorStop(1, 'rgba(220,38,38,.16)'); c.fillStyle = zg; c.fillRect(x0, ty - 90, this.s * sc, 84);
+      c.strokeStyle = '#dc2626'; c.setLineDash([5, 4]); c.lineWidth = 1.5; c.beginPath(); c.moveTo(x0 + this.s * sc, ty - 96); c.lineTo(x0 + this.s * sc, ty); c.stroke(); c.setLineDash([]); pill(c, 'Хүч үйлчлэх зам s = ' + this.s + ' м', x0 + this.s * sc / 2, ty - 104, '#dc2626', {s:12});
+      c.font = f8(600, 11); c.fillStyle = '#3f2a17'; c.textAlign = 'center'; for (let m = 0; m <= 6; m++){ c.fillRect(x0 + m * sc - .5, ty, 1, 8); c.fillText(m + ' м', x0 + m * sc, ty + 22); } c.textAlign = 'left';
+      const cx = x0 + Math.min(6, this.cx) * sc, cg = c.createLinearGradient(0, ty - 40, 0, ty - 12); cg.addColorStop(0, '#f87171'); cg.addColorStop(1, '#b91c1c'); c.fillStyle = cg; roundRect(c, cx - 34, ty - 42, 68, 30, 7); c.fill(); c.fillStyle = 'rgba(255,255,255,.35)'; roundRect(c, cx - 28, ty - 38, 56, 5, 2); c.fill();
+      c.font = f8(800, 10); c.fillStyle = '#fff'; c.textAlign = 'center'; c.fillText('2 кг', cx, ty - 22); c.textAlign = 'left';
+      [-20, 20].forEach(o => { c.fillStyle = '#1e293b'; c.beginPath(); c.arc(cx + o, ty - 11, 8, 0, 7); c.fill(); c.fillStyle = '#94a3b8'; c.beginPath(); c.arc(cx + o, ty - 11, 3.5, 0, 7); c.fill(); });
+      if (this.crun && this.cx < this.s){ hand(c, cx - 40, ty - 28, .8, 1); arrowA(c, cx - 110, ty - 62, cx - 40, ty - 62, 7, '#dc2626', '#f87171'); pill(c, 'F = ' + this.F + ' Н', cx - 76, ty - 82, '#dc2626', {s:12}); }
+      if (this.vel > .05) arrowA(c, cx + 36, ty - 28, cx + 36 + this.vel * 22, ty - 28, 5, '#16a34a', '#86efac');
+      const cw = Math.min(W * .44, 420), bx = (W - cw) / 2; card(c, bx, 10, cw, 92); fitTx(c, 'v = ' + this.vel.toFixed(2) + ' м/с · Eх = mv²/2 = ' + (this.vel * this.vel).toFixed(1) + ' Ж', bx + 16, 38, cw - 32, 700, 15, '#16a34a');
+      fitTx(c, 'A = F · s = ' + this.F + ' · ' + this.s + ' = ' + this.F * this.s + ' Ж', bx + 16, 64, cw - 32, 700, 14, '#dc2626'); fitTx(c, 'Хүчний хийсэн ажил → кинетик энерги болно', bx + 16, 86, cw - 32, 500, 12, '#475569');
     }
   }
 }
@@ -5623,32 +5919,47 @@ class Lab8Charge extends SimLab{
   }
   update(dt){ this.nk += ((this.near ? 1 : 0) - this.nk) * Math.min(1, dt * 3); }
   draw(c, W, H){
-    c.fillStyle = '#f8fafc'; c.fillRect(0, 0, W, H);
+    const ty = H * .88; labBg(c, W, H, ty, 'ch');
+    const chg = (x, y, sg, r) => { r = r || 7; c.fillStyle = sg < 0 ? '#2563eb' : '#dc2626'; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); c.fillStyle = '#fff'; c.fillRect(x - r * .55, y - 1.2, r * 1.1, 2.4); if (sg > 0) c.fillRect(x - 1.2, y - r * .55, 2.4, r * 1.1); };
     if (this.scene === 'rub'){
-      const q = this.q, k = this.nk * Math.min(1, Math.abs(q) / 2), rx = W * .62 - this.nk * W * .12, ry = H * .35, R = RODS8[this.rod];
-      if (this.rod === 'balloon'){ c.fillStyle = R.col; c.beginPath(); c.ellipse(rx, ry, 44, 54, 0, 0, 7); c.fill(); c.strokeStyle = '#475569'; c.beginPath(); c.moveTo(rx, ry + 54); c.lineTo(rx + 10, ry + 110); c.stroke(); }
-      else { c.fillStyle = R.col; c.save(); c.translate(rx, ry); c.rotate(-.25); roundRect(c, -18, -80, 36, 170, 10); c.fill(); c.strokeStyle = '#64748b'; c.stroke(); c.restore(); }
-      for (let i = 0; i < Math.abs(q) * 4; i++){ const a = i * 1.7; tx(c, q < 0 ? '−' : '+', rx + Math.cos(a) * 26, ry + Math.sin(a) * 34 + 5, 'bold 16px sans-serif', q < 0 ? '#1d4ed8' : '#dc2626', 'center'); }
-      const tx0 = W * .25, ty0 = H * .72;
-      if (this.tgt === 'paper'){ const R2 = mulberry(9); for (let i = 0; i < 14; i++){ const x = tx0 - 60 + R2() * 120, y0 = ty0 + R2() * 20, lift = k * (60 + R2() * 80) * (x > tx0 - 20 ? 1 : .6); c.fillStyle = '#fff'; c.strokeStyle = '#94a3b8'; c.save(); c.translate(x + k * 30, y0 - lift); c.rotate(R2() * 3); c.fillRect(-6, -4, 12, 8); c.strokeRect(-6, -4, 12, 8); c.restore(); } c.fillStyle = '#cbd5e1'; c.fillRect(tx0 - 90, ty0 + 26, 180, 8); }
-      if (this.tgt === 'hang'){ const ang = (this.effect === 'repel' ? -1 : 1) * .5 * k, px = tx0, py = H * .05, L = H * .45, bx = px + Math.sin(ang) * L, by = py + Math.cos(ang) * L;
-        c.fillStyle = '#334155'; c.fillRect(px - 50, py - 6, 100, 6); c.strokeStyle = '#475569'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(px, py); c.lineTo(bx, by); c.stroke();
-        c.fillStyle = '#f87171'; c.beginPath(); c.ellipse(bx, by + 30, 30, 36, 0, 0, 7); c.fill(); tx(c, '− −', bx, by + 36, 'bold 14px sans-serif', '#1d4ed8', 'center'); }
-      if (this.tgt === 'scope'){ const sx = tx0, sy = H * .55, sp = .6 * k + (this.n && !this.near ? 0 : 0); c.strokeStyle = '#94a3b8'; c.lineWidth = 2; c.beginPath(); c.arc(sx, sy, 60, 0, 7); c.stroke();
-        c.fillStyle = '#b45309'; c.beginPath(); c.arc(sx, sy - 100, 12, 0, 7); c.fill(); c.fillRect(sx - 3, sy - 100, 6, 100);
-        c.fillStyle = '#facc15'; [-1, 1].forEach(d => { c.save(); c.translate(sx, sy); c.rotate(d * sp); c.fillRect(-3, 0, 6, 44); c.restore(); }); tx(c, 'Электроскоп', sx, sy + 82, 'bold 12px sans-serif', '#334155', 'center'); }
-      tag(c, this.near ? {attract:'🧲 Татагдав!', repel:'↔ Түлхэлцэв!', spread:'⚡ Навчнууд дэлгэрэв', none:'Юу ч болсонгүй (цэнэггүй)'}[this.effect] : q ? 'Цэнэгтэй: ' + (q > 0 ? 'эерэг (+)' : 'сөрөг (−)') : 'Цэнэггүй — эхлээд үр', W / 2, H * .95, '#1f3c9e');
+      const q = this.q, k = this.nk * Math.min(1, Math.abs(q) / 2), rx = W * .62 - this.nk * W * .12, ry = H * .36, rod = this.rod;
+      if (rod === 'balloon'){ const g = c.createRadialGradient(rx - 16, ry - 22, 4, rx, ry, 60); g.addColorStop(0, '#fecaca'); g.addColorStop(.5, '#ef4444'); g.addColorStop(1, '#991b1b'); c.fillStyle = g; c.beginPath(); c.ellipse(rx, ry, 46, 56, 0, 0, 7); c.fill();
+        c.fillStyle = '#991b1b'; c.beginPath(); c.moveTo(rx - 6, ry + 60); c.lineTo(rx, ry + 54); c.lineTo(rx + 6, ry + 60); c.fill(); c.strokeStyle = '#64748b'; c.lineWidth = 1.2; c.beginPath(); c.moveTo(rx, ry + 60); c.bezierCurveTo(rx + 12, ry + 80, rx - 6, ry + 100, rx + 8, ry + 120); c.stroke();
+        c.fillStyle = 'rgba(255,255,255,.5)'; c.beginPath(); c.ellipse(rx - 18, ry - 24, 9, 15, -.5, 0, 7); c.fill(); }
+      else if (rod === 'glass'){ c.save(); c.translate(rx, ry); c.rotate(-.25); const g = c.createLinearGradient(-16, 0, 16, 0); g.addColorStop(0, 'rgba(186,230,253,.9)'); g.addColorStop(.4, 'rgba(255,255,255,.95)'); g.addColorStop(1, 'rgba(125,211,252,.9)'); c.fillStyle = g; roundRect(c, -14, -90, 28, 180, 14); c.fill(); c.strokeStyle = 'rgba(71,85,105,.5)'; c.lineWidth = 1.2; c.stroke(); c.restore(); }
+      else { c.save(); c.translate(rx, ry); c.rotate(-.25); c.fillStyle = '#1f2937'; roundRect(c, -22, -90, 20, 180, 6); c.fill(); for (let i = 0; i < 26; i++){ c.fillRect(-4, -86 + i * 6.8, 22, 3.5); } c.restore(); }
+      const nq = Math.abs(q) * 4; for (let i = 0; i < nq; i++){ const a = i * 2.4 + .3, rr = .45 + (i % 3) * .18; chg(rx + Math.cos(a) * 30 * rr * (rod === 'balloon' ? 1 : .5), ry + Math.sin(a) * (rod === 'balloon' ? 40 : 70) * rr, Math.sign(q), 6); }
+      const tx0 = W * .25;
+      if (this.tgt === 'paper'){ const R2 = mulberry(9); c.fillStyle = metalG(c, 0, ty - 10, 0, ty, true); roundRect(c, tx0 - 100, ty - 8, 200, 8, 3); c.fill();
+        for (let i = 0; i < 16; i++){ const x = tx0 - 70 + R2() * 140, y0 = ty - 12 - R2() * 6, lift = k * (70 + R2() * 90) * (x > tx0 - 20 ? 1 : .6), rot = R2() * 3; c.save(); c.translate(x + k * 40, y0 - lift); c.rotate(rot * (1 - k * .5)); c.fillStyle = '#fff'; c.shadowColor = 'rgba(0,0,0,.15)'; c.shadowBlur = 3; c.fillRect(-7, -5, 14, 10); c.restore(); } }
+      if (this.tgt === 'hang'){ const ang = (this.effect === 'repel' ? -1 : 1) * .5 * k, px = tx0, py = H * .06, L = H * .44, bx = px + Math.sin(ang) * L, by = py + Math.cos(ang) * L;
+        c.fillStyle = metalG(c, px - 134, 0, px - 126, 0, true); c.fillRect(px - 133, py - 6, 6, ty - py); c.fillRect(px - 133, py - 8, 140, 8); c.fillStyle = '#334155'; roundRect(c, px - 165, ty - 8, 70, 8, 3); c.fill();
+        c.strokeStyle = '#475569'; c.lineWidth = 1.2; c.beginPath(); c.moveTo(px, py); c.lineTo(bx, by); c.stroke(); const g = c.createRadialGradient(bx - 10, by + 16, 3, bx, by + 30, 40); g.addColorStop(0, '#fecaca'); g.addColorStop(1, '#dc2626'); c.fillStyle = g; c.beginPath(); c.ellipse(bx, by + 32, 30, 36, 0, 0, 7); c.fill();
+        [[-10, 24], [10, 30], [-4, 42], [8, 46]].forEach(([dx, dy]) => chg(bx + dx, by + dy, -1, 5)); }
+      if (this.tgt === 'scope'){ const sx = tx0, sy = H * .56, sp = .6 * k; c.fillStyle = 'rgba(224,242,254,.4)'; c.beginPath(); c.arc(sx, sy, 64, 0, 7); c.fill(); c.strokeStyle = 'rgba(71,85,105,.7)'; c.lineWidth = 2; c.stroke(); c.fillStyle = 'rgba(255,255,255,.5)'; c.beginPath(); c.ellipse(sx - 34, sy - 30, 8, 16, -.6, 0, 7); c.fill();
+        c.fillStyle = '#334155'; roundRect(c, sx - 50, sy + 58, 100, ty - sy - 58, 4); c.fill(); c.fillStyle = metalG(c, sx - 3, 0, sx + 3, 0); c.fillRect(sx - 3, sy - 110, 6, 112); c.beginPath(); c.arc(sx, sy - 112, 13, 0, 7); c.fill();
+        const lg = c.createLinearGradient(0, sy, 0, sy + 46); lg.addColorStop(0, '#fde68a'); lg.addColorStop(1, '#d97706'); c.fillStyle = lg; [-1, 1].forEach(d => { c.save(); c.translate(sx, sy); c.rotate(d * sp); c.beginPath(); c.moveTo(-2, 0); c.lineTo(2, 0); c.lineTo(4 * d + 1, 44); c.lineTo(4 * d - 3, 44); c.fill(); c.restore(); });
+        c.font = f8(700, 12); c.fillStyle = '#334155'; c.textAlign = 'center'; c.fillText('Электроскоп', sx, ty + 20); c.textAlign = 'left'; }
+      pill(c, this.near ? {attract:'🧲 Татагдав!', repel:'↔ Түлхэлцэв!', spread:'⚡ Навчнууд дэлгэрэв', none:'Юу ч болсонгүй (цэнэггүй)'}[this.effect] : q ? 'Цэнэгтэй: ' + (q > 0 ? 'эерэг (+)' : 'сөрөг (−)') : 'Цэнэггүй — эхлээд үр', W / 2, 22, q ? (q > 0 ? '#dc2626' : '#2563eb') : '#64748b', {s:14});
     } else {
-      const y = H * .3, x1 = W * .12, x2 = W * .88, yb = H * .78; c.strokeStyle = '#334155'; c.lineWidth = 3;
-      c.beginPath(); c.moveTo(x1, y); c.lineTo(W * .4, y); c.moveTo(W * .6, y); c.lineTo(x2, y); c.lineTo(x2, yb); c.lineTo(x1, yb); c.lineTo(x1, y); c.stroke();
-      c.fillStyle = '#e2e8f0'; c.fillRect(W * .4, y - 18, W * .2, 36); tx(c, MAT8[this.mat].n, W * .5, y + 5, 'bold 12px sans-serif', '#1d2433', 'center');
-      c.fillStyle = '#475569'; c.fillRect(W * .4 - 10, y - 8, 12, 16); c.fillRect(W * .6 - 2, y - 8, 12, 16);
-      c.fillStyle = '#111827'; c.fillRect(x1 - 14, H * .48, 28, 70); tx(c, '4.5 В', x1 + 22, H * .56, 'bold 12px sans-serif', '#334155');
-      const br = this.I / .3; c.fillStyle = br ? 'rgba(250,204,21,' + (.25 + .7 * br) + ')' : '#f1f5f9'; c.beginPath(); c.arc(x2, H * .55, 24, 0, 7); c.fill(); c.strokeStyle = '#475569'; c.lineWidth = 2; c.stroke();
-      if (br){ c.fillStyle = 'rgba(250,204,21,' + .25 * br + ')'; c.beginPath(); c.arc(x2, H * .55, 24 + 30 * br, 0, 7); c.fill(); }
-      const ax = W * .5, ay = yb; c.fillStyle = '#fff'; c.strokeStyle = '#334155'; c.beginPath(); c.arc(ax, ay, 30, 0, 7); c.fill(); c.stroke(); tx(c, 'A', ax, ay - 10, 'bold 13px sans-serif', '#334155', 'center');
-      const na = Math.PI * (1.15 + .7 * this.I / .5); c.strokeStyle = '#dc2626'; c.beginPath(); c.moveTo(ax, ay + 8); c.lineTo(ax + Math.cos(na) * 24, ay + 8 + Math.sin(na) * 24); c.stroke();
-      tag(c, 'I = ' + this.I.toFixed(2) + ' А', ax, ay + 52, '#1d4ed8'); tag(c, this.on ? (this.I ? '💡 Гүйдэл гүйж байна — дамжуулагч' : '⛔ Гүйдэл гүйхгүй — тусгаарлагч') : 'Түлхүүр салгаатай', W / 2, H * .1, this.I ? '#15803d' : '#b91c1c');
+      const y = H * .32, x1 = W * .12, x2 = W * .86, yb = H * .76, wire = (pts, on) => { c.strokeStyle = '#b45309'; c.lineWidth = 4; c.lineJoin = 'round'; c.beginPath(); pts.forEach(([x, yy], i) => i ? c.lineTo(x, yy) : c.moveTo(x, yy)); c.stroke(); c.strokeStyle = '#f59e0b'; c.lineWidth = 1.5; c.stroke(); c.lineJoin = 'miter'; };
+      wire([[W * .4, y], [x1, y], [x1, H * .45]]); wire([[x1, H * .62], [x1, yb], [W * .5 - 34, yb]]); wire([[W * .5 + 34, yb], [x2, yb], [x2, H * .58]]); wire([[x2, H * .5], [x2, y], [W * .6, y]]);
+      /* батарей */
+      [0, 1, 2].forEach(i => { const by = H * .45 + i * (H * .17 / 3), g = c.createLinearGradient(x1 - 16, 0, x1 + 16, 0); g.addColorStop(0, '#1f2937'); g.addColorStop(.5, '#4b5563'); g.addColorStop(1, '#111827'); c.fillStyle = g; roundRect(c, x1 - 15, by, 30, H * .17 / 3 - 2, 3); c.fill(); c.fillStyle = '#f59e0b'; c.fillRect(x1 - 15, by + 2, 30, 4); });
+      pill(c, '4.5 В', x1 + 22, H * .54, '#334155', {al:'left', s:11});
+      /* дээж */
+      const sx0 = W * .4, sx1 = W * .6, mat = this.mat, MC = {cu:['#fdba74', '#9a3412'], fe:['#cbd5e1', '#475569'], gr:['#6b7280', '#111827'], salt:['#a5f3fc', '#0e7490'], pl:['#fde047', '#ca8a04'], wood:['#e2b07a', '#92400e'], gl:['rgba(224,242,254,.9)', 'rgba(125,211,252,.8)'], rub:['#4b5563', '#111827']}[mat];
+      if (mat === 'salt'){ c.fillStyle = 'rgba(224,242,254,.4)'; roundRect(c, sx0 + 6, y - 26, sx1 - sx0 - 12, 44, 6); c.fill(); c.fillStyle = liqG(c, y - 10, y + 18, 'brine'); c.fillRect(sx0 + 8, y - 10, sx1 - sx0 - 16, 26); c.strokeStyle = 'rgba(71,85,105,.7)'; c.lineWidth = 1.5; roundRect(c, sx0 + 6, y - 26, sx1 - sx0 - 12, 44, 6); c.stroke(); }
+      else { const g = c.createLinearGradient(0, y - 9, 0, y + 9); g.addColorStop(0, MC[0]); g.addColorStop(1, MC[1]); c.fillStyle = g; roundRect(c, sx0 + 6, y - (mat === 'cu' ? 4 : 9), sx1 - sx0 - 12, mat === 'cu' ? 8 : 18, 4); c.fill(); }
+      [sx0, sx1].forEach((x, i) => { c.fillStyle = metalG(c, 0, y - 10, 0, y + 10); c.beginPath(); c.moveTo(x - 10 * (i ? -1 : 1), y - 10); c.lineTo(x + 10 * (i ? -1 : 1), y - 4); c.lineTo(x + 10 * (i ? -1 : 1), y + 4); c.lineTo(x - 10 * (i ? -1 : 1), y + 10); c.fill(); c.fillStyle = '#dc2626'; c.fillRect(x - (i ? -10 : 18), y - 6, 8, 12); });
+      pill(c, MAT8[mat].n, W * .5, y - 40, '#334155', {s:12});
+      /* чийдэн */
+      const br = this.I / .3, bx = x2, by = H * .5; if (br){ const gl = c.createRadialGradient(bx, by - 10, 4, bx, by - 10, 70); gl.addColorStop(0, 'rgba(253,224,71,' + (.7 * br) + ')'); gl.addColorStop(1, 'rgba(253,224,71,0)'); c.fillStyle = gl; c.beginPath(); c.arc(bx, by - 10, 70, 0, 7); c.fill(); }
+      c.fillStyle = br ? 'rgba(254,249,195,.95)' : 'rgba(241,245,249,.8)'; c.beginPath(); c.arc(bx, by - 14, 20, 0, 7); c.fill(); c.strokeStyle = 'rgba(71,85,105,.7)'; c.lineWidth = 1.5; c.stroke();
+      c.strokeStyle = br ? '#f59e0b' : '#64748b'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(bx - 6, by); c.lineTo(bx - 4, by - 16); for (let i = 0; i < 4; i++) c.lineTo(bx - 3 + i * 2, by - 20 + (i % 2) * 4); c.lineTo(bx + 4, by - 16); c.lineTo(bx + 6, by); c.stroke();
+      c.fillStyle = metalG(c, bx - 10, 0, bx + 10, 0, true); roundRect(c, bx - 10, by, 20, 12, 2); c.fill();
+      gauge(c, W * .5, yb, 32, this.I, .5, 'А'); pill(c, 'I = ' + this.I.toFixed(2) + ' А', W * .5, yb + 50, '#2563eb');
+      pill(c, this.on ? (this.I ? '💡 Гүйдэл гүйж байна — дамжуулагч' : '⛔ Гүйдэл гүйхгүй — тусгаарлагч') : '🔌 Түлхүүр салгаатай', W / 2, 22, this.on ? (this.I ? '#16a34a' : '#dc2626') : '#64748b', {s:14});
     }
   }
 }
