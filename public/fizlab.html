@@ -297,7 +297,7 @@ function renderHome(){
     const grid = document.createElement('div'); grid.className = 'labs';
     ls.forEach(l => {
       const d = document.createElement('div'); d.className = 'card lab' + (l.ready ? '' : ' soon');
-      d.innerHTML = `<span class="tag">${l.n ? '№' + l.n + ' · ' : ''}${l.date ? esc(l.date) + ' · ' : ''}${esc(l.codes)}</span><h3>${esc(l.title)}</h3>
+      d.innerHTML = `<span class="tag">${l.n ? '№' + l.n + ' · ' : ''}${esc(l.codes)}</span><h3>${esc(l.title)}</h3>
         <div>${l.ready ? '<span class="pill">Бэлэн</span>' : '<span class="pill soon">Удахгүй</span>'}</div>`;
       if (l.ready){ const r = document.createElement('div'); r.className = 'row';
         const b = document.createElement('button'); b.className = 'main'; b.textContent = '▶ Багштай хийх'; b.onclick = () => startLab(l); b.style.flex = '1';
