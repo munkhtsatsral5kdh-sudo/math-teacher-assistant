@@ -287,8 +287,25 @@ const LABS = [
   {id:'g8-lever', grade:8, unit:'Ф8.1', date:'11.13–11.20', title:'Хөшүүрэг ба хүчний момент', codes:'Ф8.1ж, з', ready:true, hide:true, build:()=>Lab8Lever},
   {id:'g8-pulley', grade:8, unit:'Ф8.1', date:'11.27', title:'Хөдлөх ба үл хөдлөх эргэвч', codes:'Ф8.1з', ready:true, hide:true, build:()=>Lab8Pulley},
   {id:'g8-motion', grade:8, unit:'Ф8.2', date:'12.11–12.18', title:'Жигд хөдөлгөөн ба график: морь уралдаан', codes:'Ф8.2а, в', ready:true, hide:true, build:()=>Lab8Motion},
-  {id:'g8-circuit', grade:8, unit:'Ф8.3', title:'Цуваа ба зэрэгцээ хэлхээ', codes:'Ф8.3б–г', ready:true, build:()=>Lab8Circuit},
-  {id:'g8-solar', grade:8, unit:'Ф8.4', title:'Малчин айлын нарны станц', codes:'Ф8.4в', ready:true, build:()=>Lab8Solar},
+  {id:'g8-n17', grade:8, unit:'Ф8.2', n:17, title:'Жигд хувьсах хөдөлгөөн: хурдатгал, график', codes:'Ф8.2б', ready:true, build:()=>Lab8L17},
+  {id:'g8-n18', grade:8, unit:'Ф8.2', n:18, title:'Потенциал ба кинетик энерги, харилцан хувирал', codes:'Ф8.2в', ready:true, build:()=>Lab8L18},
+  {id:'g8-n19', grade:8, unit:'Ф8.2', n:19, title:'Механик ажил, кинетик энергийн өөрчлөлт. Механик чадал', codes:'Ф8.2г, д', ready:true, build:()=>Lab8Work},
+  {id:'g8-n20', grade:8, unit:'Ф8.2', n:20, title:'Нэгжийн давтлага-сорил: Хөдөлгөөн ба энерги', codes:'Ф8.2а–д', ready:true, build:()=>Lab8L20},
+  {id:'g8-n21', grade:8, unit:'Ф8.3', n:21, title:'Цахилгаанжих үзэгдэл. Гүйдлийн хүч. Дамжуулагч ба тусгаарлагч', codes:'Ф8.3а, б', ready:true, build:()=>Lab8Charge},
+  {id:'g8-n22', grade:8, unit:'Ф8.3', n:22, title:'Цуваа ба зэрэгцээ холболт. Гүйдлийн хүч, хүчдэл', codes:'Ф8.3б–г', ready:true, build:()=>Lab8Circuit},
+  {id:'g8-n23', grade:8, unit:'Ф8.3', n:23, title:'Гүйдлийн соронзон үйлчлэл ба түүний хэрэглээ', codes:'Ф8.3д', ready:true, build:()=>Lab8L23},
+  {id:'g8-n24', grade:8, unit:'Ф8.3', n:24, title:'Нэгжийн давтлага-сорил: Цахилгаан, соронзон', codes:'Ф8.3а–д', ready:true, build:()=>Lab8L24},
+  {id:'g8-n25', grade:8, unit:'Ф8.4', n:25, title:'Энергийн эх үүсвэр, сэргээгдэх эрчим хүч: малчин айлын нарны станц', codes:'Ф8.4а–в', ready:true, build:()=>Lab8Solar},
+  {id:'g8-n26', grade:8, unit:'Ф8.4', n:26, title:'Дулааны хөдөлгөөн ба температур. Дулаан дамжуулал', codes:'Ф8.4г', ready:true, build:()=>Lab8L26},
+  {id:'g8-n27', grade:8, unit:'Ф8.4', n:27, title:'Хий ба шингэнд дулаан дамжих (конвекц)', codes:'Ф8.4г', ready:true, build:()=>Lab8L27},
+  {id:'g8-n28', grade:8, unit:'Ф8.4', n:28, title:'Цацаргалт. Дулааны энергийг үр ашигтай зарцуулах', codes:'Ф8.4г', ready:true, build:()=>Lab8L28},
+  {id:'g8-n29', grade:8, unit:'Ф8.4', n:29, title:'Нэгжийн давтлага-сорил: Энергийн хямрал ба хүний нөлөө', codes:'Ф8.4а–г', ready:true, build:()=>Lab8L29},
+  {id:'g8-n30', grade:8, unit:'Ф8.4', n:30, title:'Жилийн давтлага: даралт, хялбар механизм, хөдөлгөөн, энерги', codes:'Ф8.1, Ф8.2', ready:true, build:()=>Lab8L30},
+  {id:'g8-n31', grade:8, unit:'Ф8.4', n:31, title:'Жилийн давтлага: цахилгаан, соронзон, энерги хангамж', codes:'Ф8.3, Ф8.4', ready:true, build:()=>Lab8L31},
+  {id:'g8-n32', grade:8, unit:'Ф8.4', n:32, title:'Жилийн эцсийн үнэлгээ', codes:'Ф8.1–Ф8.4', ready:true, build:()=>Lab8L32},
+  {id:'g8-n33', grade:8, unit:'Ф8.4', n:33, title:'Алдаатай ажиллах, хоцрогдол арилгах. Жилийн дүгнэлт', codes:'Ф8.1–Ф8.4', ready:true, build:()=>Lab8L33},
+  {id:'g8-circuit', grade:8, unit:'Ф8.3', title:'Цуваа ба зэрэгцээ хэлхээ', codes:'Ф8.3б–г', ready:true, hide:true, build:()=>Lab8Circuit},
+  {id:'g8-solar', grade:8, unit:'Ф8.4', title:'Малчин айлын нарны станц', codes:'Ф8.4в', ready:true, hide:true, build:()=>Lab8Solar},
   {id:'g9-particles', grade:9, unit:'Ф9.1', date:'09.01–09.21', title:'Бодисын бөөмөн загвар ба хийн даралт', codes:'Ф9.1а, в', ready:true, build:()=>Lab9Particles},
   {id:'g9-expand', grade:9, unit:'Ф9.1', date:'09.28–10.05', title:'Дулааны тэлэлт: саваа, биметалл, шингэн', codes:'Ф9.1б', ready:true, build:()=>Lab9Expand},
   {id:'g9-phase', grade:9, unit:'Ф9.1', date:'10.12–10.26', title:'Хайлах, буцлах ба дулааны баланс', codes:'Ф9.1г–ж', ready:true, build:()=>Lab9Phase},
@@ -5256,6 +5273,371 @@ class Lab7L16 extends Lab8Review{}
 Lab7L16.steps = RV7B.length; Lab7L16.qs = RV7B.map(r => r[1]);
 Lab7L16.free = ['Нэгжийн томьёонуудыг дэвтэртээ бич: V = abc, V = V₂ − V₁, ρ = m/V, F_A = ρgV, T = t/n, v = s/t.'];
 Lab7L16.script = (bot, lab) => rvRun(bot, lab, RV7B, 'Сайн уу, {name}! 👋 Би **Ухаана**. **«Биеийн ерөнхий шинж чанар» нэгжийн давтлага-сорил**: урт, эзлэхүүн, масс, нягт, өргөх хүч, хугацаа, хурд. 12 асуулт! 🍀', 'Баяр хүргэе, {name}! 🎉 Нэгжийн давтлага дууслаа.');
+
+
+/* =====================================================================
+   8-Р АНГИ · III–IV УЛИРАЛ · №17–№33
+   ===================================================================== */
+/* ---------- №17 · Жигд хувьсах хөдөлгөөн ---------- */
+class Lab8L17 extends Lab8L14{}
+Lab8L17.g8 = true; Lab8L17.noSled = true; Lab8L17.horses = HORSES8;
+Lab8L17.steps = 4;
+Lab8L17.qs = ['Таамаглал: Саарал морины цэгүүд', 'Цэгийн зай өсөх', 'Хурдатгал гэж', 'Хурдатгал тооцох', 'v–t график', 's–t график', 'Жигд удаашрах', 'Хурдатгалын нэгж'];
+Lab8L17.free = ['Саарал морины 5 с тутмын цэгүүдийн зайг хэмжиж хэрхэн өсөхийг тэмдэглэ.', 'v–t графикаас Саарал морины хурдатгалыг ол.', 'Тоормослож буй машины v–t графикийг дэвтэртээ зур.'];
+Lab8L17.script = async (bot, lab, bus) => {
+  bot.mix = true;
+  await bot.say('Сайн уу, {name}! 👋 Би **Ухаана**. Хүрэн, Хээр морь **хурдаа авсан**, харин **Саарал** гараанаас **зогсож байгаад** хурдлана. Хурд нь жигд өөрчлөгддөг хөдөлгөөнийг **жигд хувьсах** гэнэ. 🏇');
+  await bot.predict('Саарал морины 5 с тутмын цэгүүдийн хоорондох зай ямар байх вэ?', ['Улам ихэснэ', 'Ижил', 'Улам багасна'], 0);
+  await bot.say('📋 **▶ Эхлүүлэх** дар. Цэгүүд ба графикуудыг ажигла.'); await bus.wait(e => e.type === 'raceEnd'); bot.task();
+  await bot.ask('Саарал морины цэгүүдийн зай яагаад эхэндээ өсөж байв?', ['Хурд нь нэмэгдэж байсан — хурдатгалтай хөдөлгөөн', 'Морь ядарсан', 'Зам муу'], 0, 'Зөв! 14 м/с хүрээд жигд болсон тул сүүлийн цэгүүд ижил зайтай.', 'Цэгүүдийг хар.');
+  await bot.ask('**Хурдатгал** гэж юу вэ?', ['Нэгж хугацаанд хурд хэр өөрчлөгдөхийг заах хэмжигдэхүүн: a = Δv / Δt', 'Туулсан зам', 'Хамгийн их хурд'], 0, 'Зөв!', 'Хурдны өөрчлөлт.'); bot.step();
+  await bot.ask('Саарал 0-ээс 14 м/с хурдыг 14 с-д авсан. Хурдатгал?', ['1 м/с²', '14 м/с²', '196 м/с²'], 0, 'Зөв! a = 14 : 14 = 1 м/с².', 'Δv ÷ Δt.');
+  await bot.ask('Тогтмол хурдатгалтай хөдөлгөөний v–t график ямар вэ?', ['Налуу шулуун', 'Хэвтээ шулуун', 'Босоо'], 0, 'Зөв! Хурд жигд өснө.', 'Баруун график.');
+  await bot.ask('Харин s–t график нь ямар вэ?', ['Муруй (парабол)', 'Налуу шулуун', 'Хэвтээ'], 0, 'Зөв! Хурд өсөх тусам ижил хугацаанд илүү их зам туулна.', 'Зүүн график.'); bot.step();
+  await bot.ask('Машин 20 м/с-ээс тоормослож 5 с-д зогсов. Энэ ямар хөдөлгөөн бэ?', ['Жигд удаашрах, a = −4 м/с²', 'Жигд', 'Жигд хурдсах'], 0, 'Зөв! v–t график нь доошоо налуу шулуун.', 'Хурд буурч байна.');
+  await bot.ask('Хурдатгалын нэгж?', ['м/с²', 'м/с', 'м'], 0, 'Зөв! (м/с) : с = м/с².', 'Хурд ÷ хугацаа.'); bot.step();
+  await bot.say('Баяр хүргэе, {name}! 🎉 Чи **жигд хувьсах хөдөлгөөн**, **хурдатгал a = Δv/Δt**, **v–t, s–t график**, **жигд удаашрах** хөдөлгөөнийг ажиглалаа.');
+};
+
+/* ---------- №18 · Потенциал ба кинетик энерги ---------- */
+class Lab8L18 extends RaceLab{ init(){ super.init(); this.scene = 'sled'; } }
+Lab8L18.g8 = true; Lab8L18.noSled = true;
+Lab8L18.steps = 6;
+Lab8L18.qs = ['Байрлалын энерги', 'Хөдөлгөөний энерги', 'Энергийн хувирал', 'Үрэлтгүй өндөр', 'Таамаглал: 10 м', 'Өндөр ба хурд', 'Таамаглал: үрэлттэй', 'Алга болсон энерги', 'Хурд тооцох'];
+Lab8L18.free = ['2, 5, 10 м-ээс үрэлтгүй гулгуулж хамгийн их хурдыг харьцуул.', 'Үрэлттэй, үрэлтгүй үеийн эсрэг талын өндрийг харьцуул.', 'Eб = mgh, Eх = mv²/2-ыг хүснэгтийн тоогоор шалга (m = 40 кг).'];
+Lab8L18.script = async (bot, lab, bus) => {
+  bot.mix = true;
+  await bot.say('Сайн уу, {name}! 👋 Би **Ухаана**. Хүүхэд чаргатайгаа (40 кг) толгодоос гулгана. 🛷 Өнөөдөр **байрлалын (потенциал)** ба **хөдөлгөөний (кинетик)** энерги хэрхэн хувирахыг ажиглана.');
+  await bot.ask('Өндөрт байгаа биеийн энергийг юу гэдэг вэ?', ['Байрлалын энерги Eб = mgh', 'Дулааны энерги', 'Хөдөлгөөний энерги'], 0, 'Зөв!', 'Өндөр.');
+  await bot.ask('Хөдөлж буй биеийн энерги?', ['Хөдөлгөөний энерги Eх = mv²/2', 'Байрлалын энерги', 'Цахилгаан энерги'], 0, 'Зөв! Хурд их бол Eх их.', 'Хурд.');
+  await bot.say('📋 **5 м**-ээс **үрэлтгүй** гулгуул. Энергийн баганыг ажигла.'); await bus.wait(e => e.type === 'sled' && e.h0 === 5 && !e.fr); bot.task();
+  await bot.ask('Чарга доошлоход энерги хэрхэн хувирав?', ['Eб → Eх', 'Eх → Eб', 'Хувираагүй'], 0, 'Зөв! Дээш гарахдаа эсрэгээр Eх → Eб.', 'Баганууд.');
+  await bot.ask('Үрэлтгүй үед эсрэг талд хэдэн м өндөрт гарав?', ['Яг 5 м', '5 м-ээс бага', '5 м-ээс их'], 0, 'Зөв! Механик энерги хадгалагдана: Eб + Eх = тогтмол.', 'Хүснэгт.'); bot.step();
+  await bot.predict('**10 м**-ээс гулгуулбал хамгийн их хурд 2 дахин их болох уу?', ['Тийм, 2 дахин', 'Үгүй, ≈ 1.4 дахин', 'Өөрчлөгдөхгүй'], 1);
+  await bot.say('📋 **10 м**-ээс үрэлтгүй гулгуул.'); await bus.wait(e => e.type === 'sled' && e.h0 === 10 && !e.fr); bot.task();
+  await bot.ask('Өндөр 2 дахин ихсэхэд хурд яагаад 2 биш ≈ 1.4 дахин ихэсэв?', ['Eх = mv²/2 — хурдны квадрат 2 дахин өснө', 'Чарга удааширсан', 'Буруу хэмжив'], 0, 'Зөв! v = √(2gh): √2 ≈ 1.4.', 'v² ба h.'); bot.step();
+  await bot.predict('**Үрэлттэй** болговол эсрэг талд ямар өндөрт гарах вэ?', ['Бага', 'Ижил', 'Их'], 0);
+  await bot.say('📋 **Үрэлттэй** гэдгийг чагтлаад 5 м-ээс гулгуул.'); await bus.wait(e => e.type === 'sled' && e.fr); bot.task();
+  await bot.ask('"Алга болсон" механик энерги хаашаа явсан бэ?', ['Үрэлтээр дулаан болсон', 'Устсан', 'Eб болсон'], 0, 'Зөв! Энерги устдаггүй, хувирдаг.', 'Улбар шар багана.');
+  await bot.ask('5 м-ээс үрэлтгүй гулгасан чаргын доод цэгийн хурд? (v = √(2gh))', ['≈ 9.9 м/с', '≈ 5 м/с', '≈ 98 м/с'], 0, 'Зөв! √(2 · 9.8 · 5) = √98.', 'Язгуур.'); bot.step();
+  await bot.say('Баяр хүргэе, {name}! 🎉 Чи **Eб = mgh**, **Eх = mv²/2**, тэдгээрийн **хувирал**, **механик энерги хадгалагдах**-ыг ажиглалаа.');
+};
+
+/* ---------- №19 · Механик ажил ба чадал ---------- */
+class Lab8Work extends SimLab{
+  init(){ this.scene = 'well'; this.m = 10; this.h = 10; this.how = 'hand'; this.y = 0; this.run = false; this.tm = 0; this.F = 4; this.s = 2; this.cx = 0; this.vel = 0; this.crun = false; this.k = 1; }
+  get aspect(){ return .6; }
+  get speed(){ return this.how === 'hand' ? 1 : 4; }
+  setScene(k){ this.scene = k; this.run = this.crun = false; this.buildCtrl(); this.renderTable(); this.setMode(this.mode); this.emit({type:'scene', s:k}); }
+  buildCtrl(){
+    const t = sceneTabs(this);
+    if (this.scene === 'well'){ this.panels(t + '<div class="panel"><div class="ptitle">Хувинтай ус</div><div class="row" id="cM"></div><div class="ptitle">Худгийн гүн</div><div class="row" id="cH"></div></div><div class="panel"><div class="ptitle">Юугаар татах</div><div class="row" id="cHw"></div><div class="row" style="margin-top:.3em"><button class="main" id="bLift">⬆ Татах</button></div></div>');
+      this.choice('cM', [[5, '5 кг'], [10, '10 кг'], [15, '15 кг']], this.m, k => { this.m = +k; this.y = 0; this.run = false; });
+      this.choice('cH', [[5, '5 м'], [10, '10 м'], [20, '20 м']], this.h, k => { this.h = +k; this.y = 0; this.run = false; });
+      this.choice('cHw', [['hand', '🧑 Гараар (1 м/с)'], ['motor', '⚙️ Цахилгаан хөдөлгүүр (4 м/с)']], this.how, k => { this.how = k; this.y = 0; this.run = false; });
+      this.btn('bLift', () => { this.y = 0; this.tm = 0; this.run = true; }); }
+    else { this.panels(t + '<div class="panel"><div class="ptitle">Түлхэх хүч F</div><div class="row" id="cF"></div><div class="ptitle">Түлхэх зам s</div><div class="row" id="cS"></div></div><div class="panel acts"><button class="main" id="bPush">➡ Түлхэх</button></div>');
+      this.choice('cF', [[2, '2 Н'], [4, '4 Н'], [8, '8 Н']], this.F, k => { this.F = +k; this.cx = 0; this.vel = 0; this.crun = false; });
+      this.choice('cS', [[1, '1 м'], [2, '2 м'], [4, '4 м']], this.s, k => { this.s = +k; this.cx = 0; this.vel = 0; this.crun = false; });
+      this.btn('bPush', () => { this.cx = 0; this.vel = 0; this.crun = true; }); }
+    fillSceneTabs(this, [['well', '🪣 Худгаас ус татах'], ['cart', '🛒 Тэрэг түлхэх']]);
+  }
+  renderTable(){ if (this.scene === 'well') this.table(this.rows.length ? 'A = F · s = mgh, N = A / t (g = 9.8 Н/кг)' : 'Хувинг татаж ажиглаа', ['Масс', 'Гүн', 'Юугаар', 'Ажил A, Ж', 'Хугацаа t, с', 'Чадал N, Вт'], this.rows.filter(r => r.w).map(r => r.c));
+    else this.table('Тэрэгний масс 2 кг, үрэлтгүй · A = F · s = mv²/2', ['F, Н', 's, м', 'Ажил A, Ж', 'Эцсийн хурд v, м/с', 'Eх, Ж'], this.rows.filter(r => !r.w).map(r => r.c)); }
+  update(dt){
+    dt *= this.k;
+    if (this.run){ this.tm += dt; this.y = Math.min(this.h, this.y + this.speed * dt); if (this.y >= this.h){ this.run = false; const A = this.m * 9.8 * this.h, t = this.h / this.speed, N = A / t;
+      this.rows.unshift({w:1, c:[this.m + ' кг', this.h + ' м', this.how === 'hand' ? 'Гараар' : 'Хөдөлгүүр', '<b>' + Math.round(A) + '</b>', t, '<b>' + Math.round(N) + '</b>']}); this.rows = this.rows.slice(0, 10); this.renderTable(); this.emit({type:'lift', m:this.m, h:this.h, how:this.how, A, t, N}); } }
+    if (this.crun){ const a = this.cx < this.s ? this.F / 2 : 0; this.vel += a * dt; this.cx += this.vel * dt;
+      if (this.cx >= 6){ this.crun = false; const A = this.F * this.s, v = Math.sqrt(2 * A / 2); this.rows.unshift({w:0, c:[this.F, this.s, '<b>' + A + '</b>', '<b>' + v.toFixed(2) + '</b>', A]}); this.rows = this.rows.slice(0, 10); this.renderTable(); this.emit({type:'push', F:this.F, s:this.s, A, v}); } }
+  }
+  draw(c, W, H){
+    sky(c, W, H, '#dbeafe', H * .55); c.fillStyle = '#a3b18a'; c.fillRect(0, H * .55, W, H * .45);
+    if (this.scene === 'well'){
+      const wx = W * .28, gy = H * .55, depth = H * .4, ww = 60; c.fillStyle = '#57534e'; c.fillRect(wx - ww / 2 - 10, gy, ww + 20, depth + 10); c.fillStyle = '#1e293b'; c.fillRect(wx - ww / 2, gy, ww, depth);
+      c.fillStyle = 'rgba(56,189,248,.6)'; c.fillRect(wx - ww / 2, gy + depth - 14, ww, 14);
+      c.fillStyle = '#92400e'; c.fillRect(wx - ww / 2 - 18, gy - 70, 8, 70); c.fillRect(wx + ww / 2 + 10, gy - 70, 8, 70); c.fillRect(wx - ww / 2 - 18, gy - 74, ww + 36, 8);
+      const by = gy + depth - 30 - (depth - 10) * this.y / this.h; c.strokeStyle = '#78350f'; c.lineWidth = 2; c.beginPath(); c.moveTo(wx, gy - 70); c.lineTo(wx, by); c.stroke();
+      c.fillStyle = '#64748b'; c.beginPath(); c.moveTo(wx - 16, by); c.lineTo(wx + 16, by); c.lineTo(wx + 12, by + 26); c.lineTo(wx - 12, by + 26); c.fill(); c.fillStyle = 'rgba(56,189,248,.8)'; c.fillRect(wx - 13, by + 4, 26, 6);
+      if (this.how === 'hand') tx(c, '🧑', wx + ww / 2 + 46, gy - 6, '40px serif', '#000', 'center'); else tx(c, '⚙️', wx + ww / 2 + 46, gy - 20, '34px serif', '#000', 'center');
+      tag(c, (this.h * this.y / this.h).toFixed(1) + ' / ' + this.h + ' м', wx, gy - 90, '#1f3c9e');
+      const bx = W * .55, by2 = H * .08, A = this.m * 9.8 * this.y; c.fillStyle = '#fff'; c.strokeStyle = '#cbd5e1'; roundRect(c, bx, by2, W * .42, H * .44, 10); c.fill(); c.stroke();
+      tx(c, 'F = mg = ' + Math.round(this.m * 9.8) + ' Н', bx + 12, by2 + 28, 'bold 14px sans-serif'); tx(c, 'Хийсэн ажил A = F · s = ' + Math.round(A) + ' Ж', bx + 12, by2 + 54, 'bold 14px sans-serif', '#15803d');
+      tx(c, 'Хугацаа t = ' + this.tm.toFixed(1) + ' с', bx + 12, by2 + 80, 'bold 14px sans-serif', '#1d4ed8'); tx(c, 'Чадал N = A / t' + (this.tm > .1 ? ' ≈ ' + Math.round(A / this.tm) + ' Вт' : ''), bx + 12, by2 + 106, 'bold 14px sans-serif', '#b45309');
+      c.fillStyle = '#e2e8f0'; c.fillRect(bx + 12, by2 + 124, W * .38, 14); c.fillStyle = '#2563eb'; c.fillRect(bx + 12, by2 + 124, W * .38 * A / (15 * 9.8 * 20), 14); tx(c, 'Хувины байрлалын энерги нэмэгдэж байна', bx + 12, by2 + 156, '11px sans-serif', '#475569');
+    } else {
+      const ty = H * .72, x0 = W * .08, sc = W * .84 / 6; c.fillStyle = '#64748b'; c.fillRect(x0, ty, W * .84, 6);
+      c.fillStyle = 'rgba(220,38,38,.15)'; c.fillRect(x0, ty - 70, this.s * sc, 70); tx(c, 'Хүч үйлчлэх зам s = ' + this.s + ' м', x0 + 6, ty - 76, 'bold 12px sans-serif', '#b91c1c');
+      for (let m = 0; m <= 6; m++){ tx(c, m + ' м', x0 + m * sc, ty + 22, '11px sans-serif', '#1d2433', 'center'); }
+      const cx = x0 + Math.min(6, this.cx) * sc; c.fillStyle = '#2563eb'; roundRect(c, cx - 30, ty - 34, 60, 28, 6); c.fill(); c.fillStyle = '#1d2433'; c.beginPath(); c.arc(cx - 18, ty - 4, 7, 0, 7); c.arc(cx + 18, ty - 4, 7, 0, 7); c.fill();
+      if (this.crun && this.cx < this.s){ c.strokeStyle = '#dc2626'; c.lineWidth = 4; arrow(c, cx - 80, ty - 20, cx - 34, ty - 20); }
+      tag(c, 'v = ' + this.vel.toFixed(2) + ' м/с   Eх = ' + (this.vel * this.vel).toFixed(1) + ' Ж', W * .5, H * .12, '#1f3c9e');
+      tx(c, 'Хүч хийсэн ажил A = F · s → кинетик энерги болно', W * .5, H * .22, '13px sans-serif', '#475569', 'center');
+    }
+  }
+}
+Lab8Work.steps = 9;
+Lab8Work.qs = ['Механик ажил', 'Ажил юунаас хамаарах', 'Ажлын нэгж', 'Таамаглал: хөдөлгүүр', 'Ажил ижил үү', 'Чадал', 'Чадал тооцох', 'Ажил ба Eх', 'Хурд тооцох', 'Хүч хийхгүй ажил'];
+Lab8Work.free = ['5, 10, 15 кг-ыг 10 м-ээс татаж ажлыг харьцуул.', 'Гараар ба хөдөлгүүрээр татахад чадал хэд дахин ялгаатай вэ?', 'Тэргийг 2 Н × 4 м ба 8 Н × 1 м түлхэхэд эцсийн хурдыг харьцуул.'];
+Lab8Work.script = async (bot, lab, bus) => {
+  bot.mix = true;
+  await bot.say('Сайн уу, {name}! 👋 Би **Ухаана**. Хөдөөд худгаас ус татах нь их хүч шаарддаг. Физикт **хүч биеийг хөдөлгөж зам туулуулахад** **механик ажил** хийгддэг гэнэ. 🪣');
+  await bot.ask('Механик ажил хэзээ хийгдэх вэ?', ['Хүчний үйлчлэлээр бие зам туулахад: A = F · s', 'Хүн ядрахад', 'Бие тайван байхад'], 0, 'Зөв!', 'Хүч ба зам.');
+  await bot.say('📋 **10 кг** хувинг **10 м** гүнээс **гараар** тат.'); await bus.wait(e => e.type === 'lift' && e.m === 10 && e.h === 10 && e.how === 'hand'); bot.task();
+  await bot.say('📋 Одоо **20 м** гүнээс мөн гараар тат.'); await bus.wait(e => e.type === 'lift' && e.m === 10 && e.h === 20); bot.task();
+  await bot.ask('Зам 2 дахин ихсэхэд ажил яасан бэ?', ['2 дахин ихэссэн — ажил хүч ба замаас хамаарна', 'Өөрчлөгдөөгүй', 'Багассан'], 0, 'Зөв! Хүч их ч, зам их ч ажил их.', 'Хүснэгт.');
+  await bot.ask('Ажлын нэгж?', ['Жоуль (Ж) = Н · м', 'Ватт', 'Ньютон'], 0, 'Зөв!', 'Н × м.'); bot.step();
+  await bot.predict('Хөдөлгүүрээр татвал **ажил** яах вэ?', ['Ижил хэвээр', '4 дахин их', 'Бага'], 0);
+  await bot.say('📋 **⚙️ Цахилгаан хөдөлгүүр**-ээр 10 кг-ыг 20 м-ээс тат.'); await bus.wait(e => e.type === 'lift' && e.m === 10 && e.h === 20 && e.how === 'motor'); bot.task();
+  await bot.ask('Ажил ижил байхад юу өөрчлөгдсөн бэ?', ['Хугацаа 4 дахин багасч, чадал 4 дахин ихэссэн', 'Ажил 4 дахин их', 'Юу ч өөрчлөгдөөгүй'], 0, 'Зөв! **Чадал N = A / t** — ажлыг хэр хурдан хийхийг заана. Нэгж нь **ватт (Вт)**.', 'Хугацааг хар.');
+  await bot.ask('Чадал гэж юу вэ?', ['Нэгж хугацаанд хийх ажил', 'Хүчний хэмжээ', 'Туулсан зам'], 0, 'Зөв! 1 Вт = 1 Ж/с.', 'A ÷ t.');
+  await bot.ask('980 Ж ажлыг 20 с-д хийвэл чадал?', ['49 Вт', '19 600 Вт', '0.02 Вт'], 0, 'Зөв! 980 : 20.', 'A ÷ t.'); bot.step();
+  lab.setScene('cart');
+  await bot.say('**🛒 Ажил ба кинетик энерги.** 2 кг тэргийг үрэлтгүй замд түлхэнэ. 📋 **4 Н**-оор **2 м** түлх.'); await bus.wait(e => e.type === 'push' && e.F === 4 && e.s === 2); bot.task();
+  await bot.say('📋 Одоо **8 Н**-оор **1 м** түлх.'); await bus.wait(e => e.type === 'push' && e.F === 8 && e.s === 1); bot.task();
+  await bot.ask('Хоёр тохиолдолд эцсийн хурд яагаад ижил гарав?', ['Ажил ижил (8 Ж) тул кинетик энерги ижил', 'Тэрэг хөнгөн', 'Санамсаргүй'], 0, 'Зөв! **Хүчний хийсэн ажил = кинетик энергийн өөрчлөлт.**', 'A = F · s.');
+  await bot.ask('8 Ж ажил 2 кг тэргэнд ямар хурд олгох вэ? (Eх = mv²/2)', ['≈ 2.8 м/с', '4 м/с', '16 м/с'], 0, 'Зөв! v = √(2 · 8 / 2) = √8 ≈ 2.83.', 'v² = 2A/m.'); bot.step();
+  await bot.ask('Хүн хүнд ачааг газраас өргөлгүй барьж зогсвол механик ажил хийх үү?', ['Үгүй — зам туулаагүй', 'Тийм', 'Хагас'], 0, 'Зөв! Ядарсан ч физик утгаараа ажил тэг: s = 0.', 's = ?'); bot.step();
+  await bot.say('Баяр хүргэе, {name}! 🎉 Чи **механик ажил A = F·s**, **чадал N = A/t**, **ажил = кинетик энергийн өөрчлөлт**-ийг ажиглалаа.');
+};
+
+/* ---------- №21 · Цахилгаанжих, дамжуулагч ба тусгаарлагч ---------- */
+const RODS8 = {balloon:{n:'🎈 Бөмбөлөг (ноосоор үрэх)', q:-1, col:'#ef4444'}, glass:{n:'🥢 Шилэн саваа (торгоор үрэх)', q:1, col:'#bae6fd'}, comb:{n:'🪮 Хуванцар сам (үсээр үрэх)', q:-1, col:'#1f2937'}};
+const TGT8 = {paper:'📄 Цаасны тасархай', hang:'🎈 Өлгөөтэй (−) бөмбөлөг', scope:'⚡ Электроскоп'};
+const MAT8 = {cu:{n:'Зэс утас', I:.3}, fe:{n:'Төмөр хадаас', I:.29}, gr:{n:'Харандааны бал (графит)', I:.12}, salt:{n:'Давстай ус', I:.06}, pl:{n:'Хуванцар', I:0}, wood:{n:'Хуурай мод', I:0}, gl:{n:'Шил', I:0}, rub:{n:'Резин', I:0}};
+class Lab8Charge extends SimLab{
+  init(){ this.scene = 'rub'; this.rod = 'balloon'; this.tgt = 'paper'; this.n = 0; this.near = false; this.nk = 0; this.mat = 'cu'; this.on = false; this.tested = {}; }
+  get q(){ return RODS8[this.rod].q * Math.min(3, this.n); }
+  setScene(k){ this.scene = k; this.buildCtrl(); this.renderTable(); this.setMode(this.mode); this.emit({type:'scene', s:k}); }
+  get effect(){ if (!this.q) return 'none'; if (this.tgt === 'paper') return 'attract'; if (this.tgt === 'scope') return 'spread'; return this.q < 0 ? 'repel' : 'attract'; }
+  buildCtrl(){
+    const t = sceneTabs(this);
+    if (this.scene === 'rub'){ this.panels(t + '<div class="panel"><div class="ptitle">Юуг үрэх</div><div class="row" id="cR"></div><div class="ptitle">Юунд ойртуулах</div><div class="row" id="cT"></div></div><div class="panel acts"><button class="main" id="bRub">✋ Үрэх</button><button class="main" id="bNear">↔ Ойртуулах</button><button id="bGr">🖐 Цэнэг арилгах</button></div>');
+      this.choice('cR', Object.entries(RODS8).map(([k, v]) => [k, v.n]), this.rod, k => { this.rod = k; this.n = 0; this.near = false; });
+      this.choice('cT', Object.entries(TGT8), this.tgt, k => { this.tgt = k; this.near = false; });
+      this.btn('bRub', () => { this.near = false; this.n = Math.min(3, this.n + 1); this.toast('Цэнэглэгдэж байна… ' + '⚡'.repeat(this.n)); this.emit({type:'rub', rod:this.rod, n:this.n}); });
+      this.btn('bNear', () => { this.near = !this.near; if (this.near){ const r = {rod:this.rod, tgt:this.tgt, q:this.q, effect:this.effect}; this.rows.unshift(r); this.rows = this.rows.slice(0, 8); this.renderTable(); this.emit({type:'near', ...r}); } });
+      this.btn('bGr', () => { this.n = 0; this.near = false; this.toast('Гараар хүрэхэд цэнэг газар руу шилжив'); }); }
+    else { this.panels(t + '<div class="panel"><div class="ptitle">Хоёр хавчаарын хооронд юу тавих</div><div class="row" id="cMt"></div></div><div class="panel acts"><button class="main" id="bSw">🔌 Түлхүүр</button></div>');
+      this.choice('cMt', Object.entries(MAT8).map(([k, v]) => [k, v.n]), this.mat, k => { this.mat = k; this.ev(); });
+      this.btn('bSw', () => { this.on = !this.on; this.ev(); }); }
+    fillSceneTabs(this, [['rub', '🎈 Цахилгаанжих'], ['cond', '💡 Дамжуулагч ба тусгаарлагч']]);
+  }
+  get I(){ return this.on ? MAT8[this.mat].I : 0; }
+  ev(){ if (this.on) this.tested[this.mat] = MAT8[this.mat].I; this.renderTable(); this.emit({type:'test', mat:this.mat, on:this.on, I:this.I, cond:this.I > 0}); }
+  renderTable(){
+    if (this.scene === 'rub') this.table(this.rows.length ? 'Ижил нэртэй цэнэг түлхэлцэнэ, эсрэг нэртэй татагдана' : 'Үрээд ойртуул', ['Юуг үрэв', 'Цэнэг', 'Юунд ойртуулав', 'Юу болов'],
+      this.rows.map(r => [RODS8[r.rod].n, r.q ? (r.q > 0 ? '+ эерэг' : '− сөрөг') : '0', TGT8[r.tgt], '<b>' + {attract:'Татав', repel:'Түлхэв', spread:'Навч дэлгэрэв', none:'Юу ч болоогүй'}[r.effect] + '</b>']));
+    else this.table('Батарей 4.5 В · Амперметр гүйдлийн хүчийг амперээр (А) хэмжинэ', ['Материал', 'Гүйдэл I, А', 'Төрөл'],
+      Object.entries(this.tested).map(([k, I]) => [MAT8[k].n, I.toFixed(2), '<b>' + (I > 0 ? 'Дамжуулагч' : 'Тусгаарлагч') + '</b>']));
+  }
+  update(dt){ this.nk += ((this.near ? 1 : 0) - this.nk) * Math.min(1, dt * 3); }
+  draw(c, W, H){
+    c.fillStyle = '#f8fafc'; c.fillRect(0, 0, W, H);
+    if (this.scene === 'rub'){
+      const q = this.q, k = this.nk * Math.min(1, Math.abs(q) / 2), rx = W * .62 - this.nk * W * .12, ry = H * .35, R = RODS8[this.rod];
+      if (this.rod === 'balloon'){ c.fillStyle = R.col; c.beginPath(); c.ellipse(rx, ry, 44, 54, 0, 0, 7); c.fill(); c.strokeStyle = '#475569'; c.beginPath(); c.moveTo(rx, ry + 54); c.lineTo(rx + 10, ry + 110); c.stroke(); }
+      else { c.fillStyle = R.col; c.save(); c.translate(rx, ry); c.rotate(-.25); roundRect(c, -18, -80, 36, 170, 10); c.fill(); c.strokeStyle = '#64748b'; c.stroke(); c.restore(); }
+      for (let i = 0; i < Math.abs(q) * 4; i++){ const a = i * 1.7; tx(c, q < 0 ? '−' : '+', rx + Math.cos(a) * 26, ry + Math.sin(a) * 34 + 5, 'bold 16px sans-serif', q < 0 ? '#1d4ed8' : '#dc2626', 'center'); }
+      const tx0 = W * .25, ty0 = H * .72;
+      if (this.tgt === 'paper'){ const R2 = mulberry(9); for (let i = 0; i < 14; i++){ const x = tx0 - 60 + R2() * 120, y0 = ty0 + R2() * 20, lift = k * (60 + R2() * 80) * (x > tx0 - 20 ? 1 : .6); c.fillStyle = '#fff'; c.strokeStyle = '#94a3b8'; c.save(); c.translate(x + k * 30, y0 - lift); c.rotate(R2() * 3); c.fillRect(-6, -4, 12, 8); c.strokeRect(-6, -4, 12, 8); c.restore(); } c.fillStyle = '#cbd5e1'; c.fillRect(tx0 - 90, ty0 + 26, 180, 8); }
+      if (this.tgt === 'hang'){ const ang = (this.effect === 'repel' ? -1 : 1) * .5 * k, px = tx0, py = H * .05, L = H * .45, bx = px + Math.sin(ang) * L, by = py + Math.cos(ang) * L;
+        c.fillStyle = '#334155'; c.fillRect(px - 50, py - 6, 100, 6); c.strokeStyle = '#475569'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(px, py); c.lineTo(bx, by); c.stroke();
+        c.fillStyle = '#f87171'; c.beginPath(); c.ellipse(bx, by + 30, 30, 36, 0, 0, 7); c.fill(); tx(c, '− −', bx, by + 36, 'bold 14px sans-serif', '#1d4ed8', 'center'); }
+      if (this.tgt === 'scope'){ const sx = tx0, sy = H * .55, sp = .6 * k + (this.n && !this.near ? 0 : 0); c.strokeStyle = '#94a3b8'; c.lineWidth = 2; c.beginPath(); c.arc(sx, sy, 60, 0, 7); c.stroke();
+        c.fillStyle = '#b45309'; c.beginPath(); c.arc(sx, sy - 100, 12, 0, 7); c.fill(); c.fillRect(sx - 3, sy - 100, 6, 100);
+        c.fillStyle = '#facc15'; [-1, 1].forEach(d => { c.save(); c.translate(sx, sy); c.rotate(d * sp); c.fillRect(-3, 0, 6, 44); c.restore(); }); tx(c, 'Электроскоп', sx, sy + 82, 'bold 12px sans-serif', '#334155', 'center'); }
+      tag(c, this.near ? {attract:'🧲 Татагдав!', repel:'↔ Түлхэлцэв!', spread:'⚡ Навчнууд дэлгэрэв', none:'Юу ч болсонгүй (цэнэггүй)'}[this.effect] : q ? 'Цэнэгтэй: ' + (q > 0 ? 'эерэг (+)' : 'сөрөг (−)') : 'Цэнэггүй — эхлээд үр', W / 2, H * .95, '#1f3c9e');
+    } else {
+      const y = H * .3, x1 = W * .12, x2 = W * .88, yb = H * .78; c.strokeStyle = '#334155'; c.lineWidth = 3;
+      c.beginPath(); c.moveTo(x1, y); c.lineTo(W * .4, y); c.moveTo(W * .6, y); c.lineTo(x2, y); c.lineTo(x2, yb); c.lineTo(x1, yb); c.lineTo(x1, y); c.stroke();
+      c.fillStyle = '#e2e8f0'; c.fillRect(W * .4, y - 18, W * .2, 36); tx(c, MAT8[this.mat].n, W * .5, y + 5, 'bold 12px sans-serif', '#1d2433', 'center');
+      c.fillStyle = '#475569'; c.fillRect(W * .4 - 10, y - 8, 12, 16); c.fillRect(W * .6 - 2, y - 8, 12, 16);
+      c.fillStyle = '#111827'; c.fillRect(x1 - 14, H * .48, 28, 70); tx(c, '4.5 В', x1 + 22, H * .56, 'bold 12px sans-serif', '#334155');
+      const br = this.I / .3; c.fillStyle = br ? 'rgba(250,204,21,' + (.25 + .7 * br) + ')' : '#f1f5f9'; c.beginPath(); c.arc(x2, H * .55, 24, 0, 7); c.fill(); c.strokeStyle = '#475569'; c.lineWidth = 2; c.stroke();
+      if (br){ c.fillStyle = 'rgba(250,204,21,' + .25 * br + ')'; c.beginPath(); c.arc(x2, H * .55, 24 + 30 * br, 0, 7); c.fill(); }
+      const ax = W * .5, ay = yb; c.fillStyle = '#fff'; c.strokeStyle = '#334155'; c.beginPath(); c.arc(ax, ay, 30, 0, 7); c.fill(); c.stroke(); tx(c, 'A', ax, ay - 10, 'bold 13px sans-serif', '#334155', 'center');
+      const na = Math.PI * (1.15 + .7 * this.I / .5); c.strokeStyle = '#dc2626'; c.beginPath(); c.moveTo(ax, ay + 8); c.lineTo(ax + Math.cos(na) * 24, ay + 8 + Math.sin(na) * 24); c.stroke();
+      tag(c, 'I = ' + this.I.toFixed(2) + ' А', ax, ay + 52, '#1d4ed8'); tag(c, this.on ? (this.I ? '💡 Гүйдэл гүйж байна — дамжуулагч' : '⛔ Гүйдэл гүйхгүй — тусгаарлагч') : 'Түлхүүр салгаатай', W / 2, H * .1, this.I ? '#15803d' : '#b91c1c');
+    }
+  }
+}
+Lab8Charge.steps = 11;
+Lab8Charge.qs = ['Таамаглал: цаас', 'Цахилгаанжих', 'Ижил цэнэг', 'Эсрэг цэнэг', 'Электроскоп', 'Цэнэгийн төрөл', 'Дамжуулагч', 'Тусгаарлагч', 'Гүйдлийн хүч', 'Ахуйн жишээ'];
+Lab8Charge.free = ['3 биеийг үрж, өлгөөтэй (−) бөмбөлөгт ойртуул. Аль нь түлхэж, аль нь татав?', '8 материалыг туршиж дамжуулагч, тусгаарлагчаар ангил.', 'Электроскопын навч 1, 2, 3 удаа үрэхэд хэрхэн өөрчлөгдөж байна вэ?'];
+Lab8Charge.script = async (bot, lab, bus) => {
+  bot.mix = true;
+  await bot.say('Сайн уу, {name}! 👋 Би **Ухаана**. Өвөл ноосон цамц тайлахад чихрэх дуу гардаг, үс босдог. Энэ бол **цахилгаанжих** үзэгдэл! ⚡');
+  await bot.predict('Бөмбөлгийг ноосоор үрээд цаасны тасархайд ойртуулбал?', ['Цаас татагдана', 'Юу ч болохгүй', 'Цаас шатна'], 0);
+  await bot.say('📋 **🎈 Бөмбөлөг**-ийг **✋ Үрэх** (2–3 удаа), дараа нь цаасанд **↔ Ойртуулах** дар.'); await bus.wait(e => e.type === 'near' && e.tgt === 'paper' && e.q); bot.task();
+  await bot.ask('Үрэхэд юу болсон бэ?', ['Бие цахилгаан цэнэгтэй болсон — цахилгаанжив', 'Бие халсан', 'Бие соронз болсон'], 0, 'Зөв! Үрэхэд электрон нэг биеэс нөгөөд шилждэг.', 'Цаас татагдсан.'); bot.step();
+  await bot.say('📋 Бөмбөлгийг үрээд **🎈 Өлгөөтэй (−) бөмбөлөг**-т ойртуул.'); await bus.wait(e => e.type === 'near' && e.tgt === 'hang' && e.rod === 'balloon' && e.q); bot.task();
+  await bot.ask('Хоёр сөрөг цэнэгтэй бөмбөлөг юу болов?', ['Түлхэлцэв — ижил нэртэй цэнэг түлхэлцдэг', 'Татагдав', 'Наалдав'], 0, 'Зөв!', 'Хүснэгт.');
+  await bot.say('📋 **🥢 Шилэн саваа**-г үрээд өлгөөтэй бөмбөлөгт ойртуул.'); await bus.wait(e => e.type === 'near' && e.tgt === 'hang' && e.rod === 'glass' && e.q); bot.task();
+  await bot.ask('Эерэг (+) саваа ба сөрөг (−) бөмбөлөг?', ['Татагдав — эсрэг нэртэй цэнэг татагдана', 'Түлхэлцэв', 'Юу ч болоогүй'], 0, 'Зөв! Цэнэг 2 төрөл: эерэг (+) ба сөрөг (−).', 'Хүснэгт.'); bot.step();
+  await bot.say('📋 Савааг үрээд **⚡ Электроскоп**-т ойртуул.'); await bus.wait(e => e.type === 'near' && e.tgt === 'scope' && e.q); bot.task();
+  await bot.ask('Электроскоп юуг илрүүлдэг вэ?', ['Биеийн цахилгаан цэнэгийг', 'Температурыг', 'Соронзыг'], 0, 'Зөв! Навчнууд ижил цэнэгтэй болж түлхэлцэн дэлгэрдэг.', 'Навч.');
+  await bot.ask('Цахилгаан цэнэг хэдэн төрөл вэ?', ['2: эерэг ба сөрөг', '1', '3'], 0, 'Зөв!', '+ ба −.'); bot.step();
+  lab.setScene('cond');
+  await bot.say('**💡 Дамжуулагч ба тусгаарлагч.** Хэлхээнд батарей, чийдэн, **амперметр** бий. 📋 **🔌 Түлхүүр** залгаад **Зэс утас**, дараа нь **Хуванцар**-ыг туршиж үз.');
+  bus.mark(); const m = new Set(); while (!(m.has('cu') && m.has('pl'))){ const e = await bus.wait(e => e.type === 'test' && e.on, true); m.add(e.mat); } bot.task();
+  await bot.ask('Зэс утсаар гүйдэл гүйсэн. Зэсийг юу гэдэг вэ?', ['Дамжуулагч', 'Тусгаарлагч', 'Цэнэг'], 0, 'Зөв! Металлд чөлөөт электрон их.', 'Чийдэн асав.');
+  await bot.ask('Хуванцар, резин, шил, хуурай мод?', ['Тусгаарлагч — гүйдэл гүйлгэхгүй', 'Дамжуулагч', 'Батарей'], 0, 'Зөв! Тиймээс утсыг хуванцараар бүрдэг.', 'Чийдэн асаагүй.'); bot.step();
+  await bot.say('📋 **Харандааны бал**, **Давстай ус**-ыг туршиж амперметрийн заалтыг хар.'); bus.mark(); const g = new Set(); while (!(g.has('gr') && g.has('salt'))){ const e = await bus.wait(e => e.type === 'test' && e.on, true); g.add(e.mat); } bot.task();
+  await bot.ask('Амперметр юуг хэмждэг вэ?', ['Гүйдлийн хүчийг ампераар (А)', 'Хүчдэлийг', 'Температурыг'], 0, 'Зөв! Графит, давстай ус гүйдэл дамжуулдаг ч зэснээс сул — I бага.', 'А үсэг.');
+  await bot.ask('Нойтон гараар цахилгааны залгуурт хүрч болохгүй яагаад вэ?', ['Давстай ус (хөлс) гүйдэл дамжуулдаг', 'Гар хөлдөнө', 'Залгуур эвдэрнэ'], 0, 'Зөв! Аюулгүй ажиллагааг санаарай. ⚠️', 'Давстай ус.'); bot.step();
+  await bot.say('Баяр хүргэе, {name}! 🎉 Чи **цахилгаанжих**, **цэнэгийн харилцан үйлчлэл**, **электроскоп**, **дамжуулагч ба тусгаарлагч**, **гүйдлийн хүч (А)**-ийг судаллаа.');
+};
+
+/* ---------- №23 · Гүйдлийн соронзон үйлчлэл ба хэрэглээ ---------- */
+class Lab8L23 extends Lab9Magnet{}
+Lab8L23.steps = 7;
+Lab8L23.qs = ['Таамаглал: гүйдэл ба луужин', 'Яагаад эргэв', 'Таамаглал: чиглэл солих', 'Гүйдэл ба орны хүч', 'Таамаглал: төмөр гол', 'Ферросоронзон', 'Цахилгаан соронзны давуу тал', 'Хэрэглээ'];
+Lab8L23.free = ['Гүйдлийг −6-аас +6 А хүртэл өөрчилж луужингуудыг ажигла.', 'Ороомгийн ороодос, гүйдэл, голыг өөрчилж хамгийн олон хавчаар өргө.'];
+Lab8L23.script = async (bot, lab, bus) => {
+  bot.mix = true;
+  await bot.say('Сайн уу, {name}! 👋 Би **Ухаана**. 1820 онд **Эрстед** гүйдэлтэй утасны дэргэдэх луужингийн зүү эргэхийг ажиглажээ. Үүнийг давтъя! 🧭');
+  await bot.predict('Утсаар гүйдэл явуулбал луужингууд юу болох вэ?', ['Юу ч болохгүй', 'Зүүнүүд эргэнэ', 'Бүгд утас руу заана'], 1);
+  await bot.say('📋 **Гүйдэл**-ийн гулсуурыг **+4 А** болго.'); await bus.wait(e => e.type === 'I' && e.I >= 3); bot.task();
+  await bot.ask('Зүү яагаад эргэв?', ['Гүйдэлтэй утасны эргэн тойронд соронзон орон үүссэн', 'Утас халсан', 'Салхи'], 0, 'Зөв! Энэ бол **гүйдлийн соронзон үйлчлэл**.', 'Утас хүрээгүй.');
+  await bot.predict('Гүйдлийн чиглэлийг солибол?', ['Зүүнүүд эсрэг тийш эргэнэ', 'Хэвээр', 'Зогсоно'], 0);
+  await bot.say('📋 Гулсуурыг **−4 А** болго.'); await bus.wait(e => e.type === 'I' && e.I <= -3); bot.task();
+  await bot.ask('Гүйдлийг ихэсгэвэл соронзон орон?', ['Хүчтэй болно', 'Сулрана', 'Өөрчлөгдөхгүй'], 0, 'Зөв!', 'Гүйдэл ба орон.'); bot.step();
+  lab.setScene('coil'); lab.setDir(1);
+  await bot.say('**🌀 Ороомог.** Утсыг олон ороовол орон хүчтэй болно. 📋 Гүйдлийг **3 А** болго.'); await bus.wait(e => e.type === 'coil' && e.I >= 3); bot.task();
+  await bot.predict('Ороомогт **төмөр гол** хийвэл?', ['Олон хавчаар татна', 'Сулрана', 'Өөрчлөгдөхгүй'], 0);
+  await bot.say('📋 **Төмөр** голыг сонго.'); await bus.wait(e => e.type === 'coil' && e.core === 'iron' && e.I > 0); bot.task();
+  await bot.ask('Төмөр гол бүхий ороомгийг юу гэдэг вэ, төмрийг ямар бодис гэдэг вэ?', ['Цахилгаан соронз; ферросоронзон бодис', 'Батарей; тусгаарлагч', 'Чийдэн; дамжуулагч'], 0, 'Зөв!', 'Соронз.'); bot.step();
+  await bot.ask('Цахилгаан соронзны давуу тал?', ['Асааж унтрааж, хүчийг нь өөрчилж болно', 'Үргэлж соронзтой', 'Цахилгаангүй ажилладаг'], 0, 'Зөв!', 'Гүйдэл таслах.');
+  await bot.ask('Гүйдлийн соронзон үйлчлэлийг хаана хэрэглэдэг вэ?', ['Цахилгаан хонх, хог төмөр өргөгч кран, чанга яригч, хөдөлгүүр', 'Толь', 'Шугам'], 0, 'Зөв!', 'Соронз ашигладаг төхөөрөмж.'); bot.step();
+  await bot.say('Баяр хүргэе, {name}! 🎉 Чи **гүйдлийн соронзон үйлчлэл**, **ороомог**, **цахилгаан соронз** ба **хэрэглээ**-г судаллаа.');
+};
+
+/* ---------- №26–28 · Дулаан дамжих ---------- */
+class Lab8L26 extends Lab9Heat{ buildCtrl(){ super.buildCtrl(); noTabs(); } }
+Lab8L26.steps = 4;
+Lab8L26.qs = ['Дулааны хөдөлгөөн', 'Температур', 'Таамаглал: аль саваа', 'Металл яагаад', 'Тусгаарлагч', 'Ахуйн жишээ'];
+Lab8L26.free = ['4 савааны лаа унах хугацааг тэмдэглэж дамжуулалтаар нь эрэмбэл.', 'Тогооны бариулыг яагаад мод, хуванцараар хийдэг вэ?'];
+Lab8L26.script = async (bot, lab, bus) => {
+  bot.mix = true;
+  await bot.say('Сайн уу, {name}! 👋 Би **Ухаана**. Бодисын бөөмс **үргэлж эмх замбараагүй хөдөлж** байдаг — **дулааны хөдөлгөөн**. Халах тусам хурдан хөдөлнө. 🔥');
+  await bot.ask('Температур юуг илэрхийлэх вэ?', ['Биеийн халуун хүйтний хэм — бөөмсийн хөдөлгөөний эрчим', 'Биеийн масс', 'Биеийн хэмжээ'], 0, 'Зөв!', 'Бөөмс.');
+  await bot.ask('Халахад бөөмсийн хөдөлгөөн?', ['Хурдсана', 'Удааширна', 'Зогсоно'], 0, 'Зөв!', 'Дулааны хөдөлгөөн.'); bot.step();
+  await bot.predict('4 саваа нэг үзүүрээрээ халаагчид хүрч байна. Аль савааны лаа түрүүлж унах вэ?', ['Зэс', 'Ган', 'Шил'], 0);
+  await bot.say('📋 **🔥 Халааж эхлэх** дар.'); await bus.wait(e => e.type === 'rodAll' && e.k === 'cu'); bot.task();
+  await bot.ask('Металл яагаад дулааныг сайн дамжуулдаг вэ?', ['Бөөмс хэлбэлзлээ хөршдөө хурдан дамжуулж, чөлөөт электрон их', 'Хүнд учраас', 'Гялгар учраас'], 0, 'Зөв! Энэ бол **дулаан дамжуулал**: бодис шилжихгүй, энерги шилжинэ.', 'Бөөмс.');
+  await bot.ask('Аль нь дулаан тусгаарлагч вэ?', ['Шил, мод, эсгий, агаар', 'Зэс', 'Хөнгөн цагаан'], 0, 'Зөв! Гэрийн эсгий дулааныг алддаггүй.', 'Муу дамжуулагч.'); bot.step();
+  await bot.ask('Тогооны бариулыг яагаад мод, хуванцараар хийдэг вэ?', ['Муу дамжуулагч тул гар түлэхгүй', 'Хөнгөн', 'Хямд'], 0, 'Зөв!', 'Дамжуулал.'); bot.step();
+  await bot.say('Баяр хүргэе, {name}! 🎉 Чи **дулааны хөдөлгөөн, температур**, **хатуу биеийн дулаан дамжуулал**-ыг судаллаа.');
+};
+class Lab8L27 extends Lab9Heat{ init(){ super.init(); this.scene = 'conv'; } buildCtrl(){ super.buildCtrl(); noTabs(); } }
+Lab8L27.steps = 3;
+Lab8L27.qs = ['Таамаглал: халуун ус', 'Яагаад дээш', 'Гэрийн агаар', 'Хатуу биед конвекц', 'Салхи'];
+Lab8L27.free = ['Халаагуур асааж конвекцийн урсгалыг зур.', 'Гэрийн тооно, хаалга хоёрын аль нь агаарын урсгалд чухал вэ?'];
+Lab8L27.script = async (bot, lab, bus) => {
+  bot.mix = true;
+  await bot.say('Сайн уу, {name}! 👋 Би **Ухаана**. Шингэн, хийд дулаан **бодис өөрөө шилжиж** зөөгддөг — **конвекц**. 🌀');
+  await bot.predict('Савны доод хэсгийг халаахад халсан ус хаашаа явах вэ?', ['Дээш', 'Доош', 'Байрандаа'], 0);
+  await bot.say('📋 **🔥 Халаагуур асаах** дараад урсгалыг ажигла.'); await bus.wait(e => e.type === 'conv' && e.on); await sleep(2500); bot.task();
+  await bot.ask('Халсан ус яагаад дээшээ хөөрдөг вэ?', ['Тэлж, нягт нь багасдаг', 'Хүнд болдог', 'Өнгө өөрчлөгддөг'], 0, 'Зөв! Хүйтэн, нягт ус доош орж эргэлт үүснэ.', 'Нягт.');
+  await bot.ask('Гэрийн зуухны халуун агаар хаашаа явдаг вэ?', ['Тооно руу дээш, хүйтэн агаар доош', 'Шал руу', 'Хаалгаар'], 0, 'Зөв!', 'Халуун агаар.'); bot.step();
+  await bot.ask('Конвекц хатуу биед явагдах уу?', ['Үгүй — зөвхөн шингэн, хийд', 'Тийм'], 0, 'Зөв! Хатуу биеийн бөөмс байраа хадгалдаг.', 'Бодис шилжих үү?');
+  await bot.ask('Салхи юунаас үүсдэг вэ?', ['Газрын гадарга жигд бус халж агаарын конвекц үүсдэг', 'Модноос', 'Сарнаас'], 0, 'Зөв!', 'Агаарын урсгал.'); bot.step();
+  await bot.say('Баяр хүргэе, {name}! 🎉 Чи **конвекц**-ийг ажиглаж, ахуйн жишээгээр тайлбарлалаа.');
+};
+class Lab8L28 extends Lab9Heat{ init(){ super.init(); this.scene = 'rad'; } buildCtrl(){ super.buildCtrl(); fillSceneTabs(this, [['rad', '☀️ Цацаргалт'], ['ger', '🛖 Гэрийн дулаалга']]); } }
+Lab8L28.steps = 5;
+Lab8L28.qs = ['Нарны энерги', 'Таамаглал: аль лааз', 'Хар лааз', 'Хөргөлт', 'Термос', 'Дулаалга ба нүүрс', 'Энерги хэмнэх'];
+Lab8L28.free = ['3 лаазны халалт, хөргөлтийг графикаас харьцуул.', 'Эсгийн давхарга 1, 2, 3 үед хоногийн нүүрсийг харьцуул.'];
+Lab8L28.script = async (bot, lab, bus) => {
+  bot.mix = true;
+  await bot.say('Сайн уу, {name}! 👋 Би **Ухаана**. Нар 150 сая км хоосон огторгуйгаар дэлхийг халаадаг. Энэ бол **цацаргалт**. ☀️');
+  await bot.ask('Нарны энерги дэлхийд хэрхэн ирдэг вэ?', ['Цацаргалтаар — орчин шаардлагагүй', 'Конвекцоор', 'Дамжуулалтаар'], 0, 'Зөв!', 'Огторгуй хоосон.');
+  await bot.predict('Чийдэнгийн гэрэлд аль лааз хамгийн хурдан халах вэ?', ['Хар', 'Цагаан', 'Гялгар'], 0);
+  await bot.say('📋 **💡 Чийдэн асаах** дараад ажигла.'); await bus.wait(e => e.type === 'radDone' && e.mode === 'sun'); bot.task();
+  await bot.ask('Хар лааз яагаад хурдан халсан бэ?', ['Хар гадаргуу цацрагийг сайн шингээдэг', 'Хар хүнд', 'Санамсаргүй'], 0, 'Зөв! Тиймээс нарны халаагуурыг хар өнгөтэй хийдэг.', 'Шингээх.');
+  await bot.say('📋 **♨️ Халуун ус хийж хөргөх** дар.'); await bus.wait(e => e.type === 'radDone' && e.mode === 'cool'); bot.task();
+  await bot.ask('Аль лааз хамгийн хурдан хөрөв?', ['Хар — сайн цацаргадаг', 'Гялгар', 'Ижил'], 0, 'Зөв! Сайн шингээгч нь сайн цацаргагч.', 'График.');
+  await bot.ask('Термосын дотор тал яагаад гялгар вэ?', ['Цацаргалтаар дулаан алдахгүй', 'Гоё', 'Хөнгөн'], 0, 'Зөв!', 'Ойлгох.'); bot.step();
+  lab.setScene('ger');
+  await bot.say('**🛖 Дулааныг үр ашигтай зарцуулах.** 📋 Эсгийн давхаргыг **1**, **2**, **3** болгож нүүрсийг харьцуул.');
+  bus.mark(); const s = new Set(); while (s.size < 3){ const e = await bus.wait(e => e.type === 'ger', true); s.add(e.layers); } bot.task();
+  await bot.ask('Эсгий нэмэхэд нүүрс яагаад багассан бэ?', ['Дулаан алдагдал багассан', 'Гэр томорсон', 'Гадаа дулаарсан'], 0, 'Зөв! Дулаалга = энерги хэмнэлт = агаарын бохирдол бага.', 'Алдагдал.');
+  await bot.ask('Улаанбаатарын утааг багасгах нэг арга?', ['Гэр, байшингаа дулаалж нүүрс бага түлэх', 'Цонхоо нээх', 'Илүү их түлэх'], 0, 'Зөв!', 'Хэмнэлт.'); bot.step();
+  await bot.say('Баяр хүргэе, {name}! 🎉 Чи **цацаргалт**, **шингээгч ба цацаргагч гадаргуу**, **дулаалгаар энерги хэмнэх**-ийг судаллаа.');
+};
+
+/* ---------- №20, 24, 29–33 · Нэгж, жилийн давтлага ---------- */
+Object.assign(RV_PICS, {
+  sled:() => { const f = rvFake(Lab8L18, {}); f.sl.h0 = 5; f.placeSled(); return f; },
+  accel:(W, H) => { const f = rvFake(Lab8L17, {W, H}); f.run = true; for (let i = 0; i < 2000 && f.run; i++) f.update(.05); return f; },
+  well:() => rvFake(Lab8Work, {scene:'well', y:6, h:10, tm:6}),
+  cart:() => rvFake(Lab8Work, {scene:'cart', cx:3, vel:2.8}),
+  charge:() => rvFake(Lab8Charge, {scene:'rub', tgt:'hang', rod:'balloon', n:3, near:true, nk:1}),
+  cond:() => rvFake(Lab8Charge, {scene:'cond', mat:'cu', on:true}),
+  circuit:() => rvFake(Lab8Circuit, {on:true}),
+  coil:() => rvFake(Lab9Magnet, {scene:'coil'}),
+  rods:() => rvFake(Lab9Heat, {scene:'rods'}),
+  conv:() => rvFake(Lab9Heat, {scene:'conv'}),
+  rad:() => rvFake(Lab9Heat, {scene:'rad'}),
+  ger:() => rvFake(Lab9Heat, {scene:'ger'}),
+  solar:() => rvFake(Lab8Solar, {}),
+});
+const Q8 = {
+  accel:['accel', 'Хурдатгал', 'Машин 0-ээс 20 м/с хурдыг 10 с-д авав. Хурдатгал?', ['2 м/с²', '200 м/с²', '0.5 м/с²'], 0, 'Зөв! a = 20 : 10.', 'Δv ÷ Δt.', 17],
+  vt:['accel', 'v–t график', 'Жигд хурдсах хөдөлгөөний v–t график?', ['Хэвтээ шулуун', 'Налуу шулуун', 'Муруй'], 1, 'Зөв!', 'Хурд жигд өснө.', 17],
+  ep:['sled', 'Байрлалын энерги', '40 кг чарга 5 м өндөрт байна. Eб = mgh? (g = 9.8)', ['1960 Ж', '200 Ж', '45 Ж'], 0, 'Зөв! 40 · 9.8 · 5.', 'mgh.', 18],
+  conv:['sled', 'Энергийн хувирал', 'Чарга доошлоход энерги?', ['Eх → Eб', 'Eб → Eх', 'Хувирахгүй'], 1, 'Зөв!', 'Өндөр буурна.', 18],
+  fric:['sled', 'Үрэлт', 'Үрэлттэй үед механик энерги хаашаа "алга болдог" вэ?', ['Дулаан болдог', 'Устдаг', 'Ихэсдэг'], 0, 'Зөв!', 'Энерги устдаггүй.', 18],
+  work:['well', 'Ажил', '10 кг хувинг 10 м өргөхөд хийх ажил? (g = 9.8)', ['980 Ж', '100 Ж', '9.8 Ж'], 0, 'Зөв! A = mgh.', 'F · s.', 19],
+  power:['well', 'Чадал', '980 Ж ажлыг 10 с-д хийвэл чадал?', ['98 Вт', '9800 Вт', '0.01 Вт'], 0, 'Зөв! N = A / t.', 'A ÷ t.', 19],
+  wke:['cart', 'Ажил ба Eх', 'Тэргийг 5 Н-оор 2 м түлхэв. Тэрэг хэдэн Ж кинетик энерги олох вэ? (үрэлтгүй)', ['10 Ж', '2.5 Ж', '7 Ж'], 0, 'Зөв! A = F · s = Eх.', 'F · s.', 19],
+  charge:['charge', 'Цэнэг', 'Ижил нэртэй цэнэгүүд?', ['Татагдана', 'Түлхэлцэнэ', 'Харилцан үйлчлэхгүй'], 1, 'Зөв!', 'Хоёр сөрөг бөмбөлөг.', 21],
+  cond:['cond', 'Дамжуулагч', 'Аль нь дамжуулагч вэ?', ['Зэс, төмөр, графит', 'Хуванцар, шил', 'Хуурай мод, резин'], 0, 'Зөв!', 'Чийдэн асах.', 21],
+  amp:['cond', 'Амперметр', 'Гүйдлийн хүчийг юугаар, ямар нэгжээр хэмжих вэ?', ['Амперметр, А', 'Вольтметр, В', 'Динамометр, Н'], 0, 'Зөв!', 'А.', 21],
+  series:['circuit', 'Цуваа хэлхээ', 'Цуваа хэлхээний бүх хэсэгт гүйдлийн хүч?', ['Ижил', 'Өөр өөр', 'Тэг'], 0, 'Зөв!', 'Нэг зам.', 22],
+  par:['circuit', 'Зэрэгцээ хэлхээ', 'Гэрийн цахилгаан хэрэгслүүд ямар холболттой вэ?', ['Зэрэгцээ', 'Цуваа', 'Холболтгүй'], 0, 'Зөв! Нэгийг унтраахад бусад нь ажилласаар.', 'Нэг унтраахад?', 22],
+  volt:['circuit', 'Хүчдэл', 'Вольтметрийг хэлхээнд хэрхэн холбох вэ?', ['Хэрэглэгчтэй зэрэгцээ', 'Цуваа', 'Батарейгүй'], 0, 'Зөв! Амперметр цуваа, вольтметр зэрэгцээ.', 'Хоёр цэгийн хооронд.', 22],
+  magnet:['coil', 'Цахилгаан соронз', 'Цахилгаан соронзыг хүчтэй болгох арга?', ['Гүйдэл ихэсгэх, ороодос олшруулах, төмөр гол', 'Утсыг хуванцараар солих', 'Гүйдэл таслах'], 0, 'Зөв!', '3 арга.', 23],
+  oersted:['coil', 'Эрстед', 'Гүйдэлтэй утасны дэргэдэх луужингийн зүү яагаад эргэдэг вэ?', ['Гүйдэл соронзон орон үүсгэдэг', 'Утас халдаг', 'Луужин эвдэрсэн'], 0, 'Зөв!', 'Соронзон орон.', 23],
+  renew:['solar', 'Энергийн эх үүсвэр', 'Сэргээгдэх эрчим хүчний эх үүсвэр аль нь вэ?', ['Нар, салхи, ус', 'Нүүрс, нефть', 'Хий'], 0, 'Зөв!', 'Дуусдаггүй.', 25],
+  save:['solar', 'Энерги хэмнэх', 'Аль нь энерги хэмнэх арга вэ?', ['LED чийдэн, дулаалга', 'Гэрлээ асаалттай орхих', 'Хуучин зурагт'], 0, 'Зөв!', 'Бага хэрэглээ.', 25],
+  rods:['rods', 'Дамжуулал', 'Аль нь дулааныг хамгийн сайн дамжуулах вэ?', ['Шил', 'Зэс', 'Мод'], 1, 'Зөв!', 'Металл.', 26],
+  convq:['conv', 'Конвекц', 'Конвекц аль орчинд явагдах вэ?', ['Шингэн ба хийд', 'Зөвхөн хатуу биед', 'Вакуумд'], 0, 'Зөв!', 'Бодис шилжих.', 27],
+  radq:['rad', 'Цацаргалт', 'Нарны энерги дэлхийд хэрхэн ирдэг вэ?', ['Дамжуулалтаар', 'Конвекцоор', 'Цацаргалтаар'], 2, 'Зөв!', 'Огторгуй хоосон.', 28],
+  black:['rad', 'Шингээгч', 'Нарны халаагуурыг яагаад хар өнгөтэй хийдэг вэ?', ['Хар гадаргуу цацрагийг сайн шингээдэг', 'Хямд', 'Гоё'], 0, 'Зөв!', 'Хар лааз.', 28],
+  felt:['ger', 'Дулаалга', 'Гэрийн эсгий нэмэхэд нүүрсний хэрэглээ?', ['Буурна', 'Өснө', 'Өөрчлөгдөхгүй'], 0, 'Зөв!', 'Алдагдал.', 28],
+  pres:['ski', 'Даралт', '600 Н хүч 0.03 м² талбайд үйлчилбэл даралт?', ['20 000 Па', '18 Па', '200 Па'], 0, 'Зөв! p = F / S.', 'F ÷ S.', 2],
+  liq:['liquid', 'Шингэний даралт', 'Усны 2 м гүнд даралт? (ρ = 1000 кг/м³)', ['19 600 Па', '2000 Па', '196 Па'], 0, 'Зөв! p = ρgh.', 'ρgh.', 4],
+  atm:['air', 'Агаарын даралт', 'Өндөрт гарахад агаарын даралт?', ['Ихэснэ', 'Буурна', 'Өөрчлөгдөхгүй'], 1, 'Зөв!', 'Агаарын багана.', 6],
+  hooke:['hooke', 'Гукийн хууль', 'k = 50 Н/м пүршийг 4 см сунгах хүч?', ['2 Н', '200 Н', '12.5 Н'], 0, 'Зөв! F = kx = 50 · 0.04.', 'см → м.', 8],
+  lever:['lever', 'Хөшүүрэг', 'Хөшүүргийн тэнцвэрийн нөхцөл?', ['F₁l₁ = F₂l₂', 'F₁ = F₂', 'l₁ = l₂'], 0, 'Зөв!', 'Момент.', 10],
+  pulley:['pulley', 'Эргэвч', 'Хөдлөх эргэвч хүчинд хэд дахин хожуулах вэ?', ['2', '1', '4'], 0, 'Зөв!', 'Олсны 2 хэсэг.', 12],
+  speed:['race', 'Хурд', '72 км/ц хэдэн м/с вэ?', ['20 м/с', '7.2 м/с', '259 м/с'], 0, 'Зөв!', '÷ 3.6.', 14],
+  pascal:['pascal', 'Паскалийн хууль', 'Шингэн даралтыг хэрхэн дамжуулдаг вэ?', ['Бүх чиглэлд ижил', 'Зөвхөн доош', 'Зөвхөн хүчний чиглэлд'], 0, 'Зөв!', 'Бөмбөг.', 3],
+  deform:['deform', 'Деформаци', 'Пластилин ямар деформацид ордог вэ?', ['Уян', 'Пластик', 'Хэврэг'], 1, 'Зөв!', 'Буцахгүй.', 7],
+};
+const RV8 = ks => ks.map(k => Q8[k]);
+async function rv33(bot, lab, list){
+  bot.mix = true; lab.tot = list.length; lab.renderTable();
+  await bot.say('Сайн уу, {name}! 👋 Би **Ухаана**. Энэ хичээлд **алдаатай ажиллаж, хоцрогдлоо арилгана**. Жилийн гол сэдвүүдээс 16 асуулт асууна. Төгсгөлд чамд аль лабораторийг **дахин хийхийг** зөвлөнө. 🎯');
+  await bot.button('Эхлэх ✔'); const miss = [];
+  for (const [k, cap, q, o, i, good, hint, n] of list){ lab.show(k, cap); const ok = await bot.ask(q, o, i, good, hint); if (!ok || bot.log[bot.log.length - 1].tries > 1) miss.push(n); bot.step(); }
+  const u = [...new Set(miss)].sort((a, b) => a - b);
+  if (!u.length) await bot.say('🏆 Гайхалтай, {name}! Бүх асуултад эхний оролдлогоор зөв хариуллаа. Жилийн мэдлэг чинь бат бөх байна!', 'good');
+  else await bot.say('📌 Дахин хийхийг зөвлөх лабораториуд: ' + u.map(n => '**№' + n + '** ' + (LABS.find(l => l.id === 'g8-n' + String(n).padStart(2, '0')) || {title:''}).title).join('; ') + '. Нүүр хуудаснаас тэдгээрийг сонгоод дахин хийгээрэй. 💪');
+  await bot.say('Жилийн дүгнэлт: чи **даралт, деформаци, хялбар механизм, хөдөлгөөн, энерги, цахилгаан, соронзон, дулаан** сэдвүүдийг судаллаа. Баяр хүргэе! 🎉');
+}
+const mkRv = (C, ks, intro, outro) => { const list = RV8(ks); C.steps = list.length; C.qs = list.map(r => r[1]); C.free = ['Сэдвийн гол томьёонуудыг дэвтэртээ бичиж, жишээ бодлого зохио.']; C.script = (bot, lab) => rvRun(bot, lab, list, intro, outro); };
+class Lab8L20 extends Lab8Review{} mkRv(Lab8L20, ['accel', 'vt', 'ep', 'conv', 'fric', 'work', 'power', 'wke'], 'Сайн уу, {name}! 👋 **«Хөдөлгөөн ба энерги» нэгжийн давтлага-сорил.** 8 асуулт, зураг бүрийг ажигла! 🍀', 'Баяр хүргэе, {name}! 🎉 Алдсан сэдвийнхээ лабораторийг (№17–19) дахин хийгээрэй.');
+class Lab8L24 extends Lab8Review{} mkRv(Lab8L24, ['charge', 'cond', 'amp', 'series', 'par', 'volt', 'oersted', 'magnet'], 'Сайн уу, {name}! 👋 **«Цахилгаан, соронзон» нэгжийн давтлага-сорил.** 8 асуулт! ⚡', 'Баяр хүргэе, {name}! 🎉 Алдсан сэдвийнхээ лабораторийг (№21–23) дахин хийгээрэй.');
+class Lab8L29 extends Lab8Review{} mkRv(Lab8L29, ['renew', 'save', 'rods', 'convq', 'radq', 'black', 'felt'], 'Сайн уу, {name}! 👋 **«Энергийн хямрал ба хүний нөлөө» нэгжийн давтлага-сорил.** 7 асуулт! 🌍', 'Баяр хүргэе, {name}! 🎉 Алдсан сэдвийнхээ лабораторийг (№25–28) дахин хийгээрэй.');
+class Lab8L30 extends Lab8Review{} mkRv(Lab8L30, ['pres', 'pascal', 'liq', 'atm', 'deform', 'hooke', 'lever', 'pulley', 'speed', 'accel', 'ep', 'power'], 'Сайн уу, {name}! 👋 **Жилийн давтлага 1: даралт, хялбар механизм, хөдөлгөөн, энерги.** 12 асуулт! 🍀', 'Баяр хүргэе, {name}! 🎉');
+class Lab8L31 extends Lab8Review{} mkRv(Lab8L31, ['charge', 'cond', 'amp', 'series', 'par', 'volt', 'oersted', 'magnet', 'renew', 'save', 'radq'], 'Сайн уу, {name}! 👋 **Жилийн давтлага 2: цахилгаан, соронзон, энерги хангамж.** 11 асуулт! ⚡', 'Баяр хүргэе, {name}! 🎉');
+class Lab8L32 extends Lab8Review{} mkRv(Lab8L32, ['pres', 'liq', 'atm', 'hooke', 'lever', 'speed', 'accel', 'ep', 'work', 'power', 'charge', 'series', 'par', 'magnet', 'renew', 'rods', 'convq', 'radq', 'felt', 'pascal'], 'Сайн уу, {name}! 👋 **Жилийн эцсийн үнэлгээ** — бүх сэдвээс 20 асуулт. Анхааралтай уншиж, зургийг ажиглаарай! 📝', 'Баяр хүргэе, {name}! 🎉 Жилийн эцсийн үнэлгээ дууслаа.');
+class Lab8L33 extends Lab8Review{}
+const RV33 = RV8(['pres', 'pascal', 'liq', 'atm', 'deform', 'hooke', 'lever', 'pulley', 'speed', 'accel', 'ep', 'power', 'charge', 'series', 'magnet', 'felt']);
+Lab8L33.steps = RV33.length; Lab8L33.qs = RV33.map(r => r[1]); Lab8L33.free = ['Жилийн турш хамгийн хэцүү байсан 3 сэдвийнхээ лабораторийг дахин хий.']; Lab8L33.script = (bot, lab) => rv33(bot, lab, RV33);
 
 /* ================= 9-Р АНГИ: БОДИСЫН БӨӨМӨН ЗАГВАР, ХИЙН ДАРАЛТ ================= */
 class Lab9Particles extends SimLab{
