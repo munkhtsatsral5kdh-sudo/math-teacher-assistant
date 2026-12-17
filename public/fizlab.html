@@ -240,12 +240,28 @@ const LABS = [
   {id:'g6-friction', grade:6, unit:'Ф6.2', date:'12.09', title:'Үрэлт: чарга цас, мөсөн дээр', codes:'Ф6.2в', ready:true, build:()=>Lab6Friction},
   {id:'g6-light', grade:6, unit:'Ф6.3', title:'Гэрлийн ойлт, хугарал, солонго', codes:'Ф6.3а–д', ready:true, build:()=>Lab6Light},
   {id:'g6-supply', grade:6, unit:'Ф6.4', title:'Манай сумын энерги хангамж', codes:'Ф6.4а', ready:true, build:()=>Lab6Supply},
-  {id:'g7-length', grade:7, unit:'Ф7.1', date:'09.04–09.11', title:'Урт хэмжих: шугам, штангенциркуль, микрометр', codes:'Ф7.1а, б', ready:true, build:()=>Lab7Length},
-  {id:'g7-volume', grade:7, unit:'Ф7.1', date:'09.18–10.09', title:'Эзлэхүүн ба масс хэмжих: мензурк, дэнс', codes:'Ф7.1в, д', ready:true, build:()=>Lab7Volume},
-  {id:'g7-density', grade:7, unit:'Ф7.1', date:'10.16–10.30', title:'Нягт: хөвөх ба живэх', codes:'Ф7.1е, ж', ready:true, build:()=>Lab7Density},
-  {id:'g7-buoy', grade:7, unit:'Ф7.1', date:'11.13–11.20', title:'Өргөх хүч (Архимедийн хүч)', codes:'Ф7.1ж', ready:true, build:()=>Lab7Buoy},
-  {id:'g7-temp', grade:7, unit:'Ф7.1', date:'11.27', title:'Халуун, хүйтэн ба температур', codes:'Ф7.1з', ready:true, build:()=>Lab7Temp},
-  {id:'g7-speed', grade:7, unit:'Ф7.1', date:'12.04–12.18', title:'Хугацаа ба хурд: Наадмын морь уралдаан', codes:'Ф7.1г, и', ready:true, build:()=>Lab7Speed},
+  {id:'g7-n01', grade:7, unit:'Ф7.1', n:1, title:'Урт хэмжих: шугам, утас, штангенциркуль', codes:'Ф7.1а, б', ready:true, build:()=>Lab7L01},
+  {id:'g7-n02', grade:7, unit:'Ф7.1', n:2, title:'Штангенциркуль, микрометрээр нарийвчлалтай хэмжих', codes:'Ф7.1б', ready:true, build:()=>Lab7L02},
+  {id:'g7-n03', grade:7, unit:'Ф7.1', n:3, title:'Зөв хэлбэртэй биеийн эзлэхүүн. Шингэний эзлэхүүн хэмжих', codes:'Ф7.1д', ready:true, build:()=>Lab7L03},
+  {id:'g7-n04', grade:7, unit:'Ф7.1', n:4, title:'Мензуркаар биеийн эзлэхүүн хэмжих', codes:'Ф7.1д', ready:true, build:()=>Lab7L04},
+  {id:'g7-n05', grade:7, unit:'Ф7.1', n:5, title:'Урт, эзлэхүүн: мэдлэгээ үнэлье', codes:'Ф7.1а, б, д', ready:true, build:()=>Lab7L05},
+  {id:'g7-n06', grade:7, unit:'Ф7.1', n:6, title:'Биеийн масс хэмжих. Масс ба жин', codes:'Ф7.1в', ready:true, build:()=>Lab7L06},
+  {id:'g7-n07', grade:7, unit:'Ф7.1', n:7, title:'Хатуу биеийн нягтыг тодорхойлох, тооцоолох', codes:'Ф7.1е', ready:true, build:()=>Lab7L07},
+  {id:'g7-n08', grade:7, unit:'Ф7.1', n:8, title:'Шингэний нягтыг тодорхойлох, тооцоолох', codes:'Ф7.1е', ready:true, build:()=>Lab7LiqDen},
+  {id:'g7-n09', grade:7, unit:'Ф7.1', n:9, title:'Хөвөх, живэх, агаарт хөөрөх — нягттай холбох', codes:'Ф7.1ж', ready:true, build:()=>Lab7L09},
+  {id:'g7-n10', grade:7, unit:'Ф7.1', n:10, title:'Өргөх хүчийг хэмжих, тооцоолох', codes:'Ф7.1ж', ready:true, build:()=>Lab7Buoy},
+  {id:'g7-n11', grade:7, unit:'Ф7.1', n:11, title:'Өргөх хүчний бодлого. Явцын үнэлгээ', codes:'Ф7.1ж', ready:true, build:()=>Lab7L11},
+  {id:'g7-n12', grade:7, unit:'Ф7.1', n:12, title:'Халуун, хүйтэн ба температур. Температур хэмжих', codes:'Ф7.1з', ready:true, build:()=>Lab7Temp},
+  {id:'g7-n13', grade:7, unit:'Ф7.1', n:13, title:'Хугацаа хэмжих: дүүжин ба секундомер', codes:'Ф7.1г', ready:true, build:()=>Lab7Time},
+  {id:'g7-n14', grade:7, unit:'Ф7.1', n:14, title:'Биеийн хөдөлгөөний хурдыг тодорхойлох', codes:'Ф7.1и', ready:true, build:()=>Lab7Speed},
+  {id:'g7-n15', grade:7, unit:'Ф7.1', n:15, title:'Хурдны бодлого', codes:'Ф7.1и', ready:true, build:()=>Lab7L15},
+  {id:'g7-n16', grade:7, unit:'Ф7.1', n:16, title:'Нэгжийн давтлага-сорил: Биеийн ерөнхий шинж чанар', codes:'Ф7.1а–и', ready:true, build:()=>Lab7L16},
+  {id:'g7-length', grade:7, unit:'Ф7.1', date:'09.04–09.11', title:'Урт хэмжих: шугам, штангенциркуль, микрометр', codes:'Ф7.1а, б', ready:true, hide:true, build:()=>Lab7Length},
+  {id:'g7-volume', grade:7, unit:'Ф7.1', date:'09.18–10.09', title:'Эзлэхүүн ба масс хэмжих: мензурк, дэнс', codes:'Ф7.1в, д', ready:true, hide:true, build:()=>Lab7Volume},
+  {id:'g7-density', grade:7, unit:'Ф7.1', date:'10.16–10.30', title:'Нягт: хөвөх ба живэх', codes:'Ф7.1е, ж', ready:true, hide:true, build:()=>Lab7Density},
+  {id:'g7-buoy', grade:7, unit:'Ф7.1', date:'11.13–11.20', title:'Өргөх хүч (Архимедийн хүч)', codes:'Ф7.1ж', ready:true, hide:true, build:()=>Lab7Buoy},
+  {id:'g7-temp', grade:7, unit:'Ф7.1', date:'11.27', title:'Халуун, хүйтэн ба температур', codes:'Ф7.1з', ready:true, hide:true, build:()=>Lab7Temp},
+  {id:'g7-speed', grade:7, unit:'Ф7.1', date:'12.04–12.18', title:'Хугацаа ба хурд: Наадмын морь уралдаан', codes:'Ф7.1г, и', ready:true, hide:true, build:()=>Lab7Speed},
   {id:'g7-magnet', grade:7, unit:'Ф7.2', title:'Соронзон ба соронзон орны төрх', codes:'Ф7.2а, б', ready:true, build:()=>Lab7Magnet},
   {id:'g7-sound', grade:7, unit:'Ф7.3', title:'Дууны долгион: морин хуур', codes:'Ф7.3а–г', ready:true, build:()=>Lab7Sound},
   {id:'g7-moon', grade:7, unit:'Ф7.4', title:'Нар, Сар, Дэлхий: сарны хувирал', codes:'Ф7.4а, б', ready:true, build:()=>Lab7Moon},
@@ -4839,6 +4855,407 @@ class Lab8L16 extends Lab8Review{}
 Lab8L16.steps = RV16.length; Lab8L16.qs = RV16.map(r => r[1]);
 Lab8L16.free = ['I–II улирлын 15 хичээлийн гол санааг нэг хуудсанд зураглалаар (mind map) гарга.', 'Даралт, деформаци, хөшүүрэг, хөдөлгөөн тус бүрээс 1 бодлого зохиож хамт олондоо бодуул.'];
 Lab8L16.script = (bot, lab) => rvRun(bot, lab, RV16, 'Сайн уу, {name}! 👋 Би **Ухаана**. Энэ бол **хагас жилийн давтлага-сорил**: даралт, деформаци, хөшүүрэг, жигд хөдөлгөөн. 15 асуулт — зураг бүрийг ажиглаарай! 🍀', 'Баяр хүргэе, {name}! 🎉 Хагас жилийн давтлага дууслаа. Сул байсан сэдвийнхээ лабораторийг дахин хийгээрэй.');
+
+
+/* =====================================================================
+   7-Р АНГИ · I–II УЛИРАЛ · ЭЭЛЖИТ ХИЧЭЭЛ БҮРИЙН ЛАБОРАТОРИ (№1–№16)
+   ===================================================================== */
+const okAns = (bus, s) => { bus.mark(); return bus.wait(e => e.type === 'ans' && e.s === s && e.ok, true); };
+
+/* ---------- №1 · Урт хэмжих: шугам, утас, штангенциркуль ---------- */
+const THR7 = [['🌀 Муруй зам', 18.6], ['☕ Аяганы амсрын тойрог', 25.1], ['🗺️ Голын урсгал (зураг)', 14.3]];
+class Lab7L01 extends Lab7Length{
+  init(){ super.init(); this.idx.thread = 0; this.lay = 0; this.str = 0; this.layT = 0; this.strT = 0; }
+  get obj(){ return this.scene === 'thread' ? THR7[this.idx.thread] : super.obj; }
+  get tol(){ return this.scene === 'thread' ? .151 : super.tol; }
+  buildCtrl(){
+    const items = [['ruler', '📏 Шугам'], ['thread', '🧵 Утас'], ['cal', '🔧 Штангенциркуль']];
+    if (this.scene !== 'thread'){ super.buildCtrl(); fillSceneTabs(this, items); return; }
+    this.panels(sceneTabs(this) + '<div class="panel acts"><button class="main" id="bLay">🧵 Утсаар дагуулах</button><button class="main" id="bStr">↔ Утсыг тэнийлгэх</button></div>' + ansHTML('Урт хэдэн см бэ?'));
+    fillSceneTabs(this, items);
+    this.btn('bLay', () => { this.layT = 1; this.strT = 0; this.emit({type:'lay'}); });
+    this.btn('bStr', () => { if (!this.layT){ this.toast('Эхлээд утсаар дагуул'); return; } this.strT = 1; this.emit({type:'str'}); });
+    this.btn('bAns', () => { const v = ansVal(); if (isNaN(v)){ this.toast('Тоо оруул'); return; } const ok = Math.abs(v - this.obj[1]) < this.tol; this.toast(ok ? '✅ Зөв!' : '❌ Дахин уншаад үз');
+      this.rows.unshift({s:'thread', n:this.obj[0], v, ok}); if (this.rows.length > 8) this.rows.pop(); this.renderTable(); this.emit({type:'ans', s:'thread', ok, i:this.idx.thread}); });
+    this.btn('bNext', () => { this.idx.thread = (this.idx.thread + 1) % THR7.length; this.layT = this.strT = 0; this.lay = this.str = 0; $('iAns').value = ''; this.emit({type:'next', s:'thread'}); });
+  }
+  update(dt){ if (super.update) super.update(dt); this.lay += (this.layT - this.lay) * Math.min(1, dt * 2.5); this.str += (this.strT - this.str) * Math.min(1, dt * 2.5); }
+  path(W, H){
+    const i = this.idx.thread, pts = [];
+    if (i === 1){ const cx = W * .3, cy = H * .36, r = Math.min(W, H) * .2; for (let k = 0; k <= 120; k++){ const a = -Math.PI / 2 + k / 120 * 2 * Math.PI; pts.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]); } }
+    else for (let k = 0; k <= 120; k++){ const u = k / 120, x = W * (.08 + .5 * u), y = H * .36 + (i === 0 ? Math.sin(u * 9) * H * .12 : Math.sin(u * 14) * H * .06 + Math.sin(u * 4) * H * .1); pts.push([x, y]); }
+    let L = 0; for (let k = 1; k < pts.length; k++) L += Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1]); return {pts, L};
+  }
+  draw(c, W, H){
+    if (this.scene !== 'thread') return super.draw(c, W, H);
+    c.fillStyle = '#f8fafc'; c.fillRect(0, 0, W, H); const {pts, L} = this.path(W, H), cm = L / this.obj[1], i = this.idx.thread;
+    if (i === 2){ c.fillStyle = '#e7f0d4'; roundRect(c, W * .04, H * .1, W * .58, H * .52, 10); c.fill(); }
+    if (i === 1){ c.fillStyle = '#f1f5f9'; c.beginPath(); c.arc(pts[0][0], pts[0][1] + Math.min(W, H) * .2, Math.min(W, H) * .2, 0, 7); c.fill(); }
+    c.strokeStyle = i === 2 ? '#2563eb' : '#475569'; c.lineWidth = i === 2 ? 4 : 3; c.beginPath(); pts.forEach(([x, y], k) => k ? c.lineTo(x, y) : c.moveTo(x, y)); c.stroke();
+    tx(c, this.obj[0], W * .05, H * .07, 'bold 14px sans-serif', '#1f3c9e');
+    const ry = H * .8, rx = W * .06; c.fillStyle = '#fde68a'; c.fillRect(rx - 6, ry, Math.min(W * .9, 31 * cm) + 12, 34);
+    for (let k = 0; k <= 300; k++){ const x = rx + k * cm / 10; if (x > W * .96) break; const big = k % 10 === 0; c.strokeStyle = '#1d2433'; c.lineWidth = 1; c.beginPath(); c.moveTo(x, ry); c.lineTo(x, ry + (big ? 14 : k % 5 ? 6 : 10)); c.stroke(); if (big) tx(c, k / 10, x, ry + 28, '10px sans-serif', '#1d2433', 'center'); }
+    if (this.lay > .02){ const n = Math.round(pts.length * Math.min(1, this.lay)), s = this.str;
+      c.strokeStyle = '#dc2626'; c.lineWidth = 2.5; c.beginPath(); let acc = 0;
+      for (let k = 0; k < n; k++){ if (k) acc += Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1]); const sx = rx + acc, sy = ry - 6, x = pts[k][0] * (1 - s) + sx * s, y = pts[k][1] * (1 - s) + sy * s; k ? c.lineTo(x, y) : c.moveTo(x, y); }
+      c.stroke(); }
+    tag(c, this.str > .9 ? 'Утасны уртыг шугамаар унш' : this.lay > .9 ? 'Утсыг тэнийлгээд шугамд тавь' : 'Утсаар муруйг дагуул', W * .5, H * .66, '#b91c1c');
+  }
+}
+Lab7L01.steps = 7;
+Lab7L01.qs = ['Хуваарийн үнэ', 'Утсаар хэмжих арга', 'Тойрог ба диаметр', 'Штангенциркулийн нарийвчлал', 'Дотор диаметр', 'Урт хэмжих нэгж'];
+Lab7L01.free = ['Шугамаар 4 биеийн уртыг хэмжиж см ба мм-ээр бич.', 'Утсаар 3 муруй зүйлийн уртыг хэмж. Аяганы тойргийг диаметрээр нь (8 см) тооцоолж шалга: C = 3.14 · d.', 'Штангенциркулиар 4 биеийг хэмж.'];
+Lab7L01.script = async (bot, lab, bus) => {
+  bot.mix = true;
+  await bot.say('Сайн уу, {name}! 👋 Би **Ухаана**. Өнөөдөр **урт** хэмжинэ: шулуун зүйлийг **шугамаар**, муруй зүйлийг **утсаар**, нимгэн зүйлийг **штангенциркулиар**. 📏');
+  await bot.ask('Шугамын хамгийн жижиг хоёр зураасны хоорондох зай (хуваарийн үнэ) хэд вэ?', ['1 мм', '1 см', '0.1 мм'], 0, 'Зөв! Шугамаар **1 мм** нарийвчлалтай хэмжинэ.', 'Хамгийн жижиг нүдийг хар.');
+  await bot.say('📋 Харандааны уртыг уншаад **см**-ээр (жишээ нь 12.5) бичиж **✔ Шалгах** дар. Шугамын **0**-ийг биеийн үзүүртэй тааруулсан эсэхийг хар!'); await okAns(bus, 'ruler'); bot.task();
+  await bot.say('📋 **🔄 Өөр бие** дараад өөр нэг биеийг хэмж.'); await okAns(bus, 'ruler'); bot.task();
+  lab.setScene('thread');
+  await bot.say('**🧵 Утас.** Муруй замыг шугамаар шууд хэмжих боломжгүй. 📋 **🧵 Утсаар дагуулах**, дараа нь **↔ Утсыг тэнийлгэх** дараад уртыг уншиж бич.'); await okAns(bus, 'thread'); bot.task();
+  await bot.ask('Муруй шугамын уртыг утсаар яаж хэмжив?', ['Утсаар дагуулж, тэнийлгээд шугамаар хэмжинэ', 'Утсыг жинлэнэ', 'Шууд шугамаар'], 0, 'Зөв! Газрын зураг дээрх гол, замын уртыг ингэж хэмждэг.', 'Хийсэн алхмаа сана.');
+  await bot.say('📋 **🔄 Өөр бие** дараад **аяганы амсрын тойрог**-ийг хэмж.'); await okAns(bus, 'thread'); bot.task();
+  await bot.ask('Аяганы диаметр 8 см. Тойргийг тооцоолох томьёо аль вэ?', ['C = 3.14 · d ≈ 25.1 см', 'C = d + 3.14', 'C = d · d'], 0, 'Зөв! Утсаар хэмжсэн утга тооцооллоо тохирч байна.', 'π ≈ 3.14.'); bot.step();
+  lab.setScene('cal');
+  await bot.say('**🔧 Штангенциркуль.** Нониус гэдэг доод хөдлөх хуваарь нь **0.1 мм** хүртэл нарийвчилж өгдөг. 📋 Боолтны диаметрийг **мм**-ээр уншиж бич.'); await okAns(bus, 'cal'); bot.task();
+  await bot.ask('Штангенциркулийн нарийвчлал хэд вэ?', ['0.1 мм', '1 мм', '1 см'], 0, 'Зөв! Шугамаас 10 дахин нарийн.', 'Нониус.');
+  await bot.ask('Хоолойн **дотор** диаметрийг юугаар хэмжих вэ?', ['Штангенциркулийн дээд жижиг хошуугаар', 'Шугамаар', 'Утсаар'], 0, 'Зөв! Дээд хошуу дотор хэмжээ, сүүл нь гүн хэмждэг.', 'Хошуунууд.');
+  await bot.ask('Уртын СИ нэгж юу вэ?', ['Метр (м)', 'Сантиметр', 'Алхам'], 0, 'Зөв! 1 м = 100 см = 1000 мм.', 'Олон улсын систем.'); bot.step();
+  await bot.say('Баяр хүргэе, {name}! 🎉 Чи **шугамаар, утсаар, штангенциркулиар** урт хэмжиж, багажийн **хуваарийн үнэ, нарийвчлал**-ыг ялгалаа.');
+};
+
+/* ---------- №2 · Микрометр, нарийвчлалтай хэмжилт ---------- */
+class Lab7L02 extends Lab7Length{
+  init(){ super.init(); this.scene = 'cal'; }
+  buildCtrl(){ super.buildCtrl(); fillSceneTabs(this, [['cal', '🔧 Штангенциркуль'], ['mic', '🔩 Микрометр']]); }
+}
+Lab7L02.steps = 7;
+Lab7L02.qs = ['Нониусын зарчим', 'Микрометрийн нарийвчлал', 'Нэг хуудасны зузаан', 'Үсний зузаан', 'Алдаа багасгах', 'Аль багаж нарийн'];
+Lab7L02.free = ['Штангенциркулиар 4 биеийг хэмжиж хүснэгтэд бич.', 'Микрометрээр 4 биеийг хэмж. Гильз ба барабаны заалтыг тус тусад нь бич.', 'Нэг биеийг 3 удаа хэмжиж дундажийг ол.'];
+Lab7L02.script = async (bot, lab, bus) => {
+  bot.mix = true;
+  await bot.say('Сайн уу, {name}! 👋 Би **Ухаана**. Өнөөдөр **штангенциркуль (0.1 мм)** ба **микрометр (0.01 мм)**-ээр нарийвчлалтай хэмжинэ. 🔩');
+  await bot.say('📋 Штангенциркулиар боолтны диаметрийг **мм**-ээр уншиж бич: үндсэн хуваариас бүхэл мм, нониусын **давхацсан зураас**-аас аравны орон.'); await okAns(bus, 'cal'); bot.task();
+  await bot.ask('Нониусын аль зураасыг харж аравны оронг уншдаг вэ?', ['Үндсэн хуваарийн зураастай яг давхацсан зураасыг', 'Хамгийн урт зураасыг', 'Эхний зураасыг'], 0, 'Зөв! Давхацсан зураасны дугаар = мм-ийн аравны орон.', 'Зургийг томруулж хар.');
+  await bot.say('📋 **🔄 Өөр бие** дараад зоосны диаметрийг хэмж.'); await okAns(bus, 'cal'); bot.task(); bot.step();
+  lab.setScene('mic');
+  await bot.say('**🔩 Микрометр.** Барабан 1 эргэхэд 0.5 мм шилжинэ, барабан 50 хуваарьтай. Хэмжээ = **гильзийн заалт + барабаны хуваарь × 0.01 мм**. 📋 Зүүний диаметрийг уншиж бич.'); await okAns(bus, 'mic'); bot.task();
+  await bot.ask('Микрометрийн нарийвчлал хэд вэ?', ['0.01 мм', '0.1 мм', '1 мм'], 0, 'Зөв! 0.5 мм : 50 = 0.01 мм.', '0.5-ыг 50-д хуваа.');
+  await bot.say('📋 **🔄 Өөр бие** дараад зэс утсыг хэмж.'); await okAns(bus, 'mic'); bot.task(); bot.step();
+  await bot.ask('10 хуудас цаасны зузаан 0.97 мм. Нэг хуудас хэд вэ?', ['0.097 мм', '9.7 мм', '0.97 мм'], 0, 'Зөв! Нимгэн зүйлийг олноор нь хэмжээд хуваадаг.', '10-д хуваа.');
+  await bot.ask('Хүний үсний зузаан (≈ 0.07 мм)-ыг юугаар хэмжих вэ?', ['Микрометр', 'Шугам', 'Утас'], 0, 'Зөв!', 'Хамгийн нарийн багаж.');
+  await bot.ask('Хэмжилтийн алдааг багасгахын тулд юу хийх вэ?', ['Хэд хэдэн удаа хэмжиж дундажийг авах', 'Нэг л удаа хэмжих', 'Нүдээ ташуу харах'], 0, 'Зөв! Нүдээ хуваарьт перпендикуляр байрлуулж, олон удаа хэмжинэ.', 'Дундаж.');
+  await bot.ask('Аль багаж хамгийн нарийвчлалтай вэ?', ['Микрометр (0.01 мм)', 'Штангенциркуль (0.1 мм)', 'Шугам (1 мм)'], 0, 'Зөв! Хэмжих зүйлээс хамаарч багажаа сонгоно.', 'Хуваарийн үнэ.'); bot.step();
+  await bot.say('Баяр хүргэе, {name}! 🎉 Чи **штангенциркуль, микрометрээр** нарийвчлалтай хэмжиж, **алдааг багасгах** аргыг сурлаа.');
+};
+
+/* ---------- №3 · Эзлэхүүн тооцоолох, шингэний эзлэхүүн ---------- */
+class Lab7L03 extends Lab7Volume{ buildCtrl(){ super.buildCtrl(); fillSceneTabs(this, [['box', '📦 Зөв хэлбэртэй бие'], ['cyl', '🧪 Мензурк']]); } }
+Lab7L03.steps = 5;
+Lab7L03.qs = ['Эзлэхүүний нэгж', 'Литр ба см³', 'Хуваарийн үнэ', 'Мензуркт ус хэд', 'Хотгор гадаргуу', 'м³-ийг л болгох'];
+Lab7L03.free = ['4 биеийн эзлэхүүнийг V = a·b·c-ээр бодож шалга.', 'Мензуркийн хуваарийн үнийг ол.', 'Ангийн өрөөний эзлэхүүнийг (урт × өргөн × өндөр) тооцоол.'];
+Lab7L03.script = async (bot, lab, bus) => {
+  bot.mix = true;
+  await bot.say('Сайн уу, {name}! 👋 Би **Ухаана**. Бие орон зайд хэр их зай эзэлж байгааг **эзлэхүүн** гэнэ. Өнөөдөр зөв хэлбэртэй биеийн эзлэхүүнийг тооцоолж, шингэний эзлэхүүнийг хэмжинэ. 📦');
+  await bot.say('📋 Тоосгоны эзлэхүүнийг **V = a · b · c**-ээр бодоод **см³**-ээр бич.'); await okAns(bus, 'box'); bot.task();
+  await bot.say('📋 **🔄 Өөр бие** дараад хайрцгийн эзлэхүүнийг бод.'); await okAns(bus, 'box'); bot.task();
+  await bot.ask('Эзлэхүүний СИ нэгж юу вэ?', ['м³', 'м²', 'кг'], 0, 'Зөв! Жижиг биед см³, шингэнд л, мл хэрэглэнэ.', 'Урт × урт × урт.');
+  await bot.ask('1 литр хэдэн см³ вэ?', ['1000 см³', '100 см³', '10 см³'], 0, 'Зөв! 1 л = 1 дм³ = 1000 см³, 1 мл = 1 см³.', 'дм = 10 см.'); bot.step();
+  lab.setScene('cyl');
+  await bot.say('**🧪 Мензурк** — шингэний эзлэхүүн хэмжих хуваарьтай сав.');
+  await bot.ask('Мензуркийн 10 ба 20 мл-ийн хооронд 5 зай байна. Хуваарийн үнэ хэд вэ?', ['2 мл', '10 мл', '5 мл'], 0, 'Зөв! (20 − 10) : 5 = **2 мл**.', 'Ялгаврыг зайн тоонд хуваа.');
+  await bot.ask('Мензуркт одоо хэдэн мл ус байна вэ?', ['50 мл', '5 мл', '500 мл'], 0, 'Зөв! Усны түвшинг **хотгор гадаргуугийн доод цэг**-ээр уншина.', 'Хуваарийг хар.');
+  await bot.ask('Мензуркийн заалтыг уншихдаа нүдээ хаана байрлуулах вэ?', ['Шингэний түвшинтэй нэг өндөрт', 'Дээрээс', 'Доороос'], 0, 'Зөв! Ташуу харвал алдаа гарна.', 'Нүд ба түвшин.'); bot.step();
+  await bot.ask('Усан торх 0.2 м³ эзлэхүүнтэй. Хэдэн литр ус багтах вэ?', ['200 л', '20 л', '2000 л'], 0, 'Зөв! 1 м³ = 1000 л.', '0.2 · 1000.'); bot.step();
+  await bot.say('Баяр хүргэе, {name}! 🎉 Чи **V = a·b·c**, эзлэхүүний нэгж, **мензуркийн хуваарийн үнэ**, зөв унших аргыг эзэмшлээ.');
+};
+
+/* ---------- №4 · Мензуркаар биеийн эзлэхүүн хэмжих ---------- */
+class Lab7L04 extends Lab7Volume{ init(){ super.init(); this.scene = 'cyl'; } buildCtrl(){ super.buildCtrl(); noTabs(); } }
+Lab7L04.steps = 5;
+Lab7L04.qs = ['Таамаглал: ус яах', 'Түрэгдсэн шингэн', 'Хоёр дахь бие', 'Томьёо', 'Ус бага бол', 'Хөвдөг бие'];
+Lab7L04.free = ['4 биеийн эзлэхүүнийг мензуркаар хэмжиж хүснэгтэд бич.', 'Өндөгний эзлэхүүнийг хэмжээд массаар нь нягтыг тооцоол (60 г).'];
+Lab7L04.script = async (bot, lab, bus) => {
+  bot.mix = true;
+  await bot.say('Сайн уу, {name}! 👋 Би **Ухаана**. Чулуу, түлхүүр мэт **жигд бус хэлбэртэй** биеийн эзлэхүүнийг шугамаар хэмжих боломжгүй. Тэгвэл яах вэ? 🪨');
+  await bot.predict('Мензуркт чулуу хийвэл усны түвшин яах вэ?', ['Өснө', 'Буурна', 'Өөрчлөгдөхгүй'], 0);
+  await bot.say('📋 **⬇ Мензурт хийх** дараад шинэ түвшинг уншиж, **V = V₂ − V₁**-ээр чулууны эзлэхүүнийг бич. (V₁ = 50 мл)'); await okAns(bus, 'cyl'); bot.task();
+  await bot.ask('Яагаад ус өссөн бэ?', ['Чулуу өөрийн эзлэхүүнтэй тэнцүү усыг түрж гаргасан', 'Ус халсан', 'Чулуу ус шингээсэн'], 0, 'Зөв! **Түрэгдсэн шингэний эзлэхүүн = биеийн эзлэхүүн.**', 'Зай эзлэх.'); bot.step();
+  await bot.say('📋 **🔄 Өөр бие** дараад боолтны эзлэхүүнийг хэмж.'); await okAns(bus, 'cyl'); bot.task();
+  await bot.ask('Боолт: V₁ = 50 мл, V₂ = 56 мл. V хэд вэ?', ['6 см³', '106 см³', '56 см³'], 0, 'Зөв! 1 мл = 1 см³.', 'Хасах.');
+  await bot.ask('Томьёо аль нь вэ?', ['V = V₂ − V₁', 'V = V₁ + V₂', 'V = V₁ · V₂'], 0, 'Зөв!', 'Ялгавар.'); bot.step();
+  await bot.ask('Мензуркт ус хэт бага хийвэл юу болох вэ?', ['Бие бүрэн живэхгүй тул буруу хэмжинэ', 'Илүү нарийн болно', 'Юу ч болохгүй'], 0, 'Зөв! Бие бүхэлдээ усанд живсэн байх ёстой, гэхдээ ус халихгүй байх ёстой.', 'Бүрэн дүрэх.');
+  await bot.ask('Модон шоо хөвж байвал эзлэхүүнийг яаж хэмжих вэ?', ['Нимгэн зүүгээр бүрэн живүүлж хэмжинэ', 'Хэмжих боломжгүй', 'Хөвсөн хэвээр нь'], 0, 'Зөв! Зүүний эзлэхүүн маш бага тул тооцохгүй.', 'Бүрэн живүүлэх.'); bot.step();
+  await bot.say('Баяр хүргэе, {name}! 🎉 Чи **түрэгдсэн шингэний арга**-аар жигд бус биеийн эзлэхүүнийг хэмжиж сурлаа.');
+};
+
+/* ---------- №6 · Масс хэмжих (дэнс), масс ба жин ---------- */
+class Lab7L06 extends Lab7Volume{ init(){ super.init(); this.scene = 'bal'; } buildCtrl(){ super.buildCtrl(); noTabs(); } }
+Lab7L06.steps = 4;
+Lab7L06.qs = ['Таамаглал: дэнс', 'Масс гэж юу вэ', 'Масс ба жин', 'Сар дээрх масс', 'Массын нэгж', 'Инерц'];
+Lab7L06.free = ['4 биеийн массыг дэнсээр хэмжиж хүснэгтэд бич.', 'Хамгийн цөөн жингээр 47 г-ийг хэрхэн бүрдүүлэх вэ?'];
+Lab7L06.script = async (bot, lab, bus) => {
+  bot.mix = true;
+  await bot.say('Сайн уу, {name}! 👋 Би **Ухаана**. Өнөөдөр **дэнс**-ээр биеийн **масс**-ыг хэмжиж, **масс жин хоёр ялгаатай** гэдгийг ойлгоно. ⚖️');
+  await bot.predict('Дэнсний хоёр тавга тэнцвэрт байвал…', ['Хоёр талын масс тэнцүү', 'Зүүн тал хүнд', 'Юу ч хэлэх боломжгүй'], 0);
+  await bot.say('📋 Зүүн тавганд чулуу байна. Баруун тавганд жингүүдийг товшиж тавиад дэнсийг **тэнцвэржүүл**, дараа нь массыг **г**-аар бич.'); await okAns(bus, 'bal'); bot.task();
+  await bot.say('📋 **🔄 Өөр бие** дараад боолтны массыг хэмж.'); await okAns(bus, 'bal'); bot.task();
+  await bot.ask('Масс гэж юу вэ?', ['Биеийн бодисын хэмжээ, инерцийн хэмжүүр — кг-аар хэмжинэ', 'Биеийг дэлхий татах хүч', 'Биеийн эзлэхүүн'], 0, 'Зөв! Масс — **кг**, жин — хүч, **Н**-оор хэмжинэ.', 'Нэгжийг сана.');
+  await bot.ask('Масс ба жингийн ялгаа юу вэ?', ['Масс газраас үл хамаарна, жин нь татах хүчнээс хамаарна', 'Ижил зүйл', 'Жин нь кг-аар хэмжигдэнэ'], 0, 'Зөв! Дэнс массыг харьцуулж хэмждэг тул Сар дээр ч ижил заана.', 'Сар дээр юу өөрчлөгдөх вэ?'); bot.step();
+  await bot.ask('60 кг сансрын нисгэгч Сар дээр очвол масс нь хэд вэ?', ['60 кг — өөрчлөгдөхгүй', '10 кг', '0 кг'], 0, 'Зөв! Харин жин нь ≈ 6 дахин багасна.', 'Масс өөрчлөгдөх үү?');
+  await bot.ask('1 тонн хэдэн кг вэ?', ['1000 кг', '100 кг', '10 кг'], 0, 'Зөв! 1 кг = 1000 г, 1 г = 1000 мг.', 'Тонн.');
+  await bot.ask('Хоосон ба ачаатай тэрэгний алийг нь түлхэж хөдөлгөхөд хэцүү вэ?', ['Ачаатай — масс их, инерц их', 'Хоосон', 'Ижил'], 0, 'Зөв! Масс их бол хурдаа өөрчлөхөд хэцүү — **инерц**.', 'Масс ба инерц.'); bot.step();
+  await bot.say('Баяр хүргэе, {name}! 🎉 Чи **дэнсээр масс хэмжиж**, **масс ба жингийн ялгаа**-г ойлголоо.');
+};
+
+/* ---------- №7 · Хатуу биеийн нягт ---------- */
+class Lab7L07 extends Lab7Density{}
+Lab7L07.steps = 6;
+Lab7L07.qs = ['Нягт гэж юу вэ', 'Эзлэхүүн олох', 'Хөнгөн цагааны нягт', 'Төмрийн нягт', 'Модны нягт', 'Нягтын нэгж', 'Ижил масс', 'Масс олох'];
+Lab7L07.free = ['5 биеийг жинлэж, усанд хийж нягтыг нь тооцоолоод хүснэгтэд бич.', 'Хамгийн нягт ба хамгийн сийрэг биеийг ол.'];
+Lab7L07.script = async (bot, lab, bus) => {
+  bot.mix = true;
+  await bot.say('Сайн уу, {name}! 👋 Би **Ухаана**. Ижил хэмжээтэй төмөр ба мод — аль нь хүнд вэ? Үүнийг **нягт** тодорхойлдог. Өнөөдөр хатуу биеийн нягтыг хэмжиж тооцоолно. 🧱');
+  await bot.ask('Нягт гэж юу вэ?', ['Нэгж эзлэхүүн дэх бодисын масс: ρ = m / V', 'Биеийн жин', 'Биеийн хэмжээ'], 0, 'Зөв! Нягтыг **ρ** (ро) үсгээр тэмдэглэнэ.', 'Масс ÷ эзлэхүүн.');
+  await bot.say('📋 **⬜ Хөнгөн цагаан**-ыг сонгоод **⚖️ Жинлэх**, дараа нь **💧 Цилиндрт хийх** дар.');
+  bus.mark(); await bus.wait(e => e.type === 'weigh' && e.k === 'alu'); await bus.wait(e => e.type === 'dip' && e.k === 'alu' && e.liq === 'water'); bot.task();
+  await bot.ask('Усны түвшин 100-аас 110 мл болсон. Эзлэхүүн хэд вэ?', ['10 см³', '110 см³', '100 см³'], 0, 'Зөв! V = 110 − 100 = 10 см³.', 'Ялгавар.');
+  await bot.ask('m = 27 г, V = 10 см³. Нягт хэд вэ?', ['2.7 г/см³', '270 г/см³', '0.37 г/см³'], 0, 'Зөв! ρ = 27 : 10 = **2.7 г/см³**.', 'm ÷ V.'); bot.step();
+  await bot.say('📋 **⬛ Төмөр**-ийг жинлээд цилиндрт хий.'); bus.mark(); await bus.wait(e => e.type === 'weigh' && e.k === 'iron'); await bus.wait(e => e.type === 'dip' && e.k === 'iron'); bot.task();
+  await bot.ask('Төмөр: m = 39 г, V = 5 см³. Нягт хэд вэ?', ['7.8 г/см³', '195 г/см³', '0.13 г/см³'], 0, 'Зөв! Төмөр хөнгөн цагаанаас ≈ 3 дахин нягт.', '39 : 5.');
+  await bot.say('📋 **🟫 Нарс мод**-ыг жинлээд **📌 Зүүгээр бүрэн живүүлэх**-ийг чагтлаад цилиндрт хий.'); bus.mark(); await bus.wait(e => e.type === 'weigh' && e.k === 'wood'); await bus.wait(e => e.type === 'dip' && e.k === 'wood' && e.pin); bot.task();
+  await bot.ask('Мод: m = 13.5 г, V = 27 см³. Нягт хэд вэ?', ['0.5 г/см³', '2 г/см³', '364 г/см³'], 0, 'Зөв! Мод уснаас сийрэг.', '13.5 : 27.'); bot.step();
+  await bot.ask('1 г/см³ хэдэн кг/м³ вэ?', ['1000 кг/м³', '1 кг/м³', '100 кг/м³'], 0, 'Зөв! Усны нягт 1000 кг/м³ = 1 г/см³.', '1 м³ = 1 000 000 см³.');
+  await bot.ask('Ижил 1 кг масстай төмөр ба модны алийнх нь эзлэхүүн их вэ?', ['Мод — нягт бага', 'Төмөр', 'Ижил'], 0, 'Зөв! V = m / ρ.', 'Нягт бага бол?');
+  await bot.ask('Хөнгөн цагаан шоо (ρ = 2.7 г/см³) 100 см³ бол масс нь хэд вэ?', ['270 г', '37 г', '2.7 г'], 0, 'Зөв! m = ρ · V = 2.7 · 100 = 270 г.', 'm = ρV.'); bot.step();
+  await bot.say('Баяр хүргэе, {name}! 🎉 Чи хатуу биеийн **масс, эзлэхүүнийг хэмжиж**, **нягт ρ = m / V**-г тооцоолж, **m = ρV, V = m/ρ**-г хэрэглэлээ.');
+};
+
+/* ---------- №8 · Шингэний нягт ---------- */
+const LIQ8 = {water:{n:'Ус', rho:1, col:'rgba(56,189,248,.55)'}, milk:{n:'Сүү', rho:1.03, col:'rgba(250,250,245,.95)'}, oil:{n:'Ургамлын тос', rho:.92, col:'rgba(250,204,21,.7)'},
+  brine:{n:'Давстай ус', rho:1.15, col:'rgba(14,116,144,.45)'}, spirit:{n:'Спирт', rho:.79, col:'rgba(226,232,240,.7)'}, honey:{n:'Зөгийн бал', rho:1.42, col:'rgba(217,119,6,.85)'}};
+class Lab7LiqDen extends SimLab{
+  init(){ this.liq = 'water'; this.V = 0; this.Vs = 0; this.empty = false; this.ok = {}; }
+  get M(){ return 60 + LIQ8[this.liq].rho * this.V; }
+  buildCtrl(){
+    this.panels('<div class="panel"><div class="ptitle">Шингэн</div><div class="row" id="cLq"></div></div><div class="panel"><div id="sV"></div><div class="row" style="margin-top:.3em"><button id="bE">⚖️ Хоосон мензурк жинлэх</button></div></div>' + ansHTML('Нягт ρ, г/см³'));
+    this.choice('cLq', Object.entries(LIQ8).map(([k, v]) => [k, v.n]), this.liq, k => { this.liq = k; this.setSlider('sV', 0); this.emit({type:'liq', k}); });
+    this.slider('sV', 0, 100, 10, this.V, v => 'Хийсэн шингэн V = <b>' + v + ' мл</b>', (v, d) => { this.V = v; if (d) this.emit({type:'pour', liq:this.liq, V:v, M:this.M}); });
+    this.btn('bE', () => { this.setSlider('sV', 0); this.empty = true; this.emit({type:'empty'}); this.toast('Хоосон мензурк: 60 г'); });
+    this.btn('bAns', () => { const v = ansVal(); if (isNaN(v)){ this.toast('Тоо оруул'); return; } if (!this.V){ this.toast('Эхлээд шингэн хий'); return; }
+      const r = LIQ8[this.liq].rho, ok = Math.abs(v - r) < .015; this.toast(ok ? '✅ Зөв!' : '❌ Дахин бод'); if (ok) this.ok[this.liq] = 1;
+      this.rows.unshift([LIQ8[this.liq].n, this.V, (this.M).toFixed(1), (this.M - 60).toFixed(1), v, ok ? '✅' : '❌']); if (this.rows.length > 8) this.rows.pop(); this.renderTable(); this.emit({type:'ans', s:'liq', liq:this.liq, ok}); });
+    this.btn('bNext', () => { const ks = Object.keys(LIQ8); this.liq = ks[(ks.indexOf(this.liq) + 1) % ks.length]; this.sel('cLq', this.liq); this.setSlider('sV', 0); $('iAns').value = ''; });
+  }
+  renderTable(){ this.table(this.rows.length ? 'm = M − 60 г, ρ = m / V' : 'Шингэн хийж жинлээд нягтыг тооцоол', ['Шингэн', 'V, мл', 'M (сав+шингэн), г', 'm, г', 'Таны ρ', ''], this.rows); }
+  update(dt){ this.Vs += (this.V - this.Vs) * Math.min(1, dt * 4); }
+  draw(c, W, H){
+    c.fillStyle = '#f8fafc'; c.fillRect(0, 0, W, H); const sx = W * .3, sy = H * .82;
+    c.fillStyle = '#334155'; roundRect(c, sx - 90, sy, 180, 34, 8); c.fill(); c.fillStyle = '#111827'; roundRect(c, sx - 52, sy + 6, 104, 22, 4); c.fill();
+    tx(c, this.M.toFixed(1) + ' г', sx, sy + 23, 'bold 16px monospace', '#4ade80', 'center');
+    const cw = 54, ch = H * .62, ct = sy - ch, L = LIQ8[this.liq], lh = ch * .9 * this.Vs / 100;
+    c.fillStyle = L.col; c.fillRect(sx - cw / 2 + 3, sy - 4 - lh, cw - 6, lh);
+    c.strokeStyle = '#475569'; c.lineWidth = 2.5; c.beginPath(); c.moveTo(sx - cw / 2, ct); c.lineTo(sx - cw / 2, sy - 2); c.lineTo(sx + cw / 2, sy - 2); c.lineTo(sx + cw / 2, ct); c.stroke();
+    for (let v = 0; v <= 100; v += 10){ const y = sy - 4 - ch * .9 * v / 100; c.strokeStyle = '#334155'; c.lineWidth = 1; c.beginPath(); c.moveTo(sx + cw / 2 - 10, y); c.lineTo(sx + cw / 2, y); c.stroke(); if (v % 20 === 0) tx(c, v, sx + cw / 2 + 4, y + 4, '10px sans-serif', '#334155'); }
+    tx(c, 'мл', sx + cw / 2 + 4, ct - 6, '10px sans-serif', '#334155'); tag(c, L.n, sx, ct - 18, '#1f3c9e');
+    const bx = W * .55, by = H * .08, bw = W * .42, bh = H * .62; c.fillStyle = '#fff'; c.strokeStyle = '#cbd5e1'; c.lineWidth = 1; roundRect(c, bx, by, bw, bh, 10); c.fill(); c.stroke();
+    tx(c, 'Олсон нягтууд → шилэн саванд давхарлавал', bx + 10, by + 20, 'bold 12px sans-serif', '#1f3c9e');
+    const done = Object.keys(this.ok).sort((a, b) => LIQ8[a].rho - LIQ8[b].rho), jx = bx + bw * .5, jw = bw * .5, jb = by + bh - 14, jh = bh - 50;
+    c.strokeStyle = '#94a3b8'; c.lineWidth = 2; c.strokeRect(jx - jw / 2, jb - jh, jw, jh);
+    done.slice().reverse().forEach((k, i) => { const hh = jh / 6, y = jb - (i + 1) * hh; c.fillStyle = LIQ8[k].col; c.fillRect(jx - jw / 2 + 2, y, jw - 4, hh); tx(c, LIQ8[k].n + ' ' + LIQ8[k].rho, jx, y + hh / 2 + 4, 'bold 11px sans-serif', '#1d2433', 'center'); });
+    if (!done.length) tx(c, 'Зөв тооцоолсон шингэн энд давхарлагдана', jx, jb - jh / 2, '11px sans-serif', '#94a3b8', 'center');
+    tx(c, 'Хоосон мензурк = 60 г', sx, H * .06, 'bold 13px sans-serif', '#475569', 'center');
+  }
+}
+Lab7LiqDen.steps = 7;
+Lab7LiqDen.qs = ['Шингэний масс олох', 'Сүүний нягт', 'Тос яагаад дээр', 'Нягт эзлэхүүнээс хамаарах уу', 'Зөгийн балны масс', 'Хамгийн доор'];
+Lab7LiqDen.free = ['6 шингэний нягтыг тооцоолоод шилэн саванд давхарлагдах дарааллыг таа.', 'Ижил 50 мл ус ба зөгийн балны масс хэд дахин ялгаатай вэ?'];
+Lab7LiqDen.script = async (bot, lab, bus) => {
+  bot.mix = true;
+  await bot.say('Сайн уу, {name}! 👋 Би **Ухаана**. Цайнд тос хийхэд яагаад дээрээ хөвдөг вэ? Өнөөдөр **шингэний нягт**-ыг хэмжинэ. Арга: хоосон савыг жинлэх → шингэн хийж жинлэх → **m = M − m₀**, **ρ = m / V**. 🥛');
+  await bot.say('📋 **⚖️ Хоосон мензурк жинлэх** дар.'); await bus.wait(e => e.type === 'empty'); bot.task();
+  await bot.say('📋 **Ус** сонгоод **100 мл** хий. Жинг уншаад нягтыг тооцоолж бич.'); await bus.wait(e => e.type === 'pour' && e.liq === 'water' && e.V === 100); await okAns(bus, 'liq'); bot.task();
+  await bot.ask('Сав+ус 160 г, хоосон сав 60 г. Усны масс хэд вэ?', ['100 г', '160 г', '220 г'], 0, 'Зөв! ρ = 100 г : 100 см³ = 1 г/см³.', 'Хасах.'); bot.step();
+  await bot.say('📋 **Сүү**-г сонгоод **50 мл** хийж нягтыг ол.'); bus.mark(); await bus.wait(e => e.type === 'ans' && e.liq === 'milk' && e.ok, true); bot.task();
+  await bot.ask('Сүүний нягт уснаас бага зэрэг их (1.03 г/см³) байгаа нь юутай холбоотой вэ?', ['Сүүнд уураг, сахар, эрдэс ууссан', 'Сүү цагаан', 'Сүү халуун'], 0, 'Зөв! Ууссан бодис нягтыг ихэсгэдэг (давстай ус ч мөн адил).', 'Найрлага.');
+  await bot.say('📋 **Ургамлын тос**-ны нягтыг ол.'); bus.mark(); await bus.wait(e => e.type === 'ans' && e.liq === 'oil' && e.ok, true); bot.task();
+  await bot.ask('Тос яагаад ус, цайны дээр хөвдөг вэ?', ['Тосны нягт (0.92) уснаас бага', 'Тос хөнгөн өнгөтэй', 'Тос халуун'], 0, 'Зөв! Нягт бага шингэн дээр, их нь доор давхарлана.', 'Нягтыг харьцуул.'); bot.step();
+  await bot.ask('Усыг 100 мл-ээс 50 мл болговол нягт нь яах вэ?', ['Өөрчлөгдөхгүй — бодисын шинж', '2 дахин багасна', '2 дахин ихэснэ'], 0, 'Зөв! Масс ба эзлэхүүн хамт багасна.', 'ρ = m / V.');
+  await bot.ask('Зөгийн бал (1.42 г/см³) 10 мл-ийн масс хэд вэ?', ['14.2 г', '1.42 г', '7 г'], 0, 'Зөв! m = ρV.', 'Үржүүл.');
+  await bot.ask('Ус, тос, зөгийн бал, спиртийг нэг шилэнд хийвэл хамгийн доор юу байх вэ?', ['Зөгийн бал', 'Спирт', 'Тос'], 0, 'Зөв! Хамгийн нягт нь доор.', 'Хамгийн их нягт.'); bot.step();
+  await bot.say('Баяр хүргэе, {name}! 🎉 Чи **шингэний масс, эзлэхүүнийг хэмжиж нягтыг тооцоолж**, шингэн яагаад давхарладгийг ойлголоо.');
+};
+
+/* ---------- №9 · Хөвөх, живэх, агаарт хөөрөх ---------- */
+class Lab7L09 extends Lab7Density{}
+Lab7L09.steps = 6;
+Lab7L09.qs = ['Таамаглал: мод', 'Хөвөх нөхцөл', 'Таамаглал: мөс', 'Мөс', 'Таамаглал: өндөг', 'Давстай ус ба өндөг', 'Мөс спиртэнд', 'Халуун агаарын бөмбөлөг', 'Гелитэй бөмбөлөг'];
+Lab7L09.free = ['Бие бүрийг 3 шингэнд хийж хөвөх/живэхийг хүснэгтэд тэмдэглэ.', 'Өндгийг хөвүүлэх шингэнийг ол. Яагаад?'];
+Lab7L09.script = async (bot, lab, bus) => {
+  bot.mix = true;
+  await bot.say('Сайн уу, {name}! 👋 Би **Ухаана**. Хөвөх эсэх нь биеийн хэмжээнээс бус **нягт**-аас хамаардаг. Шалгая! 🛶');
+  await bot.predict('**🟫 Нарс мод (0.5 г/см³)**-ыг усанд хийвэл…', ['Хөвнө', 'Живнэ'], 0);
+  await bot.say('📋 Модыг сонгоод **💧 Цилиндрт хийх** дар (📌 зүү хэрэглэхгүй).'); await bus.wait(e => e.type === 'dip' && e.k === 'wood' && !e.pin && e.liq === 'water'); bot.task();
+  await bot.ask('Бие шингэнд хөвөх нөхцөл аль вэ?', ['ρ бие < ρ шингэн', 'ρ бие > ρ шингэн', 'Бие жижиг байх'], 0, 'Зөв! ρ бие > ρ шингэн бол живнэ, тэнцүү бол шингэн дотор "дүүжлэгдэнэ".', 'Модны ба усны нягт.');
+  await bot.predict('**🧊 Мөс (0.92)**-ийг усанд хийвэл…', ['Хөвнө', 'Живнэ'], 0);
+  await bot.say('📋 Мөсийг усанд хий.'); await bus.wait(e => e.type === 'dip' && e.k === 'ice' && e.liq === 'water' && !e.pin); bot.task();
+  await bot.ask('Мөс яагаад бараг бүхэлдээ живсэн мэт хөвж байна вэ?', ['Нягт нь уснаас арай л бага (0.92 < 1)', 'Мөс хүйтэн', 'Мөс том'], 0, 'Зөв! Тиймээс мөсөн уулын ихэнх хэсэг усан дор байдаг.', 'Нягтыг харьцуул.'); bot.step();
+  await bot.predict('**🥚 Өндөг (1.08)**-ийг цэвэр усанд хийвэл…', ['Хөвнө', 'Живнэ'], 1);
+  await bot.say('📋 Өндгийг **Ус**, дараа нь **Давстай ус**-анд хий.'); bus.mark(); const L = new Set(); while (!(L.has('water') && L.has('brine'))){ const e = await bus.wait(e => e.type === 'dip' && e.k === 'egg' && !e.pin, true); L.add(e.liq); } bot.task();
+  await bot.ask('Давстай усанд өндөг яагаад хөвөв?', ['Давстай ус (1.15) өндөгнөөс (1.08) нягт', 'Давс өндгийг хөнгөлсөн', 'Ус хүйтэн'], 0, 'Зөв! Үхсэн тэнгист хүн живдэггүй шалтгаан ч энэ.', 'Нягт.');
+  await bot.ask('Мөсийг спирт (0.79)-д хийвэл?', ['Живнэ', 'Хөвнө'], 0, 'Зөв! 0.92 > 0.79.', 'Нягтыг харьцуул.'); bot.step();
+  await bot.say('**🎈 Агаарт хөөрөх.** Хий ч мөн биеийг өргөдөг. Агаарын нягт ≈ 1.29 кг/м³, халуун агаарынх ≈ 0.95 кг/м³, гелийнх ≈ 0.18 кг/м³.');
+  await bot.ask('Халуун агаарын бөмбөлөг яагаад хөөрдөг вэ?', ['Доторх халуун агаар гаднах хүйтэн агаараас сийрэг', 'Салхи үлээдэг', 'Бөмбөлөг хөнгөн даавуу'], 0, 'Зөв! Бөмбөлөг + доторх хийн дундаж нягт агаарынхаас бага бол хөөрнө.', 'Нягт.');
+  await bot.ask('Гелитэй бөмбөлөг яагаад дээш хөөрдөг вэ?', ['Гели агаараас ≈ 7 дахин сийрэг', 'Гели халуун', 'Бөмбөлөг цахилгаантай'], 0, 'Зөв! Агаарт ч шингэнд ч хөвөх нөхцөл адилхан: ρ бие < ρ орчин.', 'Нягт.'); bot.step();
+  await bot.say('Баяр хүргэе, {name}! 🎉 Чи **хөвөх, живэх нөхцөлийг нягттай холбож**, **агаарт хөөрөх**-ийг тайлбарлалаа.');
+};
+
+/* ---------- №11 · Өргөх хүчний бодлого ---------- */
+class Lab7L11 extends Lab7Buoy{}
+Lab7L11.steps = 5;
+Lab7L11.qs = ['Таамаглал: төмөр', 'Төмрийн өргөх хүч', 'Ижил эзлэхүүн', 'Спиртэнд', 'Хагас дүрэхэд', 'Бодлого: чулуу', 'Бодлого: хөвөх нөхцөл'];
+Lab7L11.free = ['Гурван биеийн өргөх хүчийг 3 шингэнд хэмжиж хүснэгт хий.', 'F_A = ρgV-ээр тооцоолоод динамометрээр шалга.'];
+Lab7L11.script = async (bot, lab, bus) => {
+  bot.mix = true;
+  await bot.say('Сайн уу, {name}! 👋 Би **Ухаана**. Өнөөдөр **өргөх хүчийг тооцоолж, туршилтаар шалгана**. Томьёо: **F_A = ρ_ш · g · V** (g = 9.8 Н/кг). 🧮');
+  await bot.predict('**Төмөр 50 см³**-ыг усанд бүтэн дүрвэл өргөх хүч хэд байх вэ?', ['0.49 Н', '3.8 Н', '0 Н'], 0);
+  await bot.say('📋 **Төмөр 50 см³**-ыг сонгоод усанд бүтэн дүр.'); await bus.wait(e => e.type === 'buoy' && e.body === 'fe' && e.liq === 'water' && e.frac === 1); bot.task();
+  await bot.ask('Төмрийн өргөх хүч яагаад 0.49 Н вэ?', ['1000 · 9.8 · 0.00005 = 0.49 Н', 'Төмөр хүнд', '7.8 · 50'], 0, 'Зөв! Өргөх хүч биеийн бодисоос бус **эзлэхүүн**-ээс хамаарна.', 'V = 50 см³ = 0.00005 м³.');
+  await bot.ask('50 см³ төмөр ба 50 см³ хөнгөн цагааны өргөх хүч?', ['Ижил', 'Төмөрт их', 'Хөнгөн цагаанд их'], 0, 'Зөв! Ижил эзлэхүүн → ижил өргөх хүч.', 'F_A = ρgV.'); bot.step();
+  await bot.say('📋 Шингэнийг **Спирт** болгож мөн бүтэн дүр.'); await bus.wait(e => e.type === 'buoy' && e.body === 'fe' && e.liq === 'spirit' && e.frac === 1); bot.task();
+  await bot.ask('Спиртэнд өргөх хүч хэд вэ? (ρ = 790 кг/м³)', ['≈ 0.39 Н', '≈ 0.49 Н', '≈ 0.6 Н'], 0, 'Зөв! 790 · 9.8 · 0.00005 ≈ 0.39 Н.', 'Нягтыг сольж тооцоол.');
+  await bot.ask('Биеийг хагас дүрвэл өргөх хүч?', ['2 дахин бага', 'Ижил', '2 дахин их'], 0, 'Зөв! V-д зөвхөн дүрсэн хэсэг орно.', 'Дүрсэн эзлэхүүн.'); bot.step();
+  await bot.button('Бодлого ✔');
+  await bot.ask('Чулуу агаарт 5 Н, усанд 3 Н заасан. Өргөх хүч хэд вэ?', ['2 Н', '8 Н', '3 Н'], 0, 'Зөв! F_A = 5 − 3 = 2 Н.', 'Хасах.');
+  await bot.ask('Жин нь 6 Н бие усанд бүтэн дүрэхэд 8 Н өргөх хүч авах бол?', ['Хөвж гарна', 'Живнэ', 'Дүүжлэгдэнэ'], 0, 'Зөв! F_A > P бол дээш хөвнө.', 'Хүчийг харьцуул.'); bot.step();
+  await bot.say('Баяр хүргэе, {name}! 🎉 Чи **F_A = ρgV**-ээр өргөх хүчийг тооцоолж, туршилтаар шалгаж, бодлого бодлоо.');
+};
+
+/* ---------- №13 · Хугацаа хэмжих: дүүжин ба секундомер ---------- */
+class Lab7Time extends SimLab{
+  init(){ this.L = 1; this.on = false; this.ts = 0; this.k = 1; this.sw = {run:false, t0:0, el:0}; }
+  get T(){ return 2 * Math.PI * Math.sqrt(this.L / 9.8); }
+  get ang(){ return this.on ? .3 * Math.cos(2 * Math.PI * this.ts / this.T) : .3; }
+  get swings(){ return this.sw.run || this.sw.el ? Math.floor((this.sw.run ? this.ts - this.sw.t0 : this.sw.el) / this.T + 1e-6) : 0; }
+  buildCtrl(){
+    this.panels('<div class="panel"><div class="ptitle">Дүүжингийн утасны урт</div><div class="row" id="cLn"></div><div class="row" style="margin-top:.3em"><button class="main" id="bRel">▶ Дүүжинг тавих</button></div></div><div class="panel acts"><button class="main" id="bSw">⏱ Эхлүүлэх</button><button id="bSr">↺ Тэглэх</button></div>');
+    this.choice('cLn', [[.25, '25 см'], [.5, '50 см'], [1, '1 м']], this.L, k => { this.L = +k; this.on = false; this.ts = 0; this.sw = {run:false, t0:0, el:0}; this.syncSw(); });
+    this.btn('bRel', () => { this.on = true; this.ts = 0; this.sw = {run:false, t0:0, el:0}; this.syncSw(); this.emit({type:'rel', L:this.L}); });
+    this.btn('bSw', () => { if (!this.on){ this.toast('Эхлээд дүүжинг тавь'); return; }
+      if (!this.sw.run){ this.sw = {run:true, t0:this.ts, el:0}; }
+      else { this.sw.run = false; this.sw.el = this.ts - this.sw.t0; const n = this.swings, t = this.sw.el; this.rows.unshift([this.L * 100 + ' см', n, t.toFixed(2), n ? (t / n).toFixed(2) : '—']); if (this.rows.length > 8) this.rows.pop(); this.renderTable(); this.emit({type:'sw', L:this.L, t, n, T:this.T}); }
+      this.syncSw(); });
+    this.btn('bSr', () => { this.sw = {run:false, t0:0, el:0}; this.syncSw(); });
+  }
+  syncSw(){ const b = $('bSw'); if (b) b.textContent = this.sw.run ? '⏹ Зогсоох' : '⏱ Эхлүүлэх'; }
+  renderTable(){ this.table(this.rows.length ? 'Нэг бүтэн хэлбэлзлийн хугацаа (үе) T = t / n' : 'Дүүжинг тавиад секундомероор 10 хэлбэлзлийг хэмж', ['Урт', 'Хэлбэлзэл n', 'Хугацаа t, с', 'Үе T, с'], this.rows); }
+  update(dt){ if (this.on) this.ts += dt * this.k; }
+  draw(c, W, H){
+    c.fillStyle = '#f8fafc'; c.fillRect(0, 0, W, H); const px = W * .3, py = H * .08, len = H * .78 * Math.sqrt(this.L) / 1, a = this.ang;
+    c.fillStyle = '#334155'; c.fillRect(px - 70, py - 8, 140, 8);
+    c.strokeStyle = 'rgba(148,163,184,.5)'; c.setLineDash([4, 4]); c.beginPath(); c.arc(px, py, len, Math.PI / 2 - .3, Math.PI / 2 + .3); c.stroke(); c.beginPath(); c.moveTo(px, py); c.lineTo(px, py + len + 14); c.stroke(); c.setLineDash([]);
+    const bx = px + Math.sin(a) * len, by = py + Math.cos(a) * len; c.strokeStyle = '#475569'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(px, py); c.lineTo(bx, by); c.stroke();
+    c.fillStyle = '#dc2626'; c.beginPath(); c.arc(bx, by, 14, 0, 7); c.fill();
+    tx(c, 'l = ' + this.L * 100 + ' см', px + 10, py + len / 2, 'bold 12px sans-serif', '#475569');
+    const sx = W * .72, sy = H * .32, R = Math.min(W * .16, H * .26);
+    c.fillStyle = '#111827'; c.beginPath(); c.arc(sx, sy, R, 0, 7); c.fill(); c.fillStyle = '#e5e7eb'; c.fillRect(sx - 8, sy - R - 16, 16, 14);
+    const el = this.sw.run ? this.ts - this.sw.t0 : this.sw.el; tx(c, el.toFixed(2) + ' с', sx, sy + 8, 'bold 26px monospace', '#4ade80', 'center');
+    const ha = el / 60 * 2 * Math.PI - Math.PI / 2; c.strokeStyle = '#f87171'; c.lineWidth = 2; c.beginPath(); c.moveTo(sx, sy); c.lineTo(sx + Math.cos(ha) * R * .85, sy + Math.sin(ha) * R * .85); c.stroke();
+    tx(c, 'Секундомер', sx, sy + R + 22, 'bold 12px sans-serif', '#334155', 'center');
+    tag(c, 'Тоолсон бүтэн хэлбэлзэл: ' + this.swings, sx, sy + R + 52, '#1f3c9e');
+    if (this.k > 1) tx(c, '⏩ ×' + this.k, sx, H * .97, 'bold 11px sans-serif', '#b45309', 'center');
+  }
+}
+Lab7Time.steps = 6;
+Lab7Time.qs = ['Хугацааны нэгж', '1 цаг хэдэн с', 'Таамаглал: 10 хэлбэлзэл', '1 м дүүжингийн үе', 'Таамаглал: богино дүүжин', 'Урт ба үе', 'Олон удаа хэмжих учир', 'Хариу үйлдлийн хугацаа', 'Үргэлжлэх хугацаа'];
+Lab7Time.free = ['3 урттай дүүжингийн үеийг тус бүр 10 хэлбэлзлээр хэмж.', 'Ижил дүүжингийн 10 хэлбэлзлийг 3 удаа хэмжиж дундажийг ол.', '1 хэлбэлзлийг шууд хэмжээд 10 хэлбэлзлийнхтэй харьцуул. Аль нь нарийн бэ?'];
+Lab7Time.script = async (bot, lab, bus) => {
+  bot.mix = true;
+  await bot.say('Сайн уу, {name}! 👋 Би **Ухаана**. Эрт үед хүмүүс хугацааг нар, элсэн цаг, дүүжингээр хэмждэг байв. Өнөөдөр **дүүжин** ба **секундомер**-оор үзэгдлийн **үргэлжлэх хугацаа**-г хэмжинэ. ⏱️');
+  await bot.ask('Хугацааны СИ нэгж юу вэ?', ['Секунд (с)', 'Минут', 'Цаг'], 0, 'Зөв!', 'Олон улсын систем.');
+  await bot.ask('1 цаг хэдэн секунд вэ?', ['3600 с', '60 с', '360 с'], 0, 'Зөв! 1 цаг = 60 мин = 3600 с.', '60 · 60.');
+  await bot.say('Дүүжин нэг талаас нөгөө тал руу очоод **буцаж ирэх**-ийг **нэг бүтэн хэлбэлзэл** гэнэ. Түүний хугацааг **үе (T)** гэнэ.');
+  await bot.predict('1 хэлбэлзлийг шууд хэмжихээс 10 хэлбэлзлийг хэмжээд 10-д хуваах нь…', ['Илүү нарийн', 'Илүү алдаатай', 'Ижил'], 0);
+  await bot.say('📋 Урт **1 м**. **▶ Дүүжинг тавих**, дараа нь **⏱ Эхлүүлэх** дараад **10** бүтэн хэлбэлзэл тоолоод **⏹ Зогсоох** дар.');
+  bus.mark(); let e; do { e = await bus.wait(e => e.type === 'sw' && e.L === 1, true); if (e.n < 10) await bot.say('Ахиад нэг оролд: **10**-аас доошгүй хэлбэлзэл тоол. 🙂'); } while (e.n < 10); bot.task();
+  await bot.ask('1 м дүүжингийн үе ойролцоогоор хэд вэ?', ['≈ 2 с', '≈ 0.2 с', '≈ 20 с'], 0, 'Зөв! T = t / n ≈ 20 с : 10 = 2 с.', 'Хүснэгтийн T.'); bot.step();
+  await bot.predict('Урт **25 см** (4 дахин богино) бол үе…', ['2 дахин богино', '4 дахин богино', 'Ижил'], 0);
+  await bot.say('📋 Уртыг **25 см** болгоод дахин 10 хэлбэлзлийг хэмж.');
+  bus.mark(); do { e = await bus.wait(e => e.type === 'sw' && e.L === .25, true); if (e.n < 10) await bot.say('10 хэлбэлзэл тоолоорой.'); } while (e.n < 10); bot.task();
+  await bot.ask('Дүүжин богиносоход үе яасан бэ?', ['≈ 1 с болж 2 дахин багассан', 'Өөрчлөгдөөгүй', 'Ихэссэн'], 0, 'Зөв! Урт 4 дахин богиносоход үе 2 дахин богиносно. Үе дүүжингийн масс, далайцаас бараг хамаардаггүй — Галилей нээжээ.', 'Хүснэгтийг харьцуул.'); bot.step();
+  await bot.ask('Яагаад олон хэлбэлзлийг нийлүүлж хэмждэг вэ?', ['Товч дарах алдаа олон хэлбэлзэлд хуваагдаж багасна', 'Хурдан дуусна', 'Дүүжин хурдлана'], 0, 'Зөв! Хүний хариу үйлдлийн хугацаа ≈ 0.2 с. 10 хэлбэлзэлд хуваахад алдаа 0.02 с болно.', 'Алдаа хуваагдана.');
+  await bot.ask('Хүний хариу үйлдлийн хугацаа ойролцоогоор хэд вэ?', ['≈ 0.2 с', '≈ 2 с', '≈ 0.002 с'], 0, 'Зөв! Тиймээс спортод цахим хэмжигч ашигладаг.', 'Нүд ирмэх хугацаа.'); bot.step();
+  await bot.ask('Хичээл 08:00-д эхэлж 09:20-д дуусав. Үргэлжлэх хугацаа?', ['80 минут', '120 минут', '20 минут'], 0, 'Зөв! Үргэлжлэх хугацаа = төгсгөлийн агшин − эхлэлийн агшин.', 'Хасах.'); bot.step();
+  await bot.say('Баяр хүргэе, {name}! 🎉 Чи **секундомероор үргэлжлэх хугацааг хэмжиж**, **дүүжингийн үе**, **алдааг багасгах арга**-ыг сурлаа.');
+};
+
+/* ---------- №15 · Хурдны бодлого ---------- */
+class Lab7L15 extends Lab7Speed{}
+Lab7L15.steps = 5;
+Lab7L15.qs = ['Таамаглал: 200 м', '200 м-ийн хугацаа', 'Хурд олох', 'км/ц болгох', 'Хугацаа олох', 'Зам олох', 'Дундаж хурд', 'Хэн хурдан'];
+Lab7L15.free = ['Морь бүрийн хурдыг 3 зайд тооцоолоод шалга.', 'Сурагч 5 м/с-ээр 2 км-ийг хэдэн минутад гүйх вэ?'];
+Lab7L15.script = async (bot, lab, bus) => {
+  bot.mix = true;
+  await bot.say('Сайн уу, {name}! 👋 Би **Ухаана**. Өнөөдөр **хурдны бодлого** бодно: **v = s / t**, **s = v · t**, **t = s / v**. Эхлээд тооцоолоод, морь уралдуулж шалгана! 🏇');
+  await bot.predict('Хүрэн морь 12.5 м/с. **200 м**-ийг хэдэн секундэд туулах вэ?', ['16 с', '25 с', '2500 с'], 0);
+  await bot.say('📋 **200 м** сонгоод **▶ Эхлүүлэх** дар.'); await bus.wait(e => e.type === 'raceEnd' && e.dist === 200); bot.task();
+  await bot.ask('Хүрэн морь яагаад 16 с зарцуулав?', ['t = s / v = 200 : 12.5 = 16 с', 't = 200 · 12.5', 't = 12.5 − 200'], 0, 'Зөв!', 't = s / v.');
+  await bot.ask('Хээр морь 200 м-ийг 25 с-д туулав. Хурд нь?', ['8 м/с', '5000 м/с', '0.125 м/с'], 0, 'Зөв! v = 200 : 25 = 8 м/с.', 's ÷ t.'); lab.reveal(); bot.step();
+  await bot.ask('8 м/с хэдэн км/ц вэ?', ['28.8 км/ц', '8 км/ц', '2.2 км/ц'], 0, 'Зөв! 8 · 3.6 = 28.8 км/ц.', '× 3.6.');
+  await bot.ask('Автобус 60 км/ц хурдтай. 180 км замыг хэдэн цагт туулах вэ?', ['3 цаг', '120 цаг', '0.33 цаг'], 0, 'Зөв! t = 180 : 60 = 3 цаг.', 't = s / v.');
+  await bot.ask('Унадаг дугуйтай хүүхэд 5 м/с-ээр 2 минут явбал хэдэн метр туулах вэ?', ['600 м', '10 м', '150 м'], 0, 'Зөв! 2 мин = 120 с, s = 5 · 120 = 600 м.', 'Минутыг секунд болго.'); bot.step();
+  await bot.say('📋 **800 м**-ийг сонгоод уралдуул (⏩ ×4 дарж болно).'); await bus.wait(e => e.type === 'raceEnd' && e.dist === 800); bot.task();
+  await bot.ask('Машин эхний 1 цагт 60 км, дараагийн 1 цагт 40 км явав. Дундаж хурд?', ['50 км/ц', '100 км/ц', '40 км/ц'], 0, 'Зөв! Дундаж хурд = нийт зам : нийт хугацаа = 100 : 2.', 'Нийт ÷ нийт.');
+  await bot.ask('Аль нь хурдан бэ: 36 км/ц-тэй морь уу, 12 м/с-тэй машин уу?', ['Машин (36 км/ц = 10 м/с)', 'Морь', 'Ижил'], 0, 'Зөв! Харьцуулахдаа нэгжийг адилтга.', 'Нэгжээ нэгтгэ.'); bot.step();
+  await bot.say('Баяр хүргэе, {name}! 🎉 Чи **хурд, зам, хугацааны** бодлогыг бодож, **нэгж хөрвүүлэх**, **дундаж хурд**-ыг эзэмшлээ.');
+};
+
+/* ---------- №5, №16 · Давтлага-сорил ---------- */
+Object.assign(RV_PICS, {
+  ruler:() => rvFake(Lab7Length, {scene:'ruler'}),
+  cal:() => rvFake(Lab7Length, {scene:'cal'}),
+  mic:() => rvFake(Lab7Length, {scene:'mic'}),
+  box:() => rvFake(Lab7Volume, {scene:'box'}),
+  cyl:() => rvFake(Lab7Volume, {scene:'cyl', inCyl:true, lvl:64}),
+  bal:() => rvFake(Lab7Volume, {scene:'bal'}),
+  dens:() => { const f = rvFake(Lab7Density, {obj:'egg', liq:'brine', inCyl:true}); for (let i = 0; i < 200; i++) f.update(.05); return f; },
+  liqd:() => { const f = rvFake(Lab7LiqDen, {liq:'oil', V:100, Vs:100}); f.ok = {water:1, oil:1, honey:1}; return f; },
+  buoy:() => rvFake(Lab7Buoy, {dep:100, shown:1}),
+  pend:() => rvFake(Lab7Time, {L:1, on:true, ts:.4}),
+  race7:(W, H) => { const f = rvFake(Lab7Speed, {W, H}); f.run = true; for (let i = 0; i < 2000 && f.run; i++) f.update(.05); return f; },
+});
+const RV7A = [
+  ['ruler', 'Шугам', 'Шугамын хуваарийн үнэ хэд вэ?', ['1 см', '1 мм', '0.1 мм'], 1, 'Зөв! Хамгийн жижиг нүд 1 мм.', 'Жижиг зураас.'],
+  ['cal', 'Штангенциркуль', 'Штангенциркулийн нарийвчлал?', ['0.1 мм', '1 мм', '0.01 мм'], 0, 'Зөв! Нониус.', 'Нониус.'],
+  ['mic', 'Микрометр', 'Хүний үсний зузааныг юугаар хэмжих вэ?', ['Шугам', 'Микрометр', 'Утас'], 1, 'Зөв! 0.01 мм нарийвчлал.', 'Хамгийн нарийн.'],
+  ['ruler', 'Муруй шугам', 'Газрын зураг дээрх голын уртыг яаж хэмжих вэ?', ['Утсаар дагуулж тэнийлгээд шугамаар', 'Жингээр', 'Мензуркаар'], 0, 'Зөв!', 'Утас.'],
+  ['box', 'Зөв хэлбэртэй бие', 'a = 10 см, b = 8 см, c = 5 см хайрцгийн эзлэхүүн?', ['23 см³', '400 см³', '80 см³'], 1, 'Зөв! V = 10 · 8 · 5.', 'Үржүүл.'],
+  ['cyl', 'Мензурк', 'Усны түвшин 50-аас 64 мл болсон. Чулууны эзлэхүүн?', ['14 см³', '64 см³', '114 см³'], 0, 'Зөв! V = 64 − 50.', 'Хасах.'],
+  ['cyl', 'Мензурк', '1 мл хэдэн см³ вэ?', ['10 см³', '1 см³', '1000 см³'], 1, 'Зөв!', 'мл = см³.'],
+  ['box', 'Нэгж', '2 л хэдэн см³ вэ?', ['200 см³', '2000 см³', '20 см³'], 1, 'Зөв! 1 л = 1000 см³.', '× 1000.'],
+];
+const RV7B = [
+  ['cal', 'Урт', 'Боолтны диаметрийг 0.1 мм нарийвчлалтай хэмжих багаж?', ['Шугам', 'Штангенциркуль', 'Мензурк'], 1, 'Зөв!', 'Нониус.'],
+  ['cyl', 'Эзлэхүүн', 'Жигд бус биеийн эзлэхүүнийг яаж олох вэ?', ['Мензуркаар түрэгдсэн усаар', 'Шугамаар', 'Дэнсээр'], 0, 'Зөв! V = V₂ − V₁.', 'Түрэгдсэн шингэн.'],
+  ['bal', 'Масс', 'Масс ба жингийн ялгаа?', ['Ижил', 'Масс кг, жин нь хүч (Н)', 'Жин кг-аар'], 1, 'Зөв!', 'Нэгж.'],
+  ['dens', 'Нягт', 'm = 54 г, V = 20 см³ биеийн нягт?', ['2.7 г/см³', '1080 г/см³', '0.37 г/см³'], 0, 'Зөв! ρ = 54 : 20.', 'm ÷ V.'],
+  ['liqd', 'Шингэний нягт', 'Тос яагаад усны дээр хөвдөг вэ?', ['Тосны нягт бага', 'Тос халуун', 'Тос шар'], 0, 'Зөв!', 'Нягт.'],
+  ['dens', 'Хөвөх', 'Бие шингэнд хөвөх нөхцөл?', ['ρ бие > ρ шингэн', 'ρ бие < ρ шингэн', 'Бие жижиг'], 1, 'Зөв!', 'Нягтыг харьцуул.'],
+  ['buoy', 'Өргөх хүч', 'Чулуу агаарт 4 Н, усанд 2.5 Н заав. Өргөх хүч?', ['6.5 Н', '1.5 Н', '2.5 Н'], 1, 'Зөв! 4 − 2.5.', 'Хасах.'],
+  ['buoy', 'Өргөх хүч', '100 см³ биеийг усанд бүтэн дүрэхэд өргөх хүч? (g = 9.8 Н/кг)', ['0.98 Н', '98 Н', '9.8 Н'], 0, 'Зөв! 1000 · 9.8 · 0.0001.', 'F = ρgV.'],
+  ['none', 'Температур', 'Шингэний температурыг термометрээр хэмжихэд?', ['Термометрийг шингэнд дүрээд заалт тогтоход уншина', 'Шууд гаргаж уншина', 'Савны ханад хүргэнэ'], 0, 'Зөв! Ёроол, ханад хүргэхгүй.', 'Тогтох хүртэл.'],
+  ['pend', 'Хугацаа', 'Дүүжин 10 хэлбэлзлийг 15 с-д хийв. Үе?', ['1.5 с', '150 с', '25 с'], 0, 'Зөв! T = t / n.', '÷ 10.'],
+  ['race7', 'Хурд', 'Морь 400 м-ийг 32 с-д туулав. Хурд?', ['12.5 м/с', '432 м/с', '8 м/с'], 0, 'Зөв!', 'v = s / t.'],
+  ['race7', 'Хурд', '10 м/с хэдэн км/ц вэ?', ['36 км/ц', '10 км/ц', '2.8 км/ц'], 0, 'Зөв! × 3.6.', '× 3.6.'],
+];
+class Lab7L05 extends Lab8Review{}
+Lab7L05.steps = RV7A.length; Lab7L05.qs = RV7A.map(r => r[1]);
+Lab7L05.free = ['Урт, эзлэхүүн хэмжих багажуудаа хүснэгтээр харьцуул: хуваарийн үнэ, юу хэмжих вэ.'];
+Lab7L05.script = (bot, lab) => rvRun(bot, lab, RV7A, 'Сайн уу, {name}! 👋 Би **Ухаана**. **Урт ба эзлэхүүний** мэдлэгээ үнэлье. 8 асуулт, зураг бүрийг ажигла! 🍀', 'Баяр хүргэе, {name}! 🎉 Алдсан сэдвийнхээ лабораторийг дахин хийгээрэй.');
+class Lab7L16 extends Lab8Review{}
+Lab7L16.steps = RV7B.length; Lab7L16.qs = RV7B.map(r => r[1]);
+Lab7L16.free = ['Нэгжийн томьёонуудыг дэвтэртээ бич: V = abc, V = V₂ − V₁, ρ = m/V, F_A = ρgV, T = t/n, v = s/t.'];
+Lab7L16.script = (bot, lab) => rvRun(bot, lab, RV7B, 'Сайн уу, {name}! 👋 Би **Ухаана**. **«Биеийн ерөнхий шинж чанар» нэгжийн давтлага-сорил**: урт, эзлэхүүн, масс, нягт, өргөх хүч, хугацаа, хурд. 12 асуулт! 🍀', 'Баяр хүргэе, {name}! 🎉 Нэгжийн давтлага дууслаа.');
 
 /* ================= 9-Р АНГИ: БОДИСЫН БӨӨМӨН ЗАГВАР, ХИЙН ДАРАЛТ ================= */
 class Lab9Particles extends SimLab{
