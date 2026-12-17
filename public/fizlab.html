@@ -5242,23 +5242,73 @@ Lab8L11.script = async (bot, lab, bus) => {
 
 /* ---------- №14–15 · Жигд хөдөлгөөн ба график ---------- */
 const HORSES8U = [{n:'Хүрэн', col:'#7c3f1d', v:10, a:0}, {n:'Саарал', col:'#8a8f98', v:12.5, a:0}, {n:'Хээр', col:'#b4612a', v:8, a:0}];
+/* ---------- Тэргэнцэр ба цэг тавигч (Ф8.2а, б) — №14, 15, 17-д ---------- */
+const CART8 = {M:.5, tau:.1, L:1.2}; /* тэргэнцэр 0.5 кг, цэг тавигч 0.1 с тутам (секундэд 10 цэг), зам 1.2 м */
+const cartMix = {
+  cartInit(){ this.cm = 'uni'; this.cvel = .4; this.cw = 20; this.cx = 0; this.ct = 0; this.crun = false; this.cdots = []; this.cdone = null; },
+  get ca(){ const m = this.cw / 1000; return m * 9.8 / (CART8.M + m); },
+  cartX(t){ return this.cm === 'uni' ? this.cvel * t : this.ca * t * t / 2; },
+  cartStart(){ this.ct = 0; this.cx = 0; this.cdots = [0]; this.crun = true; this.cdone = null; this.renderTable(); },
+  cartCtrl(tabs){
+    this.panels(tabs + '<div class="panel"><div class="ptitle">Хөдөлгөөн</div><div class="row" id="cCm"></div><div id="cCp" class="row" style="margin-top:.3em"></div></div><div class="panel acts"><button class="main" id="bCart">▶ Тэргэнцрийг явуулах</button></div>');
+    this.choice('cCm', [['uni', '➡ Жигд (түлхээд тавих)'], ['acc', '↗ Хурдсах (жин татна)']], this.cm, k => { this.cm = k; this.cdots = []; this.cdone = null; this.buildCtrl(); this.renderTable(); });
+    if (this.cm === 'uni') this.choice('cCp', [[.2, 'v = 0.2 м/с'], [.4, 'v = 0.4 м/с']], this.cvel, k => { this.cvel = +k; this.cdots = []; this.cdone = null; });
+    else this.choice('cCp', [[10, 'Жин 10 г'], [20, 'Жин 20 г']], this.cw, k => { this.cw = +k; this.cdots = []; this.cdone = null; });
+    this.btn('bCart', () => this.cartStart());
+  },
+  cartSegs(){ const d = this.cdots, s = []; for (let i = 1; i < d.length; i++) s.push(d[i] - d[i - 1]); return s; },
+  cartTable(){ const s = this.cartSegs().slice(0, 10);
+    this.table(this.cm === 'uni' ? 'Цэг тавигч 0.1 с тутамд цэг тавина · v = Δs / 0.1 с' : 'Хурдатгал a = Δv / Δt · дараалсан хэсгүүдийн зөрүү = a·τ²', ['Хэсэг', 'Δs, см', 'Дундаж хурд, м/с'].concat(this.cm === 'acc' ? ['Өмнөхөөс ихэссэн, см'] : []),
+      s.map((v, i) => [(i + 1) + '-р 0.1 с', (v * 100).toFixed(1), '<b>' + (v / .1).toFixed(2) + '</b>'].concat(this.cm === 'acc' ? [i ? ((v - s[i - 1]) * 100).toFixed(2) : '—'] : []))); },
+  cartUpdate(dt){ if (!this.crun) return; this.ct += dt * .6; const x = this.cartX(this.ct);
+    while (this.cdots.length * CART8.tau <= this.ct + 1e-9){ const xd = this.cartX(this.cdots.length * CART8.tau); if (xd > CART8.L) break; this.cdots.push(xd); }
+    this.cx = Math.min(x, CART8.L); if (x >= CART8.L || this.ct > 4){ this.crun = false; const s = this.cartSegs(); this.cdone = {mode:this.cm, n:s.length};
+      this.renderTable(); this.emit({type:'cart', mode:this.cm, v:this.cvel, a:this.cm === 'acc' ? this.ca : 0, w:this.cw, segs:s}); } else if (Math.random() < .2) this.renderTable(); },
+  cartDraw(c, W, H){
+    const ty = H * .44; labBg(c, W, H, ty, 'cart8'); const x0 = W * .15, sc = W * .66 / CART8.L, X = x => x0 + x * sc;
+    /* зам */ c.fillStyle = metalG(c, 0, ty - 10, 0, ty, true); roundRect(c, x0 - 40, ty - 10, W * .66 + 80, 10, 3); c.fill();
+    c.font = f8(600, 10); c.fillStyle = '#334155'; c.textAlign = 'center'; for (let cm = 0; cm <= 120; cm += 10){ c.fillRect(X(cm / 100) - .5, ty - 16, 1, cm % 50 ? 4 : 7); if (!(cm % 20)) c.fillText(cm, X(cm / 100), ty - 20); } c.textAlign = 'left';
+    /* цэг тавигч */ const tx0 = x0 - 46; c.fillStyle = '#334155'; roundRect(c, tx0 - 26, ty - 46, 40, 34, 5); c.fill(); c.fillStyle = '#facc15'; c.fillRect(tx0 - 20, ty - 38, 8, 8); c.font = f8(700, 8); c.fillStyle = '#e2e8f0'; c.fillText('10 Гц', tx0 - 22, ty - 18);
+    const cx = X(this.cx); c.strokeStyle = '#e5e7eb'; c.lineWidth = 3; c.beginPath(); c.moveTo(tx0 + 14, ty - 30); c.lineTo(cx - 30, ty - 30); c.stroke();
+    /* тэргэнцэр */ const g = c.createLinearGradient(0, ty - 48, 0, ty - 20); g.addColorStop(0, '#60a5fa'); g.addColorStop(1, '#1d4ed8'); c.fillStyle = g; roundRect(c, cx - 30, ty - 48, 60, 26, 6); c.fill(); c.fillStyle = 'rgba(255,255,255,.3)'; roundRect(c, cx - 26, ty - 45, 52, 5, 2); c.fill();
+    [-18, 18].forEach(o => { c.fillStyle = '#0f172a'; c.beginPath(); c.arc(cx + o, ty - 18, 7, 0, 7); c.fill(); c.fillStyle = '#94a3b8'; c.beginPath(); c.arc(cx + o, ty - 18, 3, 0, 7); c.fill(); });
+    c.font = f8(800, 10); c.fillStyle = '#fff'; c.textAlign = 'center'; c.fillText('0.5 кг', cx, ty - 31); c.textAlign = 'left';
+    if (this.cm === 'acc'){ const px = X(CART8.L) + 34; c.fillStyle = metalG(c, px - 10, 0, px + 10, 0); c.beginPath(); c.arc(px, ty - 12, 10, 0, 7); c.fill(); c.strokeStyle = '#a16207'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(cx + 30, ty - 34); c.lineTo(px, ty - 22); c.lineTo(px + 10, ty - 12); c.lineTo(px + 10, ty + 8 + this.cx / CART8.L * (H * .06)); c.stroke();
+      const wy = ty + 8 + this.cx / CART8.L * (H * .06), wg = c.createLinearGradient(px + 2, 0, px + 18, 0); wg.addColorStop(0, '#a16207'); wg.addColorStop(.5, '#fde68a'); wg.addColorStop(1, '#854d0e'); c.fillStyle = wg; roundRect(c, px + 2, wy, 16, 14 + this.cw * .3, 2); c.fill(); pill(c, this.cw + ' г', px + 30, wy + 8, '#a16207', {al:'left', s:11}); }
+    else if (this.crun && this.ct < .3) arrowA(c, cx - 90, ty - 36, cx - 34, ty - 36, 6, '#dc2626', '#f87171');
+    /* цаасан тууз (томруулсан) */ const by = ty + H * .2, bh = 34, s2 = (W * .86) / CART8.L, bx = W * .07; card(c, bx - 12, by - 30, W * .86 + 24, bh + 64);
+    c.font = f8(700, 12); c.fillStyle = '#0f172a'; c.fillText('Цаасан тууз (0.1 с тутамд нэг цэг)', bx, by - 12);
+    c.fillStyle = '#fffbeb'; c.fillRect(bx, by, W * .86, bh); c.strokeStyle = 'rgba(146,64,14,.35)'; c.lineWidth = 1; c.strokeRect(bx, by, W * .86, bh);
+    c.font = f8(600, 9); c.textAlign = 'center'; for (let cm = 0; cm <= 120; cm += 5){ const xx = bx + cm / 100 * s2; c.fillStyle = '#92400e'; c.fillRect(xx - .5, by + bh, 1, cm % 10 ? 4 : 8); if (!(cm % 10)) c.fillText(cm, xx, by + bh + 18); } c.textAlign = 'left';
+    this.cdots.forEach((d, i) => { const xx = bx + d * s2; c.fillStyle = '#0f172a'; c.beginPath(); c.arc(xx, by + bh / 2, 3, 0, 7); c.fill(); if (i && i <= 12 && (bx + this.cdots[i - 1] * s2 + 14 < xx)){ c.font = f8(600, 8); c.fillStyle = '#64748b'; c.textAlign = 'center'; c.fillText(((d - this.cdots[i - 1]) * 100).toFixed(1), (xx + bx + this.cdots[i - 1] * s2) / 2, by + 9); c.textAlign = 'left'; } });
+    pill(c, this.cm === 'uni' ? '➡ Жигд хөдөлгөөн · v = ' + this.cvel + ' м/с' : '↗ Жигд хурдсах · a ≈ ' + this.ca.toFixed(2) + ' м/с²', W / 2, 22, '#2563eb', {s:13});
+    pill(c, 't = ' + this.ct.toFixed(1) + ' с', W * .88, 22, '#475569', {s:12});
+  },
+};
 class Lab8L14 extends RaceLab{
+  init(){ super.init(); this.cartInit(); }
+  buildCtrl(){ const items = [['race', '🏇 Морь уралдаан'], ['cart', '🛒 Тэргэнцэр ба тууз']];
+    if (this.scene === 'cart'){ this.cartCtrl(sceneTabs(this)); fillSceneTabs(this, items); return; }
+    super.buildCtrl(); const p = $('ctrl').querySelector('.panels'); if (p && this.scene === 'race'){ p.insertAdjacentHTML('afterbegin', sceneTabs(this)); fillSceneTabs(this, items); } }
+  update(dt){ if (this.scene === 'cart') return this.cartUpdate(dt); super.update(dt); }
   renderTable(){
+    if (this.scene === 'cart') return this.cartTable();
     if (this.scene !== 'race') return super.renderTable();
     const rows = this.hs.filter(h => h.done).sort((a, b) => a.tf - b.tf).map((h, i) => [(i + 1) + '. ' + h.n, this.dist, '<b>' + h.tf.toFixed(1) + '</b>', '<b>' + (h.v * 5).toFixed(1) + '</b>'].concat(this.showV ? ['<b>' + (this.dist / h.tf).toFixed(1) + '</b>'] : []));
     this.table(rows.length ? 'Цэгүүд 5 с тутамд тавигдсан' : '"▶ Эхлүүлэх" дар', ['Морь', 'Зам s, м', 'Хугацаа t, с', '5 с тутамд туулсан, м'].concat(this.showV ? ['Хурд v = s / t, м/с'] : []), rows);
   }
-  draw(c, W, H){ super.draw(c, W, H); if (this.scene !== 'race') return;
+  draw(c, W, H){ if (this.scene === 'cart') return this.cartDraw(c, W, H); super.draw(c, W, H); if (this.scene !== 'race') return;
     const top = H * .5, L = W * .07, R = W * .9, lane0 = top * .52, lh = top * .15;
     this.hs.forEach((h, i) => { const tf = this.finishT(h), y = lane0 + (i + 1) * lh - 2; for (let t = 5; t <= Math.min(this.time, tf) + 1e-9; t += 5){ const x = L + (R - L) * this.posAt(h, t) / this.dist;
       c.fillStyle = h.col; c.beginPath(); c.arc(x, y, 4, 0, 7); c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 1; c.stroke(); } });
   }
 }
 Lab8L14.g8 = true; Lab8L14.noSled = true; Lab8L14.horses = HORSES8U;
+Object.defineProperties(Lab8L14.prototype, Object.getOwnPropertyDescriptors(cartMix));
 class Lab8L15 extends Lab8L14{}
 Lab8L15.g8 = true; Lab8L15.noSled = true; Lab8L15.horses = HORSES8U;
-Lab8L14.steps = 5;
-Lab8L14.qs = ['Таамаглал: ижил хугацаанд', 'Цэгүүдийн зай', 'Хамгийн хурдан', 'Саарал морины хурд', 'Зам тооцох', 'Зай 2 дахин багасахад', 'Жигд хөдөлгөөний жишээ', 'м/с ба км/ц'];
+Lab8L14.steps = 6;
+Lab8L14.qs = ['Таамаглал: ижил хугацаанд', 'Цэгүүдийн зай', 'Хамгийн хурдан', 'Саарал морины хурд', 'Зам тооцох', 'Зай 2 дахин багасахад', 'Жигд хөдөлгөөний жишээ', 'м/с ба км/ц', 'Тууз: цэгийн зай', 'Тууз: хурд'];
 Lab8L14.free = ['Морь бүрийн 5 с тутамд туулсан замыг цэгүүдээс уншаад хурдыг ол.', '200, 400, 800 м-т Хээр морины хугацааг тооцоолоод шалга.', 'Чиний алхах хурд ≈ 1.5 м/с. Сургууль хүртэлх замаа хэдэн минутад туулах вэ?'];
 Lab8L14.script = async (bot, lab, bus) => {
   bot.mix = true;
@@ -5275,6 +5325,10 @@ Lab8L14.script = async (bot, lab, bus) => {
   await bot.ask('Зам 2 дахин багасахад хугацаа?', ['2 дахин багассан', 'Өөрчлөгдөөгүй', '2 дахин ихэссэн'], 0, 'Зөв! Хурд тогтмол үед зам хугацаанд шууд пропорциональ: s = v · t.', 'Хүснэгтээ харьцуул.');
   await bot.ask('Аль нь жигд хөдөлгөөнд ойр вэ?', ['Эскалатор, конвейерын тууз', 'Гэрлэн дохионд зогсож буй машин', 'Унаж буй алим'], 0, 'Зөв! Машин гэрлэн дохионд хурдаа өөрчилдөг — **жигд биш** хөдөлгөөн.', 'Хурд нь өөрчлөгддөггүй зүйл.');
   await bot.ask('12.5 м/с хэдэн км/ц вэ? (1 м/с = 3.6 км/ц)', ['45 км/ц', '12.5 км/ц', '3.5 км/ц'], 0, 'Зөв! 12.5 · 3.6 = **45 км/ц**.', '3.6-аар үржүүл.'); bot.step();
+  lab.setScene('cart'); await bot.say('**🛒 Лабораторийн туршилт: тэргэнцэр.** Тэргэнцэр цаасан туузыг чирнэ. **Цэг тавигч** 0.1 с тутамд тууз дээр цэг тавина. 📋 **➡ Жигд**, **v = 0.4 м/с** сонгоод **▶ Тэргэнцрийг явуулах** дар.');
+  bus.mark(); await bus.wait(e => e.type === 'cart' && e.mode === 'uni', true); bot.task();
+  await bot.ask('Туузан дээрх цэгүүдийн хоорондох зай ямар байна вэ?', ['Бүгд ижил — тэргэнцэр жигд хөдөлсөн', 'Улам ихэсч байна', 'Улам багасч байна'], 0, 'Зөв! Ижил хугацааны завсарт (0.1 с) ижил зам — **жигд шулуун хөдөлгөөн**.', 'Туузыг хар.');
+  await bot.ask('Хоёр зэргэлдээ цэгийн зай 4 см, хугацаа 0.1 с. Тэргэнцрийн хурд хэд вэ?', ['0.4 м/с', '40 м/с', '4 м/с'], 0, 'Зөв! v = 0.04 м : 0.1 с = **0.4 м/с**.', 'см-ийг м болгоод хуваа.');
   await bot.say('Баяр хүргэе, {name}! 🎉 Чи **жигд хөдөлгөөн**-ийг ажиглаж, **v = s / t**, **s = v · t**-ээр тооцоолж сурлаа. Дараагийн хичээлд үүнийг **графикаар** дүрслэнэ. 📈');
 };
 Lab8L15.steps = 6;
@@ -5823,8 +5877,8 @@ Lab7L16.script = (bot, lab) => rvRun(bot, lab, RV7B, 'Сайн уу, {name}! �
 /* ---------- №17 · Жигд хувьсах хөдөлгөөн ---------- */
 class Lab8L17 extends Lab8L14{}
 Lab8L17.g8 = true; Lab8L17.noSled = true; Lab8L17.horses = HORSES8;
-Lab8L17.steps = 4;
-Lab8L17.qs = ['Таамаглал: Саарал морины цэгүүд', 'Цэгийн зай өсөх', 'Хурдатгал гэж', 'Хурдатгал тооцох', 'v–t график', 's–t график', 'Жигд удаашрах', 'Хурдатгалын нэгж'];
+Lab8L17.steps = 6;
+Lab8L17.qs = ['Таамаглал: Саарал морины цэгүүд', 'Цэгийн зай өсөх', 'Хурдатгал гэж', 'Хурдатгал тооцох', 'v–t график', 's–t график', 'Жигд удаашрах', 'Хурдатгалын нэгж', 'Тууз: цэгийн зай', 'Тууз: хурдатгал'];
 Lab8L17.free = ['Саарал морины 5 с тутмын цэгүүдийн зайг хэмжиж хэрхэн өсөхийг тэмдэглэ.', 'v–t графикаас Саарал морины хурдатгалыг ол.', 'Тоормослож буй машины v–t графикийг дэвтэртээ зур.'];
 Lab8L17.script = async (bot, lab, bus) => {
   bot.mix = true;
@@ -5838,6 +5892,10 @@ Lab8L17.script = async (bot, lab, bus) => {
   await bot.ask('Харин s–t график нь ямар вэ?', ['Муруй (парабол)', 'Налуу шулуун', 'Хэвтээ'], 0, 'Зөв! Хурд өсөх тусам ижил хугацаанд илүү их зам туулна.', 'Зүүн график.'); bot.step();
   await bot.ask('Машин 20 м/с-ээс тоормослож 5 с-д зогсов. Энэ ямар хөдөлгөөн бэ?', ['Жигд удаашрах, a = −4 м/с²', 'Жигд', 'Жигд хурдсах'], 0, 'Зөв! v–t график нь доошоо налуу шулуун.', 'Хурд буурч байна.');
   await bot.ask('Хурдатгалын нэгж?', ['м/с²', 'м/с', 'м'], 0, 'Зөв! (м/с) : с = м/с².', 'Хурд ÷ хугацаа.'); bot.step();
+  lab.setScene('cart'); await bot.say('**🛒 Лабораторийн туршилт: тэргэнцэр.** Одоо тэргэнцрийг дээд эргэвчээр унжсан **жин** татна. 📋 **↗ Хурдсах**, **Жин 20 г** сонгоод **▶ Тэргэнцрийг явуулах** дар.');
+  bus.mark(); await bus.wait(e => e.type === 'cart' && e.mode === 'acc' && e.w === 20, true); bot.task();
+  await bot.ask('Туузан дээрх цэгүүдийн зай хэрхэн өөрчлөгдөж байна вэ?', ['Тогтмол хэмжээгээр өсч байна — жигд хурдсах хөдөлгөөн', 'Бүгд ижил', 'Санамсаргүй'], 0, 'Зөв! Хэсэг бүр өмнөхөөсөө ижил хэмжээгээр (≈ 0.38 см) урт — хурд жигд нэмэгдэж байна.', 'Хүснэгтийн сүүлийн баганыг хар.');
+  await bot.ask('Тэргэнцэр тайван байдлаас 1 с-д 0.38 м/с хурдтай болсон. Хурдатгал хэд вэ?', ['0.38 м/с²', '3.8 м/с²', '0.038 м/с²'], 0, 'Зөв! a = Δv / Δt = 0.38 : 1 = **0.38 м/с²**.', 'Δv ÷ Δt.'); bot.step();
   await bot.say('Баяр хүргэе, {name}! 🎉 Чи **жигд хувьсах хөдөлгөөн**, **хурдатгал a = Δv/Δt**, **v–t, s–t график**, **жигд удаашрах** хөдөлгөөнийг ажиглалаа.');
 };
 
