@@ -958,11 +958,10 @@ class Lab7Temp{
   draw(){
     const {ctx, W, H, L} = this; ctx.clearRect(0, 0, W, H);
     /* анги */
-    ctx.fillStyle = lin(ctx, 0, H, '#f3efe6', '#e2dccd'); ctx.fillRect(0, 0, W, H);
+    labBg(ctx, W, H, this.L.ty, 'temp7');
     ctx.fillStyle = '#2f5d50'; roundRect(ctx, W * .05, H * .05, W * .42, H * .3, 6); ctx.fill(); ctx.strokeStyle = '#8b6b4a'; ctx.lineWidth = 5; ctx.stroke();
     ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.font = '12px sans-serif'; ctx.fillText('Температур — дулаан, хүйтний хэм', W * .07, H * .12);
     ctx.font = 'bold 16px sans-serif'; ctx.fillText('t, °C', W * .07, H * .2); ctx.font = '12px sans-serif'; ctx.fillText('🏫 Ангийн агаар: ' + T_ROOM + ' °C', W * .07, H * .28);
-    ctx.fillStyle = '#c9a36b'; ctx.fillRect(0, L.ty, W, 12); ctx.fillStyle = '#a07a45'; ctx.fillRect(0, L.ty + 12, W, H);
     if (this.mode === 'hands') return this.drawHands();
     Object.keys(LIQ).forEach(k => { drawContainer(ctx, k, L.cx(k), L.ty, L.cw, L.ch, this.t);
       ctx.fillStyle = '#1d2433'; ctx.font = '11px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(LIQ[k].n, L.cx(k), L.ty + (Object.keys(LIQ).indexOf(k) % 2 ? 42 : 26)); ctx.textAlign = 'left'; });
@@ -985,8 +984,8 @@ class Lab7Temp{
   }
   drawMagnifier(b){
     const {ctx, L} = this, x = L.mx, y = L.my, w = L.mw, h = L.mh, T = this.th.T, span = 8;
-    ctx.fillStyle = '#fff'; ctx.strokeStyle = '#1f3c9e'; ctx.lineWidth = 3; roundRect(ctx, x, y, w, h, 12); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#1f3c9e'; ctx.font = 'bold 11px sans-serif'; ctx.fillText('🔍 Томруулсан', x + 8, y + 16);
+    card(ctx, x, y, w, h); ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 2; roundRect(ctx, x + 1, y + 1, w - 2, h - 2, 14); ctx.stroke();
+    ctx.fillStyle = '#1d4ed8'; ctx.font = f8(700, 11); ctx.fillText('🔍 Томруулсан', x + 10, y + 16);
     ctx.save(); roundRect(ctx, x + 2, y + 22, w - 4, h - 26, 10); ctx.clip();
     const cx = x + w * .38, midY = y + 22 + (h - 26) / 2, k = (h - 40) / (2 * span), Y = t => midY - (t - T) * k;
     ctx.fillStyle = '#f1f5f9'; ctx.fillRect(cx - 12, y, 24, h); ctx.fillStyle = '#e11d48'; ctx.fillRect(cx - 5, midY, 10, h);
@@ -1249,7 +1248,7 @@ class Lab8Pulley{
   }
 }
 Lab8Pulley.steps = 7;
-Lab8Pulley.qs = ['Таамаглал: үл хөдлөх эргэвч', 'Таамаглал: хөдлөх эргэвч', 'Хүчинд хожвол юунд хохирох', 'Тоонод хэрэгтэй хүч',
+Lab8Pulley.qs = ['Таамаглал: үл хөдлөх эргэвч', 'Таамаглал: хөдлөх эргэвч', 'Хүчинд хожвол юунд хохирох', 'Тоонод хэрэгтэй хүч', 'Эргэвч ба хүчний момент',
   'Үл хөдлөх эргэвчийн үүрэг', 'Хөдлөх эргэвчийн хожил', '4 утастай системд олс татах зам', 'Механикийн алтан дүрэм'];
 Lab8Pulley.free = [
   '**50 кг цемент**-ийг **150 Н**-оос бага хүчээр өргөж чадах уу? Аль системээр?',
@@ -1287,6 +1286,8 @@ Lab8Pulley.script = async (bot, lab, bus) => {
   await bot.say('Тооцоо чинь туршилтаар батлагдлаа! 🎯 Барилгын кран, дамар ийм олон эргэвчтэй системээр хүнд ачаа өргөдөг.'); bot.task();
   await bot.button('Шалгалт өгөхөд бэлэн ✔');
 
+  await bot.say('**⚖️ Эргэвч бол хөшүүрэг.** Үл хөдлөх эргэвч — тэнхлэг нь тулгуур, хоёр мөр нь радиус r-тэй тэнцүү хөшүүрэг. Хөдлөх эргэвчийн тулгуур нь олсны бэхэлсэн цэг: ачааны мөр r, хүчний мөр 2r.');
+  await bot.ask('Хөдлөх эргэвчид моментуудыг тэнцүүлбэл хүч яагаад 2 дахин бага вэ?', ['F · 2r = P · r тул F = P / 2', 'F · r = P · r тул F = P', 'F = 2P'], 0, 'Зөв! Хүчний момент M = F · l — эргүүлэх үйлчлэлийн хэмжүүр. Хүчний мөр 2 дахин урт тул хүч 2 дахин бага.', 'Мөрүүдийг харьцуул: 2r ба r.');
   await bot.say('📝 Сүүлийн 4 асуулт!');
   await bot.ask('Үл хөдлөх эргэвч юуг өөрчилдөг вэ?', ['Хүчний чиглэлийг', 'Хүчийг 2 дахин багасгадаг', 'Ачааны массыг'], 0, 'Зөв! Үл хөдлөх эргэвч зөвхөн хүчний чиглэлийг өөрчилнө.', 'Үл хөдлөх эргэвчтэй үед F хэд байсан бэ?');
   await bot.ask('Хөдлөх эргэвч хүчинд хэд дахин хожуулдаг вэ?', ['2 дахин', '4 дахин', 'Хожуулдаггүй'], 0, 'Зөв! 2 утас ачааг хамт барина.', '98 Н-оос хэд болж буурсан бэ?');
@@ -2709,30 +2710,30 @@ class Lab7Density extends SimLab{
         .concat(this.showRho ? [r.m !== null && r.V !== null ? '<b>' + (r.m / r.V).toFixed(2) + '</b>' : '—'] : []).concat(['water', 'brine', 'spirit'].map(l => r.res[l] || '')); })); }
   update(dt){ this.sink = Math.min(1, this.sink + dt * 1.5); }
   draw(c, W, H){
-    c.fillStyle = lin(c, 0, H, '#f3efe6', '#e2dccd'); c.fillRect(0, 0, W, H); const ty = H * .9; c.fillStyle = '#c9a36b'; c.fillRect(0, ty, W, H - ty);
+    const ty = H * .9; labBg(c, W, H, ty, 'den7');
     /* жинлүүр */
-    const sx = W * .17; c.fillStyle = '#334155'; roundRect(c, sx - W * .12, ty - 50, W * .24, 50, 8); c.fill(); c.fillStyle = '#94a3b8'; c.fillRect(sx - W * .1, ty - 58, W * .2, 8);
-    c.fillStyle = '#052e16'; roundRect(c, sx - W * .07, ty - 40, W * .14, 26, 4); c.fill(); tx(c, (this.onScale ? this.m.toFixed(1) : '0.0') + ' г', sx, ty - 21, 'bold 16px monospace', '#4ade80', 'center');
-    tx(c, '⚖️ Жинлүүр', sx, ty + 18, 'bold 12px sans-serif', '#3f2d16', 'center');
+    const sx = W * .17; c.fillStyle = metalG(c, 0, ty - 50, 0, ty, true); roundRect(c, sx - W * .12, ty - 50, W * .24, 50, 8); c.fill(); c.fillStyle = metalG(c, 0, ty - 60, 0, ty - 50); roundRect(c, sx - W * .1, ty - 60, W * .2, 10, 4); c.fill();
+    c.fillStyle = '#052e16'; roundRect(c, sx - W * .07, ty - 40, W * .14, 26, 4); c.fill(); c.font = 'bold 16px monospace'; c.fillStyle = '#4ade80'; c.textAlign = 'center'; c.fillText((this.onScale ? this.m.toFixed(1) : '0.0') + ' г', sx, ty - 21); c.textAlign = 'left';
+    pill(c, '⚖️ Электрон жинлүүр', sx, ty + 18, '#334155', {s:11});
     /* цилиндр */
     const cx = W * .5, cw = W * .13, top = H * .08, bot = ty - 4, Vmax = 250, yOf = v => bot - (bot - top) * v / Vmax;
-    c.fillStyle = DLIQ[this.liq].col; c.fillRect(cx - cw / 2, yOf(this.level), cw, bot - yOf(this.level));
-    c.strokeStyle = '#64748b'; c.lineWidth = 2; c.beginPath(); c.moveTo(cx - cw / 2, top - 6); c.lineTo(cx - cw / 2, bot); c.lineTo(cx + cw / 2, bot); c.lineTo(cx + cw / 2, top - 6); c.stroke();
+    c.fillStyle = liqG(c, yOf(this.level), bot, this.liq); c.globalAlpha = .7; c.fillRect(cx - cw / 2, yOf(this.level), cw, bot - yOf(this.level)); c.globalAlpha = 1;
     for (let v = 0; v <= Vmax; v += 10){ const y = yOf(v); c.strokeStyle = '#334155'; c.lineWidth = 1; c.beginPath(); c.moveTo(cx - cw / 2, y); c.lineTo(cx - cw / 2 + (v % 50 ? 8 : 16), y); c.stroke(); if (v % 50 === 0) tx(c, v, cx - cw / 2 + 19, y + 4, '10px sans-serif', '#334155'); }
     for (let v = 0; v <= Vmax; v += 2){ const y = yOf(v); c.beginPath(); c.moveTo(cx + cw / 2, y); c.lineTo(cx + cw / 2 - 4, y); c.stroke(); }
-    tx(c, 'мл', cx - cw / 2 + 4, top + 4, 'bold 10px sans-serif', '#334155'); tag(c, 'V = ' + Math.round(this.level) + ' мл', cx + cw / 2 + 50, yOf(this.level) + 4, '#0c4a6e');
-    tx(c, DLIQ[this.liq].n + ' (ρ = ' + DLIQ[this.liq].rho + ' г/см³)', cx, ty + 18, 'bold 12px sans-serif', '#3f2d16', 'center');
+    c.font = f8(700, 10); c.fillStyle = '#334155'; c.fillText('мл', cx - cw / 2 + 4, top + 4); pill(c, 'V = ' + Math.round(this.level) + ' мл', cx + cw / 2 + 12, yOf(this.level), '#0284c7', {al:'left', s:12});
+    pill(c, DLIQ[this.liq].n + ' (ρ = ' + DLIQ[this.liq].rho + ' г/см³)', cx, ty + 18, '#334155', {s:11});
     /* бие */
     const s = Math.cbrt(this.o.V) * W * .012; let ox, oy;
     if (this.onScale){ ox = sx; oy = ty - 58 - s; }
     else if (this.inCyl){ const fl = this.floats && !this.pin, ySurf = yOf(this.level), depth = this.Vsub / this.o.V; const yEnd = fl ? ySurf - s * 2 * (1 - depth) : (this.pin ? ySurf + 4 : bot - s * 2);
       ox = cx; oy = yOf(100) - s * 2 + (yEnd - (yOf(100) - s * 2)) * this.sink; if (fl) oy = Math.min(oy, yEnd); }
-    else { ox = W * .82; oy = ty - s * 2 - 30; c.fillStyle = '#8b5a2b'; c.fillRect(W * .7, ty - 30, W * .25, 8); }
-    c.fillStyle = this.o.col; c.strokeStyle = '#334155'; c.lineWidth = 1.5;
-    if (this.obj === 'egg'){ c.beginPath(); c.ellipse(ox, oy + s, s * .8, s, 0, 0, 7); c.fill(); c.stroke(); } else { c.fillRect(ox - s, oy, s * 2, s * 2); c.strokeRect(ox - s, oy, s * 2, s * 2); }
+    else { ox = W * .82; oy = ty - s * 2 - 30; c.fillStyle = metalG(c, 0, ty - 30, 0, ty - 22, true); roundRect(c, W * .7, ty - 30, W * .25, 8, 3); c.fill(); }
+    { const g = c.createLinearGradient(ox - s, oy, ox + s, oy + s * 2); g.addColorStop(0, '#ffffff'); g.addColorStop(.25, this.o.col); g.addColorStop(1, this.o.col); c.fillStyle = g; c.strokeStyle = 'rgba(51,65,85,.6)'; c.lineWidth = 1;
+    if (this.obj === 'egg'){ c.beginPath(); c.ellipse(ox, oy + s, s * .8, s, 0, 0, 7); c.fill(); c.stroke(); } else { roundRect(c, ox - s, oy, s * 2, s * 2, 3); c.fill(); c.stroke(); } }
     if (this.pin && this.inCyl && this.floats){ c.strokeStyle = '#475569'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(ox, oy); c.lineTo(ox, top - 20); c.stroke(); }
-    tx(c, this.o.n + ' · V = ' + this.o.V + ' см³ (нууц)', W * .82, H * .1, '12px sans-serif', '#64748b', 'center');
-    if (this.inCyl) tag(c, this.floats && !this.pin ? '🛟 Хөвж байна' : '⬇ Живсэн', W * .82, H * .22, this.floats && !this.pin ? '#15803d' : '#b91c1c');
+    glassRect(c, cx - cw / 2, top - 6, cw, bot - top + 6, 3);
+    pill(c, this.o.n + ' · V = ? (нууц)', W * .82, H * .1, '#64748b', {s:12});
+    if (this.inCyl) pill(c, this.floats && !this.pin ? '🛟 Хөвж байна' : '⬇ Живсэн', W * .82, H * .2, this.floats && !this.pin ? '#16a34a' : '#dc2626', {s:13});
   }
 }
 Lab7Density.steps = 7;
@@ -2801,10 +2802,11 @@ class Lab7Magnet extends SimLab{
     if (g < this.W * .1 && this.lastEv !== key){ this.lastEv = key; this.rows.unshift({f:key, a:this.attract}); if (this.rows.length > 6) this.rows.pop(); this.renderTable(); this.emit({type:'mag', attract:this.attract, f:key}); }
   }
   drawMag(c, m){ const {L, h} = this, xN = m.d > 0 ? m.x : m.x - L / 2, xS = m.d > 0 ? m.x - L / 2 : m.x;
-    c.fillStyle = '#dc2626'; c.fillRect(xN, m.y - h / 2, L / 2, h); c.fillStyle = '#2563eb'; c.fillRect(xS, m.y - h / 2, L / 2, h);
+    c.save(); c.shadowColor = 'rgba(15,23,42,.25)'; c.shadowBlur = 8; c.shadowOffsetY = 3; c.fillStyle = '#fff'; roundRect(c, m.x - L / 2, m.y - h / 2, L, h, 5); c.fill(); c.restore();
+    { const g = c.createLinearGradient(0, m.y - h / 2, 0, m.y + h / 2); g.addColorStop(0, '#f87171'); g.addColorStop(1, '#b91c1c'); c.fillStyle = g; c.fillRect(xN, m.y - h / 2, L / 2, h); const g2 = c.createLinearGradient(0, m.y - h / 2, 0, m.y + h / 2); g2.addColorStop(0, '#60a5fa'); g2.addColorStop(1, '#1d4ed8'); c.fillStyle = g2; c.fillRect(xS, m.y - h / 2, L / 2, h); c.fillStyle = 'rgba(255,255,255,.3)'; c.fillRect(m.x - L / 2 + 3, m.y - h / 2 + 3, L - 6, h * .2); }
     tx(c, 'N', m.x + m.d * L * .35, m.y + 7, 'bold 20px sans-serif', '#fff', 'center'); tx(c, 'S', m.x - m.d * L * .35, m.y + 7, 'bold 20px sans-serif', '#fff', 'center'); }
   draw(c, W, H){
-    c.fillStyle = '#fdf6e3'; c.fillRect(0, 0, W, H);
+    labBg(c, W, H, H, 'mag7'); card(c, 8, 8, W - 16, H - 16); c.fillStyle = '#fdf8ec'; roundRect(c, 10, 10, W - 20, H - 20, 12); c.fill();
     if (this.filings){ c.strokeStyle = '#374151'; c.lineWidth = 1.3; const st = 13;
       for (let x = st / 2; x < W; x += st) for (let y = st / 2; y < H; y += st){
         if ([this.A, this.B].some(m => Math.abs(x - m.x) < this.L / 2 + 2 && Math.abs(y - m.y) < this.h / 2 + 2)) continue;
@@ -2816,7 +2818,7 @@ class Lab7Magnet extends SimLab{
       if (this.attract){ arrow(c, this.B.x - this.L / 2 + 4, this.A.y - this.h, this.B.x - this.L / 2 - 26, this.A.y - this.h); } else { arrow(c, this.B.x - this.L / 2, this.A.y - this.h, this.B.x - this.L / 2 + 30, this.A.y - this.h); }
       tag(c, this.attract ? '🧲 Татаж байна' : '↔ Түлхэж байна', xm, this.A.y - this.h - 18, this.attract ? '#15803d' : '#c2410c'); }
     const [bx, by] = this.field(this.cp.x, this.cp.y); compass(c, this.cp.x, this.cp.y, 18, Math.hypot(bx, by) > 2e-7 ? Math.atan2(by, bx) : -Math.PI / 2);
-    tx(c, '👆 Баруун соронз ба луужинг чирж болно', W / 2, H - 10, '12px sans-serif', '#64748b', 'center');
+    pill(c, '👆 Баруун соронз ба луужинг чирж болно', W / 2, H - 26, '#d97706', {s:12});
   }
 }
 Lab7Magnet.steps = 7;
@@ -2884,47 +2886,64 @@ class Lab7Sound extends SimLab{
     if (this.race >= 0){ this.race += dt; if (this.race > 3.2){ this.race = -1; this.emit({type:'race'}); } }
     if (this.echo >= 0){ const T = 2 * this.d / 340, p = this.echo; this.echo += dt; if (p < T && this.echo >= T){ this.rows.unshift({d:this.d, t:T}); if (this.rows.length > 8) this.rows.pop(); this.renderTable(); this.emit({type:'echo', d:this.d, t:T}); } if (this.echo > T + 1) this.echo = -1; }
   }
-  draw(c, W, H){ c.fillStyle = '#f8fafc'; c.fillRect(0, 0, W, H); this['d_' + this.scene](c, W, H); }
+  draw(c, W, H){ if (this.scene !== 'echo') labBg(c, W, H, H, 'snd7'); this['d_' + this.scene](c, W, H); }
   d_string(c, W, H){
-    const x0 = W * .08, x1 = W * .62, y = H * .3, A = this.amp * H * .025, k = Math.min(1, this.f / 880);
-    c.fillStyle = '#7c2d12'; roundRect(c, x1 - 6, y - H * .16, W * .3, H * .32, 30); c.fill(); c.fillStyle = '#92400e'; roundRect(c, x1, y - H * .13, W * .26, H * .26, 24); c.fill();
-    c.fillStyle = '#7c2d12'; c.fillRect(x0 - 10, y - 10, x1 - x0, 20); c.fillStyle = '#1c1917'; c.beginPath(); c.ellipse(x0 - 20, y, 22, 30, 0, 0, 7); c.fill(); tx(c, '🐴', x0 - 32, y + 8, '22px serif');
-    c.strokeStyle = '#fef3c7'; c.lineWidth = 2; c.beginPath(); for (let i = 0; i <= 60; i++){ const s = i / 60, xx = x0 + (x1 + W * .12 - x0) * s, yy = y - 4 + A * Math.sin(Math.PI * s) * Math.sin(this.t * (20 + 40 * k)); i ? c.lineTo(xx, yy) : c.moveTo(xx, yy); } c.stroke();
-    if (this.bow){ c.strokeStyle = '#a16207'; c.lineWidth = 3; const bx = x1 - 40 + Math.sin(this.t * 3) * 30; c.beginPath(); c.moveTo(bx - 50, y + 30); c.lineTo(bx + 50, y - 30); c.stroke(); }
-    if (this.amp > .2) for (let i = 1; i <= 3; i++){ const r = ((this.t * 60 + i * 30) % 90) + 20; c.strokeStyle = 'rgba(37,99,235,' + (.4 * (1 - r / 110) * this.amp / 5) + ')'; c.lineWidth = 2; c.beginPath(); c.arc(x1 + W * .13, y, r, -.8, .8); c.stroke(); }
-    /* осциллограф */
-    const ox = W * .08, oy = H * .56, ow = W * .84, oh = H * .4; c.fillStyle = '#052e16'; roundRect(c, ox, oy, ow, oh, 10); c.fill(); c.strokeStyle = 'rgba(74,222,128,.15)'; c.lineWidth = 1;
+    const x0 = W * .1, x1 = W * .62, y = H * .3, A = this.amp * H * .025, k = Math.min(1, this.f / 880);
+    /* морин хуур: хөгийн хайрцаг (трапец), иш, морин толгой */
+    const bx = x1 - 4, bw = W * .26, bh = H * .3, bg = c.createLinearGradient(0, y - bh / 2, 0, y + bh / 2); bg.addColorStop(0, '#b45309'); bg.addColorStop(.5, '#92400e'); bg.addColorStop(1, '#78350f');
+    c.fillStyle = bg; c.beginPath(); c.moveTo(bx, y - bh * .38); c.lineTo(bx + bw, y - bh * .5); c.lineTo(bx + bw, y + bh * .5); c.lineTo(bx, y + bh * .38); c.closePath(); c.fill(); c.strokeStyle = '#fbbf24'; c.lineWidth = 2; c.stroke();
+    c.strokeStyle = 'rgba(251,191,36,.6)'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(bx + 10, y - bh * .3); c.lineTo(bx + bw - 10, y - bh * .4); c.lineTo(bx + bw - 10, y + bh * .4); c.lineTo(bx + 10, y + bh * .3); c.closePath(); c.stroke();
+    const ng = c.createLinearGradient(0, y - 9, 0, y + 9); ng.addColorStop(0, '#a16207'); ng.addColorStop(1, '#713f12'); c.fillStyle = ng; roundRect(c, x0, y - 9, bx - x0 + 4, 18, 5); c.fill();
+    c.fillStyle = '#3f2a17'; c.beginPath(); c.moveTo(x0 + 6, y - 9); c.quadraticCurveTo(x0 - 6, y - 40, x0 - 30, y - 44); c.quadraticCurveTo(x0 - 44, y - 40, x0 - 40, y - 28); c.lineTo(x0 - 26, y - 24); c.quadraticCurveTo(x0 - 16, y - 16, x0 - 14, y + 4); c.lineTo(x0 + 6, y + 9); c.closePath(); c.fill();
+    c.fillStyle = '#1c1917'; c.beginPath(); c.moveTo(x0 - 10, y - 40); c.lineTo(x0 - 6, y - 54); c.lineTo(x0 - 2, y - 38); c.fill(); c.fillStyle = '#fef3c7'; c.beginPath(); c.arc(x0 - 26, y - 36, 2, 0, 7); c.fill();
+    c.fillStyle = '#fef3c7'; c.fillRect(x0 + 14, y - 16, 6, 32); c.fillRect(bx + bw * .55, y - 12, 6, 24);
+    c.strokeStyle = '#fef3c7'; c.lineWidth = 2; [-4, 4].forEach(o => { c.beginPath(); for (let i = 0; i <= 60; i++){ const s = i / 60, xx = x0 + 17 + (bx + bw * .55 + 3 - x0 - 17) * s, yy = y + o + (o < 0 ? A * Math.sin(Math.PI * s) * Math.sin(this.t * (20 + 40 * k)) : 0); i ? c.lineTo(xx, yy) : c.moveTo(xx, yy); } c.stroke(); });
+    if (this.bow){ const bxx = x1 - 30 + Math.sin(this.t * 3) * 30; c.strokeStyle = '#78350f'; c.lineWidth = 3; c.beginPath(); c.moveTo(bxx - 60, y + 40); c.quadraticCurveTo(bxx, y + 10, bxx + 60, y - 36); c.stroke(); c.strokeStyle = 'rgba(254,243,199,.9)'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(bxx - 58, y + 34); c.lineTo(bxx + 56, y - 34); c.stroke(); }
+    if (this.amp > .2) for (let i = 1; i <= 3; i++){ const r = ((this.t * 60 + i * 30) % 90) + 20; c.strokeStyle = 'rgba(37,99,235,' + (.4 * (1 - r / 110) * this.amp / 5) + ')'; c.lineWidth = 2; c.beginPath(); c.arc(bx + bw + 8, y, r, -.8, .8); c.stroke(); }
+    /* осциллоскоп */
+    const ox = W * .06, oy = H * .56, ow = W * .88, oh = H * .4; c.fillStyle = metalG(c, 0, oy - 6, 0, oy + oh + 6, true); roundRect(c, ox - 8, oy - 8, ow + 16, oh + 16, 14); c.fill(); c.fillStyle = '#052e16'; roundRect(c, ox, oy, ow, oh, 10); c.fill(); c.strokeStyle = 'rgba(74,222,128,.15)'; c.lineWidth = 1;
     for (let i = 1; i < 10; i++){ c.beginPath(); c.moveTo(ox + ow * i / 10, oy); c.lineTo(ox + ow * i / 10, oy + oh); c.stroke(); } for (let i = 1; i < 6; i++){ c.beginPath(); c.moveTo(ox, oy + oh * i / 6); c.lineTo(ox + ow, oy + oh * i / 6); c.stroke(); }
-    c.strokeStyle = '#4ade80'; c.lineWidth = 2.5; c.beginPath(); for (let i = 0; i <= 400; i++){ const ts = i / 400 * .01, yy = oy + oh / 2 - this.amp * oh * .085 * Math.sin(2 * Math.PI * this.f * ts); i ? c.lineTo(ox + ow * i / 400, yy) : c.moveTo(ox, yy); } c.stroke();
-    tx(c, 'Осциллограф · дэлгэцийн өргөн = 0.01 с', ox + 8, oy + 16, '11px sans-serif', '#86efac'); tx(c, this.f + ' Гц → 0.01 с-д ' + (this.f / 100).toFixed(1) + ' долгион', ox + ow - 8, oy + 16, '11px sans-serif', '#86efac', 'right');
+    c.save(); c.shadowColor = '#4ade80'; c.shadowBlur = 6; c.strokeStyle = '#4ade80'; c.lineWidth = 2.5; c.beginPath(); for (let i = 0; i <= 400; i++){ const ts = i / 400 * .01, yy = oy + oh / 2 - this.amp * oh * .085 * Math.sin(2 * Math.PI * this.f * ts); i ? c.lineTo(ox + ow * i / 400, yy) : c.moveTo(ox, yy); } c.stroke(); c.restore();
+    c.font = f8(600, 11); c.fillStyle = '#86efac'; c.fillText('Осциллоскоп · дэлгэцийн өргөн = 0.01 с', ox + 10, oy + 18); c.textAlign = 'right'; c.fillText(this.f + ' Гц → 0.01 с-д ' + (this.f / 100).toFixed(1) + ' долгион', ox + ow - 10, oy + 18); c.textAlign = 'left';
   }
   d_medium(c, W, H){
-    const bx = W * .2, by = H * .45, p = this.pump / 100; c.fillStyle = 'rgba(191,219,254,' + (.15 + .35 * p) + ')'; c.strokeStyle = '#94a3b8'; c.lineWidth = 3;
-    c.beginPath(); c.moveTo(bx - W * .13, by + H * .05); c.lineTo(bx - W * .13, by - H * .2); c.quadraticCurveTo(bx, by - H * .38, bx + W * .13, by - H * .2); c.lineTo(bx + W * .13, by + H * .05); c.fill(); c.stroke();
-    c.fillStyle = '#475569'; c.fillRect(bx - W * .16, by + H * .05, W * .32, 10); tx(c, '⏰', bx - 18, by - H * .02, '34px serif');
-    const ring = Math.sin(this.t * 40) * 3; tx(c, '🔔', bx - 10 + ring, by - H * .13, '18px serif');
-    for (let i = 0; i < 3; i++){ const r = ((this.t * 50 + i * 25) % 75) + 10; c.strokeStyle = 'rgba(37,99,235,' + (.6 * p * (1 - r / 85)) + ')'; c.lineWidth = 2; c.beginPath(); c.arc(bx + W * .14, by - H * .08, r, -.7, .7); c.stroke(); }
-    tag(c, p === 0 ? '🔇 Дуу сонсогдохгүй' : p < .5 ? '🔉 Сул сонсогдож байна' : '🔊 Сонсогдож байна', bx, by + H * .14, p === 0 ? '#b91c1c' : '#1d4ed8');
-    tx(c, '🫧 насос', bx + W * .16, by + H * .06, '12px sans-serif', '#475569');
-    const lx = W * .45, lw = W * .48; tx(c, 'Дууны хурд: 1 км зам', lx, H * .1, 'bold 13px sans-serif');
-    Object.values(SNDV).forEach((s, i) => { const y = H * (.2 + i * .1); c.fillStyle = s.col; c.globalAlpha = .3; c.fillRect(lx, y, lw, 18); c.globalAlpha = 1; tx(c, s.n + ' ' + s.v + ' м/с', lx + 4, y + 13, 'bold 11px sans-serif', '#1d2433');
-      if (this.race >= 0){ const fr = Math.min(1, this.race * s.v / 1000); c.fillStyle = '#dc2626'; c.beginPath(); c.arc(lx + lw * fr, y + 9, 7, 0, 7); c.fill(); if (fr >= 1) tx(c, '✔ ' + (1000 / s.v).toFixed(2) + ' с', lx + lw - 4, y - 3, 'bold 11px sans-serif', '#15803d', 'right'); } });
-    if (this.race >= 0) tag(c, 't = ' + this.race.toFixed(2) + ' с', lx + lw / 2, H * .55, '#1f3c9e');
+    const bx = W * .2, by = H * .45, p = this.pump / 100, jw = W * .13, jt = by - H * .3;
+    c.fillStyle = metalG(c, 0, by + H * .05, 0, by + H * .05 + 12, true); roundRect(c, bx - W * .16, by + H * .05, W * .32, 12, 4); c.fill();
+    const jg = c.createLinearGradient(bx - jw, 0, bx + jw, 0); jg.addColorStop(0, 'rgba(186,230,253,' + (.2 + .3 * p) + ')'); jg.addColorStop(.3, 'rgba(255,255,255,' + (.1 + .2 * p) + ')'); jg.addColorStop(1, 'rgba(147,197,253,' + (.2 + .3 * p) + ')'); c.fillStyle = jg;
+    c.beginPath(); c.moveTo(bx - jw, by + H * .05); c.lineTo(bx - jw, by - H * .2); c.quadraticCurveTo(bx, jt - H * .08, bx + jw, by - H * .2); c.lineTo(bx + jw, by + H * .05); c.fill(); c.strokeStyle = 'rgba(71,85,105,.7)'; c.lineWidth = 2; c.stroke();
+    c.fillStyle = 'rgba(255,255,255,.6)'; c.beginPath(); c.ellipse(bx - jw * .6, by - H * .14, 5, H * .1, 0, 0, 7); c.fill();
+    if (p > 0){ const R = mulberry(2); for (let i = 0; i < Math.round(40 * p); i++){ c.fillStyle = 'rgba(37,99,235,.35)'; c.beginPath(); c.arc(bx - jw + 8 + R() * (jw * 2 - 16) + Math.sin(this.t * 5 + i) * 2, by - H * .22 + R() * H * .26, 2, 0, 7); c.fill(); } }
+    /* сэрүүлэгт цаг */
+    const ring = Math.sin(this.t * 40) * 2.5, cx = bx + ring, cy = by - H * .03, r = Math.min(26, H * .06); c.fillStyle = '#dc2626'; [-1, 1].forEach(s => { c.beginPath(); c.arc(cx + s * r * .6, cy - r * .95, r * .38, Math.PI, 0); c.fill(); });
+    c.fillStyle = '#ef4444'; c.beginPath(); c.arc(cx, cy, r, 0, 7); c.fill(); c.fillStyle = '#fff'; c.beginPath(); c.arc(cx, cy, r * .78, 0, 7); c.fill(); c.strokeStyle = '#0f172a'; c.lineWidth = 2; c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx, cy - r * .55); c.moveTo(cx, cy); c.lineTo(cx + r * .4, cy + r * .1); c.stroke(); c.fillStyle = '#334155'; c.fillRect(cx - r * .7, cy + r * .8, 4, 8); c.fillRect(cx + r * .6, cy + r * .8, 4, 8);
+    for (let i = 0; i < 3; i++){ const rr = ((this.t * 50 + i * 25) % 75) + 10; c.strokeStyle = 'rgba(37,99,235,' + (.6 * p * (1 - rr / 85)) + ')'; c.lineWidth = 2; c.beginPath(); c.arc(bx + jw + 6, by - H * .08, rr, -.7, .7); c.stroke(); }
+    /* насос */
+    const px = bx + W * .18, py = by + H * .05; c.strokeStyle = '#334155'; c.lineWidth = 4; c.beginPath(); c.moveTo(bx + jw - 6, py + 6); c.lineTo(px, py + 6); c.stroke(); c.fillStyle = metalG(c, px - 12, 0, px + 12, 0); roundRect(c, px - 12, py - 40, 24, 50, 5); c.fill(); c.fillStyle = '#334155'; c.fillRect(px - 2, py - 58 - Math.abs(Math.sin(this.t * 3)) * 6 * (1 - p), 4, 20); c.fillRect(px - 12, py - 60, 24, 4);
+    pill(c, '🫧 вакуум насос', px, py + 28, '#64748b', {s:11});
+    pill(c, p === 0 ? '🔇 Дуу сонсогдохгүй' : p < .5 ? '🔉 Сул сонсогдож байна' : '🔊 Сонсогдож байна', bx, by + H * .16, p === 0 ? '#dc2626' : '#2563eb', {s:13});
+    const lx = W * .46, lw = W * .48; card(c, lx - 14, H * .05, lw + 28, H * .52); fitTx(c, 'Дууны хурд: 1 км зам', lx, H * .05 + 26, lw, 700, 13, '#0f172a');
+    Object.values(SNDV).forEach((s, i) => { const y = H * (.16 + i * .11); c.fillStyle = '#f1f5f9'; roundRect(c, lx, y, lw, 20, 10); c.fill(); c.font = f8(700, 11); c.fillStyle = '#0f172a'; c.fillText(s.n + ' ' + s.v + ' м/с', lx + 8, y - 4);
+      if (this.race >= 0){ const fr = Math.min(1, this.race * s.v / 1000), g = c.createLinearGradient(lx, 0, lx + lw, 0); g.addColorStop(0, '#bfdbfe'); g.addColorStop(1, s.col); c.fillStyle = g; roundRect(c, lx, y, Math.max(20, lw * fr), 20, 10); c.fill(); if (fr >= 1){ c.font = f8(700, 11); c.fillStyle = '#16a34a'; c.textAlign = 'right'; c.fillText('✔ ' + (1000 / s.v).toFixed(2) + ' с', lx + lw, y - 4); c.textAlign = 'left'; } } });
+    if (this.race >= 0) pill(c, 't = ' + this.race.toFixed(2) + ' с', lx + lw / 2, H * .51, '#2563eb', {s:13});
   }
   d_echo(c, W, H){
-    const gy = H * .8, px = W * .08, cx = W * .9, sc = (cx - px) / 680, hx = px + this.d * sc; sky(c, W, H, '#bfe3ff', gy); c.fillStyle = '#86a35a'; c.fillRect(0, gy, W, H - gy);
-    c.fillStyle = '#78716c'; c.beginPath(); c.moveTo(hx, gy); c.lineTo(hx + 10, H * .2); c.lineTo(hx + 60, H * .15); c.lineTo(hx + 80, gy); c.fill(); tx(c, 'Хад', hx + 30, H * .12, 'bold 12px sans-serif', '#44403c', 'center');
-    c.fillStyle = '#2563eb'; roundRect(c, px - 8, gy - 40, 16, 28, 4); c.fill(); c.fillStyle = '#f2c79b'; c.beginPath(); c.arc(px, gy - 48, 8, 0, 7); c.fill();
-    c.strokeStyle = '#334155'; c.lineWidth = 1; c.beginPath(); c.moveTo(px, gy + 16); c.lineTo(hx, gy + 16); c.stroke(); tag(c, 'd = ' + this.d + ' м', (px + hx) / 2, gy + 34, '#334155');
+    const gy = H * .8, px = W * .08, cx = W * .9, sc = (cx - px) / 680, hx = px + this.d * sc;
+    const sk = c.createLinearGradient(0, 0, 0, gy); sk.addColorStop(0, '#7fb2e0'); sk.addColorStop(1, '#e8f3fb'); c.fillStyle = sk; c.fillRect(0, 0, W, gy);
+    c.fillStyle = '#b9c9a7'; c.beginPath(); c.moveTo(0, gy); c.bezierCurveTo(W * .3, gy - 40, W * .5, gy - 10, W, gy - 30); c.lineTo(W, gy); c.fill(); const gg = c.createLinearGradient(0, gy, 0, H); gg.addColorStop(0, '#a3c77a'); gg.addColorStop(1, '#6c9a45'); c.fillStyle = gg; c.fillRect(0, gy, W, H - gy);
+    const rg = c.createLinearGradient(hx, 0, hx + 90, 0); rg.addColorStop(0, '#a8a29e'); rg.addColorStop(1, '#57534e'); c.fillStyle = rg; c.beginPath(); c.moveTo(hx, gy); c.lineTo(hx + 6, H * .42); c.lineTo(hx + 18, H * .2); c.lineTo(hx + 50, H * .13); c.lineTo(hx + 84, H * .24); c.lineTo(hx + 96, gy); c.fill();
+    c.strokeStyle = 'rgba(41,37,36,.35)'; c.lineWidth = 1.5; [[.3, .5], [.45, .7], [.6, .35]].forEach(([u, v]) => { c.beginPath(); c.moveTo(hx + 20 + u * 40, gy - (gy - H * .2) * v); c.lineTo(hx + 30 + u * 40, gy - (gy - H * .2) * v + 20); c.stroke(); });
+    pill(c, 'Хад', hx + 48, H * .08, '#57534e', {s:12});
+    Lab8L01.prototype.person.call({}, c, px + 10, gy, PPL8[50], H * .2, 'boot');
+    c.strokeStyle = '#334155'; c.lineWidth = 1; c.beginPath(); c.moveTo(px, gy + 16); c.lineTo(hx, gy + 16); c.moveTo(px, gy + 10); c.lineTo(px, gy + 22); c.moveTo(hx, gy + 10); c.lineTo(hx, gy + 22); c.stroke(); pill(c, 'd = ' + this.d + ' м', (px + hx) / 2, gy + 34, '#334155', {s:12});
     if (this.echo >= 0){ const s = this.echo * 340, T = 2 * this.d / 340, go = s <= this.d, x = go ? px + s * sc : hx - (s - this.d) * sc;
-      if (this.echo <= T){ c.strokeStyle = go ? '#dc2626' : '#7c3aed'; c.lineWidth = 3; for (let i = 0; i < 3; i++){ c.beginPath(); c.arc(x - (go ? i * 8 : -i * 8), gy - 50, 30 - i * 6, go ? -.7 : Math.PI - .7, go ? .7 : Math.PI + .7); c.stroke(); } }
-      tag(c, '⏱ ' + Math.min(this.echo, T).toFixed(2) + ' с', W * .5, H * .1, '#1f3c9e'); if (this.echo >= T) tag(c, '👂 Цуурай сонсогдлоо!', px + 70, gy - 80, '#15803d'); }
+      if (this.echo <= T){ c.lineWidth = 3; for (let i = 0; i < 3; i++){ c.strokeStyle = go ? 'rgba(220,38,38,' + (.9 - i * .25) + ')' : 'rgba(124,58,237,' + (.9 - i * .25) + ')'; c.beginPath(); c.arc(x - (go ? i * 8 : -i * 8), gy - H * .2, 30 - i * 6, go ? -.7 : Math.PI - .7, go ? .7 : Math.PI + .7); c.stroke(); } }
+      pill(c, '⏱ ' + Math.min(this.echo, T).toFixed(2) + ' с', W * .3, 22, '#2563eb', {s:14}); if (this.echo >= T) pill(c, '👂 Цуурай сонсогдлоо!', px + 90, gy - H * .36, '#16a34a', {s:13}); }
   }
 }
 Lab7Sound.steps = 8;
 Lab7Sound.qs = ['Дуу хэрхэн үүсдэг', 'Чанга дуу ба далайц', 'Таамаглал: нарийн дуу', 'Нарийн дуу ба давтамж', 'Давтамжийн нэгж', 'Вакуумд дуу', 'Аль орчинд хурдан', 'Цуурай гэж юу вэ', 'Цуурайгаар зай олох'];
 Lab7Sound.free = [
-  'Давтамжийг 2 дахин ихэсгэхэд (220 → 440 Гц) осциллограф дээрх долгионы тоо хэрхэн өөрчлөгдөх вэ?',
+  'Давтамжийг 2 дахин ихэсгэхэд (220 → 440 Гц) осциллоскоп дээрх долгионы тоо хэрхэн өөрчлөгдөх вэ?',
   'Агаарт 1 км-ийг дуу хэдэн секундэд туулах вэ? Гангаар хэд дахин хурдан вэ?',
   'Цуурай 1 с-ийн дараа сонсогдсон бол хад хэр хол байна вэ?',
   'Аянга цахилаад 3 с-ийн дараа нүргээн сонсогдлоо. Аянга хэр хол буусан бэ? (Гэрэл бараг агшин зуур ирнэ.)',
@@ -2934,13 +2953,13 @@ Lab7Sound.script = async (bot, lab, bus) => {
   await bot.say('📋 **🎻 Хөвч хөрөөдөх** дараад хөвчийг ажигла. (**🔊 Дууг сонсох**-ыг чагталбал чихэвчээр сонсож болно.)');
   await bus.wait(e => e.type === 'bow' && e.on); await sleep(1500);
   await bot.ask('Дуу хэрхэн үүсэв?', ['Хөвч чичирхийлж, агаарыг чичирхийлүүлсэн', 'Хөвч халсан', 'Хуурын толгой дуулсан'], 0, 'Зөв! **Дуу бол чичирхийлэл.** Хөвч чичирхийлэхээ болиход дуу ч зогсоно. Хоолойгоо гараараа барьж ярихад чичирхийлэл мэдрэгдэнэ.', 'Хөвчийг хар — юу хийж байна?'); bot.step();
-  await bot.say('📋 **Хүч (далайц)**-ийг **5** болго. Осциллографын долгионыг хар.');
+  await bot.say('📋 **Хүч (далайц)**-ийг **5** болго. Осциллоскопын долгионыг хар.');
   await bus.wait(e => e.type === 'amp' && e.A === 5); bot.task();
-  await bot.ask('Дуу **чанга** болоход осциллограф дээр юу өөрчлөгдсөн бэ?', ['Долгионы өндөр (далайц) ихэссэн', 'Долгионы тоо ихэссэн', 'Юу ч өөрчлөгдөөгүй'], 0, 'Зөв! **Чанга дуу = их далайц.**', 'Долгион өндөр болсон уу, олон болсон уу?');
-  await bot.predict('Хурууг хөвчин дээр доош гулсуулж **нарийн (өндөр)** дуу гаргавал осциллограф дээр…', ['Долгион олон (нягт) болно', 'Долгион өндөр болно', 'Долгион алга болно'], 0);
+  await bot.ask('Дуу **чанга** болоход осциллоскоп дээр юу өөрчлөгдсөн бэ?', ['Долгионы өндөр (далайц) ихэссэн', 'Долгионы тоо ихэссэн', 'Юу ч өөрчлөгдөөгүй'], 0, 'Зөв! **Чанга дуу = их далайц.**', 'Долгион өндөр болсон уу, олон болсон уу?');
+  await bot.predict('Хурууг хөвчин дээр доош гулсуулж **нарийн (өндөр)** дуу гаргавал осциллоскоп дээр…', ['Долгион олон (нягт) болно', 'Долгион өндөр болно', 'Долгион алга болно'], 0);
   await bot.say('📋 **Давтамж**-ийг **600 Гц**-ээс их болго.');
   await bus.wait(e => e.type === 'freq' && e.f >= 600); bot.task();
-  await bot.ask('**Нарийн (өндөр)** дуу юугаар ялгагдах вэ?', ['Давтамж их — нэг секундэд олон чичирхийлнэ', 'Далайц их', 'Хурд их'], 0, 'Зөв! **Дууны өндөр = давтамж.** Нарийн хөвч хурдан, бүдүүн хөвч удаан чичирхийлдэг.', 'Осциллограф дээрх долгионы тоог хар.');
+  await bot.ask('**Нарийн (өндөр)** дуу юугаар ялгагдах вэ?', ['Давтамж их — нэг секундэд олон чичирхийлнэ', 'Далайц их', 'Хурд их'], 0, 'Зөв! **Дууны өндөр = давтамж.** Нарийн хөвч хурдан, бүдүүн хөвч удаан чичирхийлдэг.', 'Осциллоскоп дээрх долгионы тоог хар.');
   await bot.ask('Давтамжийн нэгж аль нь вэ?', ['Герц (Гц)', 'Метр (м)', 'Секунд (с)'], 0, 'Зөв! 1 Гц = секундэд 1 чичирхийлэл. Хүн ойролцоогоор 20–20 000 Гц-ийн дууг сонсдог.', '"Гц" гэж бичсэн байгаа.'); bot.step();
   lab.setScene('medium');
   await bot.say('**🔔 Орчин.** Шилэн бүрхүүл дотор сэрүүлэгтэй цаг дуугарч байна. 📋 Насосоор агаарыг **0 %** хүртэл соруул.');
@@ -3832,46 +3851,46 @@ class Lab7Length extends SimLab{
   renderTable(){ const u = {ruler:'см', cal:'мм', mic:'мм'};
     this.table(this.rows.length ? 'Хуваарийн үнэ: шугам 1 мм, штангенциркуль 0.1 мм, микрометр 0.01 мм' : 'Зургийг томруулж хараад хариугаа оруул', ['Багаж', 'Бие', 'Таны хариу', ''],
       this.rows.map(r => [{ruler:'Шугам', cal:'Штангенциркуль', mic:'Микрометр'}[r.s], r.n, r.v + ' ' + u[r.s], r.ok ? '✅' : '❌'])); }
-  draw(c, W, H){ c.fillStyle = '#f8fafc'; c.fillRect(0, 0, W, H); this['d_' + this.scene](c, W, H); tx(c, this.obj[0], 12, 22, 'bold 14px sans-serif', '#1d2433'); }
+  draw(c, W, H){ labBg(c, W, H, H, 'len'); this['d_' + this.scene](c, W, H); pill(c, this.obj[0], 10, 22, '#1f3c9e', {al:'left', s:14}); }
   d_ruler(c, W, H){
     const L = this.obj[1], x0 = W * .06, px = (W * .88) / 16, y = H * .55, st = .0;
-    c.fillStyle = '#fde68a'; c.fillRect(x0 - 10, y, px * 16 + 20, H * .2); c.strokeStyle = '#a16207'; c.strokeRect(x0 - 10, y, px * 16 + 20, H * .2);
+    { c.save(); c.shadowColor = 'rgba(15,23,42,.18)'; c.shadowBlur = 8; c.shadowOffsetY = 3; const g = c.createLinearGradient(0, y, 0, y + H * .2); g.addColorStop(0, '#fef3c7'); g.addColorStop(1, '#fcd34d'); c.fillStyle = g; roundRect(c, x0 - 10, y, px * 16 + 20, H * .2, 6); c.fill(); c.restore(); c.strokeStyle = 'rgba(146,64,14,.45)'; c.lineWidth = 1; roundRect(c, x0 - 10, y, px * 16 + 20, H * .2, 6); c.stroke(); }
     for (let mm = 0; mm <= 160; mm++){ const xx = x0 + mm * px / 10, big = mm % 10 === 0, mid = mm % 5 === 0; c.strokeStyle = '#1d2433'; c.lineWidth = big ? 1.6 : 1; c.beginPath(); c.moveTo(xx, y); c.lineTo(xx, y + (big ? 22 : mid ? 15 : 9)); c.stroke(); if (big) tx(c, mm / 10, xx, y + 36, 'bold 12px sans-serif', '#1d2433', 'center'); }
     tx(c, 'см', x0 + px * 16 + 4, y + 36, '11px sans-serif', '#475569');
-    const ox = x0 + st * px, ow = L * px, oy = y - H * .14; c.fillStyle = '#60a5fa'; roundRect(c, ox, oy, ow, H * .12, 6); c.fill();
+    const ox = x0 + st * px, ow = L * px, oy = y - H * .14; { const g = c.createLinearGradient(0, oy, 0, oy + H * .12); g.addColorStop(0, '#93c5fd'); g.addColorStop(1, '#2563eb'); c.fillStyle = g; roundRect(c, ox, oy, ow, H * .12, 6); c.fill(); c.fillStyle = 'rgba(255,255,255,.35)'; roundRect(c, ox + 4, oy + 3, ow - 8, H * .025, 3); c.fill(); }
     c.strokeStyle = 'rgba(220,38,38,.6)'; c.setLineDash([4, 3]); c.beginPath(); c.moveTo(ox + ow, oy); c.lineTo(ox + ow, y + 22); c.stroke(); c.setLineDash([]);
-    tx(c, 'Нүдээ биеийн төгсгөлийн шууд дээр байлга', W / 2, H * .95, '12px sans-serif', '#475569', 'center');
+    pill(c, '👁 Нүдээ биеийн төгсгөлийн шууд дээр байлга', W / 2, H * .9, '#64748b', {s:12});
   }
   d_cal(c, W, H){
     const L = this.obj[1], y = H * .45; let s;
     /* үндсэн хуваарь: L-ээс 4 мм өмнөөс 22 мм дараа хүртэл харагдана */
     const m0 = 0, sc2 = W * .88 / (L + 14), X = mm => W * .06 + mm * sc2; s = sc2;
-    c.fillStyle = '#e2e8f0'; c.fillRect(W * .03, y - 40, W * .94, 40); c.strokeStyle = '#64748b'; c.strokeRect(W * .03, y - 40, W * .94, 40);
+    c.fillStyle = metalG(c, 0, y - 40, 0, y); roundRect(c, W * .03, y - 40, W * .94, 40, 3); c.fill(); c.strokeStyle = 'rgba(71,85,105,.6)'; c.lineWidth = 1; roundRect(c, W * .03, y - 40, W * .94, 40, 3); c.stroke();
     for (let mm = 0; mm <= L + 14; mm++){ const xx = X(mm); if (xx > W * .96) break; const big = mm % 10 === 0, mid = mm % 5 === 0; c.strokeStyle = '#1d2433'; c.lineWidth = 1.2; c.beginPath(); c.moveTo(xx, y); c.lineTo(xx, y - (big ? 22 : mid ? 15 : 9)); c.stroke(); if (big) tx(c, mm / 10, xx, y - 26, 'bold 12px sans-serif', '#1d2433', 'center'); }
-    tx(c, 'Үндсэн хуваарь: жижиг зураас 1 мм, тоо нь см', W * .04, y + 52, '11px sans-serif', '#475569');
+    c.font = f8(500, 11); c.fillStyle = '#475569'; c.fillText('Үндсэн хуваарь: жижиг зураас 1 мм, тоо нь см', W * .04, y + 52);
     /* нониус: 10 хуваарь = 9 мм */
-    const vx = X(L); c.fillStyle = '#cbd5e1'; c.fillRect(vx - 14, y, 9 * s + 28, 34); c.strokeStyle = '#64748b'; c.strokeRect(vx - 14, y, 9 * s + 28, 34);
+    const vx = X(L); c.fillStyle = metalG(c, 0, y, 0, y + 34, true); roundRect(c, vx - 14, y, 9 * s + 28, 34, 3); c.fill(); c.fillStyle = 'rgba(241,245,249,.9)'; c.fillRect(vx - 10, y + 1, 9 * s + 20, 30);
     for (let k = 0; k <= 10; k++){ const xx = vx + k * .9 * s, al = Math.abs((L + .9 * k) - Math.round(L + .9 * k)) < .02; c.strokeStyle = '#1d2433'; c.lineWidth = 1.2; c.beginPath(); c.moveTo(xx, y); c.lineTo(xx, y + (k % 5 === 0 ? 16 : 10)); c.stroke();
       if (k % 5 === 0) tx(c, k, xx, y + 28, 'bold 11px sans-serif', '#1d2433', 'center'); }
-    tx(c, 'Нониус (0.1 мм)', vx + 9 * s + 20, y + 22, '11px sans-serif', '#475569');
-    const j0 = X(0); c.fillStyle = '#94a3b8'; c.fillRect(j0 - 18, y - 40 - H * .2, 18, H * .2); c.fillRect(vx, y - 40 - H * .2, 18, H * .2);
-    c.fillStyle = '#f59e0b'; c.fillRect(j0, y - 40 - H * .17, vx - j0, H * .14); tx(c, 'Бие', (j0 + vx) / 2, y - 40 - H * .09, 'bold 12px sans-serif', '#fff', 'center');
-    tx(c, '1) Нониусын 0-ийн өмнөх бүхэл мм-ийг ол.', W * .04, H * .86, '11px sans-serif', '#334155'); tx(c, '2) Үндсэн хуваарьтай яг давхацсан нониусын зураас = мм-ийн аравны нэг.', W * .04, H * .93, '11px sans-serif', '#334155');
+    c.font = f8(600, 11); c.fillStyle = '#475569'; c.fillText('Нониус (0.1 мм)', vx + 9 * s + 20, y + 22);
+    const j0 = X(0); c.fillStyle = metalG(c, j0 - 18, 0, j0, 0, true); c.fillRect(j0 - 18, y - 40 - H * .2, 18, H * .2); c.fillStyle = metalG(c, vx, 0, vx + 18, 0, true); c.fillRect(vx, y - 40 - H * .2, 18, H * .2);
+    { const g = c.createLinearGradient(0, y - 40 - H * .17, 0, y - 40 - H * .03); g.addColorStop(0, '#fcd34d'); g.addColorStop(1, '#d97706'); c.fillStyle = g; c.fillRect(j0, y - 40 - H * .17, vx - j0, H * .14); } c.font = f8(700, 12); c.fillStyle = '#fff'; c.textAlign = 'center'; c.fillText('Бие', (j0 + vx) / 2, y - 40 - H * .09); c.textAlign = 'left';
+    card(c, W * .03, H * .8, W * .94, H * .17); fitTx(c, '1) Нониусын 0-ийн өмнөх бүхэл мм-ийг ол.', W * .05, H * .865, W * .9, 600, 12, '#334155'); fitTx(c, '2) Үндсэн хуваарьтай яг давхацсан нониусын зураас = мм-ийн аравны нэг.', W * .05, H * .935, W * .9, 600, 12, '#334155');
   }
   d_mic(c, W, H){
     const L = this.obj[1], base = Math.floor(L * 2) / 2, th = Math.round((L - base) * 100), y = H * .45, s = W * .06, ex = W * .55;
     /* гол цилиндр (гильз) */
-    c.fillStyle = '#e5e7eb'; c.fillRect(W * .05, y - 26, ex - W * .05, 52); c.strokeStyle = '#64748b'; c.strokeRect(W * .05, y - 26, ex - W * .05, 52);
+    c.fillStyle = metalG(c, 0, y - 26, 0, y + 26); roundRect(c, W * .05, y - 26, ex - W * .05, 52, 4); c.fill(); c.strokeStyle = 'rgba(71,85,105,.6)'; c.lineWidth = 1; roundRect(c, W * .05, y - 26, ex - W * .05, 52, 4); c.stroke();
     c.strokeStyle = '#1d2433'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(W * .05, y); c.lineTo(ex, y); c.stroke();
     for (let h = 0; h <= base + 1e-9; h += .5){ const xx = ex - (base - h) * s * 2; if (xx < W * .06) continue; const whole = Math.abs(h - Math.round(h)) < 1e-6; c.beginPath(); c.moveTo(xx, y); c.lineTo(xx, whole ? y - 14 : y + 14); c.stroke(); if (whole) tx(c, Math.round(h), xx, y - 18, 'bold 12px sans-serif', '#1d2433', 'center'); }
-    tx(c, 'мм (дээр), 0.5 мм (доор)', W * .06, y + 42, '11px sans-serif', '#475569');
+    c.font = f8(500, 11); c.fillStyle = '#475569'; c.fillText('мм (дээр), 0.5 мм (доор)', W * .06, y + 42);
     /* барабан: ирмэг нь сүүлчийн зураасаас (L − base) хэмжээгээр цааш */
     const ex2 = ex + (L - base) * s * 2 + 3; c.strokeStyle = '#1d2433'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(ex, y); c.lineTo(ex2, y); c.stroke();
-    c.fillStyle = '#cbd5e1'; roundRect(c, ex2, y - H * .32, W * .16, H * .64, 8); c.fill(); c.strokeStyle = '#64748b'; c.stroke();
+    { const g = c.createLinearGradient(ex2, 0, ex2 + W * .16, 0); g.addColorStop(0, '#e2e8f0'); g.addColorStop(.35, '#f8fafc'); g.addColorStop(1, '#94a3b8'); c.fillStyle = g; roundRect(c, ex2, y - H * .32, W * .16, H * .64, 8); c.fill(); c.strokeStyle = 'rgba(71,85,105,.6)'; c.lineWidth = 1; c.stroke(); c.fillStyle = 'rgba(71,85,105,.25)'; for (let k = 0; k < 14; k++) c.fillRect(ex2 + W * .1 + (k % 2) * 3, y - H * .3 + k * H * .043, W * .05, 2); }
     for (let d = -6; d <= 6; d++){ const v = ((th + d) % 50 + 50) % 50, yy = y - d * H * .045; c.strokeStyle = '#1d2433'; c.lineWidth = d === 0 ? 2 : 1; c.beginPath(); c.moveTo(ex2, yy); c.lineTo(ex2 + (v % 5 === 0 ? 20 : 11), yy); c.stroke();
       if (v % 5 === 0) tx(c, v, ex2 + 24, yy + 4, 'bold 11px sans-serif', '#1d2433'); }
-    tx(c, 'Барабан: 1 хуваарь = 0.01 мм', ex + W * .08, y + H * .4, '11px sans-serif', '#475569', 'center');
-    tx(c, 'Хэмжээ = гильзийн заалт + барабаны хуваарь × 0.01 мм', W / 2, H * .97, '11px sans-serif', '#334155', 'center');
+    pill(c, 'Барабан: 1 хуваарь = 0.01 мм', ex + W * .08, y + H * .39, '#64748b', {s:11});
+    pill(c, 'Хэмжээ = гильзийн заалт + барабаны хуваарь × 0.01 мм', W / 2, H * .94, '#2563eb', {s:12});
   }
 }
 Lab7Length.steps = 6;
@@ -3923,27 +3942,48 @@ class Lab7Volume extends SimLab{
       this.rows.map(r => [{box:'Тооцоо', cyl:'Мензурк', bal:'Дэнс'}[r.s], r.n, r.v + ' ' + u[r.s], r.ok ? '✅' : '❌'])); }
   update(dt){ const t = this.inCyl ? 50 + STONE7[this.si][1] : 50; this.lvl += (t - this.lvl) * Math.min(1, dt * 4);
     const d = this.scene === 'bal' ? Math.max(-1, Math.min(1, (this.ans - this.sumW) / 20)) : 0; this.tilt += (d - this.tilt) * Math.min(1, dt * 4); }
-  draw(c, W, H){ c.fillStyle = '#f8fafc'; c.fillRect(0, 0, W, H); this['d_' + this.scene](c, W, H); }
+  draw(c, W, H){ labBg(c, W, H, H * .93, 'vol7'); this['d_' + this.scene](c, W, H); }
   d_box(c, W, H){ const b = BOX7[this.bi], k = Math.min(W * .5 / (b[1] + b[3] * .5), H * .5 / (b[2] + b[3] * .5)), a = b[1] * k, h = b[2] * k, d = b[3] * k * .5, x = W * .18, y = H * .25 + d;
-    c.fillStyle = '#fbbf24'; c.fillRect(x, y, a, h); c.fillStyle = '#f59e0b'; c.beginPath(); c.moveTo(x, y); c.lineTo(x + d, y - d); c.lineTo(x + a + d, y - d); c.lineTo(x + a, y); c.fill();
-    c.fillStyle = '#d97706'; c.beginPath(); c.moveTo(x + a, y); c.lineTo(x + a + d, y - d); c.lineTo(x + a + d, y + h - d); c.lineTo(x + a, y + h); c.fill();
-    tag(c, 'a = ' + b[1] + ' см', x + a / 2, y + h + 22, '#1d2433'); tag(c, 'b = ' + b[2] + ' см', x - 40, y + h / 2, '#1d2433'); tag(c, 'c = ' + b[3] + ' см', x + a + d + 40, y + h - d / 2, '#1d2433');
-    tx(c, b[0], 12, 22, 'bold 14px sans-serif'); tx(c, 'V = a · b · c', W * .8, H * .9, 'bold 14px sans-serif', '#475569', 'center'); }
-  d_cyl(c, W, H){ const s = STONE7[this.si], x = W * .3, w = W * .14, top = H * .06, bot = H * .92, sc = (bot - top) / 110, Y = v => bot - v * sc;
-    c.fillStyle = 'rgba(56,189,248,.45)'; c.fillRect(x - w / 2, Y(this.lvl), w, bot - Y(this.lvl)); c.strokeStyle = '#475569'; c.lineWidth = 2; c.beginPath(); c.moveTo(x - w / 2, top); c.lineTo(x - w / 2, bot); c.lineTo(x + w / 2, bot); c.lineTo(x + w / 2, top); c.stroke();
-    for (let v = 0; v <= 110; v += 2){ const yy = Y(v), big = v % 10 === 0; c.strokeStyle = '#1d2433'; c.lineWidth = 1; c.beginPath(); c.moveTo(x - w / 2, yy); c.lineTo(x - w / 2 + (big ? 16 : 8), yy); c.stroke(); if (big) tx(c, v, x - w / 2 - 6, yy + 4, '11px sans-serif', '#1d2433', 'right'); }
-    tx(c, 'мл', x - w / 2 - 6, top - 2, '11px sans-serif', '#475569', 'right');
-    const oy = this.inCyl ? bot - 20 : top - 4, ox = this.inCyl ? x : W * .65; tx(c, s[0].split(' ')[0], ox, this.inCyl ? oy : H * .3, '30px serif', '#000', 'center'); if (!this.inCyl) tx(c, s[0], W * .65, H * .38, 'bold 12px sans-serif', '#1d2433', 'center');
-    c.strokeStyle = '#dc2626'; c.setLineDash([4, 3]); c.beginPath(); c.moveTo(x + w / 2, Y(this.lvl)); c.lineTo(x + w / 2 + 50, Y(this.lvl)); c.stroke(); c.setLineDash([]);
-    tx(c, 'Нүдээ усны түвшинтэй ижил өндөрт байлга 👁', W * .72, H * .9, '11px sans-serif', '#475569', 'center'); }
-  d_bal(c, W, H){ const cx = W * .45, py = H * .3, L = W * .3, a = this.tilt * .25, lx = cx - Math.cos(a) * L, ly = py - Math.sin(a) * L * -1, rx = cx + Math.cos(a) * L, ry = py - Math.sin(a) * L;
-    c.fillStyle = '#64748b'; c.fillRect(cx - 5, py, 10, H * .55); c.fillRect(cx - 50, py + H * .55, 100, 10); c.strokeStyle = '#334155'; c.lineWidth = 5; c.beginPath(); c.moveTo(lx, ly); c.lineTo(rx, ry); c.stroke();
-    c.fillStyle = '#dc2626'; c.beginPath(); c.moveTo(cx, py - 4); c.lineTo(cx - 5, py - 40); c.lineTo(cx + 5, py - 40); c.fill();
-    [[lx, ly], [rx, ry]].forEach(([x, y]) => { c.strokeStyle = '#64748b'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(x, y); c.lineTo(x - 40, y + H * .25); c.moveTo(x, y); c.lineTo(x + 40, y + H * .25); c.stroke(); c.fillStyle = '#94a3b8'; c.beginPath(); c.ellipse(x, y + H * .25, 46, 8, 0, 0, 7); c.fill(); });
-    tx(c, STONE7[this.balObj][0].split(' ')[0], lx, ly + H * .25 - 6, '30px serif', '#000', 'center'); tx(c, STONE7[this.balObj][0], lx, ly + H * .25 + 26, 'bold 11px sans-serif', '#1d2433', 'center');
-    this.on.forEach((i, k) => tag(c, WTS7[i] + ' г', rx - 30 + (k % 3) * 30, ry + H * .25 - 12 - Math.floor(k / 3) * 20, '#7c2d12'));
-    tag(c, Math.abs(this.ans - this.sumW) < .5 ? '⚖️ Тэнцвэрт байна!' : this.sumW < this.ans ? 'Жин дутуу' : 'Жин илүү', cx, H * .1, Math.abs(this.ans - this.sumW) < .5 ? '#15803d' : '#b91c1c'); }
+    const C = [['#f87171', '#b91c1c', '#991b1b'], ['#d6a46b', '#a16207', '#854d0e'], ['#e0f2fe', '#7dd3fc', '#38bdf8'], ['#60a5fa', '#1d4ed8', '#1e3a8a']][this.bi];
+    c.fillStyle = 'rgba(15,23,42,.12)'; c.beginPath(); c.ellipse(x + a / 2 + d / 2, y + h + 6, a * .6, 8, 0, 0, 7); c.fill();
+    let g = c.createLinearGradient(x, y, x, y + h); g.addColorStop(0, C[0]); g.addColorStop(1, C[1]); c.fillStyle = g; c.fillRect(x, y, a, h);
+    c.fillStyle = C[0]; c.globalAlpha = .85; c.beginPath(); c.moveTo(x, y); c.lineTo(x + d, y - d); c.lineTo(x + a + d, y - d); c.lineTo(x + a, y); c.fill(); c.globalAlpha = 1;
+    c.fillStyle = C[2]; c.beginPath(); c.moveTo(x + a, y); c.lineTo(x + a + d, y - d); c.lineTo(x + a + d, y + h - d); c.lineTo(x + a, y + h); c.fill();
+    if (this.bi === 0){ c.fillStyle = 'rgba(0,0,0,.25)'; [[.25, .5], [.75, .5]].forEach(([u, v]) => { c.beginPath(); c.ellipse(x + a * u, y + h * v, h * .14, h * .14, 0, 0, 7); c.fill(); }); }
+    if (this.bi === 3){ c.fillStyle = '#f8fafc'; c.fillRect(x + a, y + 2, 2, h - 4); c.font = f8(800, Math.max(10, h * .3)); c.fillStyle = '#fff'; c.textAlign = 'center'; c.fillText('ФИЗИК', x + a / 2, y + h * .65); c.textAlign = 'left'; }
+    const dim = (x1, y1, x2, y2, s, lx, ly) => { c.strokeStyle = '#334155'; c.lineWidth = 1; c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); arrowA(c, (x1 + x2) / 2, (y1 + y2) / 2, x1, y1, 1.5, '#334155'); arrowA(c, (x1 + x2) / 2, (y1 + y2) / 2, x2, y2, 1.5, '#334155'); pill(c, s, lx, ly, '#334155', {s:12}); };
+    dim(x, y + h + 18, x + a, y + h + 18, 'a = ' + b[1] + ' см', x + a / 2, y + h + 36); dim(x - 18, y, x - 18, y + h, 'b = ' + b[2] + ' см', x - 22, y + h / 2 - 22); dim(x + a + 14, y + h + 4, x + a + d + 14, y + h - d + 4, 'c = ' + b[3] + ' см', x + a + d + 56, y + h - d / 2);
+    pill(c, b[0], 10, 22, '#1f3c9e', {al:'left', s:14}); card(c, W * .68, H * .74, W * .29, 56); fitTx(c, 'V = a · b · c', W * .7, H * .74 + 35, W * .25, 800, 18, '#7c3aed'); }
+  d_cyl(c, W, H){ const s = STONE7[this.si], x = W * .3, w = W * .14, top = H * .06, bot = H * .9, sc = (bot - top) / 110, Y = v => bot - v * sc, ly = Y(this.lvl);
+    c.fillStyle = 'rgba(15,23,42,.12)'; c.beginPath(); c.ellipse(x, bot + 8, w * .8, 6, 0, 0, 7); c.fill(); c.fillStyle = metalG(c, 0, bot, 0, bot + 10, true); roundRect(c, x - w * .75, bot, w * 1.5, 10, 4); c.fill();
+    c.fillStyle = liqG(c, ly, bot, 'water'); c.globalAlpha = .75; c.fillRect(x - w / 2, ly, w, bot - ly); c.globalAlpha = 1; c.strokeStyle = 'rgba(2,132,199,.9)'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(x - w / 2, ly - 3); c.quadraticCurveTo(x, ly + 3, x + w / 2, ly - 3); c.stroke();
+    if (this.inCyl) obj7(c, this.si, x, bot - 18, Math.min(w * .32, 26));
+    glassRect(c, x - w / 2, top, w, bot - top, 3);
+    c.font = f8(600, 11); for (let v = 0; v <= 110; v += 2){ const yy = Y(v), big = v % 10 === 0; c.strokeStyle = 'rgba(15,23,42,.8)'; c.lineWidth = big ? 1.3 : .8; c.beginPath(); c.moveTo(x - w / 2, yy); c.lineTo(x - w / 2 + (big ? 16 : 8), yy); c.stroke(); if (big){ c.fillStyle = '#0f172a'; c.textAlign = 'right'; c.fillText(v, x - w / 2 - 6, yy + 4); } } c.textAlign = 'right'; c.fillText('мл', x - w / 2 - 6, top - 2); c.textAlign = 'left';
+    if (!this.inCyl){ obj7(c, this.si, W * .65, H * .32, Math.min(W * .05, 34)); pill(c, s[0], W * .65, H * .48, '#334155', {s:12}); }
+    c.strokeStyle = '#dc2626'; c.setLineDash([4, 3]); c.lineWidth = 1.5; c.beginPath(); c.moveTo(x + w / 2, ly); c.lineTo(x + w / 2 + 50, ly); c.stroke(); c.setLineDash([]);
+    c.font = f8(500, 22); c.fillText('👁', x + w / 2 + 54, ly + 8); pill(c, 'Нүдээ усны түвшинтэй ижил өндөрт байлга', W * .7, H * .86, '#64748b', {s:12}); }
+  d_bal(c, W, H){ const cx = W * .45, py = H * .3, L = W * .3, a = this.tilt * .25, lx = cx - Math.cos(a) * L, ly = py - Math.sin(a) * L * -1, rx = cx + Math.cos(a) * L, ry = py - Math.sin(a) * L, ty = H * .93;
+    c.fillStyle = metalG(c, cx - 6, 0, cx + 6, 0, true); c.fillRect(cx - 5, py, 10, ty - py - 10); c.fillStyle = '#334155'; roundRect(c, cx - 70, ty - 12, 140, 12, 5); c.fill();
+    c.strokeStyle = '#475569'; c.lineWidth = 6; c.lineCap = 'round'; c.beginPath(); c.moveTo(lx, ly); c.lineTo(rx, ry); c.stroke(); c.strokeStyle = '#cbd5e1'; c.lineWidth = 2; c.stroke(); c.lineCap = 'butt';
+    c.save(); c.translate(cx, py); c.rotate(a); c.fillStyle = '#dc2626'; c.beginPath(); c.moveTo(0, -4); c.lineTo(-4, -42); c.lineTo(4, -42); c.fill(); c.restore(); c.fillStyle = '#fff'; roundRect(c, cx - 26, py - 56, 52, 12, 4); c.fill(); c.fillStyle = '#334155'; c.fillRect(cx - .5, py - 56, 1, 12);
+    c.fillStyle = metalG(c, cx - 7, py - 7, cx + 7, py + 7); c.beginPath(); c.arc(cx, py, 7, 0, 7); c.fill();
+    [[lx, ly], [rx, ry]].forEach(([x, y]) => { c.strokeStyle = '#94a3b8'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(x, y); c.lineTo(x - 40, y + H * .25); c.moveTo(x, y); c.lineTo(x + 40, y + H * .25); c.stroke();
+      const g = c.createLinearGradient(0, y + H * .25 - 6, 0, y + H * .25 + 8); g.addColorStop(0, '#f1f5f9'); g.addColorStop(1, '#64748b'); c.fillStyle = g; c.beginPath(); c.ellipse(x, y + H * .25, 48, 9, 0, 0, 7); c.fill(); });
+    obj7(c, this.balObj, lx, ly + H * .25 - 18, 22); pill(c, STONE7[this.balObj][0], lx, ly + H * .25 + 28, '#334155', {s:11});
+    this.on.forEach((i, k) => { const w = WTS7[i], sz = 7 + Math.cbrt(w) * 3.2, wx = rx - 28 + (k % 3) * 28, wy = ry + H * .25 - 8 - Math.floor(k / 3) * (sz * 1.8);
+      const g = c.createLinearGradient(wx - sz / 2, 0, wx + sz / 2, 0); g.addColorStop(0, '#a16207'); g.addColorStop(.45, '#fde68a'); g.addColorStop(1, '#854d0e'); c.fillStyle = g; roundRect(c, wx - sz / 2, wy - sz * 1.4, sz, sz * 1.4, 2); c.fill(); c.beginPath(); c.arc(wx, wy - sz * 1.5, sz * .25, 0, 7); c.fill();
+      c.font = f8(700, 8); c.fillStyle = '#422006'; c.textAlign = 'center'; c.fillText(w, wx, wy - sz * .5); c.textAlign = 'left'; });
+    const ok = Math.abs(this.ans - this.sumW) < .5; pill(c, ok ? '⚖️ Тэнцвэрт байна!' : this.sumW < this.ans ? 'Жин дутуу' : 'Жин илүү', cx, 22, ok ? '#16a34a' : '#dc2626', {s:14}); }
 }
+function obj7(c, i, x, y, s){ /* 0 чулуу, 1 боолт, 2 түлхүүр, 3 өндөг; y — ёроол */ c.save(); c.translate(x, y);
+  if (i === 0){ const g = c.createRadialGradient(-s * .3, -s * .9, s * .1, 0, -s * .6, s * 1.2); g.addColorStop(0, '#d6d3d1'); g.addColorStop(.6, '#78716c'); g.addColorStop(1, '#44403c'); c.fillStyle = g; c.beginPath(); c.moveTo(-s, 0); c.bezierCurveTo(-s * 1.1, -s * .9, -s * .3, -s * 1.3, s * .4, -s * 1.1); c.bezierCurveTo(s * 1.1, -s * .8, s * 1.05, -s * .1, s * .8, 0); c.closePath(); c.fill(); }
+  if (i === 1){ c.fillStyle = metalG(c, -s * .3, 0, s * .3, 0); c.fillRect(-s * .25, -s * 1.6, s * .5, s * 1.3); c.strokeStyle = 'rgba(51,65,85,.5)'; c.lineWidth = 1; for (let k = 0; k < 7; k++){ c.beginPath(); c.moveTo(-s * .25, -s * (.4 + k * .17)); c.lineTo(s * .25, -s * (.5 + k * .17)); c.stroke(); }
+    c.fillStyle = metalG(c, -s * .6, 0, s * .6, 0, true); c.beginPath(); c.moveTo(-s * .6, -s * .3); c.lineTo(s * .6, -s * .3); c.lineTo(s * .5, 0); c.lineTo(-s * .5, 0); c.closePath(); c.fill(); c.fillRect(-s * .6, -s * .32, s * 1.2, s * .05); }
+  if (i === 2){ const g = c.createLinearGradient(-s, 0, s, 0); g.addColorStop(0, '#a16207'); g.addColorStop(.5, '#fde68a'); g.addColorStop(1, '#a16207'); c.fillStyle = g; c.beginPath(); c.arc(-s * .55, -s * .35, s * .35, 0, 7); c.fill(); c.fillRect(-s * .25, -s * .45, s * 1.15, s * .2); c.fillRect(s * .55, -s * .3, s * .12, s * .25); c.fillRect(s * .75, -s * .3, s * .12, s * .2);
+    c.fillStyle = 'rgba(255,255,255,.7)'; c.beginPath(); c.arc(-s * .55, -s * .35, s * .12, 0, 7); c.fill(); }
+  if (i === 3){ const g = c.createRadialGradient(-s * .2, -s * 1.1, s * .1, 0, -s * .7, s); g.addColorStop(0, '#fffbeb'); g.addColorStop(1, '#e7c9a0'); c.fillStyle = g; c.beginPath(); c.ellipse(0, -s * .75, s * .6, s * .78, 0, 0, 7); c.fill(); }
+  c.restore(); }
 Lab7Volume.steps = 6;
 Lab7Volume.qs = ['Эзлэхүүний нэгж', 'Литр ба см³', 'Хуваарийн үнэ', 'Мензуркийн арга', 'Масс гэж юу вэ', 'Сар дээрх масс', 'Нягт олох'];
 Lab7Volume.free = ['4 биеийн эзлэхүүнийг тооцоолж литр болго.', 'Мензуркээр 4 биеийн эзлэхүүнийг хэмж.', 'Дэнсээр 4 биеийн массыг ол.', 'Чулууны масс ба эзлэхүүнээс нягтыг ол (ρ = m / V).'];
@@ -3959,7 +3999,7 @@ Lab7Volume.script = async (bot, lab, bus) => {
   await bot.ask('Хэлбэр нь жигд бус биеийн эзлэхүүнийг яаж олов?', ['Биеийг дүрэхэд ус хэр өссөнөөр: V = V₂ − V₁', 'Шугамаар', 'Жинлэж'], 0, 'Зөв! Бие өөрийн эзлэхүүнтэй тэнцүү усыг шахаж гаргадаг.', ''); bot.step();
   lab.setScene('bal');
   await bot.say('**⚖️ Дэнс.** 📋 Баруун тавганд жин тавьж **тэнцвэржүүл**, дараа нь чулууны массыг **г**-аар бич.'); await okW('bal'); bot.task();
-  await bot.ask('Масс гэж юу вэ?', ['Биеийн инерцийн хэмжүүр, бодисын хэмжээ — кг-аар хэмжинэ', 'Биеийг дэлхий татах хүч', 'Биеийн эзлэхүүн'], 0, 'Зөв! Харин **жин** нь хүч — Ньютоноор хэмжинэ.', '');
+  await bot.ask('Масс гэж юу вэ?', ['Биеийн инерцийг илэрхийлэх хэмжигдэхүүн — кг-аар хэмжинэ', 'Биеийг дэлхий татах хүч', 'Биеийн эзлэхүүн'], 0, 'Зөв! Харин **жин** нь хүч — Ньютоноор хэмжинэ.', '');
   await bot.ask('Чулууг Сар дээр аваачвал масс нь яах вэ?', ['Өөрчлөгдөхгүй (жин нь багасна)', '6 дахин багасна', 'Тэг болно'], 0, 'Зөв! Масс хаана ч ижил. Харин Сар бага татдаг тул жин нь ≈ 6 дахин бага.', '');
   await bot.ask('Чулуу: m = 37 г, V = 14 см³. Нягт нь ойролцоогоор хэд вэ?', ['2.6 г/см³', '0.38 г/см³', '518 г/см³'], 0, 'Зөв! ρ = m / V = 37 : 14 ≈ **2.6 г/см³** — ердийн чулуу.', 'm-ийг V-д хуваа.'); bot.step();
   await bot.say('Баяр хүргэе, {name}! 🎉 Чи өнөөдөр **эзлэхүүн тооцоолох**, **мензуркээр хэмжих**, **хуваарийн үнэ**, **дэнсээр масс олох**, **масс ба жингийн ялгаа**-г сурлаа.');
@@ -3985,22 +4025,23 @@ class Lab7Buoy extends SimLab{
     [[BODY7[this.body].n, LIQ7[this.liq].n, this.P.toFixed(2), '<b>' + this.read.toFixed(2) + '</b>', '<b>' + this.FA.toFixed(2) + '</b>']]); }
   update(dt){ this.shown += (this.read - this.shown) * Math.min(1, dt * 5); }
   draw(c, W, H){
-    c.fillStyle = '#f8fafc'; c.fillRect(0, 0, W, H); const x = W * .3, top = H * .04, sc = H * .06, b = BODY7[this.body], L = LIQ7[this.liq];
+    labBg(c, W, H, H * .965, 'buoy7'); const x = W * .3, top = H * .04, sc = H * .06, b = BODY7[this.body], L = LIQ7[this.liq];
     const tTop = H * .55, tBot = H * .96, lvl0 = H * .62, bh = Math.sqrt(b.V) * H * .012, bw = Math.sqrt(b.V) * W * .008;
     const by = lvl0 - bh + this.frac * bh + (this.dep > 50 ? (this.dep - 50) / 50 * (tBot - lvl0 - bh - 10) : 0) + (this.dep < 50 ? -10 : 0), rise = b.V * this.frac / (W * .3) * .6;
     /* сав */
-    c.fillStyle = L.col; c.fillRect(x - W * .15, lvl0 - rise, W * .3, tBot - lvl0 + rise); c.strokeStyle = '#475569'; c.lineWidth = 2.5; c.beginPath(); c.moveTo(x - W * .15, tTop); c.lineTo(x - W * .15, tBot); c.lineTo(x + W * .15, tBot); c.lineTo(x + W * .15, tTop); c.stroke();
+    c.fillStyle = liqG(c, lvl0 - rise, tBot, this.liq); c.globalAlpha = .7; c.fillRect(x - W * .15, lvl0 - rise, W * .3, tBot - lvl0 + rise); c.globalAlpha = 1;
     /* динамометр */
     const scaleTop = top + 6, ptr = scaleTop + 20 + this.shown * sc;
-    c.fillStyle = '#fef3c7'; c.strokeStyle = '#a16207'; roundRect(c, x - 26, scaleTop, 52, sc * 6 + 34, 6); c.fill(); c.stroke();
+    c.fillStyle = metalG(c, x - 30, 0, x + 30, 0); roundRect(c, x - 30, scaleTop - 4, 60, sc * 6 + 42, 8); c.fill(); c.fillStyle = '#fef3c7'; roundRect(c, x - 24, scaleTop, 48, sc * 6 + 34, 5); c.fill();
     for (let i = 0; i <= 60; i++){ const y = scaleTop + 20 + i * sc / 10; c.strokeStyle = '#1d2433'; c.lineWidth = i % 10 ? 1 : 2; c.beginPath(); c.moveTo(x + 4, y); c.lineTo(x + (i % 10 ? 12 : 20), y); c.stroke(); if (i % 10 === 0) tx(c, i / 10, x - 6, y + 4, 'bold 11px sans-serif', '#1d2433', 'right'); }
     c.fillStyle = '#dc2626'; c.beginPath(); c.moveTo(x + 2, ptr); c.lineTo(x + 24, ptr - 4); c.lineTo(x + 24, ptr + 4); c.fill();
     c.strokeStyle = '#334155'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(x, scaleTop + sc * 6 + 34); c.lineTo(x, by); c.stroke();
-    c.fillStyle = b.col; c.strokeStyle = '#334155'; c.lineWidth = 1.5; c.fillRect(x - bw / 2, by, bw, bh); c.strokeRect(x - bw / 2, by, bw, bh);
-    if (this.FA > .01){ c.strokeStyle = '#2563eb'; c.lineWidth = 3; arrow(c, x + bw / 2 + 14, by + bh + 4, x + bw / 2 + 14, by + bh - 6 - this.FA * 30); tag(c, 'F_A', x + bw / 2 + 34, by + bh - 10 - this.FA * 15, '#1d4ed8'); }
-    const bx = W * .6; c.fillStyle = '#fff'; c.strokeStyle = '#cbd5e1'; roundRect(c, bx, H * .06, W * .37, H * .44, 10); c.fill(); c.stroke();
-    tx(c, 'Агаарт: ' + this.P.toFixed(2) + ' Н', bx + 12, H * .06 + 28, 'bold 14px sans-serif'); tx(c, L.n + 'нд: ' + this.read.toFixed(2) + ' Н', bx + 12, H * .06 + 54, 'bold 14px sans-serif');
-    tx(c, 'Өргөх хүч: ' + this.FA.toFixed(2) + ' Н', bx + 12, H * .06 + 90, 'bold 17px sans-serif', '#1d4ed8'); tx(c, 'ρ = ' + L.rho + ' г/см³', bx + 12, H * .06 + 116, '12px sans-serif', '#475569');
+    c.fillStyle = metalG(c, x - bw / 2, 0, x + bw / 2, 0, b.rho > 5); roundRect(c, x - bw / 2, by, bw, bh, 3); c.fill(); c.fillStyle = '#334155'; c.beginPath(); c.arc(x, by, 3, 0, 7); c.fill();
+    glassRect(c, x - W * .15, tTop, W * .3, tBot - tTop, 4);
+    if (this.FA > .01){ arrowA(c, x + bw / 2 + 16, by + bh + 4, x + bw / 2 + 16, by + bh - 6 - this.FA * 30, 5, '#2563eb', '#93c5fd'); pill(c, 'F_A = ' + this.FA.toFixed(2) + ' Н', x + bw / 2 + 26, by + bh - this.FA * 15, '#2563eb', {al:'left', s:12}); }
+    const bx = W * .6, bw2 = W * .37; card(c, bx, H * .06, bw2, H * .44); const fs = Math.max(12, Math.min(16, bw2 / 22));
+    fitTx(c, 'Агаарт: P = ' + this.P.toFixed(2) + ' Н', bx + 14, H * .06 + 30, bw2 - 28, 700, fs, '#0f172a'); fitTx(c, L.n + 'нд: ' + this.read.toFixed(2) + ' Н', bx + 14, H * .06 + 30 + fs * 1.8, bw2 - 28, 700, fs, '#0f172a');
+    fitTx(c, 'F_A = ' + this.P.toFixed(2) + ' − ' + this.read.toFixed(2) + ' = ' + this.FA.toFixed(2) + ' Н', bx + 14, H * .06 + 30 + fs * 4, bw2 - 28, 800, fs + 2, '#2563eb'); fitTx(c, L.n + ': ρ = ' + L.rho + ' г/см³', bx + 14, H * .06 + 30 + fs * 5.8, bw2 - 28, 500, 12, '#475569');
   }
 }
 Lab7Buoy.steps = 7;
@@ -4931,7 +4972,7 @@ Lab8L05.script = async (bot, lab, bus) => {
   await bot.say('📋 Одоо диаметрийг **8 см** болгоод (80 %) мөн ховхорттол тат.');
   await bus.wait(e => e.type === 'pull' && e.d === 8 && Math.abs(e.e - .8) < .01 && e.off); bot.task();
   await bot.ask('Диаметр ихсэхэд барих хүч яагаад ихэссэн бэ?', ['Талбай их тул F = Δp · S их', 'Резин зузаан', 'Агаар хүйтэн'], 0, 'Зөв! 8 см бумба ≈ 400 Н барина. Талбай их байх тусам агаарын даралтын хүч их.', 'F = Δp · S томьёог хар.'); bot.step();
-  await bot.say('📜 1654 онд Германы **Отто фон Герике** зэс хоёр хагас бөмбөрцгийг нийлүүлж доторх агаарыг соруулжээ. Хоёр талаас нь **8, 8 морь** татсан ч салгаж чадаагүй!');
+  await bot.say('📜 1650-иад онд Германы **Отто фон Герике** зэс хоёр хагас бөмбөрцгийг нийлүүлж доторх агаарыг соруулжээ. Хоёр талаас нь **8, 8 морь** татсан ч салгаж чадаагүй!');
   await bot.ask('Морьд яагаад салгаж чадаагүй вэ?', ['Гаднах агаарын даралт бөмбөрцгийг маш их хүчээр дарж байсан', 'Бөмбөрцөг цавуудсан', 'Морьд сул'], 0, 'Зөв! Бөмбөрцөг том тул агаарын даралтын хүч хэдэн арван мянган Н байсан. Агаар нээхэд амархан салсан.', 'Бумбын туршилттай харьцуул.'); bot.step();
   lab.alt = 300; lab.setScene('air');
   await bot.say('**🌡️ Агаарын даралтыг хэмжих.** 1643 онд **Торричелли** 1 м шилэн хоолойд мөнгөн ус дүүргээд тавганд хөмрөхөд багана тодорхой өндөрт тогтсон. 📋 Өндрийг **0 м** (далайн түвшин) болгож баганыг уншаарай.');
@@ -5371,12 +5412,12 @@ class Lab7L01 extends Lab7Length{
   }
   draw(c, W, H){
     if (this.scene !== 'thread') return super.draw(c, W, H);
-    c.fillStyle = '#f8fafc'; c.fillRect(0, 0, W, H); const {pts, L} = this.path(W, H), cm = L / this.obj[1], i = this.idx.thread;
+    labBg(c, W, H, H, 'thr'); const {pts, L} = this.path(W, H), cm = L / this.obj[1], i = this.idx.thread;
     if (i === 2){ c.fillStyle = '#e7f0d4'; roundRect(c, W * .04, H * .1, W * .58, H * .52, 10); c.fill(); }
     if (i === 1){ c.fillStyle = '#f1f5f9'; c.beginPath(); c.arc(pts[0][0], pts[0][1] + Math.min(W, H) * .2, Math.min(W, H) * .2, 0, 7); c.fill(); }
     c.strokeStyle = i === 2 ? '#2563eb' : '#475569'; c.lineWidth = i === 2 ? 4 : 3; c.beginPath(); pts.forEach(([x, y], k) => k ? c.lineTo(x, y) : c.moveTo(x, y)); c.stroke();
-    tx(c, this.obj[0], W * .05, H * .07, 'bold 14px sans-serif', '#1f3c9e');
-    const ry = H * .8, rx = W * .06; c.fillStyle = '#fde68a'; c.fillRect(rx - 6, ry, Math.min(W * .9, 31 * cm) + 12, 34);
+    pill(c, this.obj[0], 10, 22, '#1f3c9e', {al:'left', s:14});
+    const ry = H * .8, rx = W * .06; { c.save(); c.shadowColor = 'rgba(15,23,42,.18)'; c.shadowBlur = 8; c.shadowOffsetY = 3; const g = c.createLinearGradient(0, ry, 0, ry + 34); g.addColorStop(0, '#fef3c7'); g.addColorStop(1, '#fcd34d'); c.fillStyle = g; roundRect(c, rx - 6, ry, Math.min(W * .9, 31 * cm) + 12, 34, 4); c.fill(); c.restore(); }
     for (let k = 0; k <= 300; k++){ const x = rx + k * cm / 10; if (x > W * .96) break; const big = k % 10 === 0; c.strokeStyle = '#1d2433'; c.lineWidth = 1; c.beginPath(); c.moveTo(x, ry); c.lineTo(x, ry + (big ? 14 : k % 5 ? 6 : 10)); c.stroke(); if (big) tx(c, k / 10, x, ry + 28, '10px sans-serif', '#1d2433', 'center'); }
     if (this.lay > .02){ const n = Math.round(pts.length * Math.min(1, this.lay)), s = this.str;
       c.strokeStyle = '#dc2626'; c.lineWidth = 2.5; c.beginPath(); let acc = 0;
@@ -5473,9 +5514,40 @@ Lab7L04.script = async (bot, lab, bus) => {
 };
 
 /* ---------- №6 · Масс хэмжих (дэнс), масс ба жин ---------- */
-class Lab7L06 extends Lab7Volume{ init(){ super.init(); this.scene = 'bal'; } buildCtrl(){ super.buildCtrl(); noTabs(); } }
-Lab7L06.steps = 4;
-Lab7L06.qs = ['Таамаглал: дэнс', 'Масс гэж юу вэ', 'Масс ба жин', 'Сар дээрх масс', 'Массын нэгж', 'Инерц'];
+class Lab7L06 extends Lab7Volume{
+  init(){ super.init(); this.scene = 'bal'; this.pl = 'earth'; this.mk = 2; this.ext = 0; }
+  get g(){ return this.pl === 'earth' ? 9.8 : 1.62; }
+  buildCtrl(){ if (this.scene !== 'moon'){ super.buildCtrl(); fillSceneTabs(this, [['bal', '⚖️ Дэнс'], ['moon', '🌍🌙 Дэлхий ба Сар']]); return; }
+    this.panels(sceneTabs(this) + '<div class="panel"><div class="ptitle">Хаана</div><div class="row" id="cPl"></div><div class="ptitle">Гурилын уут</div><div class="row" id="cMk"></div></div>');
+    fillSceneTabs(this, [['bal', '⚖️ Дэнс'], ['moon', '🌍🌙 Дэлхий ба Сар']]);
+    const ev = () => { const r = [this.pl === 'earth' ? '🌍 Дэлхий' : '🌙 Сар', this.mk + ' кг', this.mk + ' кг', (this.mk * this.g).toFixed(1) + ' Н']; this.mrows = [r, ...(this.mrows || []).filter(x => x[0] !== r[0] || x[1] !== r[1])].slice(0, 6); this.renderTable(); this.emit({type:'place', p:this.pl, m:this.mk, F:this.mk * this.g}); };
+    this.choice('cPl', [['earth', '🌍 Дэлхий (g = 9.8 Н/кг)'], ['moon', '🌙 Сар (g = 1.62 Н/кг)']], this.pl, k => { this.pl = k; ev(); });
+    this.choice('cMk', [[1, '1 кг'], [2, '2 кг']], this.mk, k => { this.mk = +k; ev(); }); }
+  renderTable(){ if (this.scene !== 'moon') return super.renderTable(); this.table('Дэнс массыг (кг), жинлүүр жинг (Н) хэмжинэ · P = m · g', ['Хаана', 'Масс', 'Дэнс заасан', 'Жинлүүр (жин P)'], this.mrows || []); }
+  update(dt){ super.update(dt); this.ext += (this.mk * this.g - this.ext) * Math.min(1, dt * 4); }
+  draw(c, W, H){ if (this.scene !== 'moon') return super.draw(c, W, H); const E = this.pl === 'earth', gy = H * .86;
+    const sk = c.createLinearGradient(0, 0, 0, gy); if (E){ sk.addColorStop(0, '#7fb2e0'); sk.addColorStop(1, '#e8f3fb'); } else { sk.addColorStop(0, '#020617'); sk.addColorStop(1, '#1e293b'); } c.fillStyle = sk; c.fillRect(0, 0, W, gy);
+    if (!E){ const R = mulberry(8); for (let i = 0; i < 60; i++){ c.fillStyle = 'rgba(255,255,255,' + (.3 + R() * .6) + ')'; c.fillRect(R() * W, R() * gy * .8, 1.5, 1.5); } const eg = c.createRadialGradient(W * .84, H * .16, 3, W * .85, H * .18, 26); eg.addColorStop(0, '#93c5fd'); eg.addColorStop(1, '#1d4ed8'); c.fillStyle = eg; c.beginPath(); c.arc(W * .85, H * .18, 24, 0, 7); c.fill(); c.fillStyle = '#16a34a'; c.beginPath(); c.ellipse(W * .845, H * .17, 9, 6, .4, 0, 7); c.fill(); }
+    const gr = c.createLinearGradient(0, gy, 0, H); if (E){ gr.addColorStop(0, '#c89b6d'); gr.addColorStop(1, '#9c6f45'); } else { gr.addColorStop(0, '#9ca3af'); gr.addColorStop(1, '#4b5563'); } c.fillStyle = gr; c.fillRect(0, gy, W, H - gy);
+    if (!E){ const R = mulberry(3); for (let i = 0; i < 14; i++){ c.fillStyle = 'rgba(0,0,0,.18)'; c.beginPath(); c.ellipse(R() * W, gy + 6 + R() * (H - gy - 8), 6 + R() * 10, 2 + R() * 3, 0, 0, 7); c.fill(); } }
+    const sack = (x, y, s) => { const g = c.createLinearGradient(x - s, 0, x + s, 0); g.addColorStop(0, '#e7d7b5'); g.addColorStop(.5, '#fffbeb'); g.addColorStop(1, '#cbb68a'); c.fillStyle = g; c.beginPath(); c.moveTo(x - s * .8, y); c.quadraticCurveTo(x - s * 1.05, y - s * .8, x - s * .55, y - s * 1.5); c.lineTo(x + s * .55, y - s * 1.5); c.quadraticCurveTo(x + s * 1.05, y - s * .8, x + s * .8, y); c.closePath(); c.fill();
+      c.fillStyle = '#a16207'; c.fillRect(x - s * .5, y - s * 1.6, s, s * .14); c.font = f8(800, Math.max(9, s * .36)); c.fillStyle = '#92400e'; c.textAlign = 'center'; c.fillText(this.mk + ' кг', x, y - s * .6); c.textAlign = 'left'; };
+    /* дэнс */
+    const cx = W * .27, py = H * .34, L = W * .16; c.fillStyle = metalG(c, cx - 5, 0, cx + 5, 0, true); c.fillRect(cx - 4, py, 8, gy - py); c.fillStyle = '#334155'; roundRect(c, cx - 50, gy - 8, 100, 8, 4); c.fill(); c.strokeStyle = '#475569'; c.lineWidth = 5; c.lineCap = 'round'; c.beginPath(); c.moveTo(cx - L, py); c.lineTo(cx + L, py); c.stroke(); c.lineCap = 'butt';
+    [cx - L, cx + L].forEach(x => { c.strokeStyle = '#94a3b8'; c.lineWidth = 1.2; c.beginPath(); c.moveTo(x, py); c.lineTo(x - 30, py + H * .22); c.moveTo(x, py); c.lineTo(x + 30, py + H * .22); c.stroke(); const g = c.createLinearGradient(0, py + H * .22 - 5, 0, py + H * .22 + 6); g.addColorStop(0, '#f1f5f9'); g.addColorStop(1, '#64748b'); c.fillStyle = g; c.beginPath(); c.ellipse(x, py + H * .22, 36, 7, 0, 0, 7); c.fill(); });
+    sack(cx - L, py + H * .22 - 6, 20); for (let i = 0; i < this.mk; i++){ const wx = cx + L - 12 + i * 24, wy = py + H * .22 - 6, g = c.createLinearGradient(wx - 10, 0, wx + 10, 0); g.addColorStop(0, '#a16207'); g.addColorStop(.45, '#fde68a'); g.addColorStop(1, '#854d0e'); c.fillStyle = g; roundRect(c, wx - 10, wy - 26, 20, 26, 3); c.fill(); c.beginPath(); c.arc(wx, wy - 29, 5, 0, 7); c.fill(); c.font = f8(800, 8); c.fillStyle = '#422006'; c.textAlign = 'center'; c.fillText('1 кг', wx, wy - 10); c.textAlign = 'left'; }
+    pill(c, '⚖️ Дэнс: ' + this.mk + ' кг (тэнцвэртэй)', cx, py - 34, '#16a34a', {s:13});
+    /* жинлүүр (пүршин) */
+    const sx = W * .66, st = H * .1, sh = H * .4, sc = sh / 20, ext = this.ext * sc; c.fillStyle = metalG(c, sx - 4, 0, sx + 4, 0, true); c.fillRect(sx - 60, st - 14, 120, 8); c.fillRect(sx - 3, st - 14, 6, 14);
+    c.fillStyle = metalG(c, sx - 22, 0, sx + 22, 0); roundRect(c, sx - 22, st, 44, sh + 30, 8); c.fill(); c.fillStyle = '#f8fafc'; c.fillRect(sx - 14, st + 8, 28, sh + 4);
+    c.font = f8(600, 9); for (let n = 0; n <= 20; n++){ const y = st + 10 + n * sc; c.strokeStyle = '#334155'; c.lineWidth = n % 5 ? .7 : 1.2; c.beginPath(); c.moveTo(sx - 14, y); c.lineTo(sx - (n % 5 ? 8 : 3), y); c.stroke(); if (!(n % 5)){ c.fillStyle = '#334155'; c.fillText(n, sx + 2, y + 3); } }
+    c.strokeStyle = '#2563eb'; c.lineWidth = 2; c.beginPath(); for (let k = 0; k <= 16; k++) c.lineTo(sx + (k % 2 ? 6 : -6), st + 10 + ext * k / 16); c.stroke(); c.fillStyle = '#dc2626'; c.fillRect(sx - 16, st + 10 + ext - 1.5, 32, 3);
+    c.strokeStyle = '#334155'; c.lineWidth = 2; c.beginPath(); c.moveTo(sx, st + 10 + ext); c.lineTo(sx, st + sh + 46 + ext * .2); c.stroke(); sack(sx, st + sh + 46 + ext * .2 + 46, 22);
+    pill(c, 'Жинлүүр: P = ' + (this.mk * this.g).toFixed(1) + ' Н', sx, st + sh + 140, '#dc2626', {s:13});
+    card(c, W * .78, gy - 120 > H * .3 ? H * .3 : H * .3, W * .2, 96); fitTx(c, E ? '🌍 Дэлхий' : '🌙 Сар', W * .79, H * .3 + 26, W * .18, 800, 14, '#0f172a'); fitTx(c, 'g = ' + this.g + ' Н/кг', W * .79, H * .3 + 50, W * .18, 600, 13, '#475569'); fitTx(c, 'P = m·g = ' + this.mk + ' · ' + this.g + ' = ' + (this.mk * this.g).toFixed(1) + ' Н', W * .79, H * .3 + 74, W * .18, 600, 12, '#dc2626'); }
+}
+Lab7L06.steps = 5;
+Lab7L06.qs = ['Таамаглал: дэнс', 'Дэнс ба жинлүүр Сар дээр', 'Масс гэж юу вэ', 'Масс ба жин', 'Сар дээрх масс', 'Массын нэгж', 'Инерц'];
 Lab7L06.free = ['4 биеийн массыг дэнсээр хэмжиж хүснэгтэд бич.', 'Хамгийн цөөн жингээр 47 г-ийг хэрхэн бүрдүүлэх вэ?'];
 Lab7L06.script = async (bot, lab, bus) => {
   bot.mix = true;
@@ -5483,7 +5555,11 @@ Lab7L06.script = async (bot, lab, bus) => {
   await bot.predict('Дэнсний хоёр тавга тэнцвэрт байвал…', ['Хоёр талын масс тэнцүү', 'Зүүн тал хүнд', 'Юу ч хэлэх боломжгүй'], 0);
   await bot.say('📋 Зүүн тавганд чулуу байна. Баруун тавганд жингүүдийг товшиж тавиад дэнсийг **тэнцвэржүүл**, дараа нь массыг **г**-аар бич.'); await okAns(bus, 'bal'); bot.task();
   await bot.say('📋 **🔄 Өөр бие** дараад боолтны массыг хэмж.'); await okAns(bus, 'bal'); bot.task();
-  await bot.ask('Масс гэж юу вэ?', ['Биеийн бодисын хэмжээ, инерцийн хэмжүүр — кг-аар хэмжинэ', 'Биеийг дэлхий татах хүч', 'Биеийн эзлэхүүн'], 0, 'Зөв! Масс — **кг**, жин — хүч, **Н**-оор хэмжинэ.', 'Нэгжийг сана.');
+  lab.setScene('moon'); await bot.say('**🌍🌙 Дэлхий ба Сар.** Ижил гурилын уутыг **дэнс** ба **жинлүүр (пүршин динамометр)**-ээр хэмжинэ. 📋 Эхлээд **🌍 Дэлхий**, дараа нь **🌙 Сар**-ыг сонго.');
+  bus.mark(); const pl = new Set(); while (!(pl.has('earth') && pl.has('moon'))){ const e = await bus.wait(e => e.type === 'place', true); pl.add(e.p); } bot.task();
+  await bot.ask('Сар дээр дэнс ба жинлүүрийн заалт хэрхэн өөрчлөгдөв?', ['Дэнс өөрчлөгдөөгүй (масс ижил), жинлүүр ≈ 6 дахин бага (жин багассан)', 'Хоёулаа ≈ 6 дахин багассан', 'Хоёулаа өөрчлөгдөөгүй'], 0, 'Зөв! **Дэнс массыг** харьцуулж хэмждэг тул хаана ч ижил. **Жинлүүр жинг** (хүчийг) хэмждэг: P = m · g, Сард g ≈ 1.62 Н/кг.', 'Хоёр багажийн заалтыг харьцуул.');
+  lab.setScene('bal');
+  await bot.ask('Масс гэж юу вэ?', ['Биеийн инерцийг илэрхийлэх хэмжигдэхүүн — кг-аар хэмжинэ', 'Биеийг дэлхий татах хүч', 'Биеийн эзлэхүүн'], 0, 'Зөв! Масс — **кг**, жин — хүч, **Н**-оор хэмжинэ.', 'Нэгжийг сана.');
   await bot.ask('Масс ба жингийн ялгаа юу вэ?', ['Масс газраас үл хамаарна, жин нь татах хүчнээс хамаарна', 'Ижил зүйл', 'Жин нь кг-аар хэмжигдэнэ'], 0, 'Зөв! Дэнс массыг харьцуулж хэмждэг тул Сар дээр ч ижил заана.', 'Сар дээр юу өөрчлөгдөх вэ?'); bot.step();
   await bot.ask('60 кг сансрын нисгэгч Сар дээр очвол масс нь хэд вэ?', ['60 кг — өөрчлөгдөхгүй', '10 кг', '0 кг'], 0, 'Зөв! Харин жин нь ≈ 6 дахин багасна.', 'Масс өөрчлөгдөх үү?');
   await bot.ask('1 тонн хэдэн кг вэ?', ['1000 кг', '100 кг', '10 кг'], 0, 'Зөв! 1 кг = 1000 г, 1 г = 1000 мг.', 'Тонн.');
@@ -5533,21 +5609,20 @@ class Lab7LiqDen extends SimLab{
   renderTable(){ this.table(this.rows.length ? 'm = M − 60 г, ρ = m / V' : 'Шингэн хийж жинлээд нягтыг тооцоол', ['Шингэн', 'V, мл', 'M (сав+шингэн), г', 'm, г', 'Таны ρ', ''], this.rows); }
   update(dt){ this.Vs += (this.V - this.Vs) * Math.min(1, dt * 4); }
   draw(c, W, H){
-    c.fillStyle = '#f8fafc'; c.fillRect(0, 0, W, H); const sx = W * .3, sy = H * .82;
-    c.fillStyle = '#334155'; roundRect(c, sx - 90, sy, 180, 34, 8); c.fill(); c.fillStyle = '#111827'; roundRect(c, sx - 52, sy + 6, 104, 22, 4); c.fill();
-    tx(c, this.M.toFixed(1) + ' г', sx, sy + 23, 'bold 16px monospace', '#4ade80', 'center');
+    labBg(c, W, H, H * .94, 'ld7'); const sx = W * .3, sy = H * .82;
+    c.fillStyle = metalG(c, 0, sy, 0, sy + 34, true); roundRect(c, sx - 90, sy, 180, 34, 8); c.fill(); c.fillStyle = '#052e16'; roundRect(c, sx - 52, sy + 6, 104, 22, 4); c.fill();
+    c.font = 'bold 16px monospace'; c.fillStyle = '#4ade80'; c.textAlign = 'center'; c.fillText(this.M.toFixed(1) + ' г', sx, sy + 23); c.textAlign = 'left';
     const cw = 54, ch = H * .62, ct = sy - ch, L = LIQ8[this.liq], lh = ch * .9 * this.Vs / 100;
-    c.fillStyle = L.col; c.fillRect(sx - cw / 2 + 3, sy - 4 - lh, cw - 6, lh);
-    c.strokeStyle = '#475569'; c.lineWidth = 2.5; c.beginPath(); c.moveTo(sx - cw / 2, ct); c.lineTo(sx - cw / 2, sy - 2); c.lineTo(sx + cw / 2, sy - 2); c.lineTo(sx + cw / 2, ct); c.stroke();
+    c.fillStyle = liqG(c, sy - 4 - lh, sy - 4, this.liq); c.globalAlpha = .85; c.fillRect(sx - cw / 2 + 3, sy - 4 - lh, cw - 6, lh); c.globalAlpha = 1; glassRect(c, sx - cw / 2, ct, cw, sy - 2 - ct, 3);
     for (let v = 0; v <= 100; v += 10){ const y = sy - 4 - ch * .9 * v / 100; c.strokeStyle = '#334155'; c.lineWidth = 1; c.beginPath(); c.moveTo(sx + cw / 2 - 10, y); c.lineTo(sx + cw / 2, y); c.stroke(); if (v % 20 === 0) tx(c, v, sx + cw / 2 + 4, y + 4, '10px sans-serif', '#334155'); }
-    tx(c, 'мл', sx + cw / 2 + 4, ct - 6, '10px sans-serif', '#334155'); tag(c, L.n, sx, ct - 18, '#1f3c9e');
-    const bx = W * .55, by = H * .08, bw = W * .42, bh = H * .62; c.fillStyle = '#fff'; c.strokeStyle = '#cbd5e1'; c.lineWidth = 1; roundRect(c, bx, by, bw, bh, 10); c.fill(); c.stroke();
-    tx(c, 'Олсон нягтууд → шилэн саванд давхарлавал', bx + 10, by + 20, 'bold 12px sans-serif', '#1f3c9e');
+    c.font = f8(600, 10); c.fillStyle = '#334155'; c.fillText('мл', sx + cw / 2 + 4, ct - 6); pill(c, L.n, sx, ct - 22, '#1f3c9e', {s:13});
+    const bx = W * .55, by = H * .08, bw = W * .42, bh = H * .62; card(c, bx, by, bw, bh);
+    fitTx(c, 'Олсон нягтууд → шилэн саванд давхарлавал', bx + 14, by + 22, bw - 28, 700, 12, '#0f172a');
     const done = Object.keys(this.ok).sort((a, b) => LIQ8[a].rho - LIQ8[b].rho), jx = bx + bw * .5, jw = bw * .5, jb = by + bh - 14, jh = bh - 50;
-    c.strokeStyle = '#94a3b8'; c.lineWidth = 2; c.strokeRect(jx - jw / 2, jb - jh, jw, jh);
-    done.slice().reverse().forEach((k, i) => { const hh = jh / 6, y = jb - (i + 1) * hh; c.fillStyle = LIQ8[k].col; c.fillRect(jx - jw / 2 + 2, y, jw - 4, hh); tx(c, LIQ8[k].n + ' ' + LIQ8[k].rho, jx, y + hh / 2 + 4, 'bold 11px sans-serif', '#1d2433', 'center'); });
-    if (!done.length) tx(c, 'Зөв тооцоолсон шингэн энд давхарлагдана', jx, jb - jh / 2, '11px sans-serif', '#94a3b8', 'center');
-    tx(c, 'Хоосон мензурк = 60 г', sx, H * .06, 'bold 13px sans-serif', '#475569', 'center');
+    done.slice().reverse().forEach((k, i) => { const hh = jh / 6, y = jb - (i + 1) * hh; c.fillStyle = liqG(c, y, y + hh, k); c.fillRect(jx - jw / 2 + 2, y, jw - 4, hh); c.font = f8(700, 11); c.fillStyle = '#0f172a'; c.textAlign = 'center'; c.fillText(LIQ8[k].n + ' ' + LIQ8[k].rho, jx, y + hh / 2 + 4); c.textAlign = 'left'; });
+    glassRect(c, jx - jw / 2, jb - jh, jw, jh, 6);
+    if (!done.length){ c.font = f8(500, 11); c.fillStyle = '#94a3b8'; c.textAlign = 'center'; c.fillText('Зөв тооцоолсон шингэн', jx, jb - jh / 2 - 6); c.fillText('энд давхарлагдана', jx, jb - jh / 2 + 10); c.textAlign = 'left'; }
+    pill(c, 'Хоосон мензурк = 60 г', sx, 22, '#475569', {s:13});
   }
 }
 Lab7LiqDen.steps = 7;
@@ -5634,19 +5709,20 @@ class Lab7Time extends SimLab{
   renderTable(){ this.table(this.rows.length ? 'Нэг бүтэн хэлбэлзлийн хугацаа (үе) T = t / n' : 'Дүүжинг тавиад секундомероор 10 хэлбэлзлийг хэмж', ['Урт', 'Хэлбэлзэл n', 'Хугацаа t, с', 'Үе T, с'], this.rows); }
   update(dt){ if (this.on) this.ts += dt * this.k; }
   draw(c, W, H){
-    c.fillStyle = '#f8fafc'; c.fillRect(0, 0, W, H); const px = W * .3, py = H * .08, len = H * .78 * Math.sqrt(this.L) / 1, a = this.ang;
-    c.fillStyle = '#334155'; c.fillRect(px - 70, py - 8, 140, 8);
+    labBg(c, W, H, H * .96, 'time7'); const px = W * .3, py = H * .08, len = H * .78 * Math.sqrt(this.L) / 1, a = this.ang;
+    c.fillStyle = metalG(c, 0, py - 10, 0, py, true); roundRect(c, px - 80, py - 10, 160, 10, 4); c.fill(); c.fillStyle = metalG(c, px - 100, 0, px - 92, 0, true); c.fillRect(px - 100, py - 10, 8, H * .96 - py + 10);
     c.strokeStyle = 'rgba(148,163,184,.5)'; c.setLineDash([4, 4]); c.beginPath(); c.arc(px, py, len, Math.PI / 2 - .3, Math.PI / 2 + .3); c.stroke(); c.beginPath(); c.moveTo(px, py); c.lineTo(px, py + len + 14); c.stroke(); c.setLineDash([]);
     const bx = px + Math.sin(a) * len, by = py + Math.cos(a) * len; c.strokeStyle = '#475569'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(px, py); c.lineTo(bx, by); c.stroke();
-    c.fillStyle = '#dc2626'; c.beginPath(); c.arc(bx, by, 14, 0, 7); c.fill();
-    tx(c, 'l = ' + this.L * 100 + ' см', px + 10, py + len / 2, 'bold 12px sans-serif', '#475569');
+    { const g = c.createRadialGradient(bx - 5, by - 5, 2, bx, by, 15); g.addColorStop(0, '#fca5a5'); g.addColorStop(1, '#991b1b'); c.fillStyle = g; c.beginPath(); c.arc(bx, by, 14, 0, 7); c.fill(); }
+    pill(c, 'l = ' + this.L * 100 + ' см', px + 14, py + len / 2, '#475569', {al:'left', s:12});
     const sx = W * .72, sy = H * .32, R = Math.min(W * .16, H * .26);
-    c.fillStyle = '#111827'; c.beginPath(); c.arc(sx, sy, R, 0, 7); c.fill(); c.fillStyle = '#e5e7eb'; c.fillRect(sx - 8, sy - R - 16, 16, 14);
-    const el = this.sw.run ? this.ts - this.sw.t0 : this.sw.el; tx(c, el.toFixed(2) + ' с', sx, sy + 8, 'bold 26px monospace', '#4ade80', 'center');
+    c.save(); c.shadowColor = 'rgba(15,23,42,.3)'; c.shadowBlur = 14; c.fillStyle = metalG(c, sx - R, sy - R, sx + R, sy + R); c.beginPath(); c.arc(sx, sy, R + 8, 0, 7); c.fill(); c.restore(); c.fillStyle = metalG(c, sx - 10, 0, sx + 10, 0, true); roundRect(c, sx - 10, sy - R - 22, 20, 16, 4); c.fill();
+    c.fillStyle = '#0f172a'; c.beginPath(); c.arc(sx, sy, R, 0, 7); c.fill(); c.strokeStyle = 'rgba(255,255,255,.6)'; for (let i = 0; i < 60; i++){ const aa = i / 60 * 2 * Math.PI, l = i % 5 ? R * .06 : R * .12; c.lineWidth = i % 5 ? 1 : 2; c.beginPath(); c.moveTo(sx + Math.cos(aa) * R * .95, sy + Math.sin(aa) * R * .95); c.lineTo(sx + Math.cos(aa) * (R * .95 - l), sy + Math.sin(aa) * (R * .95 - l)); c.stroke(); }
+    const el = this.sw.run ? this.ts - this.sw.t0 : this.sw.el; c.fillStyle = '#052e16'; roundRect(c, sx - R * .55, sy + R * .15, R * 1.1, R * .4, 6); c.fill(); c.font = 'bold ' + Math.round(R * .26) + 'px monospace'; c.fillStyle = '#4ade80'; c.textAlign = 'center'; c.fillText(el.toFixed(2) + ' с', sx, sy + R * .44); c.textAlign = 'left';
     const ha = el / 60 * 2 * Math.PI - Math.PI / 2; c.strokeStyle = '#f87171'; c.lineWidth = 2; c.beginPath(); c.moveTo(sx, sy); c.lineTo(sx + Math.cos(ha) * R * .85, sy + Math.sin(ha) * R * .85); c.stroke();
-    tx(c, 'Секундомер', sx, sy + R + 22, 'bold 12px sans-serif', '#334155', 'center');
-    tag(c, 'Тоолсон бүтэн хэлбэлзэл: ' + this.swings, sx, sy + R + 52, '#1f3c9e');
-    if (this.k > 1) tx(c, '⏩ ×' + this.k, sx, H * .97, 'bold 11px sans-serif', '#b45309', 'center');
+    c.font = f8(700, 12); c.fillStyle = '#334155'; c.textAlign = 'center'; c.fillText('Секундомер', sx, sy + R + 28); c.textAlign = 'left';
+    pill(c, 'Тоолсон бүтэн хэлбэлзэл: ' + this.swings, sx, sy + R + 56, '#2563eb', {s:13});
+    if (this.k > 1) pill(c, '⏩ ×' + this.k, sx, H * .92, '#d97706', {s:11});
   }
 }
 Lab7Time.steps = 6;
@@ -5779,13 +5855,13 @@ Lab8L18.script = async (bot, lab, bus) => {
   await bot.say('📋 **5 м**-ээс **үрэлтгүй** гулгуул. Энергийн баганыг ажигла.'); await bus.wait(e => e.type === 'sled' && e.h0 === 5 && !e.fr); bot.task();
   await bot.ask('Чарга доошлоход энерги хэрхэн хувирав?', ['Eб → Eх', 'Eх → Eб', 'Хувираагүй'], 0, 'Зөв! Дээш гарахдаа эсрэгээр Eх → Eб.', 'Баганууд.');
   await bot.ask('Үрэлтгүй үед эсрэг талд хэдэн м өндөрт гарав?', ['Яг 5 м', '5 м-ээс бага', '5 м-ээс их'], 0, 'Зөв! Механик энерги хадгалагдана: Eб + Eх = тогтмол.', 'Хүснэгт.'); bot.step();
-  await bot.predict('**10 м**-ээс гулгуулбал хамгийн их хурд 2 дахин их болох уу?', ['Тийм, 2 дахин', 'Үгүй, ≈ 1.4 дахин', 'Өөрчлөгдөхгүй'], 1);
+  await bot.predict('⭐ Нэмэлт: **10 м**-ээс гулгуулбал хамгийн их хурд 2 дахин их болох уу?', ['Тийм, 2 дахин', 'Үгүй, ≈ 1.4 дахин', 'Өөрчлөгдөхгүй'], 1);
   await bot.say('📋 **10 м**-ээс үрэлтгүй гулгуул.'); await bus.wait(e => e.type === 'sled' && e.h0 === 10 && !e.fr); bot.task();
-  await bot.ask('Өндөр 2 дахин ихсэхэд хурд яагаад 2 биш ≈ 1.4 дахин ихэсэв?', ['Eх = mv²/2 — хурдны квадрат 2 дахин өснө', 'Чарга удааширсан', 'Буруу хэмжив'], 0, 'Зөв! v = √(2gh): √2 ≈ 1.4.', 'v² ба h.'); bot.step();
+  await bot.ask('⭐ Нэмэлт: Өндөр 2 дахин ихсэхэд хурд яагаад 2 биш ≈ 1.4 дахин ихэсэв?', ['Eх = mv²/2 — хурдны квадрат 2 дахин өснө', 'Чарга удааширсан', 'Буруу хэмжив'], 0, 'Зөв! v = √(2gh): √2 ≈ 1.4.', 'v² ба h.'); bot.step();
   await bot.predict('**Үрэлттэй** болговол эсрэг талд ямар өндөрт гарах вэ?', ['Бага', 'Ижил', 'Их'], 0);
   await bot.say('📋 **Үрэлттэй** гэдгийг чагтлаад 5 м-ээс гулгуул.'); await bus.wait(e => e.type === 'sled' && e.fr); bot.task();
   await bot.ask('"Алга болсон" механик энерги хаашаа явсан бэ?', ['Үрэлтээр дулаан болсон', 'Устсан', 'Eб болсон'], 0, 'Зөв! Энерги устдаггүй, хувирдаг.', 'Улбар шар багана.');
-  await bot.ask('5 м-ээс үрэлтгүй гулгасан чаргын доод цэгийн хурд? (v = √(2gh))', ['≈ 9.9 м/с', '≈ 5 м/с', '≈ 98 м/с'], 0, 'Зөв! √(2 · 9.8 · 5) = √98.', 'Язгуур.'); bot.step();
+  await bot.ask('⭐ Нэмэлт: 5 м-ээс үрэлтгүй гулгасан чаргын доод цэгийн хурд? (v = √(2gh))', ['≈ 9.9 м/с', '≈ 5 м/с', '≈ 98 м/с'], 0, 'Зөв! √(2 · 9.8 · 5) = √98.', 'Язгуур.'); bot.step();
   await bot.say('Баяр хүргэе, {name}! 🎉 Чи **Eб = mgh**, **Eх = mv²/2**, тэдгээрийн **хувирал**, **механик энерги хадгалагдах**-ыг ажиглалаа.');
 };
 
@@ -5877,12 +5953,12 @@ Lab8Work.script = async (bot, lab, bus) => {
   await bot.say('📋 **⚙️ Цахилгаан хөдөлгүүр**-ээр 10 кг-ыг 20 м-ээс тат.'); await bus.wait(e => e.type === 'lift' && e.m === 10 && e.h === 20 && e.how === 'motor'); bot.task();
   await bot.ask('Ажил ижил байхад юу өөрчлөгдсөн бэ?', ['Хугацаа 4 дахин багасч, чадал 4 дахин ихэссэн', 'Ажил 4 дахин их', 'Юу ч өөрчлөгдөөгүй'], 0, 'Зөв! **Чадал N = A / t** — ажлыг хэр хурдан хийхийг заана. Нэгж нь **ватт (Вт)**.', 'Хугацааг хар.');
   await bot.ask('Чадал гэж юу вэ?', ['Нэгж хугацаанд хийх ажил', 'Хүчний хэмжээ', 'Туулсан зам'], 0, 'Зөв! 1 Вт = 1 Ж/с.', 'A ÷ t.');
-  await bot.ask('980 Ж ажлыг 20 с-д хийвэл чадал?', ['49 Вт', '19 600 Вт', '0.02 Вт'], 0, 'Зөв! 980 : 20.', 'A ÷ t.'); bot.step();
+  await bot.ask('⭐ Нэмэлт: 980 Ж ажлыг 20 с-д хийвэл чадал?', ['49 Вт', '19 600 Вт', '0.02 Вт'], 0, 'Зөв! 980 : 20.', 'A ÷ t.'); bot.step();
   lab.setScene('cart');
   await bot.say('**🛒 Ажил ба кинетик энерги.** 2 кг тэргийг үрэлтгүй замд түлхэнэ. 📋 **4 Н**-оор **2 м** түлх.'); await bus.wait(e => e.type === 'push' && e.F === 4 && e.s === 2); bot.task();
   await bot.say('📋 Одоо **8 Н**-оор **1 м** түлх.'); await bus.wait(e => e.type === 'push' && e.F === 8 && e.s === 1); bot.task();
   await bot.ask('Хоёр тохиолдолд эцсийн хурд яагаад ижил гарав?', ['Ажил ижил (8 Ж) тул кинетик энерги ижил', 'Тэрэг хөнгөн', 'Санамсаргүй'], 0, 'Зөв! **Хүчний хийсэн ажил = кинетик энергийн өөрчлөлт.**', 'A = F · s.');
-  await bot.ask('8 Ж ажил 2 кг тэргэнд ямар хурд олгох вэ? (Eх = mv²/2)', ['≈ 2.8 м/с', '4 м/с', '16 м/с'], 0, 'Зөв! v = √(2 · 8 / 2) = √8 ≈ 2.83.', 'v² = 2A/m.'); bot.step();
+  await bot.ask('⭐ Нэмэлт: 8 Ж ажил 2 кг тэргэнд ямар хурд олгох вэ? (Eх = mv²/2)', ['≈ 2.8 м/с', '4 м/с', '16 м/с'], 0, 'Зөв! v = √(2 · 8 / 2) = √8 ≈ 2.83.', 'v² = 2A/m.'); bot.step();
   await bot.ask('Хүн хүнд ачааг газраас өргөлгүй барьж зогсвол механик ажил хийх үү?', ['Үгүй — зам туулаагүй', 'Тийм', 'Хагас'], 0, 'Зөв! Ядарсан ч физик утгаараа ажил тэг: s = 0.', 's = ?'); bot.step();
   await bot.say('Баяр хүргэе, {name}! 🎉 Чи **механик ажил A = F·s**, **чадал N = A/t**, **ажил = кинетик энергийн өөрчлөлт**-ийг ажиглалаа.');
 };
@@ -6171,23 +6247,22 @@ class Lab7Earth extends SimLab{
     if (this.scene === 'earth'){
       const cx = W * .4, cy = H * .5, R = Math.min(W, H) * .28;
       for (let k = 1; k <= 4; k++){ c.strokeStyle = 'rgba(96,165,250,' + (.5 - k * .08) + ')'; c.lineWidth = 1.5; [-1, 1].forEach(s => { c.beginPath(); c.ellipse(cx + s * R * .55 * k * .5, cy, R * .55 * k * .5 + R * .5, R * (1 + k * .35), 0, 0, 7); c.stroke(); }); }
-      c.fillStyle = '#1d4ed8'; c.beginPath(); c.arc(cx, cy, R, 0, 7); c.fill(); c.fillStyle = '#16a34a'; c.beginPath(); c.ellipse(cx + R * .2, cy - R * .35, R * .35, R * .2, .3, 0, 7); c.fill(); c.beginPath(); c.ellipse(cx - R * .3, cy + R * .2, R * .25, R * .35, -.2, 0, 7); c.fill();
+      { const g = c.createRadialGradient(cx - R * .35, cy - R * .35, R * .1, cx, cy, R); g.addColorStop(0, '#60a5fa'); g.addColorStop(.7, '#1d4ed8'); g.addColorStop(1, '#0b2a6b'); c.fillStyle = g; } c.beginPath(); c.arc(cx, cy, R, 0, 7); c.fill(); c.fillStyle = 'rgba(22,163,74,.85)'; c.beginPath(); c.ellipse(cx + R * .2, cy - R * .35, R * .35, R * .2, .3, 0, 7); c.fill(); c.beginPath(); c.ellipse(cx - R * .3, cy + R * .2, R * .25, R * .35, -.2, 0, 7); c.fill();
       c.save(); c.translate(cx, cy); c.rotate(.18); c.fillStyle = '#2563eb'; c.fillRect(-8, -R * .7, 16, R * .7); c.fillStyle = '#dc2626'; c.fillRect(-8, 0, 16, R * .7); tx(c, 'S', 0, -R * .5, 'bold 14px sans-serif', '#fff', 'center'); tx(c, 'N', 0, R * .55, 'bold 14px sans-serif', '#fff', 'center'); c.restore();
       tx(c, 'Газарзүйн хойд туйл', cx, cy - R - 12, 'bold 12px sans-serif', '#e2e8f0', 'center'); tx(c, 'Газарзүйн өмнөд туйл', cx, cy + R + 22, 'bold 12px sans-serif', '#e2e8f0', 'center');
       const a = (90 - this.lat) * Math.PI / 180, px = cx + Math.sin(a) * (R + 26), py = cy - Math.cos(a) * (R + 26); compass(c, px, py, 16, -Math.PI / 2);
       tag(c, 'Луужин: ' + this.lat + '°', px + 40, py, '#1f3c9e');
       tx(c, '🧭 Луужингийн N үзүүр хаана ч газарзүйн хойд зүг рүү заана', W / 2, H * .96, 'bold 12px sans-serif', '#facc15', 'center');
     } else {
-      c.fillStyle = '#f8fafc'; c.fillRect(0, 0, W, H); const nx = W * .45, ny = H * .32, L = W * .32;
+      labBg(c, W, H, H * .92, 'nail7'); const nx = W * .45, ny = H * .32, L = W * .32;
       if (this.near){ c.fillStyle = '#dc2626'; c.fillRect(nx - L / 2 - 90, ny - 16, 40, 32); c.fillStyle = '#2563eb'; c.fillRect(nx - L / 2 - 50, ny - 16, 40, 32); tx(c, 'N', nx - L / 2 - 70, ny + 5, 'bold 13px sans-serif', '#fff', 'center'); tx(c, 'S', nx - L / 2 - 30, ny + 5, 'bold 13px sans-serif', '#fff', 'center'); }
       if (this.anim > 0){ const sx = nx - L / 2 + L * (1 - this.anim); c.fillStyle = '#ef4444'; c.fillRect(sx - 20, ny - 40, 40, 18); tx(c, '→', sx, ny - 46, 'bold 16px sans-serif', '#b91c1c', 'center'); }
       c.fillStyle = this.mat === 'steel' ? '#475569' : '#78716c'; c.fillRect(nx - L / 2, ny - (this.mat === 'steel' ? 3 : 7), L, this.mat === 'steel' ? 6 : 14);
       if (this.mat === 'iron'){ c.fillRect(nx - L / 2 - 6, ny - 14, 10, 28); }
       const n = this.clips; for (let i = 0; i < n; i++){ const x = nx + L / 2 - 6, y = ny + 10 + i * 20; c.strokeStyle = '#64748b'; c.lineWidth = 2; roundRect(c, x - 6, y, 12, 18, 6); c.stroke(); }
       for (let i = n; i < 6; i++){ const x = nx + L / 2 + 30 + (i % 3) * 18, y = H * .85; c.strokeStyle = '#94a3b8'; c.lineWidth = 2; roundRect(c, x - 6, y, 12, 18, 6); c.stroke(); }
-      c.fillStyle = '#e2e8f0'; c.fillRect(0, H * .92, W, H * .08);
-      tag(c, 'Соронзжилт: ' + Math.round(this.M * 100) + ' %' + (this.near ? ' (+ соронзны нөлөө)' : ''), W / 2, H * .1, '#1f3c9e');
-      tag(c, 'Татсан хавчаар: ' + n, nx + L / 2, H * .78, '#15803d');
+      pill(c, 'Соронзжилт: ' + Math.round(this.M * 100) + ' %' + (this.near ? ' (+ соронзны нөлөө)' : ''), W / 2, 22, '#2563eb', {s:13});
+      pill(c, 'Татсан хавчаар: ' + n, nx + L / 2, H * .78, '#16a34a', {s:12});
     }
   }
 }
@@ -6219,15 +6294,15 @@ Lab7Earth.script = async (bot, lab, bus) => {
 class Lab7L20 extends Lab7Sound{ buildCtrl(){ super.buildCtrl(); noTabs(); } }
 Lab7L20.steps = 4;
 Lab7L20.qs = ['Дуу хэрхэн үүсэх', 'Далайц ба чанга', 'Таамаглал: нарийн дуу', 'Давтамж ба өндөр', 'Давтамжийн нэгж', 'Дууны өнгө', 'Хөгжмийн зэмсэг'];
-Lab7L20.free = ['Далайцыг 1-ээс 5 болгож осциллографын долгионыг харьцуул.', 'Давтамжийг 110, 220, 440 Гц болгож долгионы тоог тоол.'];
+Lab7L20.free = ['Далайцыг 1-ээс 5 болгож осциллоскопын долгионыг харьцуул.', 'Давтамжийг 110, 220, 440 Гц болгож долгионы тоог тоол.'];
 Lab7L20.script = async (bot, lab, bus) => {
   bot.mix = true;
   await bot.say('Сайн уу, {name}! 👋 Би **Ухаана**. Морин хуурын дуу хэрхэн үүсдэг вэ? Өнөөдөр **дуу авиа үүсэх**, **далайц, давтамж, өнгө**-ийг судална. 🎻');
   await bot.say('📋 **🎻 Хөвч хөрөөдөх** дараад хөвчийг ажигла.'); await bus.wait(e => e.type === 'bow' && e.on); await sleep(1200);
   await bot.ask('Дуу хэрхэн үүсэв?', ['Хөвч чичирхийлж, агаарыг чичирхийлүүлсэн', 'Хөвч халсан', 'Хуурын толгой дуулсан'], 0, 'Зөв! **Дуу бол биеийн чичирхийлэл.**', 'Хөвч.');
   await bot.say('📋 **Хүч (далайц)**-ийг **5** болго.'); await bus.wait(e => e.type === 'amp' && e.A === 5); bot.task();
-  await bot.ask('Чанга дуу осциллограф дээр юугаараа ялгагдах вэ?', ['Далайц (долгионы өндөр) их', 'Долгион олон', 'Өнгө өөр'], 0, 'Зөв! Далайц → дууны чанга, сул.', 'Долгионы өндөр.');
-  await bot.predict('Нарийн (өндөр) дуу гаргавал осциллограф дээр…', ['Долгион шигүү болно', 'Долгион өндөр болно', 'Өөрчлөгдөхгүй'], 0);
+  await bot.ask('Чанга дуу осциллоскоп дээр юугаараа ялгагдах вэ?', ['Далайц (долгионы өндөр) их', 'Долгион олон', 'Өнгө өөр'], 0, 'Зөв! Далайц → дууны чанга, сул.', 'Долгионы өндөр.');
+  await bot.predict('Нарийн (өндөр) дуу гаргавал осциллоскоп дээр…', ['Долгион шигүү болно', 'Долгион өндөр болно', 'Өөрчлөгдөхгүй'], 0);
   await bot.say('📋 **Давтамж**-ийг **600 Гц**-ээс их болго.'); await bus.wait(e => e.type === 'freq' && e.f >= 600); bot.task();
   await bot.ask('Дууны өндөр, нам юунаас хамаарах вэ?', ['Давтамжаас — секундэд хэдэн удаа чичирхийлэх', 'Далайцаас', 'Өнгөнөөс'], 0, 'Зөв!', 'Шигүү долгион.');
   await bot.ask('Давтамжийн нэгж?', ['Герц (Гц)', 'Метр', 'Секунд'], 0, 'Зөв! 1 Гц = секундэд 1 чичирхийлэл.', 'Гц.'); bot.step();
@@ -6272,7 +6347,7 @@ class Lab7Hear extends SimLab{
   renderTable(){ const f = this.f; this.table('Хүний чих ≈ 20 Гц – 20 000 Гц сонсоно · утга ойролцоо', ['Хэн', 'Сонсох муж', 'Энэ дууг сонсох уу'], EARS7.map(([n, a, b]) => [n, fmtF(a) + ' – ' + fmtF(b), f >= a && f <= b ? '<b>✅ Тийм</b>' : '❌ Үгүй'])); }
   destroy(){ super.destroy(); try{ this.au && this.au.close(); }catch(e){} }
   draw(c, W, H){
-    c.fillStyle = '#f8fafc'; c.fillRect(0, 0, W, H); const L = W * .25, R = W * .95, X = v => L + (R - L) * (Math.log10(v) - 1) / 4.2, f = this.f;
+    labBg(c, W, H, H, 'hear7'); card(c, 8, 8, W - 16, H * .78); const L = W * .25, R = W * .95, X = v => L + (R - L) * (Math.log10(v) - 1) / 4.2, f = this.f;
     c.fillStyle = 'rgba(148,163,184,.18)'; c.fillRect(X(10), H * .06, X(20) - X(10), H * .7); c.fillRect(X(20000), H * .06, R - X(20000), H * .7);
     tx(c, 'Инфра дуу', (X(10) + X(20)) / 2, H * .05, 'bold 11px sans-serif', '#64748b', 'center'); tx(c, 'Хэт авиа (ультра)', (X(20000) + R) / 2, H * .05, 'bold 11px sans-serif', '#64748b', 'center');
     EARS7.forEach(([n, a, b], i) => { const y = H * .1 + i * H * .1, on = f >= a && f <= b; tx(c, n, L - 8, y + 12, 'bold 12px sans-serif', '#1d2433', 'right'); c.fillStyle = on ? '#22c55e' : '#93c5fd'; roundRect(c, X(Math.max(10, a)), y, X(Math.min(158000, b)) - X(Math.max(10, a)), 16, 6); c.fill(); });
@@ -6315,7 +6390,7 @@ class Lab7Noise extends SimLab{
   ev(){ this.seen[this.k + '|' + this.r] = 1; this.renderTable(); this.emit({type:'noise', k:this.k, r:this.r, dB:Math.round(this.dB)}); }
   renderTable(){ this.table('Шуугиан хэмжигч: децибел (дБ) · 85 дБ-ээс дээш удаан сонсвол сонсголд хортой', ['Эх үүсвэр', 'Зай', 'Түвшин, дБ'], Object.keys(this.seen).slice(-8).map(s => { const [k, r] = s.split('|'); return [NOISE7[k].n, r + ' м', '<b>' + Math.round(NOISE7[k].dB - 20 * Math.log10(+r)) + '</b>']; })); }
   draw(c, W, H){
-    c.fillStyle = '#f8fafc'; c.fillRect(0, 0, W, H); const d = this.dB, mx = W * .2, my = H * .45, R = Math.min(W * .15, H * .32);
+    labBg(c, W, H, H, 'noise7'); const d = this.dB, mx = W * .2, my = H * .45, R = Math.min(W * .15, H * .32);
     c.fillStyle = '#1f2937'; roundRect(c, mx - R, my - R, 2 * R, 2 * R * 1.2, 14); c.fill(); c.fillStyle = '#111827'; roundRect(c, mx - R * .8, my - R * .7, R * 1.6, R * .7, 6); c.fill();
     tx(c, Math.round(d) + ' дБ', mx, my - R * .2, 'bold 28px monospace', d >= 85 ? '#f87171' : d >= 60 ? '#facc15' : '#4ade80', 'center'); tx(c, 'Шуугиан хэмжигч', mx, my + R * .45, 'bold 12px sans-serif', '#e5e7eb', 'center');
     const zx = W * .4, zw = W * .55, Xd = v => zx + zw * v / 130; [[0, 60, '#bbf7d0', 'Аюулгүй'], [60, 85, '#fef08a', 'Чанга'], [85, 130, '#fecaca', 'Хортой']].forEach(([a, b, col, n]) => { c.fillStyle = col; c.fillRect(Xd(a), H * .08, Xd(b) - Xd(a), 26); tx(c, n, (Xd(a) + Xd(b)) / 2, H * .08 + 18, 'bold 11px sans-serif', '#1d2433', 'center'); });
@@ -6323,45 +6398,65 @@ class Lab7Noise extends SimLab{
     const oy = H * .65, oh = H * .25; c.fillStyle = '#0f172a'; roundRect(c, zx, oy - oh, zw, oh * 2, 10); c.fill(); c.strokeStyle = 'rgba(148,163,184,.3)'; c.lineWidth = 1; c.beginPath(); c.moveTo(zx, oy); c.lineTo(zx + zw, oy); c.stroke();
     const A = oh * .9 * Math.min(1, Math.pow(10, (d - 120) / 40)), n = NOISE7[this.k].f; c.strokeStyle = '#4ade80'; c.lineWidth = 2; c.beginPath();
     for (let x = 0; x <= zw - 20; x += 2){ const y = oy + Math.sin(x / (zw - 20) * n * 2 * Math.PI + this.t * 6) * A; x ? c.lineTo(zx + 10 + x, y) : c.moveTo(zx + 10, y); } c.stroke();
-    tx(c, 'Осциллограф: өндөр — чанга, шигүү — нарийн', zx + zw / 2, oy + oh + 18, '11px sans-serif', '#475569', 'center');
+    tx(c, 'Осциллоскоп: өндөр — чанга, шигүү — нарийн', zx + zw / 2, oy + oh + 18, '11px sans-serif', '#475569', 'center');
     tx(c, NOISE7[this.k].n + ' · ' + this.r + ' м', mx, H * .95, 'bold 13px sans-serif', '#1f3c9e', 'center');
   }
 }
 Lab7Noise.steps = 5;
-Lab7Noise.qs = ['Шуугианы нэгж', 'Хортой түвшин', 'Таамаглал: зай', 'Зай ба түвшин', 'Осциллограф: чанга', 'Осциллограф: нарийн', 'Шуугианаас хамгаалах'];
+Lab7Noise.qs = ['Шуугианы нэгж', 'Хортой түвшин', 'Таамаглал: зай', 'Зай ба түвшин', 'Осциллоскоп: чанга', 'Осциллоскоп: нарийн', 'Шуугианаас хамгаалах'];
 Lab7Noise.free = ['Эх үүсвэр бүрийг 1, 4, 16 м-ээс хэмжиж хүснэгт хий.', 'Чанга хөгжмийг хэдэн м-ээс сонсвол 85 дБ-ээс бага болох вэ?'];
 Lab7Noise.script = async (bot, lab, bus) => {
   bot.mix = true;
-  await bot.say('Сайн уу, {name}! 👋 Би **Ухаана**. Хотын шуугиан, чихэвчний чанга хөгжим сонсголд хортой байж болно. Өнөөдөр **шуугианыг хэмжиж**, **дууг осциллографаар дүрсэлнэ**. 🔊');
+  await bot.say('Сайн уу, {name}! 👋 Би **Ухаана**. Хотын шуугиан, чихэвчний чанга хөгжим сонсголд хортой байж болно. Өнөөдөр **шуугианыг хэмжиж**, **дууг осциллоскопаар дүрсэлнэ**. 🔊');
   await bot.say('📋 **🤫 Шивнээ**, **🎧 Чанга хөгжим**-ийг 1 м-ээс хэмж.'); bus.mark(); const s = new Set(); while (!(s.has('whisper') && s.has('music'))){ const e = await bus.wait(e => e.type === 'noise' && e.r === 1, true); s.add(e.k); } bot.task();
   await bot.ask('Шуугианы түвшинг ямар нэгжээр хэмждэг вэ?', ['Децибел (дБ)', 'Герц', 'Ньютон'], 0, 'Зөв!', 'дБ.');
   await bot.ask('Хэдэн дБ-ээс дээш удаан сонсвол сонсголд хортой вэ?', ['≈ 85 дБ', '≈ 30 дБ', '≈ 10 дБ'], 0, 'Зөв! Чихэвчний дууг дунд түвшинд байлга.', 'Улаан муж.'); bot.step();
   await bot.predict('Чанга хөгжмөөс 4 дахин хол (4 м) болбол түвшин…', ['Буурна', 'Өснө', 'Өөрчлөгдөхгүй'], 0);
   await bot.say('📋 **🎧 Чанга хөгжим**-ийг **4 м**, **16 м**-ээс хэмж.'); bus.mark(); const r = new Set(); while (!(r.has(4) && r.has(16))){ const e = await bus.wait(e => e.type === 'noise' && e.k === 'music', true); r.add(e.r); } bot.task();
   await bot.ask('Холдох тусам шуугиан?', ['Буурна — дуу орчинд тархаж сулардаг', 'Өснө', 'Ижил'], 0, 'Зөв! Зай 2 дахин ихсэхэд ≈ 6 дБ буурна.', 'Хүснэгт.');
-  await bot.ask('Осциллограф дээр чанга дуу?', ['Долгионы өндөр (далайц) их', 'Долгион шигүү', 'Шулуун'], 0, 'Зөв!', 'Өндөр.');
-  await bot.ask('Осциллограф дээр нарийн (өндөр) дуу?', ['Долгион шигүү — давтамж их', 'Долгион өндөр', 'Тэгш'], 0, 'Зөв!', 'Шигүү.'); bot.step();
+  await bot.ask('Осциллоскоп дээр чанга дуу?', ['Долгионы өндөр (далайц) их', 'Долгион шигүү', 'Шулуун'], 0, 'Зөв!', 'Өндөр.');
+  await bot.ask('Осциллоскоп дээр нарийн (өндөр) дуу?', ['Долгион шигүү — давтамж их', 'Долгион өндөр', 'Тэгш'], 0, 'Зөв!', 'Шигүү.'); bot.step();
   await bot.ask('Шуугианаас хамгаалах арга?', ['Мод тарих, дуу шингээгч хана, чихний хамгаалалт', 'Цонх онгойлгох', 'Чанга ярих'], 0, 'Зөв!', 'Шингээх.'); bot.step();
-  await bot.say('Баяр хүргэе, {name}! 🎉 Чи **шуугианыг дБ-ээр хэмжиж**, **зай ба түвшин**, **осциллограф дээр дуу дүрслэх**-ийг сурлаа.');
+  await bot.say('Баяр хүргэе, {name}! 🎉 Чи **шуугианыг дБ-ээр хэмжиж**, **зай ба түвшин**, **осциллоскоп дээр дуу дүрслэх**-ийг сурлаа.');
 };
 
 /* ---------- №25 · Нарны нэг өдрийн хөдөлгөөн (шон ба сүүдэр) ---------- */
 const SEAS7 = {sum:{n:'☀️ Зун (6.22)', d:23.4}, eq:{n:'🌸 Хавар/намар (3.21, 9.23)', d:0}, win:{n:'❄️ Өвөл (12.22)', d:-23.4}};
 class Lab7Sun extends SimLab{
-  init(){ this.h = 13; this.sea = 'eq'; this.marks = []; }
+  init(){ this.h = 13; this.sea = 'eq'; this.marks = []; this.scene = 'yard'; this.mo = 2; this.mos = 2; }
+  setScene(k){ this.scene = k; this.buildCtrl(); this.renderTable(); this.setMode(this.mode); this.emit({type:'scene', s:k}); }
+  get dec(){ return 23.4 * Math.cos(2 * Math.PI * (this.mo - 5) / 12); }
   get aspect(){ return .62; }
   sun(h, s){ const phi = 47.9 * Math.PI / 180, d = SEAS7[s || this.sea].d * Math.PI / 180, H = (h - 13) * 15 * Math.PI / 180;
     const sa = Math.sin(phi) * Math.sin(d) + Math.cos(phi) * Math.cos(d) * Math.cos(H), alt = Math.asin(sa);
     const az = Math.atan2(Math.sin(H), Math.cos(H) * Math.sin(phi) - Math.tan(d) * Math.cos(phi)); /* 0 = өмнө, + баруун */
     return {alt, az, L:alt > .02 ? 1 / Math.tan(alt) : null}; }
-  buildCtrl(){
+  buildCtrl(){ if (this.scene === 'orbit'){ this.panels('<div class="panel"><div class="ptitle">Сар (жилийн аль үе)</div><div id="sMo"></div></div>');
+      this.slider('sMo', 0, 11, 1, this.mo, v => '<b>' + (v + 1) + '-р сар</b>', (v, d) => { this.mo = v; this.renderTable(); if (d) this.emit({type:'orbit', m:v}); }); return; } this.buildCtrl0(); }
+  buildCtrl0(){
     this.panels('<div class="panel"><div class="ptitle">Улирал</div><div class="row" id="cSe"></div></div><div class="panel"><div id="sHr"></div><div class="row" style="margin-top:.3em"><button class="main" id="bRec">📋 Сүүдрийг тэмдэглэх</button></div></div>');
     this.choice('cSe', Object.entries(SEAS7).map(([k, v]) => [k, v.n]), this.sea, k => { this.sea = k; this.marks = []; this.emit({type:'season', s:k}); });
     this.slider('sHr', 5, 21, .5, this.h, v => 'Цаг: <b>' + Math.floor(v) + ':' + (v % 1 ? '30' : '00') + '</b>', (v, d) => { this.h = v; if (d) this.emit({type:'hour', h:v}); });
     this.btn('bRec', () => { const s = this.sun(this.h); if (!s.L){ this.toast('Нар жаргасан байна'); return; } this.marks.push({h:this.h, ...s}); this.rows.unshift([SEAS7[this.sea].n, Math.floor(this.h) + ':' + (this.h % 1 ? '30' : '00'), Math.round(s.alt * 180 / Math.PI) + '°', s.L.toFixed(2) + ' м', dirName(s.az + Math.PI)]); this.rows = this.rows.slice(0, 10); this.renderTable(); this.emit({type:'rec', h:this.h, sea:this.sea, L:s.L, alt:s.alt}); });
   }
-  renderTable(){ this.table('1 м шон · Улаанбаатар (48° ө.) · Нар ≈ 13:00-д хамгийн өндөрт', ['Улирал', 'Цаг', 'Нарны өндөр', 'Сүүдрийн урт', 'Сүүдрийн зүг'], this.rows); }
-  draw(c, W, H){
+  renderTable(){ if (this.scene === 'orbit'){ const al = 90 - 47.9 + this.dec; this.table('Улаанбаатар 48° хойд өргөрөг · үдийн нарны өндөр = 90° − 48° + δ', ['Сар', 'δ (нарны хазайлт)', 'Үдийн нарны өндөр', 'Улирал (Монгол)'], [[(this.mo + 1) + '-р сар', this.dec.toFixed(1) + '°', '<b>' + al.toFixed(0) + '°</b>', SEASN7(this.mo)]]); return; } this.renderTable0(); }
+  renderTable0(){ this.table('1 м шон · Улаанбаатар (48° ө.) · Нар ≈ 13:00-д хамгийн өндөрт', ['Улирал', 'Цаг', 'Нарны өндөр', 'Сүүдрийн урт', 'Сүүдрийн зүг'], this.rows); }
+  update(dt){ this.mos += (this.mo - this.mos) * Math.min(1, dt * 4); }
+  draw(c, W, H){ if (this.scene === 'orbit') return this.dOrbit(c, W, H); this.draw0(c, W, H); }
+  dOrbit(c, W, H){ c.fillStyle = '#0b1020'; c.fillRect(0, 0, W, H); const R0 = mulberry(5); for (let i = 0; i < 80; i++){ c.fillStyle = 'rgba(255,255,255,' + (.3 + R0() * .5) + ')'; c.fillRect(R0() * W, R0() * H, 1.4, 1.4); }
+    const cx = W * .42, cy = H * .54, Rx = W * .28, Ry = H * .28; c.strokeStyle = 'rgba(148,163,184,.45)'; c.setLineDash([5, 5]); c.lineWidth = 1.5; c.beginPath(); c.ellipse(cx, cy, Rx, Ry, 0, 0, 7); c.stroke(); c.setLineDash([]);
+    const sg = c.createRadialGradient(cx, cy, 4, cx, cy, 60); sg.addColorStop(0, '#fff7cc'); sg.addColorStop(.35, '#fde047'); sg.addColorStop(1, 'rgba(253,224,71,0)'); c.fillStyle = sg; c.beginPath(); c.arc(cx, cy, 60, 0, 7); c.fill(); c.fillStyle = '#fde047'; c.beginPath(); c.arc(cx, cy, 24, 0, 7); c.fill();
+    c.font = f8(700, 11); c.fillStyle = '#fef9c3'; c.textAlign = 'center'; c.fillText('Нар', cx, cy + 42);
+    const lab = [[5, '6-р сар'], [8, '9-р сар'], [11, '12-р сар'], [2, '3-р сар']]; lab.forEach(([m, t]) => { const th = Math.PI + (m - 5) * Math.PI / 6, x = cx + Rx * Math.cos(th), y = cy - Ry * Math.sin(th); c.fillStyle = 'rgba(203,213,225,.7)'; c.fillText(t, x, y + (Math.sin(th) > .5 ? -28 : 34)); }); c.textAlign = 'left';
+    const th = Math.PI + (this.mos - 5) * Math.PI / 6, ex = cx + Rx * Math.cos(th), ey = cy - Ry * Math.sin(th), r = Math.min(26, H * .06), toSun = Math.atan2(cy - ey, cx - ex);
+    const eg = c.createRadialGradient(ex + Math.cos(toSun) * r * .5, ey + Math.sin(toSun) * r * .5, 2, ex, ey, r * 1.3); eg.addColorStop(0, '#93c5fd'); eg.addColorStop(.6, '#2563eb'); eg.addColorStop(1, '#0b1a3d'); c.fillStyle = eg; c.beginPath(); c.arc(ex, ey, r, 0, 7); c.fill();
+    c.fillStyle = 'rgba(22,163,74,.75)'; c.beginPath(); c.ellipse(ex - r * .2, ey - r * .35, r * .35, r * .2, .3, 0, 7); c.fill();
+    const tl = 23.4 * Math.PI / 180; c.strokeStyle = '#f8fafc'; c.lineWidth = 2; c.beginPath(); c.moveTo(ex - Math.sin(tl) * r * 1.6, ey + Math.cos(tl) * r * 1.6); c.lineTo(ex + Math.sin(tl) * r * 1.6, ey - Math.cos(tl) * r * 1.6); c.stroke(); c.font = f8(700, 10); c.fillStyle = '#f8fafc'; c.fillText('Х', ex + Math.sin(tl) * r * 1.7 + 3, ey - Math.cos(tl) * r * 1.7);
+    const my = ey - r * Math.sin(48 * Math.PI / 180), mx = ex + Math.sin(tl) * r * .2; c.fillStyle = '#ef4444'; c.beginPath(); c.arc(mx, my, 3.5, 0, 7); c.fill();
+    pill(c, (this.mo + 1) + '-р сар · ' + SEASN7(this.mo), ex, ey + r + 22, '#2563eb', {s:12});
+    const bw = Math.min(W * .26, 260), bx = W - bw - 10; card(c, bx, 10, bw, 132); fitTx(c, 'Дэлхий Нарыг тойрно', bx + 14, 34, bw - 28, 700, 13, '#0f172a'); fitTx(c, 'Тойрох хугацаа ≈ 365 хоног', bx + 14, 56, bw - 28, 500, 12, '#475569'); fitTx(c, 'Тэнхлэг 23.4° хазгай, нэг зүг рүү', bx + 14, 76, bw - 28, 500, 12, '#475569');
+    fitTx(c, 'Үдийн нар (УБ): ' + (90 - 47.9 + this.dec).toFixed(0) + '°', bx + 14, 106, bw - 28, 800, 15, '#d97706'); fitTx(c, '🔴 — Монгол', bx + 14, 126, bw - 28, 500, 11, '#64748b'); }
+  draw0(c, W, H){
     const s = this.sun(this.h), day = s.alt > 0; c.fillStyle = day ? '#e0f2fe' : '#0f172a'; c.fillRect(0, 0, W * .48, H); c.fillStyle = '#d9f99d'; c.fillRect(W * .48, 0, W * .52, H);
     const gx = W * .03, gw = W * .42, gy = H * .82; c.fillStyle = day ? '#a3b18a' : '#1e293b'; c.fillRect(0, gy, W * .48, H - gy);
     c.strokeStyle = 'rgba(234,179,8,.5)'; c.setLineDash([4, 4]); c.beginPath(); let f = true; for (let h = 4; h <= 22; h += .25){ const q = this.sun(h); if (q.alt < 0){ f = true; continue; } const x = gx + gw * (.5 + q.az / Math.PI * .5), y = gy - (gy - H * .08) * q.alt / (Math.PI / 2); f ? c.moveTo(x, y) : c.lineTo(x, y); f = false; } c.stroke(); c.setLineDash([]);
@@ -6377,7 +6472,8 @@ class Lab7Sun extends SimLab{
   }
 }
 function dirName(a){ const d = ((a * 180 / Math.PI) % 360 + 360) % 360, n = ['Өмнө', 'Баруун өмнө', 'Баруун', 'Баруун хойд', 'Хойд', 'Зүүн хойд', 'Зүүн', 'Зүүн өмнө']; return n[Math.round(d / 45) % 8]; }
-Lab7Sun.steps = 5;
+function SEASN7(m){ return [11, 0, 1].includes(m) ? 'Өвөл' : [2, 3, 4].includes(m) ? 'Хавар' : [5, 6, 7].includes(m) ? 'Зун' : 'Намар'; }
+Lab7Sun.steps = 6;
 Lab7Sun.qs = ['Ажиглалтын багаж', 'Таамаглал: үдийн сүүдэр', 'Хамгийн богино сүүдэр', 'Үдийн сүүдрийн зүг', 'Нар мандах, жаргах', 'Зун ба өвөл', 'Шалтгаан'];
 Lab7Sun.free = ['Хавар/намрын өдөр 8:00-ээс 18:00 хүртэл 2 цаг тутам сүүдрийг тэмдэглэ.', 'Зун, өвлийн үдийн сүүдрийн уртыг харьцуул.', 'Сүүдрийн үзүүрүүдийг холбосон муруйг зур.'];
 Lab7Sun.script = async (bot, lab, bus) => {
@@ -6391,6 +6487,8 @@ Lab7Sun.script = async (bot, lab, bus) => {
   await bot.ask('Нар хаанаас мандаж, хаашаа жаргадаг вэ?', ['Зүүнээс мандаж, өмнүүр гарч, баруун тийш жаргана', 'Баруунаас мандана', 'Хойдоос'], 0, 'Зөв! Сүүдэр эсрэгээр баруунаас зүүн тийш эргэнэ.', 'Тэнгэрийн зураг.'); bot.step();
   await bot.say('📋 **☀️ Зун** ба **❄️ Өвөл**-ийн **13:00**-ийн сүүдрийг тэмдэглэ.'); bus.mark(); const ss = new Set(); while (!(ss.has('sum') && ss.has('win'))){ const e = await bus.wait(e => e.type === 'rec' && e.h === 13, true); ss.add(e.sea); } bot.task();
   await bot.ask('Зун ба өвлийн үдийн сүүдэр?', ['Зун богино (нар өндөр), өвөл урт (нар нам)', 'Ижил', 'Зун урт'], 0, 'Зөв! Улаанбаатарт зуны үдэд нар ≈ 66°, өвөл ≈ 19° өндөрт.', 'Хүснэгт.');
+  lab.setScene('orbit'); await bot.say('**🌍 Дэлхий Нарыг тойрох нь.** Дэлхий Нарыг ≈ 365 хоногт нэг тойрдог, тэнхлэг нь 23.4° хазгай бөгөөд үргэлж нэг зүг рүү чиглэнэ. 📋 Гулсуураар Дэлхийг **6-р сар**, дараа нь **12-р сар** руу аваач.');
+  bus.mark(); const ms = new Set(); while (!(ms.has(5) && ms.has(11))){ const e = await bus.wait(e => e.type === 'orbit', true); ms.add(e.m); } bot.task();
   await bot.ask('Улирал солигдох шалтгаан?', ['Дэлхийн тэнхлэг хазгай, Нарыг тойрон эргэдэг', 'Нар ойртож холддог', 'Сар'], 0, 'Зөв!', 'Тэнхлэг.'); bot.step();
   await bot.say('Баяр хүргэе, {name}! 🎉 Чи **нарны өдрийн хөдөлгөөн**, **сүүдрийн урт, зүг**, **улирлаас хамаарал**-ыг ажиглалаа. Дараагийн хичээлд ажиглалтаа боловсруулна. 📊');
 };
@@ -6537,7 +6635,7 @@ const Q7 = {
   infra:['hear', 'Инфра дуу', '20 Гц-ээс бага давтамжтай дууг хэн сонсдог вэ?', ['Заан', 'Сарьсан багваахай', 'Хүн'], 0, 'Зөв!', 'Том амьтан.', 22],
   db:['noise', 'Шуугиан', 'Шуугианы түвшний нэгж?', ['Децибел (дБ)', 'Герц', 'Ньютон'], 0, 'Зөв!', 'дБ.', 23],
   danger:['noise', 'Сонсголын хамгаалалт', 'Хэдэн дБ-ээс дээш удаан сонсох нь хортой вэ?', ['≈ 85 дБ', '≈ 30 дБ', '≈ 10 дБ'], 0, 'Зөв!', 'Улаан муж.', 23],
-  osc:['noise', 'Осциллограф', 'Осциллограф дээр чанга дуу?', ['Долгионы өндөр (далайц) их', 'Долгион шигүү', 'Шулуун'], 0, 'Зөв!', 'Өндөр.', 23],
+  osc:['noise', 'Осциллоскоп', 'Осциллоскоп дээр чанга дуу?', ['Долгионы өндөр (далайц) их', 'Долгион шигүү', 'Шулуун'], 0, 'Зөв!', 'Өндөр.', 23],
   noon:['sun', 'Үдийн сүүдэр', 'Шонгийн сүүдэр хэзээ хамгийн богино вэ?', ['Үд дунд (≈ 13:00)', 'Өглөө', 'Орой'], 0, 'Зөв! Нар хамгийн өндөрт.', 'Нарны өндөр.', 25],
   north:['sun', 'Зүг тогтоох', 'Үдийн сүүдэр аль зүг рүү заах вэ?', ['Хойд', 'Өмнө', 'Зүүн'], 0, 'Зөв!', 'Нар өмнө талд.', 25],
   rise:['sun', 'Нар мандах', 'Нар хаанаас мандаж, хаашаа жаргадаг вэ?', ['Зүүнээс мандаж, баруун тийш жаргана', 'Баруунаас мандана', 'Хойдоос'], 0, 'Зөв!', 'Өглөөний сүүдэр баруун тийш.', 25],
