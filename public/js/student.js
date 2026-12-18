@@ -448,13 +448,13 @@
         : `<button type="button" class="btn btn-ghost btn-sm" data-stshow="${esc(p.id)}" style="margin-top:10px">Бодолт</button>`;
     const mark = shown && p.correct && mode !== "example" ? (picked === p.correct ? `<span class="pill pill-green">Зөв</span>` : `<span class="pill pill-red">Буруу. Зөв нь ${esc(p.correct)}</span>`) : "";
     const answer = shown ? `<div class="theory" style="margin-top:8px"><strong>Бодолт.</strong> ${esc(p.answer).replaceAll("\n", "<br>")}</div>` : "";
-    return `<div class="material"><div class="actions" style="justify-content:space-between"><div class="item-title">${esc(p.id)} · ${esc(p.title)}</div>${mark}</div><div style="margin-top:8px">${text}</div>${imgs}${choices}${answer}</div>`;
+    return `<div class="material"><div class="actions" style="justify-content:space-between"><div class="item-title">${esc(p.title)}</div>${mark}</div><div style="margin-top:8px">${text}</div>${imgs}${choices}${answer}</div>`;
   }
 
   function stHtml(unit) {
-    return unit.criteria.map((c) => `
+    return unit.criteria.map((c, ci) => `
       <div class="card mb">
-        <div class="card-head">${esc(c.name)}</div>
+        <div class="card-head">Хэсэг ${ci + 1}</div>
         <div class="card-body">
           ${c.levels.map((lv) => `<div class="list-group">${esc(lv.name)} · ${lv.problems.length}</div>${lv.problems.map((p) => stProblem(p, "task")).join("")}`).join("")}
         </div>
@@ -1020,8 +1020,7 @@
     if (!a) {
       const last = data.attempts.filter((x) => x.studentId === st.id && x.kind === "assessment").sort((x, y) => new Date(y.at) - new Date(x.at))[0];
       view.innerHTML = `
-        ${gevalHome()}
-        ${nunitHome()}
+        ${Number(st.grade) === 9 ? gevalHome() + nunitHome() : ""}
         <div class="grid grid-2-1">
           <div class="card"><div class="card-head">🎯 Оношлогоо</div><div class="card-body">
             <p style="margin-top:0">Математикийн түвшнээ тогтоох шалгалт. ${st.grade}-р анги болон түүнээс доош ангиудын сэдвээс асуулт гарна (6-р ангиас доош бууруулахгүй).</p>
