@@ -1,6 +1,16 @@
 (function () {
   const S = window.Store;
-  const B = window.MathBank;
+  const SUBJ_KEY = "mta_subject";
+  const SUBJ_OF = { math: "Математикийн", phys: "Физикийн" };
+  function subj() {
+    try { return localStorage.getItem(SUBJ_KEY) === "phys" && window.PhysBank ? "phys" : "math"; } catch (e) { return "math"; }
+  }
+  function setSubj(v) {
+    try { localStorage.setItem(SUBJ_KEY, v === "phys" ? "phys" : "math"); } catch (e) { /* хадгалж чадахгүй бол математик */ }
+  }
+  const isPhysKey = (k) => /^f\d/.test(String(k || ""));
+  // Сонгосон хичээлийн сан (математик эсвэл физик).
+  const B = new Proxy({}, { get: (_, k) => (subj() === "phys" ? window.PhysBank : window.MathBank)[k] });
   const Q = window.Quiz;
   const esc = S.escapeHtml;
 
@@ -96,7 +106,9 @@
   function applyPageQuery() {
     const q = new URLSearchParams(location.search);
     const topic = q.get("topic");
-    if (topic) ui.topicKey = topic;
+    const sj = q.get("subject");
+    if (sj === "math" || sj === "phys") setSubj(sj);
+    if (topic) { ui.topicKey = topic; setSubj(isPhysKey(topic) ? "phys" : "math"); }
     const task = q.get("task");
     if (task) ui.task = { id: task, answers: {}, started: Date.now() };
     const tab = q.get("tab");
@@ -135,7 +147,7 @@
 
   function saveAttempt(rec) {
     const st = me();
-    S.update((d) => d.attempts.push({ id: S.uid("t"), studentId: st.id, grade: st.grade, at: new Date().toISOString(), ...rec }));
+    S.update((d) => d.attempts.push({ id: S.uid("t"), studentId: st.id, grade: st.grade, at: new Date().toISOString(), ...(subj() === "phys" ? { subject: "phys" } : {}), ...rec }));
   }
 
   /* ---------------- Login ---------------- */
@@ -223,12 +235,24 @@
         });
       }
     }
+    document.querySelectorAll("#subject-switch [data-subj]").forEach((b) => {
+      b.classList.toggle("active", b.dataset.subj === subj());
+      if (b.dataset.bound) return;
+      b.dataset.bound = "1";
+      b.addEventListener("click", () => {
+        if (b.dataset.subj === subj()) return;
+        if (busy() && !window.confirm("Эхэлсэн ажил чинь хадгалагдахгүй. Хичээл солих уу?")) return;
+        setSubj(b.dataset.subj);
+        Object.assign(ui, { topicKey: null, practice: null, example: null, battle: null, assess: null, geval: null, nunit: null, lessonPart: "theory" });
+        render();
+      });
+    });
     document.getElementById("today").textContent = S.mnDate();
     const r = getRank(st.xp || 0);
     document.getElementById("xp-chip").textContent = `${r.icon} ${st.xp || 0} XP`;
     const v = currentView();
     document.getElementById("topbar-title").textContent = TITLES[v];
-    document.title = `${TITLES[v]} · Математикийн багшийн туслах`;
+    document.title = `${TITLES[v]} · Багшийн туслах`;
     document.querySelectorAll(".nav a[data-view]").forEach((a) => a.classList.toggle("active", a.dataset.view === v));
     const pending = myAssignments(data, st).filter((a) => !mySubmission(data, st, a.id)).length;
     const badge = document.getElementById("task-badge");
@@ -245,7 +269,7 @@
     const subs = data.submissions.filter((s) => s.studentId === st.id);
     const avg = S.avg(S.studentScores(data, st.id));
     const wins = data.attempts.filter((a) => a.studentId === st.id && a.kind === "battle" && a.win).length;
-    const diag = data.attempts.filter((a) => a.studentId === st.id && a.kind === "assessment").sort((x, y) => new Date(y.at) - new Date(x.at))[0];
+    const diag = data.attempts.filter((a) => a.studentId === st.id && a.kind === "assessment" && (a.subject || "math") === subj()).sort((x, y) => new Date(y.at) - new Date(x.at))[0];
 
     const pending = myAssignments(data, st).filter((a) => !mySubmission(data, st, a.id));
     const pendingHtml = !st.classId
@@ -262,7 +286,7 @@
       ? `<div class="list">${mats.map((m) => `<a class="item" href="/student/lesson?topic=${encodeURIComponent(m.topicKey)}"><div class="item-icon">📘</div><div class="item-main"><div class="item-title">${esc(m.title)}</div><div class="item-sub">${esc(B.topicTitle(m.topicKey))} · ${S.shortDate(m.createdAt)}</div></div></a>`).join("")}</div>`
       : emptyBox("Шинэ материал алга", "Багш материал нийтлэхэд энд гарна.");
 
-    const practice = data.attempts.filter((a) => a.studentId === st.id && a.kind === "practice" && a.grade === st.grade);
+    const practice = data.attempts.filter((a) => a.studentId === st.id && a.kind === "practice" && a.grade === st.grade && isPhysKey(a.topicKey) === (subj() === "phys"));
     const byTopic = {};
     practice.forEach((a) => { (byTopic[a.topicKey] ||= []).push(a.percent); });
     const weakest = Object.entries(byTopic).map(([k, v]) => ({ k, a: S.avg(v) })).sort((x, y) => x.a - y.a)[0];
@@ -273,7 +297,9 @@
       suggest = `<div class="item"><div class="item-icon">📚</div><div class="item-main"><div class="item-title">${esc(B.topicTitle(weakest.k))}</div><div class="item-sub">Дасгалын дундаж ${weakest.a}% — дахин давтахад тохиромжтой.</div></div><a class="btn btn-sm" href="/student/lesson?topic=${encodeURIComponent(weakest.k)}">Давтах</a></div>`;
     } else {
       const next = B.topicsOf(st.grade).find((t) => !byTopic[t.key]);
-      suggest = next
+      suggest = !B.topicsOf(st.grade).length
+        ? `<a class="item" href="/fizlab"><div class="item-icon">🔬</div><div class="item-main"><div class="item-title">Физик лаборатори</div><div class="item-sub">${st.grade}-р ангийн физикийн хичээл удахгүй нэмэгдэнэ. Одоохондоо туршилт хийгээрэй.</div></div></a>`
+        : next
         ? `<div class="item"><div class="item-icon">🚀</div><div class="item-main"><div class="item-title">${esc(B.niceTitle(next.title))}</div><div class="item-sub">Хараахан дасгал хийгээгүй сэдэв.</div></div><a class="btn btn-sm" href="/student/lesson?topic=${encodeURIComponent(next.key)}">Эхлэх</a></div>`
         : `<div class="item"><div class="item-icon">🏆</div><div class="item-main"><div class="item-title">Бүх сэдвээр дасгал хийсэн байна</div><div class="item-sub">Battle Mode-д өрсөлдөж XP цуглуулаарай.</div></div><a class="btn btn-sm" href="/student/battle">Battle</a></div>`;
     }
@@ -283,7 +309,7 @@
     const lb = `<div class="list">${peers.map((p, i) => `<div class="item" style="${p.id === st.id ? "border-color:var(--primary);background:var(--primary-soft)" : ""}"><b style="width:18px">${i + 1}</b><span class="avatar sm" style="background:${colors[i]}">${esc(S.initials(p.name))}</span><div class="item-main"><div class="item-title">${esc(p.name)}${p.id === st.id ? " (Би)" : ""}</div></div><b>${p.xp || 0} XP</b></div>`).join("")}</div>`;
 
     view.innerHTML = `
-      <div class="view-head"><h1>Сайн байна уу, ${esc(st.name)}! 👋</h1><p>${st.grade}-р ангийн математик · ${S.mnDate()}</p></div>
+      <div class="view-head"><h1>Сайн байна уу, ${esc(st.name)}! 👋</h1><p>${st.grade}-р ангийн ${subj() === "phys" ? "физик" : "математик"} · ${S.mnDate()}</p></div>
       <div class="grid grid-4 mb">
         <div class="card metric rank-card"><div class="metric-icon" style="background:rgba(255,255,255,0.2)">${r.icon}</div><div class="metric-value">${esc(r.name)}</div><div class="metric-label">${st.xp || 0} XP${r.next ? ` · ${r.next} хүртэл ${r.nextXP - (st.xp || 0)}` : ""}</div><div class="meter" style="margin-top:10px"><span style="width:${pct}%"></span></div></div>
         <div class="card metric"><div class="metric-icon bg-green">📝</div><div class="metric-value">${subs.length}</div><div class="metric-label">Илгээсэн даалгавар</div></div>
@@ -322,6 +348,7 @@
     }).join("");
 
     const units = B.unitsFor(topic.key).filter((u) => u.theory);
+    const labs = B.labsFor ? B.labsFor(topic.key) : [];
     const mats = myMaterials(data, st, topic.key);
     const practice = ui.practice && ui.practice.topicKey === topic.key ? ui.practice : null;
 
@@ -381,6 +408,7 @@
         <h3 style="font-size:14px;margin-bottom:6px">Суралцахуйн зорилт</h3>
         <ul class="objectives">${topic.objectives.map((o) => `<li>${esc(o)}</li>`).join("")}</ul>
         ${units.length ? `<h3 style="font-size:14px;margin:16px 0 8px">Онол</h3>${units.map((u) => `<div class="theory"><strong>${esc(u.name)}</strong>${esc(u.theory)}</div>`).join("")}` : ""}
+        ${labs.length ? `<h3 style="font-size:14px;margin:16px 0 8px">🔬 Лабораторид туршиж үз</h3><div class="list">${labs.map((l) => `<a class="item" href="/fizlab"><div class="item-icon">№${l.n}</div><div class="item-main"><div class="item-title">${esc(l.title)}</div><div class="item-sub">Физик лаборатори · ${l.grade}-р анги · №${l.n}</div></div></a>`).join("")}</div>` : ""}
         <h3 style="font-size:14px;margin:16px 0 8px">Багшийн материал</h3>
         ${mats.length ? mats.map((m) => `<div class="material"><div class="item-title">${esc(m.title)}</div><div class="item-sub">${S.shortDate(m.createdAt)}</div><div class="material-body">${esc(m.body)}</div>${m.link ? `<div style="margin-top:6px"><a href="${esc(m.link)}" target="_blank" rel="noopener">Холбоос нээх</a></div>` : ""}</div>`).join("") : `<p class="hint">Багш материал нийтлэхэд энд гарна.</p>`}`;
     }
@@ -700,7 +728,7 @@
           <p style="margin-top:0">Роботтой ээлжлэн 7 асуултад өрсөлдөнө. Хэн хурдан, зөв хариулна — тэр их оноо авна. Асуултын түвшнээс хамаарч 20, 30, 45 секунд өгнө.</p>
           <form id="battle-form" class="form" novalidate>
             <div class="form-row">
-              <label class="field">Сэдэв<select name="topicKey">${Q.topicOptions(st.grade, "", true)}</select></label>
+              <label class="field">Сэдэв<select name="topicKey">${Q.topicOptions(st.grade, "", true, B)}</select></label>
               <label class="field">Өрсөлдөгч<select name="bot"><option value="easy">${BOTS.easy.name} (хялбар)</option><option value="mid" selected>${BOTS.mid.name} (дунд)</option><option value="hard">${BOTS.hard.name} (хүнд)</option></select></label>
             </div>
             <button class="btn btn-grad" type="submit">⚔️ Тулаан эхлүүлэх</button>
@@ -1033,12 +1061,12 @@
     if (ui.nunit) return renderNunit(st);
     const a = ui.assess;
     if (!a) {
-      const last = data.attempts.filter((x) => x.studentId === st.id && x.kind === "assessment").sort((x, y) => new Date(y.at) - new Date(x.at))[0];
+      const last = data.attempts.filter((x) => x.studentId === st.id && x.kind === "assessment" && (x.subject || "math") === subj()).sort((x, y) => new Date(y.at) - new Date(x.at))[0];
       view.innerHTML = `
-        ${Number(st.grade) === 9 ? gevalHome() + nunitHome() : ""}
+        ${Number(st.grade) === 9 && subj() === "math" ? gevalHome() + nunitHome() : ""}
         <div class="grid grid-2-1">
           <div class="card"><div class="card-head">🎯 Оношлогоо</div><div class="card-body">
-            <p style="margin-top:0">Математикийн түвшнээ тогтоох шалгалт. ${st.grade}-р анги болон түүнээс доош ангиудын сэдвээс асуулт гарна (6-р ангиас доош бууруулахгүй).</p>
+            <p style="margin-top:0">${SUBJ_OF[subj()]} түвшнээ тогтоох шалгалт. ${st.grade}-р анги болон түүнээс доош ангиудын сэдвээс асуулт гарна (6-р ангиас доош бууруулахгүй).</p>
             <ul class="objectives">
               <li><b>15 асуулт</b>, нийт <b>${ASSESS_MINUTES} минут</b>. Хугацаа дуусахад автоматаар дуусна.</li>
               <li>Мэдлэг 2 · Ойлголт 3 · Чадвар 6 · Хэрэглээ 4 асуулт.</li>
@@ -1144,7 +1172,7 @@
       else if (p < 55) weak.push(l.label.toLocaleLowerCase("mn"));
     });
     const lines = [h.message];
-    if (r.placement < st.grade) lines.push(`Чи одоо ${r.placement}-р ангийн математикаас эхлэн давтахад тохирно.`);
+    if (r.placement < st.grade) lines.push(`Чи одоо ${r.placement}-р ангийн ${subj() === "phys" ? "физикээс" : "математикаас"} эхлэн давтахад тохирно.`);
     else lines.push(`Чи ${r.placement}-р ангийн түвшинд тохирно.`);
     if (weak.length) lines.push(`Илүү сайн болгох: ${weak.join(", ")}.`);
     if (strong.length) lines.push(`Чи сайн хийсэн: ${strong.join(", ")}.`);
@@ -1216,8 +1244,14 @@
     document.getElementById("login").hidden = true;
     document.getElementById("shell").hidden = false;
     renderChrome(data, st);
-    RENDER[currentView()]();
+    const v = currentView();
+    if (subj() === "phys" && ["lesson", "battle", "assessment"].includes(v) && !B.topicsOf(st.grade).length) renderPhysSoon(st);
+    else RENDER[v]();
     document.getElementById("shell").classList.remove("nav-open");
+  }
+
+  function renderPhysSoon(st) {
+    view.innerHTML = `<div class="card"><div class="card-body">${emptyBox(`${st.grade}-р ангийн физикийн хичээл удахгүй нэмэгдэнэ`, "Одоогоор 6-р ангийн физик бэлэн байна. Энэ хооронд физикийн лабораторид туршилт хийгээрэй.", '<a class="btn btn-grad" href="/fizlab">🔬 Физик лаборатори нээх</a>')}</div></div>`;
   }
 
   function busy() {

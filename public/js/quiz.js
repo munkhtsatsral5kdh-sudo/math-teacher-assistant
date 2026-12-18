@@ -37,10 +37,10 @@
     return window.MathBank.GRADES.map((g) => `<option value="${g}" ${Number(selected) === g ? "selected" : ""}>${g}-р анги</option>`).join("");
   }
 
-  function topicOptions(grade, selected, withAll = false) {
+  function topicOptions(grade, selected, withAll = false, bank = window.MathBank) {
     const all = withAll ? `<option value="">Бүх сэдэв (холимог)</option>` : "";
-    const groups = window.MathBank.contentUnits(grade).map((unit) => {
-      const opts = unit.topics.map((t) => `<option value="${t.key}" ${selected === t.key ? "selected" : ""}>${escapeHtml(window.MathBank.niceTitle(t.title))}</option>`).join("");
+    const groups = bank.contentUnits(grade).map((unit) => {
+      const opts = unit.topics.map((t) => `<option value="${t.key}" ${selected === t.key ? "selected" : ""}>${escapeHtml(bank.niceTitle(t.title))}</option>`).join("");
       return `<optgroup label="${escapeHtml(unit.name)}">${opts}</optgroup>`;
     }).join("");
     return all + groups;

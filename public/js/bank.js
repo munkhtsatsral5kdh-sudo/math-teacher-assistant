@@ -1250,7 +1250,9 @@
     })).filter((unit) => unit.topics.length);
   }
 
+  const toPhys = (k) => /^f\d/.test(String(k || "")) && window.PhysBank;
   function unitName(topicKey) {
+    if (toPhys(topicKey)) return window.PhysBank.unitName(topicKey);
     const grade = Number(String(topicKey).split("-")[0]);
     const unit = (CONTENT_UNITS[grade] || []).find((u) => u.keys.includes(topicKey));
     return unit ? unit.name : "";
@@ -1263,6 +1265,7 @@
   }
 
   function buildQuestions({ grade, topicKey = null, count = 10, level = null, bankFirst = true }) {
+    if (toPhys(topicKey)) return window.PhysBank.buildQuestions({ grade, topicKey, count, level });
     const keys = topicKey ? [topicKey] : topicsOf(grade).map((t) => t.key);
     let bank = [];
     keys.forEach((k) => (RAW[k] || []).forEach((p) => bank.push({ p, k })));
@@ -1286,6 +1289,7 @@
   }
 
   function unitsFor(topicKey) {
+    if (toPhys(topicKey)) return window.PhysBank.unitsFor(topicKey);
     const t = THEORY[topicKey];
     if (!t) return [];
     const out = [{ topicKey, name: t.name, theory: t.theory }];
@@ -1305,6 +1309,7 @@
   }
 
   function topicTitle(key) {
+    if (toPhys(key)) return window.PhysBank.topicTitle(key);
     const [g] = key.split("-");
     const t = topicsOf(g).find((x) => x.key === key);
     return t ? niceTitle(t.title) : key;
