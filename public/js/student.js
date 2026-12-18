@@ -408,7 +408,7 @@
         <h3 style="font-size:14px;margin-bottom:6px">Суралцахуйн зорилт</h3>
         <ul class="objectives">${topic.objectives.map((o) => `<li>${esc(o)}</li>`).join("")}</ul>
         ${units.length ? `<h3 style="font-size:14px;margin:16px 0 8px">Онол</h3>${units.map((u) => `<div class="theory"><strong>${esc(u.name)}</strong>${esc(u.theory)}</div>`).join("")}` : ""}
-        ${labs.length ? `<h3 style="font-size:14px;margin:16px 0 8px">🔬 Лабораторид туршиж үз</h3><div class="list">${labs.map((l) => `<a class="item" href="/fizlab"><div class="item-icon">№${l.n}</div><div class="item-main"><div class="item-title">${esc(l.title)}</div><div class="item-sub">Физик лаборатори · ${l.grade}-р анги · №${l.n}</div></div></a>`).join("")}</div>` : ""}
+        ${labs.length ? `<h3 style="font-size:14px;margin:16px 0 8px">🔬 Лабораторид туршиж үз</h3><div class="list">${labs.map((l) => `<a class="item" href="/fizlab" data-grade="${l.grade}"><div class="item-icon">№${l.n}</div><div class="item-main"><div class="item-title">${esc(l.title)}</div><div class="item-sub">Физик лаборатори · ${l.grade}-р анги · №${l.n}</div></div></a>`).join("")}</div>` : ""}
         <h3 style="font-size:14px;margin:16px 0 8px">Багшийн материал</h3>
         ${mats.length ? mats.map((m) => `<div class="material"><div class="item-title">${esc(m.title)}</div><div class="item-sub">${S.shortDate(m.createdAt)}</div><div class="material-body">${esc(m.body)}</div>${m.link ? `<div style="margin-top:6px"><a href="${esc(m.link)}" target="_blank" rel="noopener">Холбоос нээх</a></div>` : ""}</div>`).join("") : `<p class="hint">Багш материал нийтлэхэд энд гарна.</p>`}`;
     }
@@ -1249,6 +1249,13 @@
     else RENDER[v]();
     document.getElementById("shell").classList.remove("nav-open");
   }
+
+  // Физикийн лаборатори руу ороход сурагчийн анги шууд нээгдэнэ (fizlab "fl_grade"-г уншдаг).
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest && e.target.closest('a[href="/fizlab"]');
+    if (!link) return;
+    try { localStorage.setItem("fl_grade", String(link.dataset.grade || me().grade)); } catch (err) { /* ignore */ }
+  });
 
   function renderPhysSoon(st) {
     view.innerHTML = `<div class="card"><div class="card-body">${emptyBox(`${st.grade}-р ангийн физикийн хичээл удахгүй нэмэгдэнэ`, "Одоогоор 6-р ангийн физик бэлэн байна. Энэ хооронд физикийн лабораторид туршилт хийгээрэй.", '<a class="btn btn-grad" href="/fizlab">🔬 Физик лаборатори нээх</a>')}</div></div>`;
