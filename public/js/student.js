@@ -436,18 +436,33 @@
     return u ? u.count : 0;
   }
 
+  // Жишээ горимд сонгох хариултуудыг харуулж, зөвийг ногооноор тодруулна.
+  function exampleChoices(p) {
+    if (!p.options || !p.options.length) return "";
+    return `<div class="opts" style="margin-top:10px">${p.options.map((o) => `<button type="button" disabled class="opt ${o.letter === p.correct ? "correct" : ""}"><span class="key">${o.letter}</span><span>${esc(o.text)}${o.letter === p.correct ? " ✓" : ""}</span></button>`).join("")}</div>`;
+  }
+
+  // Бодолтын эхэнд зөв хариуг «C) текст» хэлбэрээр бичиж, давхардсан үсгийг хасна.
+  function answerText(p) {
+    const raw = String(p.answer || "");
+    const opt = p.correct && p.options && p.options.find((o) => o.letter === p.correct);
+    if (!opt) return esc(raw).replaceAll("\n", "<br>");
+    const rest = raw.trim().replace(new RegExp("^" + p.correct + "(?![A-Za-zА-Яа-яЁёӨөҮү])[\\s.)]*"), "").replace(/^\((.*)\)$/s, "$1").trim();
+    return `Зөв хариу: <b>${opt.letter}) ${esc(opt.text)}</b>${rest ? `<br>${esc(rest).replaceAll("\n", "<br>")}` : ""}`;
+  }
+
   function stProblem(p, mode) {
     const picked = ui.st[p.id];
     const shown = mode === "example" || ui.stShow[p.id];
     const text = esc(p.text).replaceAll("\n", "<br>");
     const imgs = (p.images || []).map((src) => `<img src="${esc(src)}" alt="" style="max-width:100%;margin-top:8px">`).join("");
     const choices = mode === "example"
-      ? ""
+      ? exampleChoices(p)
       : p.options.length
         ? `<div class="opts" style="margin-top:10px">${p.options.map((o) => `<button type="button" class="opt ${picked === o.letter ? "picked" : ""}" data-st="${esc(p.id)}" data-stletter="${o.letter}"><span class="key">${o.letter}</span><span>${esc(o.text)}</span></button>`).join("")}</div><button type="button" class="btn btn-sm" data-stcheck="${esc(p.id)}" style="margin-top:10px">Шалгах</button>`
         : `<button type="button" class="btn btn-ghost btn-sm" data-stshow="${esc(p.id)}" style="margin-top:10px">Бодолт</button>`;
     const mark = shown && p.correct && mode !== "example" ? (picked === p.correct ? `<span class="pill pill-green">Зөв</span>` : `<span class="pill pill-red">Буруу. Зөв нь ${esc(p.correct)}</span>`) : "";
-    const answer = shown ? `<div class="theory" style="margin-top:8px"><strong>Бодолт.</strong> ${esc(p.answer).replaceAll("\n", "<br>")}</div>` : "";
+    const answer = shown ? `<div class="theory" style="margin-top:8px"><strong>Бодолт.</strong> ${answerText(p)}</div>` : "";
     return `<div class="material"><div class="actions" style="justify-content:space-between"><div class="item-title">${esc(p.title)}</div>${mark}</div><div style="margin-top:8px">${text}</div>${imgs}${choices}${answer}</div>`;
   }
 
@@ -524,12 +539,12 @@
     const shown = mode === "example" || ui.ix1Show[p.n];
     const text = esc(p.text).replaceAll("\n", "<br>");
     const choices = mode === "example"
-      ? ""
+      ? exampleChoices(p)
       : p.options.length
         ? `<div class="opts" style="margin-top:10px">${p.options.map((o) => `<button type="button" class="opt ${picked === o.letter ? "picked" : ""}" data-ix="${p.n}" data-letter="${o.letter}"><span class="key">${o.letter}</span><span>${esc(o.text)}</span></button>`).join("")}</div><button type="button" class="btn btn-sm" data-check="${p.n}" style="margin-top:10px">Шалгах</button>`
         : `<button type="button" class="btn btn-ghost btn-sm" data-show="${p.n}" style="margin-top:10px">Бодолт</button>`;
     const mark = shown && p.correct && mode !== "example" ? (picked === p.correct ? `<span class="pill pill-green">Зөв</span>` : `<span class="pill pill-red">Буруу. Зөв нь ${esc(p.correct)}</span>`) : "";
-    const answer = shown ? `<div class="theory" style="margin-top:8px"><strong>Бодолт.</strong> ${esc(p.answer).replaceAll("\n", "<br>")}${p.wrong ? `<div class="hint" style="margin-top:6px">Анхаарах алдаа: ${esc(p.wrong)}</div>` : ""}</div>` : "";
+    const answer = shown ? `<div class="theory" style="margin-top:8px"><strong>Бодолт.</strong> ${answerText(p)}${p.wrong ? `<div class="hint" style="margin-top:6px">Анхаарах алдаа: ${esc(p.wrong)}</div>` : ""}</div>` : "";
     return `<div class="material" id="ix-${p.n}"><div class="actions" style="justify-content:space-between"><div class="item-title">${p.n}. ${text}</div>${mark}</div>${choices}${answer}</div>`;
   }
 
