@@ -233,13 +233,46 @@ const UNITS = [
   {g:9, c:'Ф9.1', t:'Дулааны физик'}, {g:9, c:'Ф9.2', t:'Соронзон орон ба цахилгаан орон'}, {g:9, c:'Ф9.3', t:'Цахилгаан хэлхээ'}, {g:9, c:'Ф9.4', t:'Гэрэл'},
 ];
 const LABS = [
-  {id:'g6-energy', grade:6, unit:'Ф6.1', date:'09.02–10.21', title:'Энергийн хувирал: пүрш, нар, салхин тэргэнцэр', codes:'Ф6.1а–в', ready:true, build:()=>Lab6Energy},
-  {id:'g6-force', grade:6, unit:'Ф6.2', date:'11.11–11.18', title:'Харилцан үйлчлэл ба хүч хэмжих', codes:'Ф6.2а', ready:true, build:()=>Lab6Force},
-  {id:'g6-gravity', grade:6, unit:'Ф6.2', date:'11.25', title:'Дэлхийн татах хүч. Биеийн жин', codes:'Ф6.2б', ready:true, build:()=>Lab6Gravity},
-  {id:'g6-air', grade:6, unit:'Ф6.2', date:'12.02', title:'Агаарын эсэргүүцэл: шүхэр', codes:'Ф6.2в', ready:true, build:()=>Lab6Air},
-  {id:'g6-friction', grade:6, unit:'Ф6.2', date:'12.09', title:'Үрэлт: чарга цас, мөсөн дээр', codes:'Ф6.2в', ready:true, build:()=>Lab6Friction},
-  {id:'g6-light', grade:6, unit:'Ф6.3', title:'Гэрлийн ойлт, хугарал, солонго', codes:'Ф6.3а–д', ready:true, build:()=>Lab6Light},
-  {id:'g6-supply', grade:6, unit:'Ф6.4', title:'Манай сумын энерги хангамж', codes:'Ф6.4а', ready:true, build:()=>Lab6Supply},
+  {id:'g6-n01', grade:6, unit:'Ф6.1', n:1, date:'09.02', title:'Биеийн хөдлөөд байгаа шалтгаан юу вэ?', codes:'Ф6.1а', ready:true, build:()=>Lab6L01},
+  {id:'g6-n02', grade:6, unit:'Ф6.1', n:2, date:'09.09', title:'Тэргэнцрийг хэрхэн хол зайд явах чадвартай болгох вэ?', codes:'Ф6.1а', ready:true, build:()=>Lab6L02},
+  {id:'g6-n03', grade:6, unit:'Ф6.1', n:3, date:'09.16', title:'Биеийн хөдөлгөөний энерги', codes:'Ф6.1а', ready:true, build:()=>Lab6L03},
+  {id:'g6-n04', grade:6, unit:'Ф6.1', n:4, date:'09.23', title:'Пүршин хөдөлгүүртэй тэргэнцэр', codes:'Ф6.1б', ready:true, build:()=>Lab6L04},
+  {id:'g6-n05', grade:6, unit:'Ф6.1', n:5, date:'09.30', title:'Нарны самбартай тэргэнцэр', codes:'Ф6.1б', ready:true, build:()=>Lab6L05},
+  {id:'g6-n06', grade:6, unit:'Ф6.1', n:6, date:'10.07', title:'Салхин хөдөлгүүртэй тэргэнцэр', codes:'Ф6.1б', ready:true, build:()=>Lab6L06},
+  {id:'g6-n07', grade:6, unit:'Ф6.1', n:7, date:'10.14', title:'Цахилгаан хөдөлгүүртэй тэргэнцэр. Цахилгаан хэрэгсэл', codes:'Ф6.1в', ready:true, build:()=>Lab6L07},
+  {id:'g6-n08', grade:6, unit:'Ф6.1', n:8, date:'10.21', title:'Энерги гэж юу вэ?', codes:'Ф6.1а–в', ready:true, build:()=>Lab6L08},
+  {id:'g6-n09', grade:6, unit:'Ф6.1', n:9, date:'10.28', title:'Нэгжийн шалгалт: Бидний тойрон дахь энерги', codes:'Ф6.1а–в', ready:true, build:()=>Lab6L09},
+  {id:'g6-n10', grade:6, unit:'Ф6.2', n:10, date:'11.11', title:'Харилцан үйлчлэлийн үр дүн. Хүчний чиглэл, хэмжээг дүрслэх', codes:'Ф6.2а', ready:true, build:()=>Lab6L10},
+  {id:'g6-n11', grade:6, unit:'Ф6.2', n:11, date:'11.18', title:'Татах, түлхэх хүчийг хэмжих', codes:'Ф6.2а', ready:true, build:()=>Lab6L11},
+  {id:'g6-n12', grade:6, unit:'Ф6.2', n:12, date:'11.25', title:'Дэлхийн татах хүч. Биеийн жин', codes:'Ф6.2б', ready:true, build:()=>Lab6Gravity},
+  {id:'g6-n13', grade:6, unit:'Ф6.2', n:13, date:'12.02', title:'Агаарын эсэргүүцлийн хүч', codes:'Ф6.2в', ready:true, build:()=>Lab6Air},
+  {id:'g6-n14', grade:6, unit:'Ф6.2', n:14, date:'12.09', title:'Үрэлтийн хүчийг хэмжих. Ахуй амьдрал дахь үрэлт', codes:'Ф6.2в', ready:true, build:()=>Lab6Friction},
+  {id:'g6-n15', grade:6, unit:'Ф6.2', n:15, date:'12.16', title:'Нэгжийн шалгалт: Хүч ба харилцан үйлчлэл', codes:'Ф6.2а–в', ready:true, build:()=>Lab6L15},
+  {id:'g6-n16', grade:6, unit:'Ф6.2', n:16, date:'12.23', title:'Хагас жилийн үнэлгээ', codes:'Ф6.1, Ф6.2', ready:true, build:()=>Lab6L16},
+  {id:'g6-n17', grade:6, unit:'Ф6.3', n:17, date:'01.20', title:'Гэрэл тархах. Сүүдэр', codes:'Ф6.3а', ready:true, build:()=>Lab6L17},
+  {id:'g6-n18', grade:6, unit:'Ф6.3', n:18, date:'01.27', title:'Гэрлийн ойлт: ямар гадаргаас сайн ойдог вэ? Толин ойлтын зүй тогтол', codes:'Ф6.3б', ready:true, build:()=>Lab6L18},
+  {id:'g6-n19', grade:6, unit:'Ф6.3', n:19, date:'02.03', title:'Хавтгай толинд дүрс байгуулах', codes:'Ф6.3б', ready:true, build:()=>Lab6L19},
+  {id:'g6-n20', grade:6, unit:'Ф6.3', n:20, date:'02.17', title:'Гэрлийн нэвтрэлт. Параллел ялтсаар гэрэл нэвтрэх', codes:'Ф6.3в', ready:true, build:()=>Lab6L20},
+  {id:'g6-n21', grade:6, unit:'Ф6.3', n:21, date:'02.24', title:'Гэрлийн хугарал. Уснаас агаарт гэрэл нэвтрэх', codes:'Ф6.3в', ready:true, build:()=>Lab6L21},
+  {id:'g6-n22', grade:6, unit:'Ф6.3', n:22, date:'03.03', title:'Гэрлийн дотоод бүрэн ойлт', codes:'Ф6.3в', ready:true, build:()=>Lab6L22},
+  {id:'g6-n23', grade:6, unit:'Ф6.3', n:23, date:'03.10', title:'Цагаан гэрлийн задрал. Биеийн өнгө', codes:'Ф6.3г, д', ready:true, build:()=>Lab6L23},
+  {id:'g6-n24', grade:6, unit:'Ф6.3', n:24, date:'03.17', title:'Нэгжийн шалгалт: Гэрэл', codes:'Ф6.3а–д', ready:true, build:()=>Lab6L24},
+  {id:'g6-n25', grade:6, unit:'Ф6.4', n:25, date:'04.07', title:'Орон нутгийн энерги хангамжийн судалгааг төлөвлөх', codes:'Ф6.4а', ready:true, build:()=>Lab6L25},
+  {id:'g6-n26', grade:6, unit:'Ф6.4', n:26, date:'04.14', title:'Энерги хангамжийн талаар мэдээлэл цуглуулах', codes:'Ф6.4а', ready:true, build:()=>Lab6L26},
+  {id:'g6-n27', grade:6, unit:'Ф6.4', n:27, date:'04.21', title:'Судалгааны үр дүнг боловсруулж танилцуулах', codes:'Ф6.4а', ready:true, build:()=>Lab6L27},
+  {id:'g6-n28', grade:6, unit:'Ф6.4', n:28, date:'04.28', title:'Нэгжийн шалгалт: Энерги хангамж', codes:'Ф6.4а', ready:true, build:()=>Lab6L28},
+  {id:'g6-n29', grade:6, unit:'Ф6.4', n:29, date:'05.05', title:'Жилийн давтлага: энерги, хүч ба харилцан үйлчлэл', codes:'Ф6.1, Ф6.2', ready:true, build:()=>Lab6L29},
+  {id:'g6-n30', grade:6, unit:'Ф6.4', n:30, date:'05.12', title:'Жилийн давтлага: гэрэл', codes:'Ф6.3', ready:true, build:()=>Lab6L30},
+  {id:'g6-n31', grade:6, unit:'Ф6.4', n:31, date:'05.19', title:'Жилийн эцсийн үнэлгээ', codes:'Ф6.1–Ф6.4', ready:true, build:()=>Lab6L31},
+  {id:'g6-n32', grade:6, unit:'Ф6.4', n:32, date:'05.26', title:'Алдаатай ажиллах, хоцрогдол арилгах', codes:'Ф6.1–Ф6.4', ready:true, build:()=>Lab6L32},
+  {id:'g6-n33', grade:6, unit:'Ф6.4', n:33, date:'06.02', title:'Жилийн дүгнэлт', codes:'Ф6.1–Ф6.4', ready:true, build:()=>Lab6L33},
+  {id:'g6-energy', grade:6, unit:'Ф6.1', date:'09.02–10.21', title:'Энергийн хувирал: пүрш, нар, салхин тэргэнцэр', codes:'Ф6.1а–в', ready:true, hide:true, build:()=>Lab6Energy},
+  {id:'g6-force', grade:6, unit:'Ф6.2', date:'11.11–11.18', title:'Харилцан үйлчлэл ба хүч хэмжих', codes:'Ф6.2а', ready:true, hide:true, build:()=>Lab6Force},
+  {id:'g6-gravity', grade:6, unit:'Ф6.2', date:'11.25', title:'Дэлхийн татах хүч. Биеийн жин', codes:'Ф6.2б', ready:true, hide:true, build:()=>Lab6Gravity},
+  {id:'g6-air', grade:6, unit:'Ф6.2', date:'12.02', title:'Агаарын эсэргүүцэл: шүхэр', codes:'Ф6.2в', ready:true, hide:true, build:()=>Lab6Air},
+  {id:'g6-friction', grade:6, unit:'Ф6.2', date:'12.09', title:'Үрэлт: чарга цас, мөсөн дээр', codes:'Ф6.2в', ready:true, hide:true, build:()=>Lab6Friction},
+  {id:'g6-light', grade:6, unit:'Ф6.3', title:'Гэрлийн ойлт, хугарал, солонго', codes:'Ф6.3а–д', ready:true, hide:true, build:()=>Lab6Light},
+  {id:'g6-supply', grade:6, unit:'Ф6.4', title:'Манай сумын энерги хангамж', codes:'Ф6.4а', ready:true, hide:true, build:()=>Lab6Supply},
   {id:'g7-n01', grade:7, unit:'Ф7.1', n:1, title:'Урт хэмжих: шугам, утас, штангенциркуль', codes:'Ф7.1а, б', ready:true, build:()=>Lab7L01},
   {id:'g7-n02', grade:7, unit:'Ф7.1', n:2, title:'Штангенциркуль, микрометрээр нарийвчлалтай хэмжих', codes:'Ф7.1б', ready:true, build:()=>Lab7L02},
   {id:'g7-n03', grade:7, unit:'Ф7.1', n:3, title:'Зөв хэлбэртэй биеийн эзлэхүүн. Шингэний эзлэхүүн хэмжих', codes:'Ф7.1д', ready:true, build:()=>Lab7L03},
@@ -8553,6 +8586,700 @@ Lab9L33.script = async (bot, lab) => {
   await bot.say('Жилийн дүгнэлт: чи **бөөмөн загвар, дулаан тэлэлт, дулааны энерги, дулаан дамжих, соронзон ба цахилгаан орон, цахилгаан хэлхээ, гэрэл** сэдвүүдийг судаллаа. Баяр хүргэе! 🎉');
 };
 /* ===== G9NEW END ===== */
+/* ===== G6NEW BEGIN ===== */
+/* ================= 6-Р АНГИ (2026–2027): ХӨДӨЛГӨӨН БА ЭНЕРГИ (№1–3, №8) ================= */
+const SURF6 = {carpet:{n:'🟥 Хивс', a:1.0, col:['#dc2626', '#991b1b']}, table:{n:'🟫 Ширээ', a:.4, col:null}, ice:{n:'🧊 Мөс', a:.15, col:['#e0f2fe', '#7dd3fc']}};
+const FORMS6 = {
+  sun:{ic:'☀️', n:'Нар', e:'Гэрлийн, дулааны энерги', d:'Нар гэрэл, дулааныг цацруулж Дэлхийг халааж, ургамлыг ургуулдаг.'},
+  bat:{ic:'🔋', n:'Батарей', e:'Химийн энерги', d:'Дотор нь бодисууд урвалд орж цахилгаан гүйдэл үүсгэдэг.'},
+  bow:{ic:'🏹', n:'Татсан нум', e:'Уян харимхайн энерги', d:'Татаж хэлбэрийг нь өөрчилсөн нум суллахад сумыг хөдөлгөнө.'},
+  horse:{ic:'🐎', n:'Давхиж буй морь', e:'Хөдөлгөөний энерги', d:'Хөдөлж буй бүх бие хөдөлгөөний энергитэй. Хурдан бол их.'},
+  drum:{ic:'🥁', n:'Хэнгэрэг', e:'Дууны энерги', d:'Чичирч буй арьс агаарыг чичируулж дуу тархана.'},
+  lamp:{ic:'💡', n:'Асаалттай чийдэн', e:'Цахилгаан → гэрэл, дулаан', d:'Цахилгаан энерги гэрэл ба дулаан болж хувирна.'},
+  food:{ic:'🍲', n:'Хоол', e:'Химийн энерги', d:'Хоолны химийн энерги бидэнд хөдлөх, дулаахан байх хүч өгнө.'},
+  rock:{ic:'⛰️', n:'Хадан дээрх чулуу', e:'Байрлалын (потенциал) энерги', d:'Өндөрт байгаа бие унахдаа хөдөлгөөний энергитэй болно.'},
+};
+function cart6(c, x, yb, s, col, load){ /* x — голын цэг, yb — дугуйн доод ирмэг */ c.save(); const w = s * 2.2, h = s * .7, wy = yb - s * .32;
+  c.shadowColor = 'rgba(15,23,42,.25)'; c.shadowBlur = 6; c.shadowOffsetY = 2; const g = c.createLinearGradient(0, wy - h - s * .2, 0, wy); g.addColorStop(0, lerpCol(col, '#ffffff', .35)); g.addColorStop(1, col); c.fillStyle = g;
+  roundRect(c, x - w / 2, wy - h - s * .15, w, h, s * .18); c.fill(); c.shadowColor = 'transparent';
+  for (let i = 0; i < (load || 0); i++){ c.fillStyle = metalG(c, x - s * .5, 0, x + s * .5, 0, true); roundRect(c, x - s * .55 + (i % 2) * s * .2, wy - h - s * .15 - s * .42 * (i + 1), s * 1.1, s * .4, 3); c.fill(); }
+  [-1, 1].forEach(k => { const wx = x + k * w * .3; c.fillStyle = '#1e293b'; c.beginPath(); c.arc(wx, wy, s * .32, 0, 7); c.fill(); c.fillStyle = '#cbd5e1'; c.beginPath(); c.arc(wx, wy, s * .13, 0, 7); c.fill(); }); c.restore(); }
+class Lab6Move extends SimLab{
+  init(){ this.scene = 'push'; this.act = 'push'; this.F = 2; this.surf = 'table'; this.h = .1; this.m = .5; this.x = 0; this.v = 0; this.run = false; this.ph = 0; this.bx = 0; this.bv = 0; this.hitDone = false; this.pick = null; this.seen = new Set(); this.msg = ''; }
+  get aspect(){ return .58; }
+  setScene(k){ this.scene = k; this.reset(); this.rows = []; this.buildCtrl(); this.renderTable(); this.setMode(this.mode); this.emit({type:'scene', s:k}); }
+  reset(){ this.x = 0; this.v = 0; this.run = false; this.ph = 0; this.bx = 0; this.bv = 0; this.hitDone = false; this.msg = ''; }
+  get v0(){ return this.scene === 'push' ? .4 * this.F : Math.sqrt(2 * 9.8 * this.h) * .7; } /* м/с */
+  get dec(){ return SURF6[this.surf].a; }
+  get Lmax(){ return this.scene === 'hit' ? 1.5 : 4; }
+  buildCtrl(){
+    const S = this.scene, sf = '<div class="panel"><div class="ptitle">Гадарга</div><div class="row" id="cSf"></div></div>';
+    const P = {push:'<div class="panel"><div class="ptitle">Юу хийх вэ</div><div class="row" id="cA"></div></div><div class="panel"><div id="sF"></div></div>' + sf + '<div class="panel acts"><button class="main" id="bGo">▶ Үйлчлэх</button></div>',
+      ramp:'<div class="panel"><div id="sH"></div></div>' + sf + '<div class="panel acts"><button class="main" id="bGo">▶ Тавьж явуулах</button></div>',
+      hit:'<div class="panel"><div class="ptitle">Тэрэгний масс</div><div class="row" id="cM"></div><div class="ptitle">Налуугийн өндөр</div><div class="row" id="cH"></div></div><div class="panel acts"><button class="main" id="bGo">▶ Тавьж явуулах</button></div>',
+      forms:'<div class="panel"><div class="ptitle" style="font-weight:400">👆 Зураг бүр дээр товшиж ямар энерги байгааг ол</div></div>'}[S];
+    this.panels(sceneTabs(this) + P); fillSceneTabs(this, this.tabs || [['push', '👋 Түлхэх, татах'], ['ramp', '📐 Налуу'], ['hit', '💥 Мөргөлт'], ['forms', '⚡ Энергийн хэлбэр']]);
+    const rs = () => { this.reset(); };
+    if (S === 'push'){ this.choice('cA', [['none', '🙅 Үйлчлэхгүй'], ['push', '👋 Түлхэх'], ['pull', '🧵 Утсаар татах']], this.act, k => { this.act = k; rs(); });
+      this.slider('sF', 1, 3, 1, this.F, v => 'Хүч: <b>' + ['', 'сул', 'дунд', 'хүчтэй'][v] + '</b>', v => { this.F = v; rs(); }); }
+    if (S === 'ramp') this.slider('sH', 5, 30, 5, Math.round(this.h * 100), v => 'Налуугийн өндөр: <b>' + v + ' см</b>', v => { this.h = v / 100; rs(); });
+    if (S === 'push' || S === 'ramp') this.choice('cSf', Object.entries(SURF6).map(([k, v]) => [k, v.n]), this.surf, k => { this.surf = k; rs(); });
+    if (S === 'hit'){ this.choice('cM', [[.5, '🛒 0.5 кг'], [1, '🛒+🧱 1 кг']], this.m, k => { this.m = +k; rs(); }); this.choice('cH', [[.1, '10 см'], [.2, '20 см']], this.h, k => { this.h = +k; rs(); }); }
+    if (S !== 'forms') this.btn('bGo', () => this.go());
+  }
+  go(){ this.reset(); const S = this.scene;
+    if (S === 'push' && this.act === 'none'){ this.msg = 'Тэрэг хөдөлсөнгүй'; this.rec({d:0}); return; }
+    if (S === 'push'){ this.v = this.v0; this.run = true; this.ph = 2; }
+    else { this.run = true; this.ph = 1; this.rt = 0; } }
+  rec(o){ const S = this.scene, r = Object.assign({act:this.act, F:this.F, s:this.surf, h:this.h, m:this.m}, o); this.rows.unshift(r); if (this.rows.length > 8) this.rows.pop(); this.renderTable();
+    if (S === 'push') this.emit({type:'act', a:this.act, F:this.F, s:this.surf, d:r.d});
+    if (S === 'ramp') this.emit({type:'ramp', h:this.h, s:this.surf, d:r.d});
+    if (S === 'hit') this.emit({type:'hit', m:this.m, h:this.h, d:r.d, v:r.v}); }
+  renderTable(){ const S = this.scene, f2 = v => v.toFixed(2);
+    if (S === 'push') this.table(this.rows.length ? 'Хүч үйлчлэхэд тэрэг хөдөлж, үрэлтээс болж аажмаар зогсдог' : '"▶ Үйлчлэх" дар', ['Үйлдэл', 'Хүч', 'Гадарга', 'Явсан зам, м'], this.rows.map(r => [{none:'🙅 Үйлчлэхгүй', push:'👋 Түлхэх', pull:'🧵 Татах'}[r.act], r.act === 'none' ? '—' : ['', 'сул', 'дунд', 'хүчтэй'][r.F], SURF6[r.s].n, '<b>' + f2(r.d) + '</b>']));
+    if (S === 'ramp') this.table(this.rows.length ? 'Өндөр ихсэх тусам, гадарга гөлгөр байх тусам хол явна' : '"▶ Тавьж явуулах" дар', ['Налуугийн өндөр', 'Гадарга', 'Явсан зам, м'], this.rows.map(r => [Math.round(r.h * 100) + ' см', SURF6[r.s].n, '<b>' + f2(r.d) + '</b>']));
+    if (S === 'hit') this.table(this.rows.length ? 'Хурдан, хүнд тэрэг их энергитэй тул шооийг хол түлхэнэ' : '"▶ Тавьж явуулах" дар', ['Тэрэгний масс', 'Налуу', 'Мөргөхөд хурд, м/с', 'Шоо түлхэгдсэн, см'], this.rows.map(r => [r.m + ' кг', Math.round(r.h * 100) + ' см', f2(r.v), '<b>' + Math.round(r.d * 100) + '</b>']));
+    if (S === 'forms') this.table('Олсон: ' + this.seen.size + ' / 8', ['Зураг', 'Энергийн хэлбэр'], [...this.seen].map(k => [FORMS6[k].ic + ' ' + FORMS6[k].n, '<b>' + FORMS6[k].e + '</b>']));
+  }
+  update(dt){ this.t += dt; if (!this.run) return; const S = this.scene;
+    if (this.ph === 1){ this.rt += dt; if (this.rt >= .7){ this.ph = 2; this.v = this.v0; } return; }
+    if (this.ph === 2){ const a = S === 'hit' ? .2 : this.dec; this.x += this.v * dt; this.v = Math.max(0, this.v - a * dt);
+      if (S === 'hit' && this.x >= .3 && !this.hitDone){ this.hitDone = true; this.vh = this.v; const E = .5 * this.m * this.v * this.v; this.bv = Math.sqrt(E / .2); this.v = this.v * .15; this.bdist = E * .5 / (.3 * .2 * 9.8); }
+      if (S === 'hit' && this.hitDone){ this.bx += this.bv * dt; this.bv = Math.max(0, this.bv - .3 * 9.8 * dt); if (this.bx >= this.bdist){ this.bx = this.bdist; this.bv = 0; } if (this.x > .3 + this.bx) this.x = .3 + this.bx; }
+      if (S !== 'hit' && this.x >= this.Lmax){ this.x = this.Lmax; this.v = 0; this.msg = 'Ширээний төгсгөлд хүрлээ'; }
+      if (this.v <= 0 && (S !== 'hit' || this.bv <= 0)){ this.run = false; this.ph = 3; if (S === 'hit') this.rec({d:this.bdist, v:this.vh}); else this.rec({d:this.x}); } } }
+  /* хүснэгтийн хэмжээс */
+  geo(){ const W = this.W, H = this.H, ty = H * .7, x0 = this.scene === 'push' ? W * .1 : W * .26, x1 = W * .95; return {ty, x0, x1, k:(x1 - x0) / this.Lmax}; }
+  hover(x, y){ return this.scene === 'forms' && !!this.formAt(x, y); }
+  formAt(x, y){ const ks = Object.keys(FORMS6); for (let i = 0; i < ks.length; i++){ const r = this.formRect(i); if (x > r.x && x < r.x + r.w && y > r.y && y < r.y + r.h) return ks[i]; } return null; }
+  formRect(i){ const W = this.W, H = this.H, cols = 4, gw = W * .94 / cols, gh = H * .3; return {x:W * .03 + (i % cols) * gw + 4, y:H * .32 + Math.floor(i / cols) * (gh + 6), w:gw - 8, h:gh}; }
+  down(x, y){ if (this.scene !== 'forms') return false; const k = this.formAt(x, y); if (k){ this.pick = k; this.seen.add(k); this.renderTable(); this.emit({type:'form', k, n:this.seen.size}); } return false; }
+  draw(c, W, H){ const S = this.scene;
+    if (S === 'forms') return this.dForms(c, W, H);
+    const g = this.geo(); labBg(c, W, H, g.ty, 'mv6');
+    if (S !== 'push'){ /* налуу */ const rh = (S === 'hit' ? .2 : .3) * H * 1.6, hx = W * .04, top = g.ty - this.h * H * 1.2; c.fillStyle = metalG(c, hx, top, g.x0, g.ty);
+      c.beginPath(); c.moveTo(hx, top); c.lineTo(g.x0, g.ty); c.lineTo(hx, g.ty); c.closePath(); c.fill(); c.strokeStyle = '#475569'; c.lineWidth = 1.5; c.stroke();
+      c.fillStyle = '#64748b'; c.fillRect(hx - 6, top - 4, 6, g.ty - top + 4); pill(c, Math.round(this.h * 100) + ' см', hx + 4, top - 18, '#7c3aed', {s:12, al:'left'}); void rh; }
+    const sc = SURF6[this.surf]; if (S !== 'hit' && sc.col){ const gr = c.createLinearGradient(0, g.ty - 4, 0, g.ty + 6); gr.addColorStop(0, sc.col[0]); gr.addColorStop(1, sc.col[1]); c.fillStyle = gr; c.fillRect(g.x0, g.ty - 3, g.x1 - g.x0, 7);
+      if (this.surf === 'carpet'){ c.strokeStyle = 'rgba(255,255,255,.25)'; c.lineWidth = 1; for (let x = g.x0; x < g.x1; x += 6){ c.beginPath(); c.moveTo(x, g.ty - 3); c.lineTo(x + 3, g.ty + 4); c.stroke(); } }
+      if (this.surf === 'ice'){ c.fillStyle = 'rgba(255,255,255,.7)'; for (let x = g.x0 + 20; x < g.x1; x += 70) c.fillRect(x, g.ty - 2, 26, 1.5); } }
+    /* хэмжих тууз */ c.fillStyle = '#fef3c7'; c.fillRect(g.x0, g.ty + 10, g.x1 - g.x0, 16); c.strokeStyle = '#a16207'; c.lineWidth = 1; c.strokeRect(g.x0, g.ty + 10, g.x1 - g.x0, 16);
+    const step = S === 'hit' ? .1 : .5; for (let m = 0; m <= this.Lmax + 1e-6; m += step){ const xx = g.x0 + m * g.k; if (S === 'hit' && m > 2) break; c.fillStyle = '#78350f'; c.fillRect(xx, g.ty + 10, 1, 7); }
+    for (let m = 0; m <= this.Lmax; m += (S === 'hit' ? .5 : 1)){ const xx = g.x0 + m * g.k; tx(c, (S === 'hit' ? Math.round(m * 100) : m) + (m === 0 ? (S === 'hit' ? ' см' : ' м') : ''), xx + 2, g.ty + 24, f8(600, 10), '#78350f'); }
+    const s = Math.min(26, H * .06); let cx, cy;
+    if ((S === 'ramp' || S === 'hit') && this.ph === 1){ const p = Math.min(1, this.rt / .7), hx = W * .04, top = g.ty - this.h * H * 1.2; cx = hx + s + (g.x0 - hx - s) * p * p; cy = top + (g.ty - top) * ((cx - hx) / (g.x0 - hx)); }
+    else if ((S === 'ramp' || S === 'hit') && this.ph === 0){ const hx = W * .04, top = g.ty - this.h * H * 1.2; cx = hx + s * 1.2; cy = top + (g.ty - top) * ((cx - hx) / (g.x0 - hx)); }
+    else { cx = g.x0 + this.x * g.k + (S === 'push' ? s : 0); cy = g.ty; }
+    if (S === 'hit'){ const bxp = g.x0 + (.3 + this.bx) * g.k; c.fillStyle = lin(c, 0, g.ty - s * 1.6, '#d6a16a', '#a16207'); roundRect(c, bxp + s * 1.1, g.ty - s * 1.6, s * 1.6, s * 1.6, 3); c.fill(); c.strokeStyle = '#78350f'; c.stroke();
+      tx(c, 'Шоо', bxp + s * 1.9, g.ty - s * 1.8 - 4, f8(700, 11), '#78350f', 'center'); }
+    cart6(c, cx, cy, s, S === 'hit' ? '#0f766e' : '#2563eb', S === 'hit' && this.m > .6 ? 1 : 0);
+    if (S === 'push' && this.ph === 0 && this.act !== 'none'){ if (this.act === 'push') hand(c, cx - s * 1.2, g.ty - s * .6, .55 + .1 * this.F, 1);
+      else { c.strokeStyle = '#92400e'; c.lineWidth = 2; c.beginPath(); c.moveTo(cx + s * 1.1, g.ty - s * .6); c.lineTo(cx + s * 3.2, g.ty - s * .9); c.stroke(); hand(c, cx + s * 3.8, g.ty - s * .9, .55 + .1 * this.F, -1); }
+      arrowA(c, cx + (this.act === 'push' ? -s * .2 : s * 1.2), g.ty - s * 2.2, cx + (this.act === 'push' ? -s * .2 : s * 1.2) + 18 + this.F * 16, g.ty - s * 2.2, 7, '#dc2626', '#f87171');
+      pill(c, 'F', cx + (this.act === 'push' ? -s * .2 : s * 1.2) + 30 + this.F * 16, g.ty - s * 2.2, '#dc2626', {s:12, al:'left'}); }
+    if (this.run && this.ph === 2 && this.v > .02){ arrowA(c, cx + s * 1.3, g.ty - s * 1.4, cx + s * 1.3 + 14 + this.v * 30, g.ty - s * 1.4, 5, '#2563eb', '#93c5fd'); }
+    if (this.run && this.ph === 2 && S !== 'hit'){ arrowA(c, cx - s * 1.2, g.ty - s * .2, cx - s * 1.2 - 12 - this.dec * 16, g.ty - s * .2, 4, '#b45309', '#fbbf24'); }
+    const top0 = H * .06; card(c, W * .02, top0, W * .96, H * .18);
+    const info = S === 'push' ? [['Хүч', this.act === 'none' ? 'үйлчлэхгүй' : ['', 'сул', 'дунд', 'хүчтэй'][this.F], '#dc2626'], ['Гадарга', SURF6[this.surf].n, '#b45309'], ['Зам', this.x.toFixed(2) + ' м', '#2563eb']]
+      : S === 'ramp' ? [['Өндөр', Math.round(this.h * 100) + ' см', '#7c3aed'], ['Гадарга', SURF6[this.surf].n, '#b45309'], ['Зам', this.x.toFixed(2) + ' м', '#2563eb']]
+      : [['Масс', this.m + ' кг', '#0f766e'], ['Хурд', (this.ph >= 2 ? (this.hitDone ? this.vh : this.v) : 0).toFixed(2) + ' м/с', '#2563eb'], ['Шоо', Math.round(this.bx * 100) + ' см', '#a16207']];
+    info.forEach(([a, b, col], i) => { const x = W * .02 + 14 + i * W * .32; tx(c, a, x, top0 + 22, f8(600, 11), '#64748b'); fitTx(c, b, x, top0 + 46, W * .3, 800, 17, col); });
+    if (this.msg) pill(c, this.msg, W / 2, H * .3, '#b91c1c', {s:13});
+    if (this.run && this.ph === 2 && S !== 'hit') pill(c, '🟧 үрэлтийн хүч · 🟦 хурд', W * .03, H * .94, '#64748b', {s:11, al:'left'});
+  }
+  dForms(c, W, H){ labBg(c, W, H, H * .97, 'fm6'); card(c, W * .03, H * .04, W * .94, H * .24);
+    const s = this.pick ? FORMS6[this.pick] : null;
+    if (s){ tx(c, s.ic, W * .06, H * .2, f8(400, Math.round(H * .11)), '#000'); fitTx(c, s.n + ' — ' + s.e, W * .06 + H * .14, H * .12, W * .75, 800, 16, '#1f3c9e'); fitTx(c, s.d, W * .06 + H * .14, H * .2, W * .75, 500, 13, '#334155'); }
+    else fitTx(c, '👆 Доорх зураг бүр дээр товш: ямар энерги байна вэ?', W * .06, H * .17, W * .88, 700, 15, '#334155');
+    Object.entries(FORMS6).forEach(([k, f], i) => { const r = this.formRect(i); c.save(); c.shadowColor = 'rgba(15,23,42,.12)'; c.shadowBlur = 8; c.fillStyle = this.pick === k ? '#fef9c3' : '#fff'; roundRect(c, r.x, r.y, r.w, r.h, 12); c.fill(); c.restore();
+      c.strokeStyle = this.seen.has(k) ? '#16a34a' : '#e2e8f0'; c.lineWidth = 2; roundRect(c, r.x, r.y, r.w, r.h, 12); c.stroke();
+      tx(c, f.ic, r.x + r.w / 2, r.y + r.h * .55, f8(400, Math.round(r.h * .38)), '#000', 'center'); fitTx(c, f.n, r.x + 8, r.y + r.h - 10, r.w - 16, 700, 12, '#1d2433');
+      if (this.seen.has(k)) tx(c, '✔', r.x + r.w - 16, r.y + 18, f8(800, 14), '#16a34a', 'center'); }); }
+}
+
+/* №1 · Биеийн хөдлөөд байгаа шалтгаан юу вэ? */
+class Lab6L01 extends Lab6Move{ init(){ super.init(); this.tabs = [['push', '👋 Түлхэх, татах']]; } }
+Lab6L01.steps = 5;
+Lab6L01.qs = ['Таамаглал: түлхэхгүй бол', 'Хөдлөх шалтгаан', 'Хүчтэй түлхэхэд', 'Яагаад зогссон', 'Аль гадарга дээр хол', 'Морин тэрэг'];
+Lab6L01.free = ['Гурван гадарга дээр ижил хүчээр түлхэж зайг харьцуул.', 'Сул, дунд, хүчтэй түлхэлтийн зайг хүснэгтэд бичээд дүгнэлт хий.', 'Гэртээ: тоглоомон машиныг хивс, шалан дээр түлхэж хэр хол явахыг ажигла.'];
+Lab6L01.script = async (bot, lab, bus) => {
+  bot.mix = true;
+  await bot.say('Сайн уу, {name}! 👋 Би **Ухаана**. Ширээн дээр тоглоомон **тэрэг** байна. Өнөөдөр бие **яагаад хөдөлдөг**, яагаад **зогсдог**-ийг туршилтаар олно. 🛒');
+  await bot.predict('Тэрэгт юу ч хийхгүй бол яах вэ?', ['Өөрөө хөдөлнө', 'Хөдлөхгүй, тайван байна', 'Ухарна'], 1);
+  await bot.say('📋 **🙅 Үйлчлэхгүй**-г сонгоод **▶ Үйлчлэх** дар. Дараа нь **👋 Түлхэх**-ийг сонгоод дахин дар.');
+  bus.mark(); const g = new Set(); while (!(g.has('none') && g.has('push'))){ const e = await bus.wait(e => e.type === 'act', true); g.add(e.a); } bot.task();
+  await bot.ask('Тэрэг юуны улмаас хөдөлсөн бэ?', ['Гар түлхсэн — өөр бие үйлчилсэн', 'Тэрэг өөрөө хүссэн', 'Ширээ хөдөлсөн'], 0, 'Зөв! Бие **өөр биеийн үйлчлэлээр** (түлхэх, татах) хөдөлдөг. Энэ үйлчлэлийг **хүч** гэнэ.', 'Тэрэг хэзээ хөдөлсөн бэ?');
+  await bot.say('📋 **🧵 Утсаар татах**-ыг сонгоод **сул**, дараа нь **хүчтэй** татаж үз.');
+  bus.mark(); const f = new Set(); while (!(f.has(1) && f.has(3))){ const e = await bus.wait(e => e.type === 'act' && e.a === 'pull', true); f.add(e.F); } bot.task();
+  await bot.ask('Хүчтэй татахад тэрэг…', ['Хол явсан', 'Ойрхон явсан', 'Ижил зайд явсан'], 0, 'Зөв! Хүч их байх тусам тэрэг хурдан хөдөлж, хол явна.', 'Хүснэгтийн зайг харьцуул.');
+  await bot.ask('Тэрэг яагаад эцэстээ зогссон бэ?', ['Гадаргатай үрэлцэж, үрэлтийн хүч саатуулсан', 'Энерги нь устсан', 'Тэрэг ядарсан'], 0, 'Зөв! **Үрэлтийн хүч** (🟧 сум) хөдөлгөөний эсрэг чиглэж тэргийг зогсооно.', 'Улбар шар сумыг хар.'); bot.step();
+  await bot.say('📋 **Дунд** хүчээр **🟥 Хивс** ба **🧊 Мөс** дээр түлхэж харьцуул.');
+  bus.mark(); const s = new Set(); while (!(s.has('carpet') && s.has('ice'))){ const e = await bus.wait(e => e.type === 'act' && e.a !== 'none' && e.F === 2, true); s.add(e.s); } bot.task();
+  await bot.ask('Аль гадарга дээр тэрэг хамгийн хол явсан бэ?', ['🧊 Мөс — гөлгөр, үрэлт бага', '🟥 Хивс', 'Ижил'], 0, 'Зөв! Үрэлт бага бол тэрэг удаан хөдөлж, хол явна. Тиймээс өвөл мөсөн дээр хальтирдаг. ⛸', 'Хүснэгтийг хар.');
+  await bot.ask('Морин тэрэг хөдлөхийн шалтгаан юу вэ?', ['Морь тэргийг татдаг', 'Дугуй өөрөө эргэдэг', 'Салхи'], 0, 'Зөв! Хөдөлж буй бие бүрийн ард түүнийг **түлхэж, татаж** буй өөр бие байдаг.', 'Хэн тэргийг татдаг вэ?'); bot.step();
+  await bot.say('Баяр хүргэе, {name}! 🎉 Бие **түлхэх, татах үйлчлэлээр (хүчээр)** хөдөлдөг, **үрэлтээс** болж зогсдог гэдгийг туршилтаар олж мэдлээ.');
+};
+
+/* №2 · Тэргэнцрийг хэрхэн хол зайд явах чадвартай болгох вэ? */
+class Lab6L02 extends Lab6Move{ init(){ super.init(); this.tabs = [['ramp', '📐 Налуу']]; this.scene = 'ramp'; } }
+Lab6L02.steps = 5;
+Lab6L02.qs = ['Таамаглал: өндөр налуу', 'Өндөр ба зай', '2 дахин өндөр', 'Гадарга', 'Хол явуулах арга', 'Зогсох шалтгаан'];
+Lab6L02.free = ['5, 10, 15, 20 см өндрөөс тавьж зайг хүснэгтэд бич. Зүй тогтол юу вэ?', 'Хивсэн дээр 30 см-ээс тавьсан тэрэг ширээн дээр хэдэн см-ээс тавьсантай ижил явах вэ?', 'Мөсөн дээр тэрэг ширээний төгсгөлд хүрэхийн тулд хамгийн багадаа хэдэн см өндрөөс тавих вэ?'];
+Lab6L02.script = async (bot, lab, bus) => {
+  bot.mix = true;
+  await bot.say('Сайн уу, {name}! 👋 Би **Ухаана**. Тэргийг **налуу**-гаас тавьж явуулна. Тэргийг **хамгийн хол** явуулах аргыг олъё! 📐');
+  await bot.predict('Налууг **өндөр** болговол тэрэг яах вэ?', ['Хол явна', 'Ойрхон явна', 'Өөрчлөгдөхгүй'], 0);
+  await bot.say('📋 **🟫 Ширээ** дээр **10 см**, дараа нь **20 см** өндрөөс тавьж явуул.');
+  bus.mark(); const g = new Set(); while (!(g.has(.1) && g.has(.2))){ const e = await bus.wait(e => e.type === 'ramp' && e.s === 'table', true); g.add(Math.round(e.h * 100) / 100); } bot.task();
+  await bot.ask('Налууг өндөр болгоход тэрэг…', ['Хурдан болж, хол явсан', 'Удаан болсон', 'Ижил зайд явсан'], 0, 'Зөв! Өндрөөс гулсахдаа тэрэг их хурд, их **энерги** олж авна.', 'Хүснэгтийг хар.');
+  await bot.ask('10 см-ээс 1.2 м явсан бол 20 см-ээс хэр хол явсан бэ?', ['≈ 2.4 м — 2 дахин хол', '1.2 м', '0.6 м'], 0, 'Зөв! Өндрийг 2 дахин ихэсгэхэд зай 2 дахин ихэслээ.', 'Хүснэгтийн тоог хар.'); bot.step();
+  await bot.say('📋 Өндрийг **20 см** хэвээр үлдээгээд **🟥 Хивс** ба **🧊 Мөс** дээр туршаад харьцуул.');
+  bus.mark(); const s = new Set(); while (!(s.has('carpet') && s.has('ice'))){ const e = await bus.wait(e => e.type === 'ramp' && Math.abs(e.h - .2) < .01, true); s.add(e.s); } bot.task();
+  await bot.ask('Хивсэн дээр яагаад ойрхон явсан бэ?', ['Хивсний үрэлт их', 'Хивс зөөлөн тул тэрэг хөнгөрдөг', 'Хивс налуу'], 0, 'Зөв! Үрэлт их бол тэрэг хурдан зогсоно.', 'Гадаргыг харьцуул.');
+  await bot.ask('Тэргийг хол явуулах 2 арга аль нь вэ?', ['Өндрөөс тавих ба гөлгөр гадарга дээр явуулах', 'Намаас тавих ба хивсэн дээр', 'Тэргийг будах'], 0, 'Зөв! Их энерги өгөх ба үрэлтийг багасгах.', 'Хоёр туршилтаа сана.'); bot.step();
+  await bot.ask('Мөсөн дээр ч тэрэг яагаад эцэст нь зогсдог вэ?', ['Бага ч гэсэн үрэлт байдаг', 'Мөс хүйтэн', 'Тэрэг хүнд'], 0, 'Зөв! Үрэлтгүй гадарга бараг байдаггүй.', 'Мөс бүрэн гөлгөр үү?'); bot.step();
+  await bot.say('Баяр хүргэе, {name}! 🎉 Тэргийг **өндрөөс** тавьж **гөлгөр** гадарга дээр явуулбал хол явдаг болохыг туршилтаар олж мэдлээ.');
+};
+
+/* №3 · Биеийн хөдөлгөөний энерги */
+class Lab6L03 extends Lab6Move{ init(){ super.init(); this.tabs = [['hit', '💥 Мөргөлт']]; this.scene = 'hit'; } }
+Lab6L03.steps = 5;
+Lab6L03.qs = ['Таамаглал: хурдан тэрэг', 'Хурд ба энерги', 'Масс ба энерги', 'Хөдөлгөөний энерги гэж', 'Аль нь их энергитэй'];
+Lab6L03.free = ['4 хослолыг (0.5/1 кг, 10/20 см) бүгдийг туршиж шоо хэр хол түлхэгдсэнийг хүснэгтэд бич.', 'Аль нь илүү нөлөөтэй вэ: массыг 2 дахин ихэсгэх үү, өндрийг 2 дахин ихэсгэх үү?'];
+Lab6L03.script = async (bot, lab, bus) => {
+  bot.mix = true;
+  await bot.say('Сайн уу, {name}! 👋 Би **Ухаана**. Хөдөлж буй тэрэг **модон шоог мөргөөд түлхэнэ**. Шоо хэр хол явахаас тэрэгний **энерги** хэр их байсныг мэдэж болно. 💥');
+  await bot.predict('Аль тэрэг шоог хол түлхэх вэ?', ['Хурдан явсан тэрэг', 'Удаан явсан тэрэг', 'Ижил'], 0);
+  await bot.say('📋 **0.5 кг** тэргийг **10 см**, дараа нь **20 см** өндрөөс тавьж харьцуул.');
+  bus.mark(); const g = new Set(); while (!(g.has(.1) && g.has(.2))){ const e = await bus.wait(e => e.type === 'hit' && e.m === .5, true); g.add(e.h); } bot.task();
+  await bot.ask('Хурдан тэрэг шоог…', ['Хол түлхсэн — их энергитэй', 'Ойрхон түлхсэн', 'Түлхээгүй'], 0, 'Зөв! Хурд их байх тусам **хөдөлгөөний энерги** их.', 'Хүснэгтийг хар.'); bot.step();
+  await bot.say('📋 Одоо **20 см**-ээс **1 кг** (ачаатай) тэргийг тавьж 0.5 кг-тай харьцуул.'); await bus.wait(e => e.type === 'hit' && e.m === 1 && e.h === .2); bot.task();
+  await bot.ask('Ижил хурдтай үед хүнд тэрэг шоог…', ['Хол түлхсэн — масс их бол энерги их', 'Ойрхон', 'Ижил'], 0, 'Зөв! Хөдөлгөөний энерги **масс** ба **хурд**-аас хамаарна.', 'Хүснэгтийн сүүлийн 2 мөр.'); bot.step();
+  await bot.ask('**Хөдөлгөөний энерги** гэж юу вэ?', ['Хөдөлж буй биеийн ажил хийх (бусдыг хөдөлгөх) чадвар', 'Биеийн өнгө', 'Зогсож буй биеийн жин'], 0, 'Зөв! Хөдөлж буй бие бусад биеийг хөдөлгөж, хэлбэрийг нь өөрчилж чадна.', 'Тэрэг шоог юу хийсэн бэ?');
+  await bot.ask('Аль нь хамгийн их хөдөлгөөний энергитэй вэ?', ['Давхиж буй морь', 'Алхаж буй хүүхэд', 'Зогсож буй ачааны машин'], 0, 'Зөв! Зогсож буй машин хөдөлгөөний энергигүй.', 'Масс ба хурд хоёулаа хэрэгтэй.'); bot.step();
+  await bot.say('Баяр хүргэе, {name}! 🎉 **Хөдөлгөөний энерги** биеийн **масс** ба **хурд** ихсэх тусам ихэсдэг болохыг олж мэдлээ.');
+};
+
+/* №8 · Энерги гэж юу вэ? */
+class Lab6L08 extends Lab6Move{ init(){ super.init(); this.tabs = [['forms', '⚡ Энергийн хэлбэр']]; this.scene = 'forms'; } }
+Lab6L08.steps = 3;
+Lab6L08.qs = ['Энерги гэж', 'Нум', 'Хоол', 'Хадан дээрх чулуу', 'Энерги устах уу', 'Чийдэнгийн хувирал', 'Хүний биеийн хувирал'];
+Lab6L08.free = ['Өглөөнөөс орой хүртэл ашигласан энергийн хэлбэрүүдээ жагсаа.', 'Нэг жишээн дээр энергийн хувирлын гинжийг зур: нар → ургамал → хоол → хүн → …'];
+Lab6L08.script = async (bot, lab, bus) => {
+  bot.mix = true;
+  await bot.say('Сайн уу, {name}! 👋 Би **Ухаана**. Өмнөх хичээлүүдэд пүрш, нар, салхи, батарейгаар тэрэг явуулсан. Тэд бүгд **энерги** ашигласан. Өнөөдөр **энерги гэж юу вэ** гэдгийг дүгнэнэ. ⚡');
+  await bot.say('📋 **8 зураг** бүр дээр товшиж ямар энерги байгааг ол.'); await bus.wait(e => e.type === 'form' && e.n >= 8); bot.task();
+  await bot.ask('**Энерги** гэж юу вэ?', ['Биеийг хөдөлгөх, халаах, гэрэлтүүлэх, дуу гаргах чадвар', 'Зөвхөн цахилгаан', 'Биеийн жин'], 0, 'Зөв! Энерги нь **ажил хийх чадвар**. Нэгж нь **жоуль (Ж)**.', 'Зургуудыг сана.');
+  await bot.ask('Татсан нумд ямар энерги хуримтлагдсан бэ?', ['Уян харимхайн', 'Дууны', 'Гэрлийн'], 0, 'Зөв! Хэлбэрээ өөрчилсөн уян бие энергитэй.', '🏹 зургийг товш.');
+  await bot.ask('Хоолонд ямар энерги нөөцлөгддөг вэ?', ['Химийн', 'Цахилгаан', 'Дууны'], 0, 'Зөв! Түлш, батарей, хоол — химийн энергитэй.', '🍲 зургийг товш.');
+  await bot.ask('Хадан дээрх чулуу ямар энергитэй вэ?', ['Байрлалын (потенциал) энерги', 'Хөдөлгөөний', 'Энергигүй'], 0, 'Зөв! Өндөрт байгаа бие унахдаа хөдөлгөөний энергитэй болно.', '⛰️ зургийг товш.'); bot.step();
+  await bot.ask('Энерги устаж алга болох уу?', ['Үгүй — нэг хэлбэрээс нөгөөд хувирдаг', 'Тийм, ашиглахад устдаг', 'Зөвхөн шөнө устдаг'], 0, 'Зөв! **Энерги үүсдэггүй, устдаггүй, зөвхөн хувирдаг.**', 'Тэрэг зогсоход энерги юу болсон бэ? (дулаан)');
+  await bot.ask('Асаалттай чийдэнд энерги хэрхэн хувирдаг вэ?', ['Цахилгаан → гэрэл + дулаан', 'Гэрэл → цахилгаан', 'Дуу → гэрэл'], 0, 'Зөв! Чийдэн бас халдаг.', '💡 зургийг товш.');
+  await bot.ask('Хүн гүйхэд биеийн энерги юу болж хувирдаг вэ?', ['Химийн → хөдөлгөөний + дулаан', 'Гэрэл → дуу', 'Цахилгаан → химийн'], 0, 'Зөв! Гүйхэд бие халж хөлөрдөг. 🏃', 'Хоолны энерги.'); bot.step();
+  await bot.say('Баяр хүргэе, {name}! 🎉 Энерги — **ажил хийх чадвар**. Энерги олон хэлбэртэй бөгөөд **нэг хэлбэрээс нөгөөд хувирдаг, устдаггүй**.');
+};
+
+/* ================= 6-Р АНГИ: ТЭРГЭНЦЭР (№4–7) ================= */
+class Lab6Cart extends Lab6Energy{ buildCtrl(){ super.buildCtrl(); if (this.tabs) fillSceneTabs(this, this.tabs); } }
+/* №4 · Пүршин хөдөлгүүртэй тэргэнцэр */
+class Lab6L04 extends Lab6Cart{ init(){ super.init(); this.tabs = [['spring', '🌀 Пүрш']]; } }
+Lab6L04.steps = 4;
+Lab6L04.qs = ['Таамаглал: олон эргүүлэхэд', 'Пүршний энерги', 'Эргэлт ба зай', 'Машин яагаад зогсов', 'Энергийн хувирал', 'Пүршний хэрэглээ'];
+Lab6L04.free = ['Пүршийг 1–5 удаа эргүүлж зайг хүснэгтэд бич. Эргэлт 2 дахин ихсэхэд зай хэд дахин ихэсч байна вэ?', 'Гэртээ: пүрштэй тоглоом, цагны пүрш, үзгэн дэх пүршийг олж ажигла.'];
+Lab6L04.script = async (bot, lab, bus) => {
+  bot.mix = true;
+  await bot.say('Сайн уу, {name}! 👋 Би **Ухаана**. Тоглоомон машины түлхүүрийг эргүүлэхэд доторх **пүрш** чангардаг. Суллахад машин явна. Пүршинд ямар энерги нуугдаж байгааг олъё. 🌀');
+  await bot.predict('Пүршийг **олон** эргүүлбэл машин яаж явах вэ?', ['Хол явна', 'Ойрхон явна', 'Адилхан'], 0);
+  await bot.say('📋 Пүршийг **1** удаа, дараа нь **4** удаа эргүүлээд тус бүр **▶ Явуулах** дар.');
+  bus.mark(); const tr = new Set(); while (!(tr.has(1) && tr.has(4))){ const e = await bus.wait(e => e.type === 'run' && e.k === 'spring', true); tr.add(e.set); } bot.task();
+  await bot.ask('Чангалсан пүршинд ямар энерги хуримтлагдсан бэ?', ['Уян харимхайн энерги', 'Гэрлийн энерги', 'Дууны энерги'], 0, 'Зөв! Хэлбэрээ өөрчилсөн (мушгирсан) пүрш **уян харимхайн энерги**-тэй.', 'Пүрш мушгирч, чангардаг…');
+  await bot.ask('1 эргэлтэд 0.5 м явсан бол 4 эргэлтэд хэр хол явсан бэ?', ['≈ 2 м — 4 дахин хол', '0.5 м', '1 м'], 0, 'Зөв! Олон эргүүлэх тусам пүршинд их энерги хуримтлагдана.', 'Хүснэгтийг хар.'); bot.step();
+  await bot.say('📋 Пүршийг **3** удаа эргүүлээд явуулж, машин хэрхэн удааширч зогсохыг ажигла.'); await bus.wait(e => e.type === 'run' && e.k === 'spring' && e.set === 3); bot.task();
+  await bot.ask('Машин яагаад эцэстээ зогссон бэ?', ['Хөдөлгөөний энерги үрэлтээр дулаан болж хувирсан', 'Энерги устсан', 'Газар татсан'], 0, 'Зөв! Энерги устаагүй, **дулаан** болсон.', 'Энерги устдаг уу?');
+  await bot.ask('Пүршин машинд энерги хэрхэн хувирдаг вэ?', ['Уян харимхай → хөдөлгөөн → дулаан', 'Гэрэл → цахилгаан', 'Химийн → дуу'], 0, 'Зөв! Дээрх хайрцгуудаас харж болно.', 'Дээд хэсгийн гинжийг хар.');
+  await bot.ask('Пүршний уян харимхайн энергийг юунд ашигладаг вэ?', ['Механик цаг, батут, үзэг', 'Гэрлийн чийдэн', 'Радио'], 0, 'Зөв! Батут дээр үсрэхэд пүрш энерги хуримтлуулж буцааж өгдөг.', 'Пүрштэй зүйлсийг сана.'); bot.step();
+  await bot.say('Баяр хүргэе, {name}! 🎉 **Уян харимхайн энерги** хөдөлгөөний энерги болж, эцэст нь үрэлтээр **дулаан** болдгийг мэдлээ.');
+};
+/* №5 · Нарны самбартай тэргэнцэр */
+class Lab6L05 extends Lab6Cart{ init(){ super.init(); this.tabs = [['solar', '☀️ Нарны тэрэг']]; this.scene = 'solar'; } }
+Lab6L05.steps = 5;
+Lab6L05.qs = ['Таамаглал: үүлтэй үед', 'Энергийн хувирал', 'Тод нар ба үүл', 'Шөнө', 'Нарны энергийн давуу тал'];
+Lab6L05.free = ['Тод нар, үүлтэй үед явсан замыг харьцуулж, хэд дахин ялгаатайг тооцоол.', 'Танай сумд нарны хавтан хаана ашиглагддаг вэ? 3 жишээ бич.'];
+Lab6L05.script = async (bot, lab, bus) => {
+  bot.mix = true;
+  await bot.say('Сайн уу, {name}! 👋 Би **Ухаана**. Энэ тэрэг дээр **нарны хавтан** бий. Малчин айлуудын гэр дээрх хавтантай адил. ☀️');
+  await bot.predict('Үүлтэй үед нарны тэрэг яах вэ?', ['Удаан явна', 'Хурдан явна', 'Адилхан'], 0);
+  await bot.say('📋 **Тод нар**, дараа нь **Үүлтэй** үед тэргийг явуулж харьцуул.');
+  bus.mark(); const ss = new Set(); while (!(ss.has(1) && ss.has(.4))){ const e = await bus.wait(e => e.type === 'run' && e.k === 'solar', true); ss.add(e.set); } bot.task();
+  await bot.ask('Нарны тэрэгт энерги хэрхэн хувирдаг вэ?', ['Гэрэл → цахилгаан → хөдөлгөөн', 'Дулаан → дуу → гэрэл', 'Хөдөлгөөн → гэрэл'], 0, 'Зөв! Хавтан **гэрлийг цахилгаан**, хөдөлгүүр **цахилгааныг хөдөлгөөн** болгоно.', 'Дээрх хайрцгуудыг хар.');
+  await bot.ask('Тод нартай үед яагаад хол явсан бэ?', ['Хавтан их гэрэл авч, их цахилгаан үйлдвэрлэсэн', 'Тэрэг хөнгөрсөн', 'Салхи түлхсэн'], 0, 'Зөв! Гэрэл их бол энерги их.', 'Хүснэгтийг хар.'); bot.step();
+  await bot.say('📋 **🌙 Шөнө**-г сонгоод явуул.'); await bus.wait(e => e.type === 'run' && e.k === 'solar' && e.set === 0); bot.task();
+  await bot.ask('Шөнө нарны тэрэг яагаад явсангүй вэ?', ['Гэрлийн энерги байхгүй', 'Хүйтэн учраас', 'Тэрэг унтдаг'], 0, 'Зөв! Тиймээс малчид нарны хавтантайгаа **аккумулятор** хэрэглэж, өдөр хуримтлуулсан энергийг шөнө ашигладаг. 🔋', 'Шөнө нар байдаг уу?'); bot.step();
+  await bot.ask('Нарны энергийн давуу тал юу вэ?', ['Дуусдаггүй, агаар бохирдуулдаггүй', 'Шөнө ч ажилладаг', 'Үнэгүй түлш шатаадаг'], 0, 'Зөв! Нар бол **сэргээгдэх** эх үүсвэр. Монголд жилд 250 орчим нартай өдөр байдаг. 🌞', 'Утаа гардаг уу?'); bot.step();
+  await bot.say('Баяр хүргэе, {name}! 🎉 Нарны хавтан **гэрлийн энергийг цахилгаан** болгодог, гэрэл их байх тусам их энерги өгдгийг мэдлээ.');
+};
+/* №6 · Салхин хөдөлгүүртэй тэргэнцэр */
+class Lab6L06 extends Lab6Cart{ init(){ super.init(); this.tabs = [['wind', '💨 Салхин тэрэг']]; this.scene = 'wind'; } }
+Lab6L06.steps = 5;
+Lab6L06.qs = ['Таамаглал: хүчтэй салхи', 'Салхины энерги', 'Салхи ба зай', 'Салхигүй үед', 'Салхин станц'];
+Lab6L06.free = ['Салхины хурдыг 2, 4, 6, 8, 10 м/с болгож замыг хүснэгтэд бич. Зүй тогтлыг ол.', 'Монголд салхин цахилгаан станц хаана байдаг вэ? (Жишээ нь: Салхит, Цэцийн)'];
+Lab6L06.script = async (bot, lab, bus) => {
+  bot.mix = true;
+  await bot.say('Сайн уу, {name}! 👋 Би **Ухаана**. Энэ тэрэг **дарвуулт** онгоц шиг салхиар явна. 💨');
+  await bot.predict('Салхи хүчтэй бол тэрэг яах вэ?', ['Хол явна', 'Ойрхон явна', 'Адилхан'], 0);
+  await bot.say('📋 Салхийг **3 м/с**, дараа нь **9 м/с** болгож тус бүр явуул.');
+  bus.mark(); const w = new Set(); while (!(w.has(3) && w.has(9))){ const e = await bus.wait(e => e.type === 'run' && e.k === 'wind', true); w.add(e.set); } bot.task();
+  await bot.ask('Салхин тэрэг ямар энергиээр явдаг вэ?', ['Хөдөлж буй агаарын (салхины) энерги', 'Химийн энерги', 'Дууны энерги'], 0, 'Зөв! Салхи бол **хөдөлж буй агаар** — хөдөлгөөний энергитэй.', 'Салхи гэж юу вэ?');
+  await bot.ask('9 м/с салхинд тэрэг 3 м/с-тэй харьцуулахад…', ['3 дахин хол явсан', 'Ижил', '3 дахин ойрхон'], 0, 'Зөв! Салхи хүчтэй бол дарвуулыг хүчтэй түлхэнэ.', 'Хүснэгтийг хар.'); bot.step();
+  await bot.say('📋 Салхийг **0 м/с** болгоод явуул.'); await bus.wait(e => e.type === 'run' && e.k === 'wind' && e.set === 0); bot.task();
+  await bot.ask('Салхигүй үед тэрэг яагаад явсангүй вэ?', ['Энергийн эх үүсвэр (салхи) алга', 'Дарвуул эвдэрсэн', 'Тэрэг хүнд'], 0, 'Зөв! Салхи үргэлж байдаггүй тул салхин станцыг нарны хавтан, аккумулятортай хамт хэрэглэдэг.', 'Салхи байна уу?'); bot.step();
+  await bot.ask('Салхин цахилгаан станц энергийг хэрхэн хувиргадаг вэ?', ['Салхи → сэнсний эргэлт → цахилгаан', 'Нүүрс → дулаан → цахилгаан', 'Гэрэл → цахилгаан'], 0, 'Зөв! Салхи бас **сэргээгдэх** эх үүсвэр.', 'Сэнс эргэнэ.'); bot.step();
+  await bot.say('Баяр хүргэе, {name}! 🎉 **Салхины (хөдөлж буй агаарын) энерги** тэргийг хөдөлгөдөг, салхи хүчтэй бол энерги их болохыг мэдлээ.');
+};
+/* №7 · Цахилгаан хөдөлгүүртэй тэргэнцэр */
+class Lab6L07 extends Lab6Cart{ init(){ super.init(); this.tabs = [['battery', '🔋 Цахилгаан тэрэг'], ['home', '🏠 Гэрийн хэрэгсэл']]; this.scene = 'battery'; } }
+Lab6L07.steps = 4;
+Lab6L07.qs = ['Таамаглал: 2 батарей', 'Батарейн энерги', 'Цахилгаан тэрэгний хувирал', 'Цахилгаан данх', 'Сэнс', 'Зурагт'];
+Lab6L07.free = ['Гэртээ байгаа 5 цахилгаан хэрэгслийн энергийн хувирлыг дэвтэртээ бич.', 'Аль хэрэгсэл цахилгааныг хамгийн их дулаан болгодог вэ?'];
+Lab6L07.script = async (bot, lab, bus) => {
+  bot.mix = true;
+  await bot.say('Сайн уу, {name}! 👋 Би **Ухаана**. Энэ тэрэг **батарей** ба **цахилгаан хөдөлгүүр**-тэй. 🔋');
+  await bot.predict('2 батарей хийвэл тэрэг яах вэ?', ['Хурдан, хол явна', 'Удаан явна', 'Огт явахгүй'], 0);
+  await bot.say('📋 **1 батарей**, дараа нь **2 батарей**-тай явуулж харьцуул.');
+  bus.mark(); const b = new Set(); while (!(b.has(1) && b.has(2))){ const e = await bus.wait(e => e.type === 'run' && e.k === 'battery', true); b.add(e.set); } bot.task();
+  await bot.ask('Батарейд ямар энерги нөөцлөгддөг вэ?', ['Химийн энерги', 'Дууны энерги', 'Уян харимхайн энерги'], 0, 'Зөв! Батарей доторх бодисууд урвалд орж **цахилгаан** үүсгэнэ.', 'Батарей дотор бодисууд урвалд ордог…');
+  await bot.ask('Цахилгаан тэрэгт энерги хэрхэн хувирдаг вэ?', ['Химийн → цахилгаан → хөдөлгөөн', 'Гэрэл → дулаан', 'Дуу → хөдөлгөөн'], 0, 'Зөв! Дээрх гинжийг хар.', 'Дээд хэсгийг хар.'); bot.step();
+  lab.setScene('home');
+  await bot.say('**🏠 Гэрийн хэрэгсэл.** 📋 **6 хэрэгсэл** бүрийг товшиж, цахилгаан энерги юу болж хувирдгийг хар.');
+  await bus.wait(e => e.type === 'app' && e.n >= 6); bot.task();
+  await bot.ask('Цахилгаан данх цахилгаан энергийг юу болгодог вэ?', ['Дулааны энерги', 'Гэрлийн энерги', 'Дууны энерги'], 0, 'Зөв! Данх, индүү, цахилгаан зуух — **цахилгааныг дулаан** болгодог.', 'Данх усыг юу хийдэг вэ?');
+  await bot.ask('Сэнс цахилгаан энергийг юу болгодог вэ?', ['Хөдөлгөөний энерги', 'Химийн энерги', 'Гэрлийн энерги'], 0, 'Зөв! Сэнсний далбаа эргэнэ.', 'Сэнс юу хийдэг вэ?');
+  await bot.ask('Зурагт цахилгаан энергийг юу болгодог вэ?', ['Гэрэл ба дуу', 'Зөвхөн дулаан', 'Химийн энерги'], 0, 'Зөв! Нэг хэрэгсэл энергийг хэд хэдэн хэлбэрт хувиргаж болно.', 'Зурагт юу гаргадаг вэ?'); bot.step();
+  await bot.say('Баяр хүргэе, {name}! 🎉 **Цахилгаан энерги** хөдөлгөөн, дулаан, гэрэл, дуу болж хувирдгийг цахилгаан хэрэгслээр ялгаж сурлаа.');
+};
+
+/* ================= 6-Р АНГИ: ХҮЧ (№10, 11) ================= */
+class Lab6ForceT extends Lab6Force{ buildCtrl(){ super.buildCtrl(); if (this.tabs) fillSceneTabs(this, this.tabs); } }
+/* №10 · Харилцан үйлчлэлийн үр дүн. Хүчний чиглэл, хэмжээг дүрслэх */
+class Lab6L10 extends Lab6ForceT{ init(){ super.init(); this.tabs = [['act', '⚽ Хүчний үйлчлэл']]; } }
+Lab6L10.steps = 6;
+Lab6L10.qs = ['Таамаглал: өшиглөхөд', 'Хурд өөрчлөгдөх', 'Чиглэл өөрчлөгдөх', 'Зогсоох', 'Хүчний үр дүн', 'Харилцан үйлчлэл', 'Сумны урт', 'Сумны чиглэл'];
+Lab6L10.free = ['Хүчийг 10 Н ба 50 Н болгож өшиглөөд сумны уртыг харьцуул.', 'Өдөр тутмын 5 харилцан үйлчлэлийг бич: хэн хэнд үйлчилж, юу өөрчлөгдсөн бэ?'];
+Lab6L10.script = async (bot, lab, bus) => {
+  bot.mix = true;
+  await bot.say('Сайн уу, {name}! 👋 Би **Ухаана**. Өшиглөх, түлхэх, татах, шахах — бүгд **хоёр биеийн харилцан үйлчлэл**. Энэ үйлчлэлийн хэмжээг **хүч** гэнэ. Хүч биед юу хийдгийг олъё. ⚽');
+  await bot.predict('Тайван байгаа бөмбөгийг өшиглөвөл юу болох вэ?', ['Хөдөлж эхэлнэ', 'Тайван хэвээр байна', 'Алга болно'], 0);
+  await bot.say('📋 **🦶 Өшиглөх** дар.'); await bus.wait(e => e.type === 'act' && e.k === 'kick'); bot.task();
+  await bot.ask('Хүч бөмбөгийн юуг өөрчилсөн бэ?', ['Хурдыг (тайван байснаа хөдөлсөн)', 'Өнгийг', 'Юуг ч үгүй'], 0, 'Зөв! Хүч биеийн **хурдыг өөрчилдөг**.', 'Бөмбөг өмнө нь хөдөлж байсан уу?');
+  await bot.say('📋 Бөмбөг өнхөрч байхад **↗ Хажуунаас түлхэх** дар.'); await bus.wait(e => e.type === 'act' && e.k === 'side'); bot.task();
+  await bot.ask('Хажуунаас түлхэхэд юу өөрчлөгдсөн бэ?', ['Хөдөлгөөний чиглэл', 'Бөмбөгийн хэмжээ', 'Юу ч өөрчлөгдөөгүй'], 0, 'Зөв! Хүч биеийн **хөдөлгөөний чиглэлийг** өөрчилдөг.', 'Бөмбөгийн замыг хар.');
+  await bot.say('📋 **✋ Зогсоох** дар.'); await bus.wait(e => e.type === 'act' && e.k === 'stop'); bot.task();
+  await bot.ask('Хаалгач бөмбөгийг барихад хүчээр үйлчлэх үү?', ['Тийм — хөдөлгөөний эсрэг хүч бөмбөгийг зогсооно', 'Үгүй, бөмбөг өөрөө зогсдог', 'Үгүй'], 0, 'Зөв! Зогсооход ч хүч хэрэгтэй.', 'Зогсоох товч юу хийсэн бэ?');
+  await bot.say('📋 **👊 Шавар шахах** дар.'); await bus.wait(e => e.type === 'act' && e.k === 'squash'); bot.task();
+  await bot.ask('Хүчний үйлчлэлээр биед юу өөрчлөгдөж болох вэ?', ['Хурд, хөдөлгөөний чиглэл, хэлбэр', 'Зөвхөн өнгө', 'Зөвхөн масс'], 0, 'Зөв! Хүснэгтэд гурвуулаа бичигдсэн.', 'Хүснэгтийг хар.');
+  await bot.ask('Бөмбөг өшиглөхөд бөмбөг бас хөлд хүчээр үйлчлэх үү?', ['Тийм — хоёр бие бие биедээ үйлчилдэг (харилцан үйлчлэл)', 'Үгүй, зөвхөн хөл үйлчилнэ', 'Бөмбөг зөвхөн газарт үйлчилнэ'], 0, 'Зөв! Тиймээс хүчтэй өшиглөхөд хөл өвддөг.', 'Хөл юу мэдрэх вэ?');
+  await bot.say('📋 **Хүчний хэмжээ**-г **40 Н** болгоод дахин өшигл.'); await bus.wait(e => e.type === 'act' && e.F === 40); bot.task();
+  await bot.ask('Хүчийг сумаар дүрсэлдэг. Сумны **урт** юуг заадаг вэ?', ['Хүчний хэмжээг', 'Биеийн хэмжээг', 'Хугацааг'], 0, 'Зөв! Хүч их бол сум урт.', 'Сумыг 10 Н ба 40 Н үед харьцуул.');
+  await bot.ask('Сумны **чиглэл** юуг заадаг вэ?', ['Хүч аль зүг рүү үйлчилж буйг', 'Биеийн өнгийг', 'Хүчний нэгжийг'], 0, 'Зөв! Хүчийг **хэмжээ, чиглэл, үйлчлэх цэг**-ээр нь сумаар дүрсэлдэг.', 'Сум хаашаа заасан бэ?'); bot.step();
+  await bot.say('Баяр хүргэе, {name}! 🎉 **Хүч** биеийн **хурд, хөдөлгөөний чиглэл, хэлбэрийг** өөрчилдөг, хүчийг **сумаар** дүрсэлдгийг мэдлээ.');
+};
+/* №11 · Татах, түлхэх хүчийг хэмжих */
+class Lab6L11 extends Lab6ForceT{ init(){ super.init(); this.tabs = [['meter', '📏 Хүч хэмжих']]; this.scene = 'meter'; } }
+Lab6L11.steps = 5;
+Lab6L11.qs = ['Таамаглал: 300 г ачаа', 'Хүчний нэгж', '300 г-ийн хүч', 'Алимны хүч', 'Динамометрийн зарчим', 'Номын хүч'];
+Lab6L11.free = ['Бүх биеийг өлгөж масс ба хүчийг хүснэгтэд бич. Хүчийг массад хуваахад ямар тоо гарч байна вэ?', 'Гэртээ: резинэн туузаар энгийн динамометр хийж, хэдэн ачааг хэмж.'];
+Lab6L11.script = async (bot, lab, bus) => {
+  bot.mix = true;
+  await bot.say('Сайн уу, {name}! 👋 Би **Ухаана**. Хүчийг **динамометр**-ээр хэмждэг. Дотор нь **пүрш** бий — хүч их байх тусам пүрш их сунана. 📏');
+  await bot.say('📋 **Ачаа 100 г**-ыг өлгө.'); await bus.wait(e => e.type === 'hang' && e.k === 'g100'); bot.task();
+  await bot.ask('Хүчний нэгж юу вэ?', ['Ньютон (Н)', 'Килограмм (кг)', 'Метр (м)'], 0, 'Зөв! 100 г ачаа ≈ **1 Н** (яг 0.98 Н) хүчээр динамометрийг татна. Нэгжийг Исаак Ньютоны нэрээр нэрлэсэн.', 'Динамометрийн дээд талд бичсэн үсгийг хар.');
+  await bot.predict('300 г ачаа динамометрийг ямар хүчээр татах вэ?', ['≈ 3 Н', '≈ 300 Н', '≈ 0.3 Н'], 0);
+  await bot.say('📋 **Ачаа 300 г**-ыг өлгө.'); await bus.wait(e => e.type === 'hang' && e.k === 'g300'); bot.task();
+  await bot.ask('300 г ачааны хүч хэд гарсан бэ?', ['2.94 Н ≈ 3 Н', '300 Н', '30 Н'], 0, 'Зөв! Масс 3 дахин их — хүч 3 дахин их.', 'Заалтыг хар.'); bot.step();
+  await bot.say('📋 **🍎 Алим**-ыг өлгөж хүчийг хэмж.'); await bus.wait(e => e.type === 'hang' && e.k === 'apple'); bot.task();
+  await bot.ask('150 г алим динамометрийг хэдэн Н-ээр татаж байна вэ?', ['≈ 1.5 Н (1.47 Н)', '150 Н', '15 Н'], 0, 'Зөв! 100 г тутамд ≈ 1 Н.', 'Хүснэгтийг хар.');
+  await bot.ask('Динамометр юун дээр үндэслэж ажилладаг вэ?', ['Хүч их байх тусам пүрш их сунадаг', 'Пүрш халдаг', 'Ачаа гэрэлтдэг'], 0, 'Зөв! Пүршний суналтаар хүчийг хэмждэг.', 'Пүршийг ажигла.');
+  await bot.ask('400 г ном динамометрийг ойролцоогоор хэдэн Н-ээр татах вэ?', ['≈ 4 Н', '≈ 40 Н', '≈ 0.4 Н'], 0, 'Зөв! 0.4 · 9.8 = 3.92 Н.', '100 г ≈ 1 Н.'); bot.step();
+  await bot.say('Баяр хүргэе, {name}! 🎉 Хүчийг **динамометрээр**, **Ньютоноор (Н)** хэмждэг. 100 г ачаа ≈ 1 Н.');
+};
+
+/* ================= 6-Р АНГИ: ГЭРЭЛ (№17–23) ================= */
+const SURFL6 = {mirror:{n:'🔳 Толь', r:90, sp:1}, white:{n:'📄 Цагаан цаас', r:80, sp:0}, foil:{n:'✨ Үрчгэр тугалган цаас', r:70, sp:.3}, black:{n:'⬛ Хар даавуу', r:5, sp:0}};
+const SLAB6 = {glass:{n:'⬜ Тунгалаг шил', t:'Тунгалаг'}, frost:{n:'🌫 Сүүн шил', t:'Хагас тунгалаг'}, wood:{n:'🟫 Банз', t:'Тунгалаг биш'}};
+class Lab6Opt6 extends Lab6Light{
+  init(){ super.init(); this.sf = 'mirror'; this.sfSeen = new Set(); this.mat = 'glass'; }
+  get aspect(){ return .58; }
+  get sensor(){ const o = SURFL6[this.sf]; return Math.round(o.r * o.sp + o.r * (1 - o.sp) * .15); }
+  get bIn(){ return Math.asin(Math.sin(this.ang * Math.PI / 180) / 1.5) * 180 / Math.PI; }
+  buildCtrl(){ const S = this.scene;
+    if (S !== 'surf' && S !== 'slab'){ super.buildCtrl(); if (this.tabs) fillSceneTabs(this, this.tabs); return; }
+    const P = S === 'surf' ? '<div class="panel"><div class="ptitle">Гадарга</div><div class="row" id="cSf"></div></div>' : '<div class="panel"><div class="ptitle">Ялтас</div><div class="row" id="cMt"></div></div><div class="panel"><div id="sA"></div></div>';
+    this.panels(sceneTabs(this) + P); fillSceneTabs(this, this.tabs || [['surf', '🔦 Гадарга'], ['mirror', '🔳 Толь'], ['slab', '🟦 Ялтас']]);
+    if (S === 'surf') this.choice('cSf', Object.entries(SURFL6).map(([k, v]) => [k, v.n]), this.sf, k => { this.sf = k; this.sfSeen.add(k); this.renderTable(); this.emit({type:'surf', k, n:this.sfSeen.size}); });
+    else { this.choice('cMt', Object.entries(SLAB6).map(([k, v]) => [k, v.n]), this.mat, k => { this.mat = k; this.renderTable(); this.emit({type:'slab', a:this.ang, mat:k}); });
+      this.slider('sA', 0, 70, 10, this.ang, v => 'Тусгалын өнцөг α = <b>' + v + '°</b>', (v, d) => { this.ang = v; this.renderTable(); if (d) this.emit({type:'slab', a:v, mat:this.mat}); }); }
+  }
+  renderTable(){ const S = this.scene;
+    if (S === 'surf') this.table('Толь гэрлийг нэг чиглэлд, барзгар гадарга бүх тийш (сарниулж) ойлгоно', ['Гадарга', 'Ойлт', 'Ойсон гэрэл, %', 'Мэдрэгч, %'], [...this.sfSeen].map(k => { const o = SURFL6[k], cur = k === this.sf; const f = v => cur ? '<b>' + v + '</b>' : v; return [o.n, o.sp === 1 ? 'Толин' : o.r < 10 ? 'Бараг шингээнэ' : 'Сарнисан', f('≈ ' + o.r), f(Math.round(o.r * o.sp + o.r * (1 - o.sp) * .15))]; }));
+    else if (S === 'slab') this.table(SLAB6[this.mat].t + ' бие', ['α (агаарт)', 'Шилэн дотор', 'Гарсан цацраг'], this.mat === 'glass' ? [[this.ang + '°', this.bIn.toFixed(0) + '°', '<b>' + this.ang + '° — орсон цацрагтайгаа параллель</b>']] : this.mat === 'frost' ? [[this.ang + '°', 'сарнина', '<b>Бүдэг, бүх тийш</b>']] : [[this.ang + '°', '—', '<b>Гэрэл нэвтрэхгүй</b>']]);
+    else super.renderTable(); }
+  draw(c, W, H){ if (this.scene === 'surf') return this.dSurf(c, W, H); if (this.scene === 'slab') return this.dSlab(c, W, H); super.draw(c, W, H); }
+  dSurf(c, W, H){ const ty = H * .74; labBg(c, W, H, ty, 'sf6'); c.fillStyle = 'rgba(15,23,42,.35)'; c.fillRect(0, 0, W, ty);
+    const o = SURFL6[this.sf], cx = W * .5, lx = W * .14, ly = H * .2, rx = W * .86;
+    const g = {mirror:['#e2e8f0', '#94a3b8'], white:['#ffffff', '#e2e8f0'], foil:['#f1f5f9', '#a8b3c1'], black:['#334155', '#0f172a']}[this.sf]; const gr = c.createLinearGradient(0, ty - 10, 0, ty + 6); gr.addColorStop(0, g[0]); gr.addColorStop(1, g[1]);
+    c.fillStyle = gr; c.fillRect(W * .2, ty - 10, W * .6, 12); if (this.sf === 'foil'){ c.strokeStyle = 'rgba(100,116,139,.6)'; for (let x = W * .2; x < W * .8; x += 9){ c.beginPath(); c.moveTo(x, ty - 10); c.lineTo(x + 5, ty + 2); c.stroke(); } }
+    c.strokeStyle = 'rgba(255,255,255,.55)'; c.setLineDash([5, 5]); c.lineWidth = 1.2; c.beginPath(); c.moveTo(cx, ty - 10); c.lineTo(cx, H * .12); c.stroke(); c.setLineDash([]);
+    const k = o.r / 100; ray9(c, lx, ly, cx, ty - 10, 'rgba(253,224,71,.95)', 4);
+    if (o.sp > 0) ray9(c, cx, ty - 10, rx, ly, 'rgba(253,224,71,' + (k * o.sp) + ')', 4);
+    if (o.sp < 1 && o.r > 8) for (let i = -4; i <= 4; i++){ const a = i * Math.PI / 10; ray9(c, cx, ty - 10, cx + Math.sin(a) * H * .42, ty - 10 - Math.cos(a) * H * .42, 'rgba(253,224,71,' + (k * (1 - o.sp) * .55) + ')', 1.6); }
+    c.save(); c.translate(lx, ly); c.rotate(Math.atan2(ty - 10 - ly, cx - lx)); c.fillStyle = metalG(c, -44, -11, -44, 11, true); roundRect(c, -46, -11, 40, 22, 5); c.fill(); c.fillStyle = '#fde047'; c.fillRect(-8, -9, 5, 18); c.restore();
+    c.fillStyle = '#1e293b'; roundRect(c, rx - 16, ly - 30, 52, 30, 6); c.fill(); fitTx(c, this.sensor + '%', rx - 10, ly - 10, 44, 800, 15, '#4ade80'); tx(c, 'Мэдрэгч', rx + 10, ly + 14, f8(600, 11), '#e2e8f0', 'center');
+    pill(c, o.n + ' · ойсон ≈ ' + o.r + '%', W * .5, H * .9, '#f59e0b', {s:13}); }
+  dSlab(c, W, H){ labBg(c, W, H, H * .97, 'sl6'); const y1 = H * .4, y2 = H * .62, ex = W * .42, a = this.ang * Math.PI / 180, b = this.bIn * Math.PI / 180, L = H * .38;
+    if (this.mat === 'wood'){ c.fillStyle = lin(c, 0, y1, '#d6a16a', '#92400e'); c.fillRect(W * .08, y1, W * .84, y2 - y1); c.strokeStyle = 'rgba(120,53,15,.4)'; for (let y = y1 + 8; y < y2; y += 10){ c.beginPath(); c.moveTo(W * .08, y); c.lineTo(W * .92, y + 3); c.stroke(); } }
+    else { c.fillStyle = this.mat === 'glass' ? 'rgba(186,230,253,.55)' : 'rgba(241,245,249,.92)'; c.fillRect(W * .08, y1, W * .84, y2 - y1); c.strokeStyle = 'rgba(71,85,105,.7)'; c.lineWidth = 2; c.strokeRect(W * .08, y1, W * .84, y2 - y1); c.fillStyle = 'rgba(255,255,255,.6)'; c.fillRect(W * .1, y1 + 4, W * .8, 3); }
+    const sx = ex - Math.sin(a) * L, sy = y1 - Math.cos(a) * L; ray9(c, sx, sy, ex, y1, '#ef4444', 3.5);
+    c.strokeStyle = '#64748b'; c.setLineDash([5, 4]); c.lineWidth = 1.2; c.beginPath(); c.moveTo(ex, y1 - H * .2); c.lineTo(ex, y1 + H * .06); c.stroke(); c.setLineDash([]);
+    if (this.mat === 'glass'){ const ox = ex + (y2 - y1) * Math.tan(b); ray9(c, ex, y1, ox, y2, '#ef4444', 3.5); ray9(c, ox, y2, ox + Math.sin(a) * L * .8, y2 + Math.cos(a) * L * .8, '#ef4444', 3.5);
+      c.strokeStyle = 'rgba(239,68,68,.35)'; c.setLineDash([6, 5]); c.lineWidth = 2; c.beginPath(); c.moveTo(ex, y1); c.lineTo(ex + Math.sin(a) * (L * .8 + (y2 - y1) / Math.max(.2, Math.cos(a))), y1 + Math.cos(a) * (L * .8 + (y2 - y1) / Math.max(.2, Math.cos(a)))); c.stroke(); c.setLineDash([]);
+      c.strokeStyle = '#64748b'; c.setLineDash([5, 4]); c.lineWidth = 1.2; c.beginPath(); c.moveTo(ox, y2 - H * .06); c.lineTo(ox, y2 + H * .16); c.stroke(); c.setLineDash([]);
+      pill(c, 'α = ' + this.ang + '°', ex - 70, y1 - 28, '#1d4ed8', {s:12}); pill(c, 'шилэнд ' + this.bIn.toFixed(0) + '°', ex + 70, (y1 + y2) / 2, '#15803d', {s:12}); pill(c, 'гарахдаа ' + this.ang + '°', ox + 74, y2 + 30, '#1d4ed8', {s:12}); }
+    else if (this.mat === 'frost'){ for (let i = -4; i <= 4; i++){ const q = i * Math.PI / 10; ray9(c, ex + (y2 - y1) * .2, y2, ex + (y2 - y1) * .2 + Math.sin(q) * H * .25, y2 + Math.cos(q) * H * .25, 'rgba(239,68,68,.35)', 1.6); } }
+    else pill(c, 'Гэрэл нэвтэрсэнгүй', ex, y2 + 34, '#92400e', {s:12});
+    pill(c, SLAB6[this.mat].n + ' — ' + SLAB6[this.mat].t, W * .5, H * .08, '#0f766e', {s:13}); }
+}
+class Lab6Refr6 extends Lab9Opt{
+  renderTable(){ if (this.scene !== 'refr') return super.renderTable(); const rs = this.rrows.length ? this.rrows : [{med:this.med, dir:this.dir, a:this.ang, b:this.beta}];
+    this.table('Хязгаар өнцөг: ус ≈ 49°, шил ≈ 42°', ['Орчин', 'Чиглэл', 'Тусгалын өнцөг α', 'Хугарлын өнцөг β'], rs.map(r => [NMED9[r.med].n, r.dir === 'in' ? 'агаар → бодис' : 'бодис → агаар', r.a + '°', r.b === null ? '<b>Бүрэн дотоод ойлт</b>' : '<b>' + r.b.toFixed(0) + '°</b>'])); }
+}
+/* №17 · Гэрэл тархах. Сүүдэр */
+class Lab6L17 extends Lab6Refr6{ init(){ super.init(); this.tabs = [['shadow', '🌑 Сүүдэр']]; this.scene = 'shadow'; } }
+Lab6L17.steps = 5;
+Lab6L17.qs = ['Сүүдэр үүсэх шалтгаан', 'Таамаглал: ойртуулахад', 'Ойртуулахад сүүдэр', 'Том гэрлийн үүсгэгч', 'Хагас сүүдэр', 'Нар хиртэлт'];
+Lab6L17.free = ['Бөмбөлгийг гэрэлд ойртуулж, холдуулж сүүдрийн хэмжээг тэмдэглэ.', 'Гэртээ: гар чийдэнгээр ханан дээр гарын сүүдрээр амьтан дүрсэл.', 'Бие даалт: нүхэн камер хийж, гэрэл шулуун тархахыг ажигла.'];
+Lab6L17.script = async (bot, lab, bus) => {
+  bot.mix = true;
+  await bot.say('Сайн уу, {name}! 👋 Би **Ухаана**. Гэрэл **нэгэн төрлийн орчинд шулуун** тархдаг. Тиймээс гэрэл нэвтрүүлдэггүй бие ард нь **сүүдэр** үүсгэнэ. 🌑');
+  await bot.ask('Сүүдэр яагаад үүсдэг вэ?', ['Гэрэл шулуун тархдаг тул тунгалаг биш бие гэрлийг хаадаг', 'Бие харанхуй цацдаг', 'Гэрэл биеийг тойрч өнгөрдөг'], 0, 'Зөв! Шар шугамууд бөмбөлгийн ирмэгийг шүргэж, сүүдрийн хилийг тогтоож байгааг хар.', 'Шар шугамууд шулуун уу?');
+  await bot.predict('Бөмбөлгийг гэрэлд **ойртуулбал** сүүдэр яах вэ?', ['Томорно', 'Жижгэрнэ', 'Өөрчлөгдөхгүй'], 0);
+  await bot.say('📋 **• Цэгэн** гэрэлтэй үед бөмбөлгийн байрлалыг **30**-аас бага болгож гэрэлд ойртуул.'); await bus.wait(e => e.type === 'shadow' && e.src === 'point' && e.bd <= .3); bot.task();
+  await bot.ask('Бөмбөлгийг гэрэлд ойртуулахад сүүдэр…', ['Томорсон', 'Жижгэрсэн', 'Алга болсон'], 0, 'Зөв! Тиймээс галын дэргэд гараараа хийсэн "амьтан" ханан дээр том харагддаг. 🐰', 'Дэлгэц дээрх хар хэсгийг хар.'); bot.step();
+  await bot.say('📋 Одоо **◯ Том** гэрлийн үүсгэгч (лааны бөмбөрцөг) сонго.'); await bus.wait(e => e.type === 'shadow' && e.src === 'big'); bot.task();
+  await bot.ask('Том гэрлийн үүсгэгчтэй үед дэлгэц дээр юу шинээр үүсэв?', ['Бүтэн сүүдрийг тойрсон бүдэг хагас сүүдэр', 'Сүүдэр алга болсон', 'Солонго'], 0, 'Зөв! Хагас сүүдэрт гэрлийн үүсгэгчийн зөвхөн нэг хэсгийн гэрэл хүрнэ.', 'Саарал хэсгийг хар.');
+  await bot.ask('Бүтэн сүүдэрт гэрэл хүрэх үү?', ['Үгүй — гэрлийн үүсгэгчээс огт гэрэл хүрэхгүй', 'Тийм, бүрэн хүрнэ', 'Хагас нь хүрнэ'], 0, 'Зөв!', 'Хар хэсэг.'); bot.step();
+  await bot.ask('Нар хиртэх үед юу болдог вэ?', ['Сар Нар, Дэлхийн дунд орж, сарны сүүдэр Дэлхий дээр тусна', 'Нар унтардаг', 'Үүл нарыг хаадаг'], 0, 'Зөв! Хиртэлт ч гэрэл шулуун тархдагийн баталгаа. 🌘', 'Сүүдэр.'); bot.step();
+  await bot.say('Баяр хүргэе, {name}! 🎉 Гэрэл **шулуун тархдаг** тул **сүүдэр**, **хагас сүүдэр** үүсдэгийг мэдлээ.');
+};
+/* №18 · Гэрлийн ойлт: ямар гадаргаас сайн ойдог вэ? Толин ойлтын зүй тогтол */
+class Lab6L18 extends Lab6Opt6{ init(){ super.init(); this.tabs = [['surf', '🔦 Гадарга'], ['mirror', '🔳 Толь']]; this.scene = 'surf'; this.sfSeen.add('mirror'); } }
+Lab6L18.steps = 5;
+Lab6L18.qs = ['Таамаглал: аль гадарга сайн ойлгох', 'Хар даавуу', 'Толин ба сарнисан ойлт', 'Ойлтын өнцөг', 'Ойлтын хууль', 'Ном унших'];
+Lab6L18.free = ['4 гадаргын мэдрэгчийн заалтыг харьцуул.', 'Тусгалын өнцгийг 0°, 20°, 45°, 70° болгож ойлтын өнцгийг тэмдэглэ.'];
+Lab6L18.script = async (bot, lab, bus) => {
+  bot.mix = true;
+  await bot.say('Сайн уу, {name}! 👋 Би **Ухаана**. Бид биеийг түүнээс **ойсон гэрэл** нүдэнд орж ирэхэд хардаг. Гэрэл ямар гадаргаас сайн ойдгийг туршъя. 🔦');
+  await bot.predict('Аль гадарга гэрлийг **хамгийн бага** ойлгох вэ?', ['Хар даавуу', 'Толь', 'Цагаан цаас'], 0);
+  await bot.say('📋 **4 гадарга**-г бүгдийг нь ээлжлэн сонгож мэдрэгчийг ажигла.'); await bus.wait(e => e.type === 'surf' && e.n >= 4); bot.task();
+  await bot.ask('Хар даавуу гэрлийг яадаг вэ?', ['Бараг бүгдийг шингээдэг (≈ 5% ойлгоно)', 'Бүгдийг ойлгодог', 'Нэвтрүүлдэг'], 0, 'Зөв! Тиймээс хар хувцас наранд халдаг.', 'Хүснэгтийг хар.');
+  await bot.ask('Цагаан цаас 80% ойлгодог ч мэдрэгч яагаад бага заасан бэ?', ['Барзгар гадарга гэрлийг бүх тийш сарниулдаг', 'Цаас гэрэл шингээдэг', 'Мэдрэгч эвдэрсэн'], 0, 'Зөв! **Сарнисан ойлт**: гэрэл бүх тийш ойдог тул биеийг аль ч талаас харж болдог. Толь нэг чиглэлд ойлгоно — **толин ойлт**.', 'Цацрагуудыг харьцуул.'); bot.step();
+  lab.setScene('mirror');
+  await bot.say('**🔳 Толь.** Тасархай шугам — толинд **перпендикуляр**. 📋 Тусгалын өнцгийг **30°** болго.'); await bus.wait(e => e.type === 'mirror' && e.a === 30); bot.task();
+  await bot.ask('Ойлтын өнцөг β хэд байна?', ['30°', '60°', '90°'], 0, 'Зөв!', 'Ногоон нумын дэргэдэх тоог хар.');
+  await bot.say('📋 Тусгалын өнцгийг **60°** болго.'); await bus.wait(e => e.type === 'mirror' && e.a === 60); bot.task();
+  await bot.ask('Толин ойлтын хууль аль нь вэ?', ['Тусгалын өнцөг ойлтын өнцөгтэй тэнцүү', 'Ойлтын өнцөг 2 дахин их', 'Гэрэл толинд шингэдэг'], 0, 'Зөв! **α = β**. Хоёр өнцгийг перпендикуляраас хэмждэг.', 'α ба β-г харьцуул.');
+  await bot.ask('Гялгар цаастай номыг гэрэлд уншихад яагаад нүд гялбадаг вэ?', ['Гялгар гадарга гэрлийг толь шиг нэг чиглэлд ойлгодог', 'Цаас гэрэлтдэг', 'Үсэг хар'], 0, 'Зөв! Бүдэг цаас гэрлийг сарниулдаг тул уншихад тухтай.', 'Толин ойлт.'); bot.step();
+  await bot.say('Баяр хүргэе, {name}! 🎉 Гөлгөр гадарга **толин**, барзгар гадарга **сарнисан** ойлт өгдөг, толинд **α = β** гэдгийг мэдлээ.');
+};
+/* №19 · Хавтгай толинд дүрс байгуулах */
+class Lab6L19 extends Lab6Refr6{ init(){ super.init(); this.tabs = [['plane', '🔳 Хавтгай толь']]; this.scene = 'plane'; } }
+Lab6L19.steps = 4;
+Lab6L19.qs = ['Дүрсний зай', 'Дүрсний хэмжээ', 'Хуурмаг дүрс', 'Нүд хөдөлгөхөд', 'АМБУЛАНС', 'Толинд ойртоход'];
+Lab6L19.free = ['Биеийг 3 өөр байрлалд тавьж, бие ба дүрсний толь хүртэлх зайг харьцуул.', 'Бие даалт: хоёр толиор перископ хийж, толины ойлтыг ажигла.'];
+Lab6L19.script = async (bot, lab, bus) => {
+  bot.mix = true;
+  await bot.say('Сайн уу, {name}! 👋 Би **Ухаана**. Толинд харахад өөрийгөө толины **цаана** байгаа мэт хардаг. Энэ **дүрс** хэрхэн үүсдгийг ойлтын хуулиар байгуулъя. 🔳');
+  await bot.say('📋 **Биеийг (сумыг)** чирж толиос холдуул, ойртуул.'); await bus.wait(e => e.type === 'plane'); bot.task();
+  await bot.ask('Дүрс толиноос ямар зайд байна вэ?', ['Бие толиноос ямар зайд байна, яг тийм зайд', '2 дахин хол', 'Толин дээр'], 0, 'Зөв! Хүснэгтийн 2 зай тэнцүү.', 'Хүснэгтийг хар.');
+  await bot.ask('Дүрсний хэмжээ ямар вэ?', ['Биетэйгээ тэнцүү', 'Том', 'Жижиг'], 0, 'Зөв!', 'Тасархай сумыг харьцуул.');
+  await bot.ask('Хавтгай толины дүрсийг яагаад **хуурмаг** гэдэг вэ?', ['Ойсон цацрагуудын үргэлжлэл (тасархай шугам) огтлолцож үүсдэг, дэлгэц дээр буулгаж болдоггүй', 'Дүрс бүдэг', 'Дүрс урвуу'], 0, 'Зөв! Толины ард гэрэл очдоггүй.', 'Тасархай шугамыг хар.'); bot.step();
+  await bot.say('📋 Одоо **нүдийг** чирж өөр байрлалд аваач.'); await bus.wait(e => e.type === 'plane', true); bot.task();
+  await bot.ask('Нүдний байрлал өөрчлөгдөхөд дүрсний байрлал…', ['Өөрчлөгдөхгүй', 'Нүдийг дагаж хөдөлнө', 'Алга болно'], 0, 'Зөв! Дүрсний байрлал зөвхөн биеийн байрлалаас хамаарна.', 'Тасархай сум хөдөлсөн үү?');
+  await bot.ask('Түргэн тусламжийн машины урд «АМБУЛАНС» гэж яагаад урвуу бичдэг вэ?', ['Урд машины жолооч толинд зөв уншихын тулд', 'Гоё харагдуулах', 'Алдаа'], 0, 'Зөв! Толь баруун, зүүнийг сольж харуулдаг.', 'Толинд үсэг ямар харагддаг вэ?');
+  await bot.ask('Толинд 1 м ойртоход дүрсээсээ хэдэн м ойртох вэ?', ['2 м', '1 м', '0.5 м'], 0, 'Зөв! Бие ч, дүрс ч толинд тус бүр 1 м ойртоно.', 'Дүрс ч бас ойртоно.'); bot.step();
+  await bot.say('Баяр хүргэе, {name}! 🎉 Хавтгай толины дүрс **хуурмаг, шулуун, биетэйгээ тэнцүү**, толины цаана биетэй **ижил зайд** үүсдэгийг мэдлээ.');
+};
+/* №20 · Гэрлийн нэвтрэлт. Параллел ялтсаар гэрэл нэвтрэх */
+class Lab6L20 extends Lab6Opt6{ init(){ super.init(); this.tabs = [['slab', '🟦 Ялтас']]; this.scene = 'slab'; this.ang = 0; } }
+Lab6L20.steps = 4;
+Lab6L20.qs = ['Тунгалаг бие', 'Хагас тунгалаг', 'Таамаглал: 0°-аар', '0°-аар тусахад', 'Шилэнд хугарах', 'Гарсан цацраг'];
+Lab6L20.free = ['Тусгалын өнцгийг 0°–70° хооронд өөрчилж, шилэн доторх өнцгийг тэмдэглэ.', 'Гэртээ: цонхны шил, хуванцар уут, цаас, даавуугаар гэрэл нэвтрүүлж ангил.'];
+Lab6L20.script = async (bot, lab, bus) => {
+  bot.mix = true;
+  await bot.say('Сайн уу, {name}! 👋 Би **Ухаана**. Зарим бие гэрлийг **нэвтрүүлдэг**, зарим нь **нэвтрүүлдэггүй**. Шилэн ялтсаар гэрэл хэрхэн нэвтрэхийг туршъя. 🟦');
+  await bot.say('📋 **⬜ Тунгалаг шил**, **🌫 Сүүн шил**, **🟫 Банз** гурвыг ээлжлэн сонго.');
+  bus.mark(); const m = new Set(['glass']); while (m.size < 3){ const e = await bus.wait(e => e.type === 'slab', true); m.add(e.mat); } bot.task();
+  await bot.ask('Аль нь **тунгалаг** бие вэ?', ['Цонхны шил, ус, агаар', 'Банз, шавар, төмөр', 'Сүүн шил'], 0, 'Зөв! Тунгалаг бие гэрлийг бараг бүгдийг нэвтрүүлж, цаадах зүйл тод харагдана.', 'Шилийг сонгосон үеийг сана.');
+  await bot.ask('Сүүн шил, тосон цаас ямар бие вэ?', ['Хагас тунгалаг — гэрэл нэвтэрнэ, гэхдээ сарнина', 'Тунгалаг', 'Тунгалаг биш'], 0, 'Зөв! Цаад зүйл нь тод харагдахгүй.', 'Сүүн шил.'); bot.step();
+  lab.mat = 'glass'; lab.buildCtrl(); lab.renderTable();
+  await bot.predict('Шилэн ялтсанд гэрэл **0°**-аар (перпендикуляр) тусвал хугарах уу?', ['Хугарахгүй, шулуун нэвтэрнэ', 'Их хугарна', 'Буцаж ойно'], 0);
+  await bot.say('📋 **Тунгалаг шил** сонгоод тусгалын өнцгийг **0°**, дараа нь **40°** болго.');
+  bus.mark(); const a = new Set(); while (!(a.has(0) && a.has(40))){ const e = await bus.wait(e => e.type === 'slab' && e.mat === 'glass', true); a.add(e.a); } bot.task();
+  await bot.ask('0°-аар тусахад цацраг яасан бэ?', ['Чиглэлээ өөрчлөхгүй нэвтэрсэн', 'Хугарсан', 'Ойсон'], 0, 'Зөв!', 'α = 0° үеийг сана.');
+  await bot.ask('40°-аар тусахад шилэн дотор цацраг…', ['Перпендикуляр руу ойртож хугарсан (≈ 25°)', 'Хугараагүй', 'Перпендикуляраас холдсон'], 0, 'Зөв! Гэрэл агаараас шил рүү ороход хугардаг.', 'Хүснэгтийг хар.');
+  await bot.ask('Ялтаснаас гарсан цацраг ямар чиглэлтэй байна вэ?', ['Орсон цацрагтайгаа параллель, бага зэрэг шилжсэн', 'Эсрэг чиглэлтэй', 'Шилэн дотор үлдсэн'], 0, 'Зөв! Тиймээс цонхны шилээр харахад зүйлс гажихгүй.', 'Тасархай улаан шугамтай харьцуул.'); bot.step();
+  await bot.say('Баяр хүргэе, {name}! 🎉 Бие **тунгалаг, хагас тунгалаг, тунгалаг биш** байдгийг, параллел ялтсаар гарсан цацраг **параллель шилждэг**-ийг мэдлээ.');
+};
+/* №21 · Гэрлийн хугарал. Уснаас агаарт гэрэл нэвтрэх */
+class Lab6L21 extends Lab6Refr6{ init(){ super.init(); this.tabs = [['refr', '💧 Хугарал']]; this.scene = 'refr'; this.med = 'water'; this.dir = 'in'; this.ang = 30; } }
+Lab6L21.steps = 7;
+Lab6L21.qs = ['Агаараас ус руу', 'Таамаглал: уснаас агаарт', 'Уснаас агаарт', 'Загас', 'Халбага', 'Шил ба ус'];
+Lab6L21.free = ['Ус ба шилэнд ижил 40°-аар тусгаж хугарлын өнцгийг харьцуул.', 'Гэртээ: аяганд зоос хийж, харагдахгүй болтол ухар. Ус хийхэд зоос "гарч ирнэ" — яагаад?'];
+Lab6L21.script = async (bot, lab, bus) => {
+  bot.mix = true;
+  await bot.say('Сайн уу, {name}! 👋 Би **Ухаана**. Гэрэл нэг орчноос нөгөөд ороход **чиглэлээ өөрчилдөг** — үүнийг **хугарал** гэнэ. 💧');
+  await bot.say('📋 **Агаар → бодис**, **💧 Ус**, α = **30°** байна. **📋 Тэмдэглэх** дар.'); await bus.wait(e => e.type === 'rrec' && e.med === 'water' && e.dir === 'in' && e.a === 30); bot.task();
+  await bot.ask('Агаараас ус руу ороход цацраг…', ['Перпендикуляр руу ойртсон (β < α)', 'Перпендикуляраас холдсон', 'Хугараагүй'], 0, 'Зөв! 30° → ≈ 22°.', 'Хүснэгтийг хар.'); bot.step();
+  await bot.predict('Гэрэл **уснаас агаарт** гарахад яах вэ?', ['Перпендикуляраас холдоно (β > α)', 'Перпендикуляр руу ойртоно', 'Хугарахгүй'], 0);
+  await bot.say('📋 **Бодис → агаар**-ыг сонгоод α = **30°** үед **📋 Тэмдэглэх** дар.'); await bus.wait(e => e.type === 'rrec' && e.med === 'water' && e.dir === 'out' && e.a === 30); bot.task();
+  await bot.ask('Уснаас агаарт гарахад хугарлын өнцөг хэд болсон бэ?', ['≈ 42° — перпендикуляраас холдсон', '≈ 22°', '30°'], 0, 'Зөв! Цацрагийн зам буцах боломжтой: агаар → усанд 42° → 30°, ус → агаарт 30° → 42°.', 'Хүснэгтийг хар.'); bot.step();
+  await bot.ask('Голын ёроолын чулуу яагаад бодит гүнээсээ **ойрхон** харагддаг вэ?', ['Уснаас гарсан гэрэл хугарч, нүд чулууг дээшилсэн мэт хардаг', 'Ус томруулдаг', 'Чулуу хөвдөг'], 0, 'Зөв! Тиймээс гүехэн мэт харагдах голд болгоомжтой ор. ⚠️', 'Уснаас агаарт гарах.');
+  await bot.ask('Аягатай усанд хийсэн халбага яагаад «хугарсан» мэт харагддаг вэ?', ['Гэрлийн хугарлаас', 'Гэрлийн ойлтоос', 'Сүүдрээс'], 0, 'Зөв! Ус ба агаарын зааг дээр гэрэл хугардаг.', 'Ус ба агаарын зааг.'); bot.step();
+  await bot.say('📋 **🪟 Шил**, **Агаар → бодис**, α = **30°** үед **📋 Тэмдэглэх** дар.'); await bus.wait(e => e.type === 'rrec' && e.med === 'glass' && e.dir === 'in' && e.a === 30); bot.task();
+  await bot.ask('Ижил 30°-д шил усаас илүү хүчтэй хугалсан уу?', ['Тийм — шилэнд ≈ 19°, усанд ≈ 22°', 'Үгүй', 'Ижил'], 0, 'Зөв! Шил гэрлийг илүү хүчтэй хугалдаг.', 'Хүснэгтийг харьцуул.'); bot.step();
+  await bot.say('Баяр хүргэе, {name}! 🎉 Гэрэл **агаараас ус руу** ороход перпендикуляр руу ойртож, **уснаас агаарт** гарахад холдож **хугардаг**-ийг мэдлээ.');
+};
+/* №22 · Гэрлийн дотоод бүрэн ойлт */
+class Lab6L22 extends Lab6Refr6{ init(){ super.init(); this.tabs = [['refr', '💎 Бүрэн ойлт']]; this.scene = 'refr'; this.med = 'water'; this.dir = 'out'; this.ang = 30; } }
+Lab6L22.steps = 6;
+Lab6L22.qs = ['Таамаглал: өнцөг ихсэхэд', 'Бүрэн ойлт гэж', 'Хязгаар өнцөг', 'Агаараас усанд', 'Шилэн утас', 'Алмаз'];
+Lab6L22.free = ['Ус, шил, алмазын хязгаар өнцгийг олж харьцуул.', 'Гэртээ: ус хийсэн шилэн аягыг доороос нь дээш харахад усны гадарга толь шиг гялалздаг уу?'];
+Lab6L22.script = async (bot, lab, bus) => {
+  bot.mix = true;
+  await bot.say('Сайн уу, {name}! 👋 Би **Ухаана**. Өмнөх хичээлд гэрэл уснаас агаарт гарахдаа перпендикуляраас **холдож** хугарсан. Өнцгийг улам ихэсгэвэл яах вэ? 💎');
+  await bot.predict('Тусгалын өнцгийг ихэсгэсээр байвал гэрэл…', ['Агаарт гарахаа больж, бүгд буцаж ойно', 'Улам хүчтэй гарна', 'Алга болно'], 0);
+  await bot.say('📋 **💧 Ус**, **Бодис → агаар** байна. Тусгалын өнцгийг аажмаар **50°** хүртэл ихэсгэ.'); await bus.wait(e => e.type === 'refr' && e.med === 'water' && e.dir === 'out' && e.tir); bot.task();
+  await bot.ask('50°-д юу болов?', ['Гэрэл агаарт гарахгүй, бүхэлдээ усанд буцаж ойсон', 'Гэрэл илүү хугарсан', 'Гэрэл шингэсэн'], 0, 'Зөв! Үүнийг **дотоод бүрэн ойлт** гэнэ.', 'Зургийг хар.');
+  await bot.ask('Уснаас агаарт гарах үеийн **хязгаар өнцөг** ойролцоогоор хэд вэ?', ['≈ 49°', '≈ 10°', '90°'], 0, 'Зөв! α ≥ 49° бол гэрэл уснаас гарахгүй.', 'Хүснэгтийн тайлбарыг хар.'); bot.step();
+  await bot.say('📋 **Агаар → бодис**-ыг сонгоод өнцгийг **80°** болго.'); await bus.wait(e => e.type === 'refr' && e.dir === 'in' && e.a >= 80); bot.task();
+  await bot.ask('Агаараас ус руу ороход бүрэн ойлт болох уу?', ['Үгүй — зөвхөн нягт орчноос (ус, шил) сийрэг орчинд (агаарт) гарахад болно', 'Тийм', 'Заримдаа'], 0, 'Зөв!', 'Хугарсан цацраг байна уу?'); bot.step();
+  await bot.say('📋 **🪟 Шил**, **Бодис → агаар**, өнцгийг **45°** болго.'); await bus.wait(e => e.type === 'refr' && e.med === 'glass' && e.dir === 'out' && e.tir); bot.task();
+  await bot.ask('Шилэн утас (оптик кабель) интернэт дохиог хэрхэн дамжуулдаг вэ?', ['Гэрэл утсан дотор дотоод бүрэн ойлтоор ойсоор дамждаг', 'Цахилгаан гүйдлээр', 'Дуугаар'], 0, 'Зөв! Сумын интернэт ч шилэн кабелиар ирдэг. 🌐', 'Бүрэн ойлт.');
+  await bot.ask('Алмаз яагаад гялалздаг вэ?', ['Хязгаар өнцөг нь маш бага (≈ 24°) тул гэрэл дотроо олон удаа бүрэн ойдог', 'Алмаз гэрэлтдэг', 'Будагтай'], 0, 'Зөв! 💎', 'Хязгаар өнцөг.'); bot.step();
+  await bot.say('Баяр хүргэе, {name}! 🎉 Гэрэл нягт орчноос сийрэг орчинд **хязгаар өнцгөөс их** өнцгөөр тусахад **дотоод бүрэн ойлт** болдгийг мэдлээ.');
+};
+/* №23 · Цагаан гэрлийн задрал. Биеийн өнгө */
+class Lab6L23 extends Lab6Opt6{ init(){ super.init(); this.tabs = [['prism', '🔺 Призм'], ['color', '🎨 Өнгө']]; this.scene = 'prism'; } }
+Lab6L23.steps = 6;
+Lab6L23.qs = ['Цагаан гэрлийн бүтэц', 'Аль өнгө их хугарах', 'Солонго', 'Улаан + ногоон', 'Ногоон гэрэлд улаан алим', 'Цагаан цаас'];
+Lab6L23.free = ['Ногоон + хөх, улаан + хөх гэрлийг холиход ямар өнгө гарах вэ?', 'Ногоон навчийг улаан гэрлээр гэрэлтүүлэхэд ямар өнгөтэй харагдах вэ? Яагаад?'];
+Lab6L23.script = async (bot, lab, bus) => {
+  bot.mix = true;
+  await bot.say('Сайн уу, {name}! 👋 Би **Ухаана**. 1666 онд Исаак Ньютон **призм**-ээр цагаан гэрлийг задалж солонго гаргасан. Бид ч давтъя! 🔺');
+  await bot.say('📋 **💡 Цагаан гэрэл асаах** дар.'); await bus.wait(e => e.type === 'prism' && e.on); bot.task();
+  await bot.ask('Цагаан гэрэл юунаас тогтдог вэ?', ['Олон өнгийн гэрлийн нийлбэр', 'Зөвхөн цагаан өнгө', 'Хар, цагааны холимог'], 0, 'Зөв! **Улаан, улбар шар, шар, ногоон, цэнхэр, хөх, ягаан** — 7 өнгө.', 'Дэлгэцийг хар.');
+  await bot.ask('Аль өнгийн гэрэл хамгийн их хугарсан бэ?', ['Ягаан (хөх-ягаан)', 'Улаан', 'Бүгд ижил'], 0, 'Зөв! Улаан хамгийн бага, ягаан хамгийн их хугардаг тул өнгөнүүд салдаг.', 'Дэлгэцийн доод өнгө.');
+  await bot.ask('Солонгыг юу үүсгэдэг вэ?', ['Борооны дуслууд призм шиг нарны гэрлийг задалдаг', 'Үүл будагдсан', 'Сар гэрэлтдэг'], 0, 'Зөв! Тиймээс солонго бороо орсны дараа, **нар ар талд** байхад харагддаг. 🌈', 'Борооны дусал.'); bot.step();
+  lab.setScene('color'); lab.rgb = [0, 0, 0]; lab.buildCtrl(); lab.renderTable();
+  await bot.say('**🎨 Өнгө.** Гэрлийн 3 үндсэн өнгө: **улаан, ногоон, хөх**. 📋 Зөвхөн **Улаан** ба **Ногоон** гэрлийг асаа.'); await bus.wait(e => e.type === 'color' && e.r && e.g && !e.b); bot.task();
+  await bot.ask('Улаан ба ногоон гэрэл нийлэхэд ямар өнгө гарав?', ['Шар', 'Хүрэн', 'Цэнхэр'], 0, 'Зөв! **Улаан + ногоон = шар**. Утасны дэлгэц энэ 3 өнгөөр бүх өнгийг гаргадаг. 📱', 'Голын хэсгийг хар.');
+  await bot.say('📋 Одоо **гурвуулаа** асаа.'); await bus.wait(e => e.type === 'color' && e.r && e.g && e.b); bot.task();
+  await bot.say('**Цагаан** гарлаа! 📋 Биеэр **Улаан алим**-ыг сонгоод **зөвхөн Ногоон** гэрэл асаа.'); await bus.wait(e => e.type === 'color' && e.obj === 'apple' && !e.r && e.g && !e.b); bot.task();
+  await bot.ask('Ногоон гэрэлд улаан алим яагаад **хар** харагдав?', ['Алим зөвхөн улаан гэрлийг ойлгож, бусдыг шингээдэг', 'Алим ногоон гэрлийг ойлгодог', 'Алим гэрэлтдэг'], 0, 'Зөв! Бие **ойлгосон** гэрлийнхээ өнгөөр харагддаг.', 'Алим аль өнгийг ойлгодог вэ?');
+  await bot.ask('Цагаан цаас яагаад цагаан харагддаг вэ?', ['Бүх өнгийн гэрлийг ойлгодог', 'Бүх гэрлийг шингээдэг', 'Цагаан гэрэл гаргадаг'], 0, 'Зөв! Хар бие бүх гэрлийг шингээдэг.', 'Ойлгох өнгө.'); bot.step();
+  await bot.say('Баяр хүргэе, {name}! 🎉 **Цагаан гэрэл олон өнгийн нийлбэр**, биеийн өнгө нь **ойлгосон гэрлийн өнгө** гэдгийг мэдлээ.');
+};
+
+/* ================= 6-Р АНГИ: ЭНЕРГИ ХАНГАМЖИЙН СУДАЛГАА (№25–27) ================= */
+const HH6 = [['grid', 'coal'], ['grid', 'coal'], ['solar', 'dung'], ['grid', 'coal'], ['solar', 'dung'], ['grid', 'elec'], ['diesel', 'wood'], ['grid', 'coal'], ['solar', 'dung'], ['grid', 'coal'], ['solar', 'wood'], ['grid', 'coal'],
+  ['solar', 'dung'], ['grid', 'elec'], ['diesel', 'dung'], ['grid', 'coal'], ['solar', 'dung'], ['grid', 'coal'], ['solar', 'wood'], ['grid', 'coal'], ['diesel', 'dung'], ['solar', 'wood'], ['grid', 'coal'], ['solar', 'dung']];
+const HQ6 = {elec:{n:'Цахилгааны эх үүсвэр', o:{grid:['🏭', 'Төвийн сүлжээ', '#2563eb'], solar:['☀️', 'Нарны хавтан', '#f59e0b'], diesel:['⛽', 'Дизель генератор', '#64748b']}},
+  heat:{n:'Халаалтын түлш', o:{coal:['⚫', 'Нүүрс', '#334155'], dung:['🟤', 'Аргал, хөрзөн', '#92400e'], wood:['🌲', 'Түлээ', '#b45309'], elec:['🔌', 'Цахилгаан', '#7c3aed']}}};
+class Lab6Data extends SimLab{
+  init(){ this.scene = 'tally'; this.asked = new Set(); this.q = 'elec'; this.pick = -1; }
+  get aspect(){ return .62; }
+  setScene(k){ this.scene = k; this.buildCtrl(); this.renderTable(); this.setMode(this.mode); this.emit({type:'scene', s:k}); }
+  cnt(q){ const r = {}; Object.keys(HQ6[q].o).forEach(k => r[k] = 0); [...this.asked].forEach(i => r[HH6[i][q === 'elec' ? 0 : 1]]++); return r; }
+  buildCtrl(){ const S = this.scene;
+    const P = S === 'tally' ? '<div class="panel"><div class="ptitle" style="font-weight:400">👆 Айл бүр дээр товшиж асуулга ав</div></div><div class="panel acts"><button id="bAll">⏩ Үлдсэн айлуудаас асуух</button></div>' : '<div class="panel"><div class="ptitle">Асуулт</div><div class="row" id="cQ"></div></div>';
+    this.panels(sceneTabs(this) + P); fillSceneTabs(this, this.tabs || [['tally', '📝 Мэдээлэл цуглуулах'], ['chart', '📊 Боловсруулах']]);
+    if (S === 'tally') this.btn('bAll', () => { HH6.forEach((_, i) => this.asked.add(i)); this.renderTable(); this.emit({type:'ask', n:this.asked.size}); });
+    else this.choice('cQ', Object.entries(HQ6).map(([k, v]) => [k, v.n]), this.q, k => { this.q = k; this.renderTable(); this.emit({type:'chart', q:k}); }); }
+  renderTable(){ const N = this.asked.size, rows = [];
+    ['elec', 'heat'].forEach(q => { if (this.scene === 'chart' && q !== this.q) return; const c = this.cnt(q); Object.entries(HQ6[q].o).forEach(([k, v]) => rows.push([HQ6[q].n, v[0] + ' ' + v[1], c[k], N ? '<b>' + (c[k] / N * 100).toFixed(1).replace('.0', '') + '%</b>' : '—'])); });
+    this.table('Жишээ өгөгдөл: нэг багийн ' + HH6.length + ' айл · асуусан ' + N, ['Асуулт', 'Хариулт', 'Айлын тоо', 'Хувь'], rows); }
+  cell(i){ const W = this.W, H = this.H, cols = 8, gw = W * .94 / cols, gh = H * .78 / 3; return {x:W * .03 + (i % cols) * gw, y:H * .18 + Math.floor(i / cols) * gh, w:gw - 6, h:gh - 6}; }
+  at(x, y){ for (let i = 0; i < HH6.length; i++){ const r = this.cell(i); if (x > r.x && x < r.x + r.w && y > r.y && y < r.y + r.h) return i; } return -1; }
+  hover(x, y){ return this.scene === 'tally' && this.at(x, y) >= 0; }
+  down(x, y){ if (this.scene !== 'tally') return false; const i = this.at(x, y); if (i >= 0){ this.pick = i; if (!this.asked.has(i)){ this.asked.add(i); this.renderTable(); this.emit({type:'ask', n:this.asked.size}); } } return false; }
+  draw(c, W, H){ labBg(c, W, H, H * .99, 'dt6'); if (this.scene === 'chart') return this.dChart(c, W, H);
+    card(c, W * .03, H * .03, W * .94, H * .12); const s = this.pick >= 0 ? HH6[this.pick] : null;
+    fitTx(c, s ? 'Айл №' + (this.pick + 1) + ': ' + HQ6.elec.o[s[0]][0] + ' ' + HQ6.elec.o[s[0]][1] + ' · ' + HQ6.heat.o[s[1]][0] + ' ' + HQ6.heat.o[s[1]][1] : '👆 Айл дээр товшиж асуулга ав (' + this.asked.size + ' / ' + HH6.length + ')', W * .05, H * .11, W * .9, 700, 15, '#1f3c9e');
+    HH6.forEach((h, i) => { const r = this.cell(i), ask = this.asked.has(i); c.save(); c.shadowColor = 'rgba(15,23,42,.1)'; c.shadowBlur = 6; c.fillStyle = this.pick === i ? '#fef9c3' : ask ? '#fff' : '#f1f5f9'; roundRect(c, r.x, r.y, r.w, r.h, 10); c.fill(); c.restore();
+      c.strokeStyle = ask ? '#16a34a' : '#cbd5e1'; c.lineWidth = 1.5; roundRect(c, r.x, r.y, r.w, r.h, 10); c.stroke();
+      tx(c, h[0] === 'grid' ? '🏠' : '⛺', r.x + r.w / 2, r.y + r.h * .48, f8(400, Math.round(r.h * .34)), '#000', 'center'); tx(c, '№' + (i + 1), r.x + 6, r.y + 14, f8(700, 10), '#64748b');
+      if (ask) tx(c, HQ6.elec.o[h[0]][0] + HQ6.heat.o[h[1]][0], r.x + r.w / 2, r.y + r.h - 8, f8(400, Math.round(r.h * .2)), '#000', 'center'); }); }
+  dChart(c, W, H){ const q = HQ6[this.q], cn = this.cnt(this.q), N = Math.max(1, this.asked.size), ks = Object.keys(q.o); card(c, W * .03, H * .04, W * .94, H * .9);
+    fitTx(c, '📊 ' + q.n + ' (' + this.asked.size + ' айл)', W * .06, H * .13, W * .86, 800, 16, '#1f3c9e');
+    const x0 = W * .34, bw = W * .52, top = H * .2, bh = Math.min(H * .14, H * .66 / ks.length - 8);
+    ks.forEach((k, i) => { const y = top + i * (bh + 10), v = cn[k], o = q.o[k]; fitTx(c, o[0] + ' ' + o[1], W * .06, y + bh * .65, x0 - W * .08, 700, 13, '#1d2433');
+      c.fillStyle = '#f1f5f9'; roundRect(c, x0, y, bw, bh, 6); c.fill(); c.fillStyle = o[2]; roundRect(c, x0, y, Math.max(4, bw * v / N), bh, 6); c.fill();
+      tx(c, v + ' айл · ' + (v / N * 100).toFixed(1).replace('.0', '') + '%', x0 + Math.max(4, bw * v / N) + 6, y + bh * .65, f8(700, 12), '#334155'); }); }
+}
+/* №25 · Өөрийн орон нутгийн энерги хангамжийн судалгааг төлөвлөх */
+class Lab6L25 extends Lab6Supply{}
+Lab6L25.steps = 4;
+Lab6L25.qs = ['Судалгааны асуулт', 'Дизель генератор', 'Сэргээгдэх эх үүсвэр', 'Мэдээлэл цуглуулах арга', 'Хэнээс асуух', 'Үзэл бодол'];
+Lab6L25.free = ['Сумаа хамгийн цэвэр, найдвартай эрчим хүчээр хангах хослолыг ол.', 'Өөрийн судалгааны 3 асуултыг дэвтэртээ бич.'];
+Lab6L25.script = async (bot, lab, bus) => {
+  bot.mix = true;
+  await bot.say('Сайн уу, {name}! 👋 Би **Ухаана**. Дараагийн 3 хичээлд **манай сумын энерги хангамжийн судалгаа** хийнэ: төлөвлөх → мэдээлэл цуглуулах → боловсруулж танилцуулах. Эхлээд сумаа эрчим хүчээр хангах загвартай танилцъя. 🏘️');
+  await bot.ask('Сайн **судалгааны асуулт** аль нь вэ?', ['Манай сумын айлууд цахилгаан, дулааныг ямар эх үүсвэрээс авдаг вэ?', 'Цахилгаан гэж юу вэ?', 'Нар хэр том вэ?'], 0, 'Зөв! Асуулт тодорхой, хариултыг мэдээлэл цуглуулж олох боломжтой байх ёстой.', 'Судалж олох асуулт.');
+  await bot.say('📋 **Төвийн сүлжээ**-г унтрааж, зөвхөн **⛽ Дизель генератор**-оор (1–3) **▶ Нэг хоног ажиллуулах** дар.'); await bus.wait(e => e.type === 'day' && !e.grid && e.nd > 0 && e.ns === 0 && e.nw === 0); bot.task();
+  await bot.ask('Зөвхөн дизельтэй үед юу ажиглагдав?', ['CO₂ их, зардал их', 'CO₂ огт гараагүй', 'Үнэгүй'], 0, 'Зөв! Дизель түлш шатаж агаар бохирдуулна.', 'Хүснэгтийг хар.');
+  await bot.say('📋 Одоо **☀️ Нарны хавтан**, **🌬️ Салхин сэлбэгүүр**, **🔋 Аккумулятор** нэмж дахин ажиллуул.'); await bus.wait(e => e.type === 'day' && !e.grid && e.ns + e.nw > 0 && e.ren > 0); bot.task();
+  await bot.ask('Нар, салхи нэмэхэд юу сайжирсан бэ?', ['Сэргээгдэх эрчим хүчний хувь өсөж, CO₂ багассан', 'CO₂ ихэссэн', 'Юу ч өөрчлөгдөөгүй'], 0, 'Зөв! Нар, салхи — **сэргээгдэх** эх үүсвэр.', 'Хүснэгтийг харьцуул.'); bot.step();
+  await bot.ask('Айлуудын эрчим хүчний эх үүсвэрийг мэдэхийн тулд ямар аргаар мэдээлэл цуглуулах вэ?', ['Асуулга авах, ажиглах, сумын засаг даргын тамгын газраас тоо мэдээ авах', 'Таамаглах', 'Зөвхөн зурагт үзэх'], 0, 'Зөв! Асуулгын хуудсаа урьдчилан бэлтгэнэ.', 'Бодит мэдээлэл.');
+  await bot.ask('Судалгаанд хэнээс асуух нь зөв бэ?', ['Сумын төв ба хөдөөний олон айлаас', 'Зөвхөн өөрийн гэрээс', 'Зөвхөн найзаасаа'], 0, 'Зөв! Олон, янз бүрийн айлаас асуувал дүгнэлт найдвартай болно.', 'Олон айл.');
+  await bot.ask('Судалгааны төгсгөлд юу хийх вэ?', ['Үр дүнгээ хүснэгт, графикаар харуулж, өөрийн санал бодлоо хэлэх', 'Юу ч хийхгүй', 'Хариултаа нуух'], 0, 'Зөв! Дараагийн 2 хичээлд үүнийг хийнэ.', 'Танилцуулах.'); bot.step();
+  await bot.say('Баяр хүргэе, {name}! 🎉 Судалгааны **асуулт**, **арга**, **хэнээс асуух**-аа төлөвлөлөө. Дараагийн хичээлд мэдээлэл цуглуулна.');
+};
+/* №26 · Энерги хангамжийн талаар мэдээлэл цуглуулах */
+class Lab6L26 extends Lab6Data{ init(){ super.init(); this.tabs = [['tally', '📝 Мэдээлэл цуглуулах']]; } }
+Lab6L26.steps = 2;
+Lab6L26.qs = ['Хэдэн айл сүлжээтэй', 'Нарны хавтантай айл', 'Олон айлаас асуух', 'Хөдөөний айл', 'Нүүрс'];
+Lab6L26.free = ['Айлуудын хариултыг зураас (||||) татаж тоолж дэвтэртээ хүснэгт хий.', 'Өөрийн гэр бүлээс асуулгаа аваад ангийнхантайгаа нэгтгэ.'];
+Lab6L26.script = async (bot, lab, bus) => {
+  bot.mix = true;
+  await bot.say('Сайн уу, {name}! 👋 Би **Ухаана**. Нэг багийн **24 айл**-аас асуулга авна: «Цахилгаанаа хаанаас авдаг вэ? Гэрээ юугаар халаадаг вэ?» (жишээ өгөгдөл) 📝');
+  await bot.say('📋 Эхлээд **8 айл** дээр товшиж асуулга ав.'); await bus.wait(e => e.type === 'ask' && e.n >= 8); bot.task();
+  await bot.ask('Яагаад **олон** айлаас асуух хэрэгтэй вэ?', ['Цөөн айлын хариулт бүх сумын байдлыг зөв харуулахгүй байж болно', 'Цаг алдахын тулд', 'Хэрэггүй'], 0, 'Зөв! Олон айлаас асуух тусам дүгнэлт найдвартай.', 'Нэг айл бүх сумыг төлөөлөх үү?');
+  await bot.say('📋 Үлдсэн айлуудаас асуу (товшиж эсвэл **⏩ Үлдсэн айлуудаас асуух** дарж).'); await bus.wait(e => e.type === 'ask' && e.n >= 24); bot.task();
+  await bot.ask('24 айлын хэд нь төвийн сүлжээнээс цахилгаан авдаг вэ?', ['12', '9', '3'], 0, 'Зөв! Хүснэгтийг хар.', 'Хүснэгтийн эхний мөр.');
+  await bot.ask('Хэдэн айл нарны хавтантай вэ?', ['9', '12', '24'], 0, 'Зөв!', '☀️ мөр.');
+  await bot.ask('Гэр (⛺) айлууд голдуу юугаар цахилгаанаа авдаг вэ?', ['Нарны хавтан, дизель — хөдөөнд сүлжээ хүрдэггүй', 'Төвийн сүлжээ', 'Цахилгаангүй'], 0, 'Зөв! Малчин айлууд нарны хавтан хэрэглэдэг.', 'Гэрүүд дээр товш.');
+  await bot.ask('Хамгийн олон айл юугаар гэрээ халаадаг вэ?', ['Нүүрс', 'Цахилгаан', 'Түлээ'], 0, 'Зөв! 10 айл. Нүүрс шатаах нь агаар бохирдуулдаг.', 'Халаалтын мөрүүд.');
+  await bot.say('Баяр хүргэе, {name}! 🎉 Асуулгаар **мэдээлэл цуглуулж, тоолж** хүснэгтэд буулгалаа. Дараагийн хичээлд үр дүнгээ боловсруулж танилцуулна.');
+};
+/* №27 · Энерги хангамжийн судалгааны үр дүнг боловсруулж танилцуулах */
+class Lab6L27 extends Lab6Data{ init(){ super.init(); this.tabs = [['chart', '📊 Боловсруулах']]; this.scene = 'chart'; HH6.forEach((_, i) => this.asked.add(i)); } }
+Lab6L27.steps = 3;
+Lab6L27.qs = ['Сүлжээний хувь', 'Нарны хавтангийн хувь', 'Хамгийн их түлш', 'Нүүрсний хувь', 'Дүгнэлт', 'Санал'];
+Lab6L27.free = ['Хоёр асуултын үр дүнг дугуй диаграммаар дэвтэртээ зур.', 'Танилцуулгадаа 3 дүгнэлт, 2 санал бич: агаарын бохирдлыг яаж багасгах вэ?'];
+Lab6L27.script = async (bot, lab, bus) => {
+  bot.mix = true;
+  await bot.say('Сайн уу, {name}! 👋 Би **Ухаана**. Цуглуулсан **24 айлын** мэдээллийг **графикаар** харуулж, **хувь** тооцоолж, дүгнэлт гаргана. 📊');
+  await bot.say('📋 **Цахилгааны эх үүсвэр** асуултын графикийг хар.'); await bot.button('Графикийг харлаа ✔'); bot.task();
+  await bot.ask('24 айлын 12 нь сүлжээнээс цахилгаан авдаг бол хэдэн хувь вэ?', ['50%', '12%', '24%'], 0, 'Зөв! 12 : 24 · 100% = **50%**.', 'Тал нь.');
+  await bot.ask('9 айл нарны хавтантай. Хэдэн хувь вэ?', ['37.5%', '9%', '90%'], 0, 'Зөв! 9 : 24 · 100% = 37.5%.', '9 : 24 · 100.');
+  await bot.say('📋 **Халаалтын түлш** асуултыг сонго.'); await bus.wait(e => e.type === 'chart' && e.q === 'heat'); bot.task();
+  await bot.ask('Хамгийн олон айл ямар түлш хэрэглэдэг вэ?', ['Нүүрс', 'Аргал, хөрзөн', 'Цахилгаан'], 0, 'Зөв!', 'Хамгийн урт багана.');
+  await bot.ask('Нүүрсээр халаадаг айл хэдэн хувь вэ? (24-ийн 10)', ['≈ 41.7%', '10%', '50%'], 0, 'Зөв! 10 : 24 · 100% ≈ 41.7%.', '10 : 24 · 100.');
+  await bot.ask('Судалгаанаас ямар дүгнэлт хийж болох вэ?', ['Айлуудын тал орчим нь нүүрс, түлээ шатаадаг тул өвөл агаар бохирддог', 'Бүх айл цахилгаанаар халаадаг', 'Нар ашиглагддаггүй'], 0, 'Зөв! Тоо баримтад үндэслэсэн дүгнэлт.', 'Графикийг хар.');
+  await bot.ask('Агаарын бохирдлыг багасгах санал аль нь вэ?', ['Гэрээ дулаалах, сайжруулсан түлш, нар-цахилгаан халаагуур хэрэглэх', 'Илүү их нүүрс түлэх', 'Цонхоо онгойлгох'], 0, 'Зөв! Ийм саналаа танилцуулгадаа оруулаарай. 🌱', 'Утаа багасгах.'); bot.step();
+  await bot.say('Баяр хүргэе, {name}! 🎉 Судалгааныхаа үр дүнг **график, хувь**-аар боловсруулж, **дүгнэлт, санал** гаргалаа. Ангидаа танилцуулаарай!');
+};
+
+/* ================= 6-Р АНГИ: НЭГЖИЙН ШАЛГАЛТ, ДАВТЛАГА (№9, 15, 16, 24, 28–33) ================= */
+Object.assign(RV_PICS, {
+  m6push:rv9(Lab6Move, {scene:'push', act:'push', F:2, surf:'table'}), m6ramp:rv9(Lab6Move, {scene:'ramp', h:.2, surf:'ice'}),
+  m6hit:rv9(Lab6Move, {scene:'hit', m:1, h:.2}), m6forms:rv9(Lab6Move, {scene:'forms', pick:'bow'}, o => { o.seen = new Set(['sun', 'bow', 'horse']); }),
+  e6spring:rv9(Lab6Energy, {scene:'spring', x:1.2, v:.4, run:true}), e6solar:rv9(Lab6Energy, {scene:'solar', sun:1, x:1.6}),
+  e6wind:rv9(Lab6Energy, {scene:'wind', wind:6, x:1.1}), e6bat:rv9(Lab6Energy, {scene:'battery', bat:2, x:1.5}),
+  e6home:rv9(Lab6Energy, {scene:'home', app:'kettle'}, o => { o.seen = new Set(['kettle', 'lamp']); }),
+  f6act:rv9(Lab6Force, {scene:'act'}), f6meter:rv9(Lab6Force, {scene:'meter', hang:'g300'}, o => { if (o.update) run9(o, 60, .05); }),
+  a6air:rv9(Lab6Air, {}, o => { if (o.drop){ o.drop(); run9(o, 30, .05); } }), fr6:rv9(Lab6Friction, {}),
+  o6shadow:rv9(Lab9Opt, {scene:'shadow', src:'big', bd:.4}), o6plane:rv9(Lab9Opt, {scene:'plane'}),
+  o6refr:rv9(Lab9Opt, {scene:'refr', med:'water', dir:'out', ang:30}), o6tir:rv9(Lab9Opt, {scene:'refr', med:'water', dir:'out', ang:60}),
+  l6surf:rv9(Lab6Opt6, {scene:'surf', sf:'white'}), l6mirror:rv9(Lab6Opt6, {scene:'mirror', ang:35}), l6slab:rv9(Lab6Opt6, {scene:'slab', ang:40, mat:'glass'}),
+  l6prism:rv9(Lab6Opt6, {scene:'prism', prism:true}), l6color:rv9(Lab6Opt6, {scene:'color', rgb:[1, 1, 0]}),
+  s6supply:rv9(Lab6Supply, {}), d6chart:rv9(Lab6Data, {scene:'chart', q:'heat'}, o => { HH6.forEach((_, i) => o.asked.add(i)); }),
+});
+const Q6 = {
+  mv1:['m6push', 'Хөдлөх шалтгаан', 'Ширээн дээр тайван байсан тэрэг хөдөлж эхэллээ. Шалтгаан нь юу вэ?', ['Өөр бие (гар) түлхсэн эсвэл татсан', 'Тэрэг өөрөө хөдөлсөн', 'Тэрэгний өнгө'], 0, 'Зөв! Бие өөр биеийн үйлчлэлээр (хүчээр) хөдөлдөг.', 'Хэн түлхэв?', 1],
+  mv2:['m6push', 'Үрэлт', 'Түлхсэн тэрэг яагаад эцэстээ зогсдог вэ?', ['Гадаргатай үрэлцэж, үрэлтийн хүч саатуулдаг', 'Энерги нь устдаг', 'Тэрэг ядардаг'], 0, 'Зөв!', 'Улбар шар сум.', 1],
+  ramp1:['m6ramp', 'Налуу', 'Налуугийн өндрийг 2 дахин ихэсгэвэл тэрэг (бусад нөхцөл ижил)…', ['≈ 2 дахин хол явна', 'Ойрхон явна', 'Огт явахгүй'], 0, 'Зөв! Өндрөөс их энерги авна.', 'Өндөр ба зай.', 2],
+  ramp2:['m6ramp', 'Гадарга', 'Ижил өндрөөс тавихад аль гадарга дээр тэрэг хамгийн хол явах вэ?', ['Мөс', 'Хивс', 'Элс'], 0, 'Зөв! Үрэлт хамгийн бага.', 'Гөлгөр гадарга.', 2],
+  ke1:['m6hit', 'Хөдөлгөөний энерги', 'Хөдөлгөөний энерги юунаас хамаардаг вэ?', ['Биеийн масс ба хурдаас', 'Биеийн өнгөнөөс', 'Биеийн хэлбэрээс'], 0, 'Зөв!', 'Шоо хэзээ хол түлхэгдсэн бэ?', 3],
+  ke2:['m6hit', 'Аль нь их энергитэй', 'Ижил хурдтай ачааны машин ба суудлын машины аль нь их хөдөлгөөний энергитэй вэ?', ['Ачааны машин — масс их', 'Суудлын машин', 'Ижил'], 0, 'Зөв!', 'Масс.', 3],
+  spr1:['e6spring', 'Пүрш', 'Чангалсан пүршинд ямар энерги хуримтлагддаг вэ?', ['Уян харимхайн', 'Химийн', 'Гэрлийн'], 0, 'Зөв!', 'Мушгирсан пүрш.', 4],
+  spr2:['e6spring', 'Пүршин машин', 'Пүршийг 2 удаа эргүүлэхэд машин 1 м явсан. 4 удаа эргүүлбэл ойролцоогоор хэр хол явах вэ?', ['≈ 2 м', '1 м', '≈ 0.5 м'], 0, 'Зөв! 2 дахин их энерги — 2 дахин хол.', 'Эргэлт 2 дахин.', 4],
+  sol1:['e6solar', 'Нарны тэрэг', 'Нарны хавтан ямар энергийг цахилгаан болгодог вэ?', ['Гэрлийн', 'Дууны', 'Химийн'], 0, 'Зөв!', 'Нар.', 5],
+  sol2:['e6solar', 'Шөнө', 'Малчин айл шөнө нарны хавтангийн цахилгааныг юунаас авдаг вэ?', ['Өдөр цэнэглэсэн аккумулятороос', 'Сарны гэрлээс', 'Хавтан шөнө ч ажилладаг'], 0, 'Зөв!', 'Нөөцлөх.', 5],
+  wind1:['e6wind', 'Салхи', 'Салхин тэрэг ямар энергиээр явдаг вэ?', ['Хөдөлж буй агаарын (салхины)', 'Химийн', 'Дууны'], 0, 'Зөв!', 'Салхи гэж юу вэ?', 6],
+  bat1:['e6bat', 'Батарей', 'Батарейтай тэрэгт энерги хэрхэн хувирдаг вэ?', ['Химийн → цахилгаан → хөдөлгөөн', 'Гэрэл → дуу', 'Дулаан → химийн'], 0, 'Зөв!', 'Батарей.', 7],
+  app1:['e6home', 'Данх', 'Цахилгаан данх цахилгаан энергийг юу болгодог вэ?', ['Дулааны', 'Дууны', 'Гэрлийн'], 0, 'Зөв!', 'Ус халаана.', 7],
+  app2:['e6home', 'Чийдэн', 'Чийдэн цахилгаан энергийг юу болгодог вэ?', ['Гэрэл ба дулаан', 'Зөвхөн дуу', 'Химийн'], 0, 'Зөв! Чийдэн бас халдаг.', 'Гэрэлтэнэ, халдаг.', 7],
+  en1:['m6forms', 'Энерги', 'Энерги гэж юу вэ?', ['Биеийг хөдөлгөх, халаах, гэрэлтүүлэх чадвар', 'Биеийн жин', 'Биеийн хурд'], 0, 'Зөв! Ажил хийх чадвар.', 'Чадвар.', 8],
+  en2:['m6forms', 'Энерги хувирах', 'Энергийн тухай аль нь зөв бэ?', ['Устдаггүй, нэг хэлбэрээс нөгөөд хувирдаг', 'Ашиглахад устдаг', 'Зөвхөн цахилгаан хэлбэртэй'], 0, 'Зөв!', 'Хувирал.', 8],
+  en3:['m6forms', 'Нум', 'Татсан нумд ямар энерги хуримтлагддаг вэ?', ['Уян харимхайн', 'Дууны', 'Гэрлийн'], 0, 'Зөв!', 'Хэлбэр өөрчлөгдсөн.', 8],
+  en4:['m6forms', 'Нэгж', 'Энергийн нэгж юу вэ?', ['Жоуль (Ж)', 'Ньютон (Н)', 'Метр (м)'], 0, 'Зөв! Ньютон — хүчний нэгж.', 'Ж.', 8],
+  f1:['f6act', 'Хүчний үр дүн', 'Хүч биеийн юуг өөрчилж чадах вэ?', ['Хурд, хөдөлгөөний чиглэл, хэлбэр', 'Зөвхөн өнгө', 'Зөвхөн масс'], 0, 'Зөв!', 'Бөмбөг, шавар.', 10],
+  f2:['f6act', 'Харилцан үйлчлэл', 'Бөмбөг өшиглөхөд бөмбөг хөлд хүчээр үйлчлэх үү?', ['Тийм — хоёр бие бие биедээ үйлчилдэг', 'Үгүй', 'Зөвхөн газарт үйлчилнэ'], 0, 'Зөв! Харилцан үйлчлэл.', 'Хөл өвдөх үү?', 10],
+  f3:['f6act', 'Хүчийг дүрслэх', 'Хүчийг дүрсэлсэн сумны урт юуг заадаг вэ?', ['Хүчний хэмжээг', 'Биеийн хэмжээг', 'Хугацааг'], 0, 'Зөв! Чиглэл нь хүчний чиглэлийг заана.', 'Урт сум.', 10],
+  f4:['f6meter', 'Динамометр', 'Хүчийг юугаар хэмждэг вэ?', ['Динамометр', 'Термометр', 'Шугам'], 0, 'Зөв!', 'Пүрштэй багаж.', 11],
+  f5:['f6meter', 'Хүч хэмжих', '200 г ачаа динамометрийг ойролцоогоор хэдэн Н-ээр татах вэ?', ['≈ 2 Н', '200 Н', '20 Н'], 0, 'Зөв! 0.2 · 9.8 = 1.96 Н.', '100 г ≈ 1 Н.', 11],
+  g1:['f6meter', 'Хүндийн хүч', 'Шидсэн чулуу яагаад газарт унадаг вэ?', ['Дэлхий бүх биеийг өөртөө татдаг', 'Агаар түлхдэг', 'Чулуу хүнд учраас өөрөө'], 0, 'Зөв! Хүндийн хүч.', 'Дэлхийн татах хүч.', 12],
+  g2:['f6meter', 'Биеийн жин', 'Масс нь 50 кг сурагчийн жин Дэлхий дээр ойролцоогоор хэд вэ? (g = 9.8 Н/кг)', ['≈ 490 Н', '50 Н', '5 Н'], 0, 'Зөв! P = mg = 50 · 9.8.', 'm · g.', 12],
+  g3:['f6meter', 'Сар дээр', 'Сансрын нисгэгч Сар дээр очиход юу өөрчлөгдөх вэ?', ['Жин нь багасна, масс хэвээр', 'Масс нь багасна', 'Юу ч өөрчлөгдөхгүй'], 0, 'Зөв! Сарны татах хүч ≈ 6 дахин сул.', 'Масс ба жин.', 12],
+  g4:['f6meter', 'Хүндийн хүчний чиглэл', 'Хүндийн хүч аль чиглэлд үйлчилдэг вэ?', ['Дэлхийн төв рүү (доош)', 'Дээш', 'Хажуу тийш'], 0, 'Зөв!', 'Унах чиглэл.', 12],
+  air1:['a6air', 'Шүхэр', 'Шүхэр яагаад удаан буулгадаг вэ?', ['Том талбайд агаарын эсэргүүцэл их', 'Шүхэр хөнгөн тул', 'Агаар дээш татдаг'], 0, 'Зөв!', 'Талбай.', 13],
+  air2:['a6air', 'Агаарын эсэргүүцэл', 'Агаарын эсэргүүцлийн хүч хурд ихсэхэд…', ['Ихэснэ', 'Багасна', 'Өөрчлөгдөхгүй'], 0, 'Зөв! Тиймээс шүхэрчин тогтмол хурдтай болдог.', 'Хурдан явахад салхи.', 13],
+  fr1:['fr6', 'Үрэлтийн чиглэл', 'Үрэлтийн хүч хөдөлгөөнтэй харьцуулахад ямар чиглэлтэй вэ?', ['Эсрэг', 'Ижил', 'Дээш'], 0, 'Зөв!', 'Саатуулна.', 14],
+  fr2:['fr6', 'Мөсөн зам', 'Мөсөн замд яагаад элс цацдаг вэ?', ['Үрэлтийг ихэсгэж хальтрахаас сэргийлэх', 'Мөс хайлуулах', 'Гоё харагдуулах'], 0, 'Зөв!', 'Үрэлт.', 14],
+  fr3:['fr6', 'Ачаатай чарга', 'Чарганд хүүхэд суулгахад чирэх хүч…', ['Ихэснэ — үрэлт ихэснэ', 'Багасна', 'Ижил'], 0, 'Зөв!', 'Хүнд чарга.', 14],
+  fr4:['fr6', 'Ашигтай үрэлт', 'Аль нь үрэлтийн **ашигтай** жишээ вэ?', ['Гутлын ул газраас гулсахгүй байх', 'Машины эд анги элэгдэх', 'Хаалганы нугас дуугарах'], 0, 'Зөв! Үрэлтгүй бол алхаж ч чадахгүй.', 'Алхах.', 14],
+  sh1:['o6shadow', 'Сүүдэр', 'Сүүдэр яагаад үүсдэг вэ?', ['Гэрэл шулуун тархдаг тул тунгалаг биш бие гэрлийг хаадаг', 'Бие харанхуй цацдаг', 'Гэрэл биеийг тойрдог'], 0, 'Зөв!', 'Шулуун.', 17],
+  sh2:['o6shadow', 'Хагас сүүдэр', 'Хагас сүүдэр хэзээ үүсдэг вэ?', ['Гэрлийн үүсгэгч том үед', 'Цэгэн гэрлийн үүсгэгчтэй үед', 'Хэзээ ч үүсдэггүй'], 0, 'Зөв!', 'Зургийг хар.', 17],
+  sh3:['o6shadow', 'Сүүдрийн хэмжээ', 'Чийдэнг биед ойртуулахад ханан дээрх сүүдэр…', ['Томорно', 'Жижгэрнэ', 'Өөрчлөгдөхгүй'], 0, 'Зөв!', 'Ойртуулах.', 17],
+  rf1:['l6mirror', 'Ойлтын хууль', 'Толинд гэрэл 35°-аар туссан. Ойлтын өнцөг хэд вэ?', ['35°', '55°', '70°'], 0, 'Зөв! α = β.', 'Тэнцүү.', 18],
+  rf2:['l6surf', 'Сарнисан ойлт', 'Номын хуудсыг ангийн аль ч хэсгээс харж болдог нь юутай холбоотой вэ?', ['Сарнисан ойлт', 'Толин ойлт', 'Хугарал'], 0, 'Зөв! Барзгар цаас гэрлийг бүх тийш ойлгоно.', 'Бүх тийш.', 18],
+  rf3:['l6surf', 'Хар гадарга', 'Хар даавуу гэрлийг…', ['Бараг бүгдийг шингээнэ', 'Бүгдийг ойлгоно', 'Нэвтрүүлнэ'], 0, 'Зөв!', '≈ 5%.', 18],
+  pm1:['o6plane', 'Хавтгай толь', 'Толиноос 2 м-т зогсож буй хүн дүрсээсээ хэр хол байх вэ?', ['4 м', '2 м', '1 м'], 0, 'Зөв! Дүрс толины цаана 2 м-т.', 'Дүрс толины цаана.', 19],
+  pm2:['o6plane', 'Дүрс', 'Хавтгай толины дүрс ямар вэ?', ['Хуурмаг, шулуун, биетэйгээ тэнцүү', 'Бодит, урвуу', 'Томорсон'], 0, 'Зөв!', 'Тасархай сум.', 19],
+  sl1:['l6slab', 'Тунгалаг бие', 'Аль нь тунгалаг **биш** бие вэ?', ['Модон банз', 'Цонхны шил', 'Цэвэр ус'], 0, 'Зөв!', 'Гэрэл нэвтрэх үү?', 20],
+  sl2:['l6slab', 'Параллел ялтас', 'Параллел шилэн ялтаснаас гарсан цацраг ямар чиглэлтэй вэ?', ['Орсон цацрагтайгаа параллель', 'Эсрэг', 'Перпендикуляр'], 0, 'Зөв!', 'Зургийг хар.', 20],
+  rr1:['o6refr', 'Хугарал', 'Гэрэл уснаас агаарт гарахад перпендикуляраас…', ['Холдож хугарна', 'Ойртож хугарна', 'Хугарахгүй'], 0, 'Зөв!', 'Зургийг хар.', 21],
+  rr2:['o6refr', 'Голын гүн', 'Голын ёроол бодит гүнээсээ ямар харагддаг вэ?', ['Гүехэн', 'Гүн', 'Ижил'], 0, 'Зөв! Тиймээс болгоомжтой бай.', 'Хугарал.', 21],
+  tir1:['o6tir', 'Дотоод бүрэн ойлт', 'Дотоод бүрэн ойлт хэзээ болох вэ?', ['Нягт орчноос сийрэгт хязгаар өнцгөөс их өнцгөөр тусахад', 'Агаараас ус руу ороход', 'Хавтгай толинд'], 0, 'Зөв!', 'Ус → агаар.', 22],
+  tir2:['o6tir', 'Шилэн кабель', 'Шилэн кабелиар гэрэл хэрхэн дамждаг вэ?', ['Дотоод бүрэн ойлтоор', 'Хугарч гадагш гарч', 'Сүүдрээр'], 0, 'Зөв!', 'Ойсоор.', 22],
+  pr1:['l6prism', 'Призм', 'Призмээр цагаан гэрэл задрахад аль өнгө хамгийн **бага** хугардаг вэ?', ['Улаан', 'Ягаан', 'Ногоон'], 0, 'Зөв!', 'Дээд өнгө.', 23],
+  pr2:['l6prism', 'Солонго', 'Солонго хэзээ харагддаг вэ?', ['Бороо орсны дараа нар ар талд байхад', 'Шөнө', 'Үүлтэй өдөр хаана ч'], 0, 'Зөв!', 'Борооны дусал.', 23],
+  col1:['l6color', 'Өнгө нэмэх', 'Улаан ба ногоон гэрлийг нэмэхэд ямар өнгө гарах вэ?', ['Шар', 'Цагаан', 'Хөх'], 0, 'Зөв!', 'Зургийн голыг хар.', 23],
+  col2:['l6color', 'Биеийн өнгө', 'Ногоон навч яагаад ногоон харагддаг вэ?', ['Ногоон гэрлийг ойлгож, бусдыг шингээдэг', 'Ногоон гэрэл гаргадаг', 'Бүх гэрлийг ойлгодог'], 0, 'Зөв!', 'Ойлгосон өнгө.', 23],
+  col3:['l6color', 'Улаан гэрэлд', 'Цагаан цаасыг зөвхөн улаан гэрлээр гэрэлтүүлбэл ямар өнгөтэй харагдах вэ?', ['Улаан', 'Цагаан', 'Хар'], 0, 'Зөв! Цаас ирсэн бүх гэрлийг ойлгоно.', 'Ирсэн гэрэл.', 23],
+  sup1:['s6supply', 'Сэргээгдэх эх үүсвэр', 'Аль нь сэргээгдэх эрчим хүчний эх үүсвэр вэ?', ['Нар, салхи, ус', 'Нүүрс', 'Дизель түлш'], 0, 'Зөв! Дуусдаггүй.', 'Дуусах уу?', 25],
+  sup2:['s6supply', 'Нүүрсний нөлөө', 'Нүүрс түлэх нь хүрээлэн буй орчинд ямар нөлөөтэй вэ?', ['Агаар бохирдож, CO₂ ялгарна', 'Агаар цэвэршинэ', 'Нөлөөгүй'], 0, 'Зөв! Өвлийн утааны гол шалтгаан.', 'Утаа.', 25],
+  sup3:['s6supply', 'Хэмнэлт', 'Эрчим хүч хэмнэх зөв арга аль нь вэ?', ['Хэрэглээгүй гэрлээ унтрааж, гэрээ дулаалах', 'Зурагтаа өдөржин асаах', 'Цонхоо онгойлгож халаах'], 0, 'Зөв!', 'Хэмнэх.', 25],
+  dat1:['d6chart', 'Мэдээлэл цуглуулах', 'Айлуудын эрчим хүчний эх үүсвэрийг мэдэх хамгийн тохиромжтой арга аль нь вэ?', ['Олон айлаас асуулга авах', 'Таамаглах', 'Нэг айлаас асуух'], 0, 'Зөв!', 'Олон айл.', 26],
+  dat2:['d6chart', 'Хувь', '20 айлын 5 нь нарны хавтантай бол хэдэн хувь вэ?', ['25%', '5%', '20%'], 0, 'Зөв! 5 : 20 · 100% = 25%.', '5 : 20 · 100.', 27],
+  dat3:['d6chart', 'Танилцуулга', 'Судалгааны үр дүнг ойлгомжтой харуулах арга аль нь вэ?', ['Хүснэгт, график', 'Зөвхөн аман ярих', 'Үр дүнгээ нуух'], 0, 'Зөв!', 'Зураг.', 27],
+  dat4:['d6chart', 'Санал', 'Сумын өвлийн агаарын бохирдлыг багасгах санал аль нь вэ?', ['Гэр дулаалах, сайжруулсан түлш хэрэглэх', 'Илүү их нүүрс түлэх', 'Хог шатаах'], 0, 'Зөв!', 'Утаа багасгах.', 27],
+};
+const RV6 = ks => ks.map(k => Q6[k]);
+const mkRv6 = (C, ks, intro, outro) => { const list = RV6(ks); C.steps = list.length; C.qs = list.map(r => r[1]); C.free = ['Буруу хариулсан асуултынхаа хичээлийн лабораторийг дахин хийж, дэвтэртээ тэмдэглэ.']; C.script = (bot, lab) => rvRun(bot, lab, list, intro, outro); };
+class Lab6L09 extends Lab8Review{} mkRv6(Lab6L09, ['mv1', 'mv2', 'ramp1', 'ramp2', 'ke1', 'ke2', 'spr1', 'spr2', 'sol1', 'sol2', 'wind1', 'bat1', 'app1', 'app2', 'en1', 'en2', 'en3'], 'Сайн уу, {name}! 👋 Би **Ухаана**. **Нэгжийн шалгалт: Бидний тойрон дахь энерги.** 17 асуулт — зураг бүрийг ажиглаад хариул. Амжилт! ⚡', 'Баяр хүргэе, {name}! 🎉 «Бидний тойрон дахь энерги» нэгжийг дүгнэлээ. Багшдаа дүнгээ илгээгээрэй.');
+class Lab6L15 extends Lab8Review{} mkRv6(Lab6L15, ['f1', 'f2', 'f3', 'f4', 'f5', 'g1', 'g2', 'g3', 'g4', 'air1', 'air2', 'fr1', 'fr2', 'fr3', 'fr4'], 'Сайн уу, {name}! 👋 Би **Ухаана**. **Нэгжийн шалгалт: Хүч ба харилцан үйлчлэл.** 15 асуулт. Амжилт! 💪', 'Баяр хүргэе, {name}! 🎉 «Хүч ба харилцан үйлчлэл» нэгжийг дүгнэлээ.');
+class Lab6L16 extends Lab8Review{} mkRv6(Lab6L16, ['mv2', 'ramp1', 'ke1', 'spr1', 'sol1', 'bat1', 'app1', 'en2', 'f1', 'f3', 'f5', 'g2', 'g3', 'air1', 'fr1', 'fr2'], 'Сайн уу, {name}! 👋 Би **Ухаана**. **Хагас жилийн үнэлгээ:** энерги, хүч ба харилцан үйлчлэл. 16 асуулт. 🍀', 'Баяр хүргэе, {name}! 🎉 Хагас жилийн үнэлгээг дуусгалаа. Багшдаа дүнгээ илгээгээрэй.');
+class Lab6L24 extends Lab8Review{} mkRv6(Lab6L24, ['sh1', 'sh2', 'sh3', 'rf1', 'rf2', 'rf3', 'pm1', 'pm2', 'sl1', 'sl2', 'rr1', 'rr2', 'tir1', 'tir2', 'pr1', 'pr2', 'col1', 'col2', 'col3'], 'Сайн уу, {name}! 👋 Би **Ухаана**. **Нэгжийн шалгалт: Гэрэл.** 19 асуулт. 💡', 'Баяр хүргэе, {name}! 🎉 «Гэрэл» нэгжийг дүгнэлээ.');
+class Lab6L28 extends Lab8Review{} mkRv6(Lab6L28, ['sup1', 'sup2', 'sup3', 'dat1', 'dat2', 'dat3', 'dat4', 'en2', 'sol2', 'wind1'], 'Сайн уу, {name}! 👋 Би **Ухаана**. **Нэгжийн шалгалт: Энерги хангамж.** 10 асуулт. 🏘️', 'Баяр хүргэе, {name}! 🎉 «Энерги хангамж» нэгжийг дүгнэлээ.');
+class Lab6L29 extends Lab8Review{} mkRv6(Lab6L29, ['ramp2', 'ke2', 'spr2', 'sol1', 'wind1', 'bat1', 'app2', 'en1', 'en3', 'en4', 'f2', 'f3', 'f4', 'g1', 'g4', 'air2', 'fr3', 'fr4'], 'Сайн уу, {name}! 👋 Би **Ухаана**. **Жилийн давтлага: энерги, хүч ба харилцан үйлчлэл.** 18 асуулт. 📚', 'Баяр хүргэе, {name}! 🎉 Давтлагаа дуусгалаа. Дараагийн хичээлд гэрлийг давтана.');
+class Lab6L30 extends Lab8Review{} mkRv6(Lab6L30, ['sh1', 'sh3', 'rf1', 'rf2', 'pm1', 'pm2', 'sl1', 'sl2', 'rr1', 'tir1', 'tir2', 'pr1', 'pr2', 'col1', 'col2', 'col3'], 'Сайн уу, {name}! 👋 Би **Ухаана**. **Жилийн давтлага: гэрэл.** 16 асуулт. 📚', 'Баяр хүргэе, {name}! 🎉 Давтлагаа дуусгалаа. Дараагийн хичээлд жилийн эцсийн үнэлгээ.');
+class Lab6L31 extends Lab8Review{} mkRv6(Lab6L31, ['mv1', 'ke1', 'spr1', 'sol2', 'bat1', 'en2', 'en4', 'f1', 'f5', 'g2', 'g3', 'fr2', 'sh2', 'rf1', 'pm2', 'rr2', 'tir1', 'pr1', 'col2', 'sup1', 'sup2', 'dat2'], 'Сайн уу, {name}! 👋 Би **Ухаана**. **Жилийн эцсийн үнэлгээ.** 22 асуулт, бүх сэдвээс. Амжилт! 🍀', 'Баяр хүргэе, {name}! 🎉 Жилийн эцсийн үнэлгээг дуусгалаа. Багшдаа дүнгээ илгээгээрэй.');
+class Lab6L32 extends Lab8Review{}
+const RV6_32 = RV6(['mv2', 'ramp2', 'ke1', 'spr1', 'sol1', 'wind1', 'bat1', 'en2', 'f1', 'f3', 'f5', 'g2', 'air1', 'fr1', 'sh1', 'rf1', 'pm1', 'sl2', 'rr1', 'tir1', 'pr1', 'col2', 'sup1', 'dat2']);
+Lab6L32.steps = RV6_32.length; Lab6L32.qs = RV6_32.map(r => r[1]); Lab6L32.free = ['Жилийн турш хамгийн хэцүү байсан 3 сэдвийнхээ лабораторийг дахин хий.'];
+Lab6L32.script = async (bot, lab) => {
+  const list = RV6_32; bot.mix = true; lab.tot = list.length; lab.renderTable();
+  await bot.say('Сайн уу, {name}! 👋 Би **Ухаана**. Энэ хичээлд **алдаатай ажиллаж, хоцрогдлоо арилгана**. Жилийн гол сэдвүүдээс ' + list.length + ' асуулт асууна. Төгсгөлд чамд аль лабораторийг **дахин хийхийг** зөвлөнө. 🎯');
+  await bot.button('Эхлэх ✔'); const miss = [];
+  for (const [k, cap, q, o, i, good, hint, n] of list){ lab.show(k, cap); const ok = await bot.ask(q, o, i, good, hint); if (!ok || bot.log[bot.log.length - 1].tries > 1) miss.push(n); bot.step(); }
+  const u = [...new Set(miss)].sort((a, b) => a - b);
+  if (!u.length) await bot.say('🏆 Гайхалтай, {name}! Бүх асуултад эхний оролдлогоор зөв хариуллаа. Жилийн мэдлэг чинь бат бөх байна!', 'good');
+  else await bot.say('📌 Дахин хийхийг зөвлөх лабораториуд: ' + u.map(n => '**№' + n + '** ' + (LABS.find(l => l.id === 'g6-n' + String(n).padStart(2, '0')) || {title:''}).title).join('; ') + '. Нүүр хуудаснаас тэдгээрийг сонгоод дахин хийгээрэй. 💪');
+};
+class Lab6L33 extends Lab8Review{} mkRv6(Lab6L33, ['en1', 'en2', 'f1', 'g2', 'fr4', 'sh1', 'rf1', 'col1', 'sup1', 'sup3'], 'Сайн уу, {name}! 👋 Би **Ухаана**. **Жилийн дүгнэлт.** 6-р ангийн 4 нэгжийн гол санааг 10 асуултаар эргэн санацгаая. 🌟', 'Баяр хүргэе, {name}! 🎉 Чи 6-р ангид **энерги ба түүний хувирал**, **хүч ба харилцан үйлчлэл**, **гэрэл**, **энерги хангамж** сэдвүүдийг судаллаа. Зуны амралтаараа гэртээ аюулгүй туршилт хийгээрэй! ☀️');
+/* ===== G6NEW END ===== */
+
 /* ================= ТУСЛАХ ЗУРАГ ================= */
 function roundRect(c, x, y, w, h, r){ c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
 function arrow(c, x1, y1, x2, y2){ c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); const a = Math.atan2(y2 - y1, x2 - x1);
