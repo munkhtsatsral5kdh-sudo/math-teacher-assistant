@@ -486,6 +486,7 @@ a.item { text-decoration: none; color: inherit; }
 .theory {
   background: #fbf6ea; border: 1px solid #ead9b0;
   border-radius: 12px; padding: 12px 14px; font-size: 14px;
+  white-space: pre-line;
 }
 .theory + .theory { margin-top: 10px; }
 .theory strong { display: block; margin-bottom: 2px; }
