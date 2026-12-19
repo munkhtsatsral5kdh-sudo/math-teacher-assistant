@@ -1,0 +1,182 @@
+/* Шинэ загвар (2026.12): app.css-ийн дараа ачаална. Хуучин төрх рүү буцах бол энэ файлын <link>-ийг html-ээс хасна.
+   Санаа нь: монгол тал, тарвага баатар. Математик нь нар жаргах, физик нь өглөөний өнгөтэй. */
+
+/* ---------- Математикийн бичиглэл (mathfmt.js) ---------- */
+.mf { white-space: inherit; }
+.mf-frac { display: inline-flex; flex-direction: column; align-items: stretch; vertical-align: middle; text-align: center; margin: 1px .16em; line-height: 1.22; font-size: .94em; white-space: nowrap; position: relative; top: -.04em; }
+.mf-n { padding: 0 .22em .06em; border-bottom: .085em solid currentColor; }
+.mf-d { padding: .08em .22em 0; }
+.mf-frac .mf-frac { font-size: .84em; }
+.mf-root { display: inline-block; position: relative; padding-left: .56em; margin: 0 .1em; white-space: nowrap; line-height: 1.2; }
+.mf-root > svg { position: absolute; left: 0; top: 0; width: .58em; height: 100%; overflow: visible; }
+.mf-root > svg path { fill: none; stroke: currentColor; stroke-width: 1.6px; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
+.mf-in { display: inline-block; border-top: 1.6px solid currentColor; padding: .1em .14em 0 .1em; }
+
+/* ---------- Өнгө, үсэг ---------- */
+:root {
+  --ink: #17233c;
+  --muted: #4b5a75;
+  --soft: #66748d;
+  --line: #d5deeb;
+  --line-soft: #e8eef6;
+  --bg: #edf3f8;
+  --side: #123a5c;
+  --grid: rgba(0, 74, 173, .06);
+  --primary-soft: #e4eefc;
+  --radius: 20px;
+  --sans: Rubik, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --serif: Rubik, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+body[data-subj="phys"] {
+  --primary: #0b7a5c;
+  --primary-dark: #075b44;
+  --primary-soft: #dff4ec;
+  --clay: #0b7a5c;
+  --clay-dark: #075b44;
+  --side: #0a6b51;
+  --bg: #f3faf7;
+  --grid: rgba(11, 122, 92, .07);
+}
+body {
+  font-size: 16px;
+  background-color: var(--bg);
+}
+h1, h2, h3, h4, .card-head, .topbar-title, .metric-value, .result-score, .fighter-score, .vs, .brand { font-weight: 800; letter-spacing: -.01em; }
+.center-wrap { background: none; }
+
+/* ---------- Цэс, дээд мөр ---------- */
+.sidebar { transition: background .2s, transform .2s; }
+.brand { font-family: var(--sans); }
+.nav a.active { background: #fff; color: var(--primary); }
+.topbar { background: rgba(255, 255, 255, .94); border-bottom-color: var(--line); }
+.topbar-title, .card-head, .view-head h1, .list-group { color: var(--primary-dark); }
+.subj-switch { background: var(--line-soft) !important; }
+.chip { border-color: var(--line); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* ---------- Карт ---------- */
+.card { border-color: var(--line); box-shadow: 0 1px 0 rgba(23, 35, 60, .04), 0 6px 18px rgba(23, 35, 60, .05); }
+.card-head { font-size: 17px; border-bottom: 0; padding: 18px 20px 4px; }
+.card-body { padding: 14px 20px 20px; }
+.view-head h1 { font-size: clamp(25px, 5vw, 34px); }
+.item { border-color: var(--line); border-radius: 14px; }
+.item-title { font-size: 15px; }
+.item-sub, .hint { font-size: 13px; }
+button.item:hover, a.item:hover { border-color: var(--primary); }
+.item-icon { font-weight: 800; }
+.rank-card { background: var(--primary); }
+.btn { min-height: 44px; padding: 10px 20px; font-size: 15px; font-weight: 800; box-shadow: 0 3px 0 var(--clay-dark); transition: transform .08s, box-shadow .08s; }
+.btn:active:not(:disabled) { transform: translateY(3px); box-shadow: none; }
+.btn-ghost, .btn-danger { box-shadow: 0 3px 0 var(--line); border-color: var(--line); background: #fff; }
+.btn-ghost:hover { background: var(--primary-soft); }
+.btn-sm { min-height: 38px; padding: 7px 16px; font-size: 14px; }
+.seg button { border-color: var(--line); min-height: 44px; }
+.seg button.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+.seg button.active small { color: inherit; opacity: .85; }
+button:focus-visible, a:focus-visible { outline-color: var(--primary); }
+
+.card-journey { border: 2px solid var(--primary); border-radius: 18px; padding: 16px; background: var(--primary-soft); }
+.card-journey h3 { margin: 0 0 8px; }
+
+/* ---------- Нүүрний зураг ---------- */
+.hero { --s1: #123a5c; --s2: #d9694f; --s3: #ffc77d; --sun: #fff0b8; --m1: #8d5168; --m2: #4c6b57; --m3: #2f6b4f; --m4: #194a3a; --s-tuft: #5f9a63; --s-horse: #2b2a3a;
+  position: relative; overflow: hidden; min-height: 360px; margin-bottom: 18px; border-radius: 28px; color: #fff; background: #194a3a; isolation: isolate; }
+body[data-subj="phys"] .hero { --s1: #07444f; --s2: #2f9aa0; --s3: #d9f0c8; --sun: #fffbe0; --m1: #4f8f9a; --m2: #3f8a6d; --m3: #23704f; --m4: #0f4a3b; --s-tuft: #6fc08a; --s-horse: #14343a; }
+.scene { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+.hero-text { padding: 26px 30px 0; max-width: 560px; }
+.hero h1 { font-size: clamp(28px, 5vw, 46px); line-height: 1.08; text-shadow: 0 2px 10px rgba(6, 28, 48, .45); }
+.hero p { margin: 8px 0 0; font-size: 17px; font-weight: 500; text-shadow: 0 1px 6px rgba(6, 28, 48, .5); }
+.hero-xp { display: inline-flex; align-items: center; gap: 10px; margin-top: 14px; padding: 7px 14px; border-radius: 999px; background: rgba(7, 30, 48, .72); font-size: 14px; }
+.hero-xp .meter { width: 92px; background: rgba(255, 255, 255, .25); } .hero-xp .meter > span { background: #ffd15c; }
+.hero-go { position: absolute; left: 30px; bottom: 26px; background: #ffd15c; color: #33230a; font-size: 17px; min-height: 52px; padding: 12px 26px; border-radius: 18px; box-shadow: 0 5px 0 #b9821a; }
+.hero-go:hover { background: #ffdd80; }
+.hero-mm { position: absolute; right: 4%; bottom: 4px; width: 226px; }
+.mm { display: block; width: 100%; }
+.mm-arm { fill: none; stroke: #8a5a36; stroke-width: 20; stroke-linecap: round; }
+.mm-wave { transform-origin: 158px 152px; animation: mm-wave 2.6s ease-in-out infinite; }
+.mm-eyes { transform-origin: 110px 79px; animation: mm-blink 4.4s infinite; }
+.mm-yay { animation: mm-hop 1.1s ease-in-out infinite; }
+.cloud { animation: mm-drift 26s ease-in-out infinite alternate; } .cloud.slow { animation-duration: 40s; }
+.smoke { animation: mm-smoke 4s ease-in-out infinite alternate; }
+@keyframes mm-wave { 0%, 55%, 100% { transform: rotate(0); } 10%, 30%, 50% { transform: rotate(14deg); } 20%, 40% { transform: rotate(-8deg); } }
+@keyframes mm-blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.08); } }
+@keyframes mm-hop { 0%, 100% { transform: none; } 45% { transform: translateY(-9px); } }
+@keyframes mm-drift { to { transform: translateX(70px); } }
+@keyframes mm-smoke { from { opacity: .2; } to { opacity: .6; } }
+.me label.field { color: #fff; } .me label.field select { color: var(--ink); }
+.bubble { text-wrap: balance; position: absolute; right: 78%; top: 4px; width: max-content; max-width: 190px; padding: 11px 15px; border-radius: 18px 18px 4px 18px; background: #fff; color: #17324a; font-size: 15px; font-weight: 700; line-height: 1.3; }
+.mm-result { display: flex; align-items: center; gap: 16px; margin-top: 16px; padding: 12px 18px; border-radius: 20px; background: #fff; font-size: 17px; line-height: 1.5; }
+.mm-result .mm { width: 92px; flex: 0 0 92px; }
+
+/* Зурагтай том товчнууд */
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 20px; }
+.tiles a { position: relative; overflow: hidden; display: flex; flex-direction: column; min-height: 184px; padding: 18px; border-radius: 24px; color: #fff; text-decoration: none; box-shadow: inset 0 -7px 0 rgba(0, 0, 0, .2); transition: transform .16s; }
+.tiles b { font-size: 21px; font-weight: 800; line-height: 1.15; } .tiles small { margin-top: 4px; font-size: 14px; font-weight: 500; line-height: 1.3; }
+.tiles svg { position: absolute; right: 10px; bottom: 16px; width: 112px; transition: transform .2s; transform-origin: 70% 100%; }
+.tiles a::before { content: ""; position: absolute; right: -34px; bottom: -44px; width: 176px; height: 176px; border-radius: 50%; background: rgba(255, 255, 255, .14); }
+.tiles a:hover { transform: translateY(-5px); } .tiles a:hover svg { transform: rotate(-6deg) scale(1.08); } .tiles a:active { transform: translateY(2px); }
+.t1 { background: #1c62c4; } .t2 { background: #cf4426; } .t3 { background: #6a3fa0; } .t4 { background: #0c7a68; }
+.bub { animation: mm-bub 2.4s ease-in infinite; } .b2 { animation-delay: .8s; } .b3 { animation-delay: 1.5s; }
+@keyframes mm-bub { 0% { transform: translateY(6px); opacity: 0; } 40% { opacity: 1; } 100% { transform: translateY(-16px); opacity: 0; } }
+#daily { border: 0; box-shadow: 0 0 0 3px #ffd15c; }
+
+/* ---------- Бодлого ---------- */
+.q, .material { border-color: var(--line); border-radius: 18px; padding: 18px; }
+.q-text { font-family: var(--sans); font-size: 20px; font-weight: 700; line-height: 1.55; }
+.material { font-size: 17px; line-height: 1.6; }
+.material .item-title { font-size: 15px; line-height: 1.6; }
+.material[id^="mp-"] .item-title { font-size: 18px; }
+.opts { gap: 10px; }
+.opt { min-height: 54px; padding: 10px 14px; border: 1.5px solid var(--line); border-bottom-width: 4px; border-radius: 16px; font-size: 17px; font-weight: 700; line-height: 1.4; }
+.opt .key { width: 30px; height: 30px; border-radius: 10px; font-size: 14px; font-weight: 800; background: var(--primary-soft); color: var(--primary-dark); }
+.opt:hover:not(:disabled) { border-color: var(--primary); }
+.opt:active:not(:disabled) { transform: translateY(2px); }
+.opt.correct .key { background: var(--green); color: #fff; }
+.opt.wrong .key { background: var(--red); color: #fff; }
+.opt.correct { animation: mf-pop .34s ease-out; }
+.opt.wrong { animation: mf-shake .3s ease-out; }
+@keyframes mf-pop { 0% { transform: scale(1); } 45% { transform: scale(1.035); } 100% { transform: scale(1); } }
+@keyframes mf-shake { 25% { transform: translateX(-5px); } 60% { transform: translateX(4px); } }
+.theory { background: #fffaf0; border-color: #efdcae; border-radius: 14px; font-size: 16px; line-height: 1.7; }
+.solution { font-size: 15px; line-height: 1.65; background: var(--line-soft); border-radius: 14px; padding: 12px 14px; }
+.objectives li { font-size: 16px; line-height: 1.6; }
+.result-hero { border-left: 0; }
+
+@media (max-width: 880px) {
+  .chip { white-space: nowrap; padding: 5px 9px; }
+  .subj-switch { margin-left: 0 !important; }
+  .card-body .q, .card-body .material { padding: 14px 12px; }
+  .card-body { padding: 12px 14px 16px; } .card-head { padding: 16px 16px 2px; }
+  .tiles { grid-template-columns: 1fr 1fr; gap: 10px; } .tiles a { min-height: 158px; padding: 14px; } .tiles b { font-size: 19px; } .tiles small { font-size: 13px; } .tiles svg { width: 84px; }
+  .content { padding: 16px 14px 28px; }
+  .grid-4 { gap: 10px; }
+  .metric { padding: 14px 16px; }
+  .metric-value { font-size: 22px; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+@media print { body { background: #fff; } }
+
+@media (max-width: 620px) {
+  .hero { min-height: 430px; border-radius: 22px; } .hero-text { padding: 20px 18px 0; } .hero-mm { width: 178px; right: 2px; bottom: 74px; } .hero-go { left: 16px; right: 16px; bottom: 18px; }
+  .bubble { right: 84%; top: 22px; max-width: 128px; font-size: 14px; }
+}
+
+/* ---------- Сайтын нүүр хуудас ---------- */
+.kh { background: #edf3f8; font-family: var(--sans); }
+.kh-scene { max-width: 1060px; margin: 18px auto 0; min-height: 340px; }
+.kh-scene .hero-text { max-width: 460px; padding-top: 34px; }
+.kh-choices, .kh-quick, .kh-how { max-width: 1100px; }
+.kh-big { position: relative; overflow: hidden; align-items: flex-start; text-align: left; min-height: 210px; padding: 26px; border-radius: 26px; box-shadow: inset 0 -8px 0 rgba(0, 0, 0, .2); }
+.kh-big:hover, .kh-big:focus-visible { box-shadow: inset 0 -8px 0 rgba(0, 0, 0, .2); transform: translateY(-5px); }
+.kh-big:active { transform: translateY(2px); }
+.kh-big.math { background: #1c62c4; } .kh-big.phys { background: #0c7a68; }
+.kh-big-title { font-weight: 800; font-size: 30px; letter-spacing: 0; }
+.kh-big-sub { max-width: 62%; opacity: 1; }
+.kh-big .kh-go { margin-top: auto; border-radius: 14px; background: #ffd15c; color: #33230a !important; }
+.kh-big-ico { position: absolute; right: 18px; bottom: 22px; width: 168px; height: auto; background: none; border-radius: 0; transition: transform .2s; }
+.kh-big-ico svg { width: 100%; } .kh-big:hover .kh-big-ico { transform: rotate(-5deg) scale(1.06); }
+.kh-col, .kh-how li { border-color: var(--line); }
+@media (max-width: 1140px) { .kh-scene { margin: 14px 20px 0; } }
+@media (max-width: 620px) { .kh-scene { min-height: 400px; margin: 12px 14px 0; } .kh-scene .hero-mm { bottom: 6px; width: 196px; } .kh-choices, .kh-quick, .kh-how { padding: 0 14px; } .kh-big { min-height: 178px; } .kh-big-ico { width: 124px; } }
+/* Таблет: тарваганы үгийг нууж, бичвэрт зай гаргана */
+@media (min-width: 621px) and (max-width: 1000px) { .hero .bubble { display: none; } .hero .hero-text { max-width: calc(100% - 250px); } }
+.hero-xp b { white-space: nowrap; }

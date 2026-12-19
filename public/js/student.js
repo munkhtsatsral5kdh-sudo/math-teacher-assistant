@@ -307,6 +307,7 @@
 
   /* ---------------- Chrome ---------------- */
   function renderChrome(data, st) {
+    document.body.dataset.subj = subj();
     const cls = data.classes.find((c) => c.id === st.classId);
     document.getElementById("me-name").textContent = st.name;
     document.getElementById("me-avatar").textContent = S.initials(st.name);
@@ -415,6 +416,23 @@
     });
   }
 
+  /* ---------------- Нүүрний зураг, тарвага ---------------- */
+  function heroHtml(data, st) {
+    const done = dailyDays(data, st.id).includes(window.Daily.today());
+    const r = getRank(st.xp || 0);
+    const pct = r.nextXP ? Math.round(((st.xp - r.base) / (r.nextXP - r.base)) * 100) : 100;
+    return `<section class="hero">
+      ${window.Art.scene()}
+      <div class="hero-text">
+        <h1>Сайн уу, ${esc(st.name)}!</h1>
+        <p>${st.grade}-р анги · ${subj() === "phys" ? "Физик" : "Математик"}</p>
+        <div class="hero-xp"><b>${r.icon} ${esc(r.name)}</b><span class="meter"><span style="width:${pct}%"></span></span><b>${st.xp || 0} XP</b></div>
+      </div>
+      <a class="btn hero-go" href="${done ? "/student/lesson" : "#daily"}">${done ? "Хичээлээ үзэх" : "Өнөөдрийн сорилыг бодох"}</a>
+      <div class="hero-mm"><span class="bubble">${done ? "Өнөөдрийн сорил дууссан, сайн байна!" : "Надтай хамт бодох уу?"}</span>${window.Art.marmot(done ? "yay" : "hi")}</div>
+    </section>`;
+  }
+
   function renderHome() {
     const data = S.load();
     const st = me(data);
@@ -463,23 +481,31 @@
     const lb = `<div class="list">${peers.map((p, i) => `<div class="item" style="${p.id === st.id ? "border-color:var(--primary);background:var(--primary-soft)" : ""}"><b style="width:18px">${i + 1}</b><span class="avatar sm" style="background:${colors[i]}">${esc(S.initials(p.name))}</span><div class="item-main"><div class="item-title">${esc(p.name)}${p.id === st.id ? " (Би)" : ""}</div></div><b>${p.xp || 0} XP</b></div>`).join("")}</div>`;
 
     view.innerHTML = `
-      <div class="view-head"><h1>Сайн байна уу, ${esc(st.name)}! 👋</h1><p>${st.grade}-р ангийн ${subj() === "phys" ? "физик" : "математик"} · ${S.mnDate()}</p></div>
+      ${heroHtml(data, st)}
+      <nav class="tiles" aria-label="Юу хийх вэ">
+        <a class="t1" href="/student/lesson"><b>Хичээл</b><small>Онол, жишээ, бодлого</small>${window.Art.icon.book}</a>
+        <a class="t2" href="/student/battle"><b>Battle</b><small>Роботтой өрсөлд</small>${window.Art.icon.battle}</a>
+        <a class="t3" href="/student/assessment"><b>Түвшин</b><small>Өөрийгөө шалга</small>${window.Art.icon.target}</a>
+        <a class="t4" href="/fizlab"><b>Лаборатори</b><small>Туршилт хий</small>${window.Art.icon.flask}</a>
+      </nav>
       ${dailyHtml(data, st)}
-      <div class="grid grid-4 mb">
+      <div class="grid ${st.classId ? "grid-4" : "grid-2"} mb">
         <div class="card metric rank-card"><div class="metric-icon" style="background:rgba(255,255,255,0.2)">${r.icon}</div><div class="metric-value">${esc(r.name)}</div><div class="metric-label">${st.xp || 0} XP${r.next ? ` · ${r.next} хүртэл ${r.nextXP - (st.xp || 0)}` : ""}</div><div class="meter" style="margin-top:10px"><span style="width:${pct}%"></span></div></div>
-        <div class="card metric"><div class="metric-icon bg-green">📝</div><div class="metric-value">${subs.length}</div><div class="metric-label">Илгээсэн даалгавар</div></div>
-        <div class="card metric"><div class="metric-icon bg-blue">📈</div><div class="metric-value">${avg == null ? "—" : `${avg}%`}</div><div class="metric-label">Дундаж дүн</div></div>
+        ${st.classId ? `<div class="card metric"><div class="metric-icon bg-green">📝</div><div class="metric-value">${subs.length}</div><div class="metric-label">Илгээсэн даалгавар</div></div>
+        <div class="card metric"><div class="metric-icon bg-blue">📈</div><div class="metric-value">${avg == null ? "—" : `${avg}%`}</div><div class="metric-label">Дундаж дүн</div></div>` : ""}
         <div class="card metric"><div class="metric-icon bg-purple">⚡</div><div class="metric-value">${wins}</div><div class="metric-label">Battle ялалт</div></div>
       </div>
-      <div class="grid grid-2-1 mb">
-        <div class="card"><div class="card-head"><span>Хүлээгдэж буй даалгавар</span><a href="/student/assignments">Бүгд →</a></div><div class="card-body">${pendingHtml}</div></div>
+      <div class="grid ${st.classId ? "grid-2-1" : ""} mb">
+        ${st.classId ? `<div class="card"><div class="card-head"><span>Хүлээгдэж буй даалгавар</span><a href="/student/assignments">Бүгд →</a></div><div class="card-body">${pendingHtml}</div></div>` : ""}
         <div class="card"><div class="card-head"><span>Санал болгох</span></div><div class="card-body">${suggest}${diag ? `<p class="hint" style="margin:10px 0 0">Сүүлийн оношлогоо: ${diag.percent}% · ${diag.placement}-р ангийн түвшин</p>` : ""}</div></div>
       </div>
-      <div class="grid grid-2">
+      ${st.classId ? `<div class="grid grid-2">
         <div class="card"><div class="card-head"><span>Багшийн шинэ материал</span><a href="/student/lesson">Хичээл →</a></div><div class="card-body">${matsHtml}</div></div>
         <div class="card"><div class="card-head"><span>🏆 ${st.classId ? "Ангийн" : `${st.grade}-р ангийн`} лидерборд</span></div><div class="card-body">${lb}</div></div>
-      </div>
+      </div>` : `<p class="hint">Зочноор үзэж байна: дүн чинь зөвхөн энэ төхөөрөмжид үлдэнэ. Багшийн сурагч бол «Гарах» дараад кодоороо ороорой.</p>`}
       <div id="offline-box" style="margin-top:20px"></div>`;
+    const go = view.querySelector('.hero-go[href="#daily"]');
+    if (go) go.addEventListener("click", (e) => { e.preventDefault(); document.getElementById("daily").scrollIntoView({ behavior: "smooth", block: "center" }); });
     bindDaily(st);
     window.Offline.paint();
   }
@@ -520,7 +546,7 @@
       practiceHtml = `
         <div class="actions" style="justify-content:space-between;margin-bottom:10px"><span class="hint" style="font-weight:800">${answered} / ${practice.questions.length} хариулсан</span>${done ? `<span class="pill ${S.scoreClass(sc.percent)}">${sc.correct}/${sc.total} · ${sc.percent}%</span>` : ""}</div>
         ${practice.questions.map((q, i) => Q.questionCard(q, i, { picked: practice.answers[i] ?? null, reveal: practice.answers[i] != null, total: practice.questions.length })).join("")}
-        ${done ? `<div class="actions" style="margin-top:14px"><button type="button" class="btn" id="again">🔄 Дахин дасгал хийх</button><a class="btn btn-ghost" href="/student/battle">⚡ Battle-д шалгах</a></div>` : ""}`;
+        ${done ? `<div class="mm-result">${window.Art.marmot(sc.percent >= 80 ? "yay" : "think")}<div><b>${sc.percent >= 80 ? "Мундаг байна!" : sc.percent >= 50 ? "Сайн байна, дахиад нэг оролдъё!" : "Зүгээр ээ, бодолтыг нь хараад дахин оролдоорой."}</b><br>${sc.total}-аас ${sc.correct} зөв</div></div><div class="actions" style="margin-top:14px"><button type="button" class="btn" id="again">🔄 Дахин дасгал хийх</button><a class="btn btn-ghost" href="/student/battle">⚡ Battle-д шалгах</a></div>` : ""}`;
     }
 
     const part = ui.lessonPart || "theory";
@@ -560,7 +586,7 @@
       if (!stu && unit1 && window.IX1) {
         blocks.push(`<p class="hint">Бодлогоо өөрөө бод. Дуусаад <b>Бодолт</b> дээр дарж зөв хариутай тулга.</p>${ix1Html("task")}`);
       }
-      panel = blocks.length ? blocks.join("") : practiceHtml;
+      panel = blocks.length ? `<div class="card-journey"><h3>5 асуултын дасгал</h3>${practiceHtml}</div><h3 style="margin:22px 0 8px">Бусад бодлого</h3>${blocks.join("")}` : practiceHtml;
     } else {
       panel = `
         <h3 style="font-size:14px;margin-bottom:6px">Суралцахуйн зорилт</h3>
