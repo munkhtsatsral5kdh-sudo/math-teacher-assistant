@@ -18,6 +18,9 @@
 .hm-steps li { position: relative; overflow: hidden; border-radius: 28px; background: #4a32a8; counter-increment: s; } .hm-steps svg { display: block; width: 100%; height: auto; aspect-ratio: 300 / 170; } .hm-steps .mm { aspect-ratio: auto; } .hm-steps .mm, .hm-steps .mm * { animation: none; }
 .hm-steps li::before { content: counter(s); position: absolute; z-index: 1; left: 14px; top: 14px; display: grid; place-items: center; width: 42px; height: 42px; border: 4px solid #1d1048; border-radius: 50%; background: #ffe14a; color: #1d1048; font-size: 22px; font-weight: 800; }
 .hm-steps div { padding: 18px 22px 24px; } .hm-steps b { font-size: 22px; font-weight: 800; color: #ffe14a; } .hm-steps p { margin: 7px 0 0; font-size: 17px; line-height: 1.45; }
+.hm-hits { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px 22px; margin-top: 38px; padding: 22px 30px; border: 4px solid #1d1048; border-radius: 28px; background: #ffe14a; color: #1d1048; text-align: center; } .hm-hits[hidden] { display: none; }
+.hm-hits b { display: block; font-size: 38px; font-weight: 800; line-height: 1.1; } .hm-hits span { font-size: 16px; font-weight: 500; } .hm-hits p { grid-column: 1 / -1; margin: 6px 0 0; font-size: 14px; }
+@media (max-width: 620px) { .hm-hits { gap: 6px 8px; padding: 18px 12px; } .hm-hits b { font-size: 29px; } .hm-hits span { display: block; font-size: 14px; line-height: 1.25; } }
 .hm-info { margin-top: 38px; padding: 26px 30px 30px; border-radius: 28px; background: #5238b4; } .hm-info h2 { margin: 0 0 16px; font-size: 22px; font-weight: 700; color: #fff; }
 .hm-info dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin: 0; } .hm-info dt { font-size: 17px; font-weight: 700; } .hm-info dd { margin: 5px 0 0; font-size: 16px; line-height: 1.5; color: #e6e0ff; }
 .hm-foot { padding: 34px 20px 30px; color: #f0ecff; font-size: 15px; text-align: center; }

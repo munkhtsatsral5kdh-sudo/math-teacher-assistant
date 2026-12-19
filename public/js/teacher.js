@@ -133,6 +133,24 @@
     return out;
   }
 
+  // Сайтын хандалт: нэг төхөөрөмжийг өдөрт нэг удаа тоолсон тоо (lib/hits.js)
+  function paintHits() {
+    const H = window.Hits;
+    if (!H) return;
+    H.read().then((h) => {
+      const box = document.getElementById("hits-box");
+      if (!box) return;
+      if (!h.total) { box.innerHTML = '<p class="empty">Хандалт хараахан бүртгэгдээгүй.</p>'; return; }
+      const top = Math.max(1, ...h.week.map((x) => x.n));
+      box.innerHTML = `<p style="margin:0 0 4px">Өнөөдөр <strong>${H.nf(h.today)}</strong> · Нийт <strong>${H.nf(h.total)}</strong> · Төхөөрөмж <strong>${H.nf(h.devices)}</strong></p>
+        <div class="bars">${h.week.map((x) => `<div class="bar-col"><span class="bar-val">${x.d < h.since ? "—" : x.n}</span><div class="bar ${x.n ? "" : "empty-bar"}" style="height:${x.n ? Math.max(6, Math.round((x.n / top) * 100)) : 4}%"></div><span class="bar-label">${Number(x.d.slice(5, 7))}.${x.d.slice(8)}</span></div>`).join("")}</div>
+        <p class="hint" style="margin:10px 0 0">Тоолж эхэлсэн: ${H.since(h.since)}. Нэг төхөөрөмжийг өдөрт нэг удаа тоолно. Нэг таблетыг хэдэн хүүхэд ашигласныг мэдэхгүй. Багшийн хуудас тоологдохгүй.</p>`;
+    }).catch(() => {
+      const box = document.getElementById("hits-box");
+      if (box) box.innerHTML = '<p class="empty">Хандалтын тоог уншиж чадсангүй.</p>';
+    });
+  }
+
   function renderDashboard() {
     const data = S.load();
     const allScores = [...data.submissions.map((s) => s.percent), ...data.attempts.filter((a) => !["battle", "daily", "read"].includes(a.kind)).map((a) => a.percent)];
@@ -206,9 +224,11 @@
             <a href="/teacher/assistant?mode=plan"><span>🗓️</span>Хичээл төлөвлөх</a>
             <a href="/teacher/grades"><span>📋</span>Дүн</a>
           </div></div></div>
+          <div class="card"><div class="card-head"><span>Сайтын хандалт</span></div><div class="card-body" id="hits-box"><p class="empty">Уншиж байна…</p></div></div>
           <div class="card"><div class="card-head"><span>Сүүлийн үйл ажиллагаа</span></div><div class="card-body">${actsHtml}</div></div>
         </div>
       </div>`;
+    paintHits();
 
     document.getElementById("dash-class").addEventListener("change", (e) => {
       ui.dashClassId = e.target.value;
