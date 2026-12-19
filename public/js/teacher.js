@@ -602,51 +602,150 @@
     return { studs, assigns, rows };
   }
 
+  /* ---------------- Лабораторийн дүн ---------------- */
+  const labs = { rows: null, state: "idle" }; // idle, loading, ok, error
+  const nameKey = (v) => String(v || "").toLocaleLowerCase("mn").replace(/[^\p{L}\p{N}]+/gu, "");
+  const labInfo = (id) => { const [n, title] = (window.LabTitles || {})[id] || [0, id]; return { id, n, title, grade: Number(id[1]) }; };
+
+  async function loadLabs() {
+    if (labs.state === "loading") return;
+    labs.state = "loading";
+    const r = await window.Sync.call("/api/labs", {});
+    labs.state = r.ok ? "ok" : "error";
+    if (r.ok) labs.rows = r.body.rows;
+    if (currentView() === "grades" && window.Sync.signedIn()) renderGrades();
+  }
+
+  // Дүн бүрийг сурагчтай холбоно: 1) нэвтэрсэн сурагч, 2) бичсэн нэр нь жагсаалттай таарсан, 3) багш холбосон нэр.
+  function matchLabs(data) {
+    const studs = data.students.filter((s) => s.classId);
+    const ids = new Set(studs.map((s) => s.id));
+    const byName = new Map();
+    studs.forEach((s) => new Set([s.name, ...(s.labNames || [])].map(nameKey)).forEach((k) => { if (k) byName.set(k, [...(byName.get(k) || []), s]); }));
+    // Нэг оролдлого хоёр удаа ирсэн бол нэвтэрсэн сурагчийнхыг үлдээнэ.
+    const once = new Map();
+    (labs.rows || []).forEach((r) => { const k = `${nameKey(r.n)}|${r.l}|${r.d}`; const old = once.get(k); if (!old || (r.sid && !old.sid)) once.set(k, r); });
+    const mine = {};
+    const other = [];
+    once.forEach((r) => {
+      let id = r.sid && ids.has(r.sid) ? r.sid : null;
+      if (!id && !r.sid) {
+        let hit = byName.get(nameKey(r.n)) || [];
+        if (hit.length > 1) hit = hit.filter((s) => Number(s.grade) === Number(r.l[1]));
+        if (hit.length === 1) id = hit[0].id;
+        else other.push({ ...r, twins: hit.length > 1 });
+      }
+      if (!id) return;
+      const box = ((mine[id] ||= {})[r.l] ||= { best: -1, tries: 0, signed: false });
+      const pct = Math.round((100 * r.s) / r.m);
+      box.tries += 1;
+      if (pct > box.best || (pct === box.best && r.sid)) Object.assign(box, { best: pct, signed: Boolean(r.sid), s: r.s, m: r.m, d: r.d });
+    });
+    return { mine, other };
+  }
+  const labAvg = (mine, id) => S.avg(Object.values(mine[id] || {}).map((x) => x.best));
+
+  function saveCsv(name, lines) {
+    const csv = lines.map((l) => l.map((v) => `"${String(v).replaceAll('"', '""')}"`).join(",")).join("\r\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([`\ufeff${csv}`], { type: "text/csv;charset=utf-8" }));
+    a.download = name;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  }
+
+  const labNote = () => (labs.state === "error" ? "⚠️ Лабораторийн дүн татаж чадсангүй. Интернэтээ шалгаад «Шинэчлэх» дарна уу." : labs.rows ? "" : "⏳ Лабораторийн дүнг татаж байна…");
+
+  function labTable(data, cls, studs, found) {
+    const cols = [...new Set(studs.flatMap((s) => Object.keys(found.mine[s.id] || {})))].map(labInfo)
+      .sort((a, b) => (a.grade === Number(cls.grade) ? 0 : a.grade) - (b.grade === Number(cls.grade) ? 0 : b.grade) || (a.n || 99) - (b.n || 99) || a.id.localeCompare(b.id));
+    const label = (c) => `${c.grade === Number(cls.grade) ? "" : `${c.grade}-р `}${c.n ? `№${c.n}` : c.title}`;
+    const cell = (s, c) => (found.mine[s.id] || {})[c.id];
+    const pct = (v) => (v == null ? "—" : `${v}%`);
+    const lines = [["Сурагч", ...cols.map((c) => `${label(c)}${c.n ? ` ${c.title}` : ""}`), "Дундаж"], ...studs.map((s) => [s.name, ...cols.map((c) => (cell(s, c) ? cell(s, c).best : "")), labAvg(found.mine, s.id) ?? ""])];
+    let html = "";
+    if (!cols.length) html = labs.rows ? emptyBox("Лабораторийн дүн алга", "Сурагч «Багштай хийх» горимоор лаборатори дуусгахад энд гарна.") : "";
+    else {
+      html = `<div class="table-wrap"><table class="table"><thead><tr><th>Сурагч</th>${cols.map((c) => `<th class="num" title="${esc(c.title)}">${esc(label(c))}</th>`).join("")}<th class="num">Дундаж</th></tr></thead><tbody>
+        ${studs.map((s) => `<tr><td>${esc(s.name)}</td>${cols.map((c) => { const x = cell(s, c); return `<td class="num">${x ? `<span class="pill ${S.scoreClass(x.best)}" title="${x.s}/${x.m} оноо · ${x.tries} удаа хийсэн">${x.best}%${x.signed ? "" : " *"}</span>` : "—"}</td>`; }).join("")}<td class="num"><b>${pct(labAvg(found.mine, s.id))}</b></td></tr>`).join("")}
+        <tr><td><b>Ангийн дундаж</b></td>${cols.map((c) => `<td class="num"><b>${pct(S.avg(studs.map((s) => (cell(s, c) ? cell(s, c).best : null))))}</b></td>`).join("")}<td class="num"><b>${pct(S.avg(studs.map((s) => labAvg(found.mine, s.id))))}</b></td></tr>
+      </tbody></table></div>
+      <p class="hint" style="margin-top:10px">Олон удаа хийсэн бол хамгийн өндөр дүн нь харагдана. <b>*</b> сурагч нэвтрээгүй, зөвхөн бичсэн нэрээр нь таарсан.</p>
+      <details style="margin-top:10px"><summary>Лабораторийн нэрс</summary><ul class="hint" style="margin:8px 0 0 18px">${cols.map((c) => `<li>${esc(label(c))}${c.n ? `: ${esc(c.title)}` : ""}</li>`).join("")}</ul></details>`;
+    }
+    // Жагсаалттай таараагүй нэрс
+    const names = new Map();
+    found.other.filter((r) => Number(r.l[1]) === Number(cls.grade)).forEach((r) => { const k = nameKey(r.n); const x = names.get(k) || { n: r.n, count: 0, twins: r.twins, d: 0 }; x.count += 1; x.d = Math.max(x.d, r.d); names.set(k, x); });
+    const list = [...names.values()].sort((a, b) => b.d - a.d).slice(0, 60);
+    if (list.length) {
+      html += `<details class="no-print" style="margin-top:14px" ${ui.labOpen ? "open" : ""} id="lab-other"><summary><b>Таараагүй нэр (${list.length})</b></summary>
+        <p class="hint" style="margin:8px 0">Танай сурагч нэрээ өөрөөр бичсэн бол доороос сонгож холбоно уу. Таны сурагч биш бол орхино.</p>
+        <div class="table-wrap"><table class="table"><tbody>${list.map((x) => `<tr><td><b>${esc(x.n)}</b><div class="item-sub">${x.count} дүн · ${new Date(x.d * 1000).toLocaleDateString("mn-MN")}</div></td><td>${x.twins ? '<span class="hint">Ижил нэртэй хэд хэдэн сурагч байна. Нэвтэрч хийвэл зөв орно.</span>' : `<select data-lab-name="${esc(x.n)}" aria-label="${esc(x.n)} хэн бэ"><option value="">Хэн бэ?</option>${studs.map((s) => `<option value="${esc(s.id)}">${esc(s.name)}</option>`).join("")}</select>`}</td></tr>`).join("")}</tbody></table></div></details>`;
+    }
+    const linked = studs.flatMap((s) => (s.labNames || []).map((n) => ({ s, n })));
+    if (linked.length) html += `<p class="hint no-print" style="margin-top:12px">Холбосон нэр: ${linked.map(({ s, n }) => `${esc(n)} → ${esc(s.name)} <button type="button" class="btn btn-ghost btn-sm" data-unlink="${esc(s.id)}" data-name="${esc(n)}">Салгах</button>`).join(" ")}</p>`;
+    return { html, lines };
+  }
+
   function renderGrades() {
     const data = S.load();
     if (!data.classes.length) {
       view.innerHTML = `<div class="card"><div class="card-body">${emptyBox("Анги алга", "Дүн харахын тулд анги үүсгэж, даалгавар илгээнэ үү.", `<a class="btn btn-sm" href="/teacher/classes">Анги үүсгэх</a>`)}</div></div>`;
       return;
     }
+    if (labs.state === "idle") loadLabs();
     if (!classById(data, ui.gradeClassId)) ui.gradeClassId = data.classes[0].id;
     const cls = classById(data, ui.gradeClassId);
     const { studs, assigns, rows } = gradeMatrix(data, cls);
+    const found = matchLabs(data);
+    const showLabs = ui.gradeTab === "labs";
     let table;
+    let lines = [];
     if (!studs.length) {
       table = emptyBox("Энэ ангид сурагч алга", "«Ангиуд» хэсгээс сурагч нэмнэ үү.");
+    } else if (showLabs) {
+      const t = labTable(data, cls, studs, found);
+      table = t.html;
+      lines = t.lines;
     } else {
       const colAvg = assigns.map((_, i) => S.avg(rows.map((r) => r.cells[i])));
-      table = `<div class="table-wrap"><table class="table"><thead><tr><th>Сурагч</th>${assigns.map((a) => `<th class="num" title="${esc(a.title)}">${a.kind === "exam" ? "🧪" : "📝"} ${esc(a.title.length > 16 ? `${a.title.slice(0, 16)}…` : a.title)}</th>`).join("")}<th class="num">Дундаж</th><th class="num">Дасгал</th><th class="num">Оношлогоо</th></tr></thead><tbody>
-        ${rows.map((r) => `<tr><td><div class="who"><span class="avatar sm purple">${esc(S.initials(r.s.name))}</span>${esc(r.s.name)}</div></td>${r.cells.map((c) => `<td class="num"><span class="pill ${S.scoreClass(c)}">${c == null ? "—" : `${c}%`}</span></td>`).join("")}<td class="num"><b>${r.avg == null ? "—" : `${r.avg}%`}</b></td><td class="num">${r.practice == null ? "—" : `${r.practice}%`}</td><td class="num">${r.diag ? `${r.diag.percent}%` : "—"}</td></tr>`).join("")}
-        <tr><td><b>Ангийн дундаж</b></td>${colAvg.map((c) => `<td class="num"><b>${c == null ? "—" : `${c}%`}</b></td>`).join("")}<td class="num"><b>${S.avg(rows.map((r) => r.avg)) ?? "—"}${S.avg(rows.map((r) => r.avg)) == null ? "" : "%"}</b></td><td></td><td></td></tr>
+      const pct = (v) => (v == null ? "—" : `${v}%`);
+      rows.forEach((r) => { r.lab = labAvg(found.mine, r.s.id); });
+      lines = [["Сурагч", ...assigns.map((a) => a.title), "Дундаж", "Дасгал", "Оношлогоо", "Лаборатори"], ...rows.map((r) => [r.s.name, ...r.cells.map((c) => (c == null ? "" : c)), r.avg ?? "", r.practice ?? "", r.diag ? r.diag.percent : "", r.lab ?? ""])];
+      table = `<div class="table-wrap"><table class="table"><thead><tr><th>Сурагч</th>${assigns.map((a) => `<th class="num" title="${esc(a.title)}">${a.kind === "exam" ? "🧪" : "📝"} ${esc(a.title.length > 16 ? `${a.title.slice(0, 16)}…` : a.title)}</th>`).join("")}<th class="num">Дундаж</th><th class="num">Дасгал</th><th class="num">Оношлогоо</th><th class="num">Лаборатори</th></tr></thead><tbody>
+        ${rows.map((r) => `<tr><td><div class="who"><span class="avatar sm purple">${esc(S.initials(r.s.name))}</span>${esc(r.s.name)}</div></td>${r.cells.map((c) => `<td class="num"><span class="pill ${S.scoreClass(c)}">${pct(c)}</span></td>`).join("")}<td class="num"><b>${pct(r.avg)}</b></td><td class="num">${pct(r.practice)}</td><td class="num">${r.diag ? `${r.diag.percent}%` : "—"}</td><td class="num">${pct(r.lab)}</td></tr>`).join("")}
+        <tr><td><b>Ангийн дундаж</b></td>${colAvg.map((c) => `<td class="num"><b>${pct(c)}</b></td>`).join("")}<td class="num"><b>${pct(S.avg(rows.map((r) => r.avg)))}</b></td><td></td><td></td><td class="num"><b>${pct(S.avg(rows.map((r) => r.lab)))}</b></td></tr>
       </tbody></table></div>
       ${assigns.length ? "" : `<p class="hint" style="margin-top:10px">Энэ ангид даалгавар илгээгээгүй байна. «Туслах» хэсгээс илгээнэ үү.</p>`}`;
     }
+    const note = labNote();
     view.innerHTML = `
+      <div class="seg no-print">
+        <button type="button" data-tab="tasks" class="${showLabs ? "" : "active"}">📝 Даалгавар</button>
+        <button type="button" data-tab="labs" class="${showLabs ? "active" : ""}">🔬 Лаборатори</button>
+      </div>
       <div class="card">
         <div class="card-head">
-          <div class="actions"><span>Ангийн дүн</span>
+          <div class="actions"><span>${showLabs ? "Лабораторийн дүн" : "Ангийн дүн"}</span>
             <select id="g-class" class="chip" style="border:1px solid var(--line)" aria-label="Анги">${data.classes.map((c) => `<option value="${c.id}" ${c.id === cls.id ? "selected" : ""}>${esc(c.name)}</option>`).join("")}</select>
           </div>
           <div class="actions no-print">
-            <button type="button" class="btn btn-ghost btn-sm" id="csv" ${studs.length ? "" : "disabled"}>⬇️ CSV татах</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="lab-reload">🔄 Шинэчлэх</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="csv" ${lines.length > 1 ? "" : "disabled"}>⬇️ CSV татах</button>
             <button type="button" class="btn btn-ghost btn-sm" onclick="window.print()">🖨️ Хэвлэх</button>
           </div>
         </div>
-        <div class="card-body">${table}</div>
+        <div class="card-body">${note ? `<p class="hint" style="margin-bottom:10px">${note}</p>` : ""}${table}</div>
       </div>`;
     document.getElementById("g-class").addEventListener("change", (e) => { ui.gradeClassId = e.target.value; renderGrades(); });
-    document.getElementById("csv").addEventListener("click", () => {
-      const head = ["Сурагч", ...assigns.map((a) => a.title), "Дундаж", "Дасгал", "Оношлогоо"];
-      const lines = [head, ...rows.map((r) => [r.s.name, ...r.cells.map((c) => (c == null ? "" : c)), r.avg ?? "", r.practice ?? "", r.diag ? r.diag.percent : ""])];
-      const csv = lines.map((l) => l.map((v) => `"${String(v).replaceAll('"', '""')}"`).join(",")).join("\r\n");
-      const blob = new Blob([`\ufeff${csv}`], { type: "text/csv;charset=utf-8" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = `${cls.name}-dun.csv`;
-      a.click();
-      URL.revokeObjectURL(a.href);
-    });
+    document.getElementById("csv").addEventListener("click", () => saveCsv(`${cls.name}-${showLabs ? "laboratori" : "dun"}.csv`, lines));
+    document.getElementById("lab-reload").addEventListener("click", () => { loadLabs(); window.Sync.now(); });
+    view.querySelectorAll("[data-tab]").forEach((b) => b.addEventListener("click", () => { ui.gradeTab = b.dataset.tab; renderGrades(); }));
+    const other = document.getElementById("lab-other");
+    if (other) other.addEventListener("toggle", () => { ui.labOpen = other.open; });
+    const setNames = (id, fn) => { S.update((d) => { const s = d.students.find((x) => x.id === id); if (s) s.labNames = fn(s.labNames || []); }); renderGrades(); };
+    view.querySelectorAll("[data-lab-name]").forEach((el) => el.addEventListener("change", () => { if (el.value) { setNames(el.value, (l) => [...l, el.dataset.labName]); S.toast("Нэрийг холболоо"); } }));
+    view.querySelectorAll("[data-unlink]").forEach((b) => b.addEventListener("click", () => setNames(b.dataset.unlink, (l) => l.filter((n) => n !== b.dataset.name))));
   }
 
   /* ---------------- Router ---------------- */

@@ -274,7 +274,7 @@
       btn.disabled = true;
       err.textContent = "Шалгаж байна…";
       const bad = await window.Sync.login({ code: cls.code, id: pick.id, pin });
-      if (!bad) { enter(); return; }
+      if (!bad) { enter(); sendLabs(); return; }
       if (me()) return; // хүлээж байхдаа зочноор орсон
       login.error = bad;
       renderLogin();
@@ -1342,15 +1342,40 @@
     document.getElementById("shell").classList.remove("nav-open");
   }
 
-  // Физикийн лаборатори руу ороход сурагчийн анги шууд нээгдэнэ (fizlab "fl_grade"-г уншдаг).
+  // Физикийн лаборатори руу ороход сурагчийн анги шууд нээгдэж (fl_grade), нэр нь бичигдсэн байна (fl_name).
+  const labName = (name) => {
+    const old = mem.get("mta_labname");
+    if (name) { mem.set("fl_name", JSON.stringify(name)); mem.set("mta_labname", name); return; }
+    // Таблет дамжихад өмнөх сурагчийн нэр үлдэхгүй
+    if (old && mem.get("fl_name") === JSON.stringify(old)) mem.set("fl_name", JSON.stringify(""));
+    mem.set("mta_labname", null);
+  };
   document.addEventListener("click", (e) => {
     const link = e.target.closest && e.target.closest('a[href="/fizlab"]');
     if (!link) return;
-    try { localStorage.setItem("fl_grade", String(link.dataset.grade || me().grade)); } catch (err) { /* ignore */ }
+    const st = me();
+    if (!st) return;
+    mem.set("fl_grade", String(link.dataset.grade || st.grade));
+    labName(st.id === GUEST ? "" : st.name);
   });
 
+  // Лабораторийн дүн энэ төхөөрөмж дээр үлдсэн байвал (интернэт тасарсан ч) нэвтэрсэн сурагчийн нэр дээр илгээнэ.
+  async function sendLabs() {
+    const st = me();
+    if (!st || st.id === GUEST || !window.Sync.signedIn()) return;
+    const read = (k) => { try { const v = JSON.parse(mem.get(k) || "[]"); return Array.isArray(v) ? v : []; } catch { return []; } };
+    const keyOf = (r) => `${st.id}|${r.lab}|${r.ts}`;
+    const sent = read("mta_labsent");
+    const rows = read("fl_results").filter((r) => r && r.name === st.name && r.ts && !sent.includes(keyOf(r))).slice(-100);
+    if (!rows.length) return;
+    const res = await window.Sync.call("/api/labs", { rows: rows.map((r) => ({ n: r.name, l: r.lab, s: r.score, m: r.max, lv: r.level, t: r.mins, d: r.ts, g: r.g || 0 })) });
+    if (res.ok) mem.set("mta_labsent", JSON.stringify([...read("mta_labsent"), ...rows.map(keyOf)].slice(-500)));
+  }
+  window.addEventListener("online", sendLabs);
+  window.addEventListener("pageshow", (e) => { if (e.persisted) sendLabs(); });
+
   function renderPhysSoon(st) {
-    view.innerHTML = `<div class="card"><div class="card-body">${emptyBox(`${st.grade}-р ангийн физикийн хичээл удахгүй нэмэгдэнэ`, "Одоогоор 6, 7, 8-р ангийн физик бэлэн байна. Энэ хооронд физикийн лабораторид туршилт хийгээрэй.", '<a class="btn btn-grad" href="/fizlab">🔬 Физик лаборатори нээх</a>')}</div></div>`;
+    view.innerHTML = `<div class="card"><div class="card-body">${emptyBox(`${st.grade}-р ангийн физикийн хичээл удахгүй нэмэгдэнэ`, "Энэ хооронд физикийн лабораторид туршилт хийгээрэй.", '<a class="btn btn-grad" href="/fizlab">🔬 Физик лаборатори нээх</a>')}</div></div>`;
   }
 
   function busy() {
@@ -1359,6 +1384,7 @@
 
   function logout() {
     if (busy() && !confirm("Явцтай ажил хадгалагдахгүй. Гарах уу?")) return;
+    labName("");
     window.Sync.logout();
     mem.set("mta_grade", null);
     location.assign("/student/dashboard");
@@ -1377,6 +1403,7 @@
     // Багш кодыг нь сольсон бол дахин нэвтрэхийг хүснэ. Хийсэн ажил нь хадгалагдсан байгаа.
     window.Sync.onSignedOut = () => { login.error = "Дахин нэвтэрнэ үү."; shown = true; asking = false; if (cleanup) { cleanup(); cleanup = null; } showLogin(); };
     window.Sync.start(() => {
+      sendLabs();
       if (asking) return;
       if (!shown) { show(); return; }
       if (loginShown()) return;
