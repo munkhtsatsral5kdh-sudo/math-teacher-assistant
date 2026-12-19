@@ -41,7 +41,7 @@
   ];
   const ASSESS_MINUTES = 40;
   const PLACEMENT_OFFSETS = [0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 3, 3, 4];
-  const BATTLE_TIMER = { 1: 20, 2: 30, 3: 45 };
+  const { limitOf, points: battlePoints, COUNT: BATTLE_COUNT, MAX: BATTLE_MAX } = window.MBABattle;
   const BOTS = {
     easy: { name: "Робот Бага", acc: 0.5 },
     mid: { name: "Робот Дунд", acc: 0.65 },
@@ -498,7 +498,7 @@
       ${heroHtml(data, st)}
       <nav class="tiles" aria-label="Юу хийх вэ">
         <a class="t1" href="/student/lesson"><b>Хичээл</b><small>Онол, жишээ, бодлого</small>${window.Art.icon.book}</a>
-        <a class="t2" href="/student/battle"><b>Battle</b><small>Роботтой өрсөлд</small>${window.Art.icon.battle}</a>
+        <a class="t2" href="/student/battle"><b>Battle</b><small>Найзтайгаа өрсөлд</small>${window.Art.icon.battle}</a>
         <a class="t3" href="/student/assessment"><b>Түвшин</b><small>Өөрийгөө шалга</small>${window.Art.icon.target}</a>
         ${subj() === "phys" ? `<a class="t4" href="/fizlab"><b>Лаборатори</b><small>Туршилт хий</small>${window.Art.icon.flask}</a>` : `<a class="t4" href="/student/game"><b>Тоглоом</b><small>Мазаалайн аян</small>${window.Art.icon.game}</a>`}
       </nav>
@@ -912,6 +912,7 @@
     const st = me();
     const b = ui.battle;
     if (!b) return renderBattleSetup(st);
+    if (b.phase === "duel") return renderDuel(st, b.room);
     if (b.phase === "end") return renderBattleEnd(st, b);
     return renderBattleRound(st, b);
   }
@@ -920,35 +921,37 @@
     const data = S.load();
     const hist = data.attempts.filter((a) => a.studentId === st.id && a.kind === "battle");
     const wins = hist.filter((a) => a.win).length;
+    const inClass = st.id !== GUEST && window.Sync.signedIn() && Boolean(st.classId);
     view.innerHTML = `
-      <div class="grid grid-2-1">
-        <div class="card"><div class="card-head">⚡ Battle Mode</div><div class="card-body">
-          <p style="margin-top:0">Роботтой ээлжлэн 7 асуултад өрсөлдөнө. Хэн хурдан, зөв хариулна — тэр их оноо авна. Асуултын түвшнээс хамаарч 20, 30, 45 секунд өгнө.</p>
+      <div class="duel-setup">
+        <div class="card"><div class="card-head">👥 Найзтайгаа</div><div class="card-body">
+          <p style="margin-top:0">Хоёр төхөөрөмж дээр ижил ${BATTLE_COUNT} асуултад зэрэг хариулна. Зөв, хурдан хариулсан нь ялна.</p>
+          <div id="duel-rooms"></div>
+          <form id="duel-join" class="form duel-join" novalidate><label class="field">Найз чинь код хэлсэн үү?<input name="code" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="4 оронтой код"></label><button class="btn btn-grad" type="submit">Нэгдэх</button></form>
+          <form id="duel-new" class="form" novalidate><label class="field">Эсвэл өөрөө үүсгэ<select name="topicKey">${Q.topicOptions(st.grade, "", true, B)}</select></label><button class="btn btn-grad" type="submit">⚔️ Тулаан үүсгэх</button></form>
+          <p class="duel-err" id="duel-err" role="alert"></p>
+        </div></div>
+        <div class="card"><div class="card-head">🤖 Роботтой</div><div class="card-body">
+          <p style="margin-top:0">Интернэтгүй ч тоглож болно. ${BATTLE_COUNT} асуулт. Хариулмагц шууд дараагийнх руу орно.</p>
           <form id="battle-form" class="form" novalidate>
-            <div class="form-row">
-              <label class="field">Сэдэв<select name="topicKey">${Q.topicOptions(st.grade, "", true, B)}</select></label>
-              <label class="field">Өрсөлдөгч<select name="bot"><option value="easy">${BOTS.easy.name} (хялбар)</option><option value="mid" selected>${BOTS.mid.name} (дунд)</option><option value="hard">${BOTS.hard.name} (хүнд)</option></select></label>
-            </div>
+            <label class="field">Сэдэв<select name="topicKey">${Q.topicOptions(st.grade, "", true, B)}</select></label>
+            <label class="field">Өрсөлдөгч<select name="bot"><option value="easy">${BOTS.easy.name} (хялбар)</option><option value="mid" selected>${BOTS.mid.name} (дунд)</option><option value="hard">${BOTS.hard.name} (хүнд)</option></select></label>
             <button class="btn btn-grad" type="submit">⚔️ Тулаан эхлүүлэх</button>
           </form>
-        </div></div>
-        <div class="card"><div class="card-head">Миний Battle</div><div class="card-body">
-          <div class="grid grid-2">
-            <div><div class="metric-value">${hist.length}</div><div class="metric-label">Тоглолт</div></div>
-            <div><div class="metric-value">${wins}</div><div class="metric-label">Ялалт</div></div>
-          </div>
-          <p class="hint" style="margin-bottom:0">Ялалт +50 XP, оролцоо +15 XP.</p>
+          <p class="hint" style="margin-bottom:0">Миний Battle: ${hist.length} тоглолт, ${wins} ялалт. Ялалт +50 XP, оролцоо +15 XP.</p>
         </div></div>
       </div>`;
+    bindDuelSetup(st, inClass);
     document.getElementById("battle-form").addEventListener("submit", (e) => {
       e.preventDefault();
       const f = new FormData(e.currentTarget);
       const topicKey = String(f.get("topicKey") || "") || null;
+      if (cleanup) { cleanup(); cleanup = null; }
       ui.battle = {
         phase: "round",
         topicKey,
         bot: String(f.get("bot")),
-        questions: B.buildQuestions({ grade: st.grade, topicKey, count: 7 }),
+        questions: B.buildQuestions({ grade: st.grade, topicKey, count: BATTLE_COUNT }),
         i: 0,
         picks: [],
         me: 0,
@@ -961,9 +964,81 @@
     });
   }
 
+  /* Найзтайгаа тулалдах: өрөө үүсгэх, нэгдэх. Тулаан өөрөө duel.js-д. */
+  const duelQuestions = (bank, o) => bank.buildQuestions({ ...o, count: BATTLE_COUNT }).map(({ text, options, answer, level, topicKey, solution }) => ({ text, options, answer, level, topicKey, solution }));
+  function bindDuelSetup(st, inClass) {
+    let gone = false;
+    let timer = null;
+    let working = false;
+    cleanup = () => { gone = true; clearTimeout(timer); };
+    const err = (t) => { document.getElementById("duel-err").textContent = t; };
+    const enterRoom = async (body) => {
+      if (working) return;
+      working = true;
+      err("⏳ Холбогдож байна…");
+      const r = await window.Duel.open(body, st.id);
+      working = false;
+      if (gone) return;
+      if (r.error) { err(r.error); return; }
+      openRoom(r.room);
+    };
+    document.getElementById("duel-new").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const topicKey = String(new FormData(e.currentTarget).get("topicKey") || "") || null;
+      enterRoom({ do: "create", subject: subj(), grade: st.grade, topicKey, questions: duelQuestions(B, { grade: st.grade, topicKey }) });
+    });
+    document.getElementById("duel-join").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const code = String(new FormData(e.currentTarget).get("code") || "").trim();
+      if (!/^\d{4}$/.test(code)) { err("4 оронтой код бичээрэй."); return; }
+      enterRoom({ do: "join", code });
+    });
+    const list = async () => {
+      if (!document.hidden) {
+        const r = await window.Duel.call({ do: "list" });
+        if (gone) return;
+        const box = document.getElementById("duel-rooms");
+        const html = r.ok && r.body.rooms.length ? `<b>Ангийнхан чинь хүлээж байна:</b>${r.body.rooms.map((x) => `<button type="button" class="duel-room" data-code="${esc(x.code)}"><span><b>${esc(x.name)}</b><small>${x.subject === "phys" ? "Физик" : "Математик"}, ${Number(x.grade)}-р анги</small></span><em>Нэгдэх</em></button>`).join("")}` : "";
+        if (list.html !== html) {
+          list.html = html;
+          box.innerHTML = html;
+          box.querySelectorAll("[data-code]").forEach((b) => b.addEventListener("click", () => enterRoom({ do: "join", code: b.dataset.code })));
+        }
+      }
+      timer = setTimeout(list, 5000);
+    };
+    if (inClass) list();
+    // Тулааны дундуур хуудас дахин ачаалагдсан бол үргэлжлүүлнэ
+    window.Duel.resume(st.id).then((room) => { if (room && !gone && !working) openRoom(room); });
+  }
+  function openRoom(room) {
+    if (cleanup) { cleanup(); cleanup = null; }
+    ui.battle = { phase: "duel", room };
+    renderBattle();
+  }
+  function renderDuel(st, room) {
+    cleanup = window.Duel.mount(view, {
+      room,
+      name: st.id === GUEST ? "Чи" : st.name,
+      initials: S.initials(st.name),
+      inClass: st.id !== GUEST && Boolean(st.classId),
+      onExit: () => { cleanup = null; ui.battle = null; renderBattle(); },
+      onRoom: openRoom,
+      make: (v) => ({ subject: v.subject, grade: v.grade, topicKey: v.topicKey, questions: duelQuestions(v.subject === "phys" ? window.PhysBank : window.MathBank, { grade: v.grade, topicKey: v.topicKey }) }),
+      onEnd: (x) => {
+        ui.battle.over = true;
+        saveAttempt({ kind: "battle", subject: x.subject === "phys" ? "phys" : undefined, grade: x.grade, topicKey: x.topicKey, correct: x.right, total: x.total, percent: Math.round((x.right / x.total) * 100), win: x.win, score: x.score, botScore: x.foeScore });
+        const xp = x.win ? 50 : 15;
+        addXp(xp);
+        renderChrome(S.load(), me());
+        return xp;
+      },
+    });
+  }
+
   function startRound(b) {
     const q = b.questions[b.i];
-    const limit = BATTLE_TIMER[q.level] || 30;
+    const limit = limitOf(q);
     const bot = BOTS[b.bot];
     const botCorrect = Math.random() < bot.acc;
     const wrongs = q.options.map((_, i) => i).filter((i) => i !== q.answer);
@@ -984,12 +1059,12 @@
     const q = b.questions[b.i];
     const r = b.round;
     const bot = BOTS[b.bot];
-    const maxScore = b.questions.length * (100 + 45 * 3);
+    const maxScore = b.questions.length * BATTLE_MAX;
     view.innerHTML = `
       <div class="card mb"><div class="card-body arena">
-        <div class="fighter"><div class="avatar purple">${esc(S.initials(st.name))}</div><div class="item-title">${esc(st.name)}</div><div class="fighter-score">${b.me}</div><div class="hp"><span style="width:${Math.min(100, (b.me / maxScore) * 100 * 2.2)}%"></span></div><div class="item-sub" id="me-status">${r.myPick == null ? "Бодож байна…" : "Хариулсан"}</div></div>
+        <div class="fighter"><div class="avatar purple">${esc(S.initials(st.name))}</div><div class="item-title">${esc(st.name)}</div><div class="fighter-score">${b.me}</div><div class="hp"><span style="width:${(b.me / maxScore) * 100}%"></span></div><div class="item-sub" id="me-status">${r.myPick == null ? "Бодож байна…" : "Хариулсан"}</div></div>
         <div style="text-align:center"><div class="vs">VS</div><div class="item-sub">${b.i + 1} / ${b.questions.length}</div><div class="timer" id="btimer">${r.limit}</div></div>
-        <div class="fighter"><div class="avatar" style="background:#0f172a">🤖</div><div class="item-title">${bot.name}</div><div class="fighter-score">${b.botScore}</div><div class="hp"><span style="width:${Math.min(100, (b.botScore / maxScore) * 100 * 2.2)}%"></span></div><div class="item-sub" id="bot-status">${r.botDone ? "Хариулсан" : "Бодож байна…"}</div></div>
+        <div class="fighter"><div class="avatar" style="background:#0f172a">🤖</div><div class="item-title">${bot.name}</div><div class="fighter-score">${b.botScore}</div><div class="hp"><span style="width:${(b.botScore / maxScore) * 100}%"></span></div><div class="item-sub" id="bot-status">${r.botDone ? "Хариулсан" : "Бодож байна…"}</div></div>
       </div></div>
       <div id="bq">${Q.questionCard(q, b.i, { picked: r.myPick, reveal: r.revealed, total: b.questions.length, clickable: r.myPick == null })}</div>
       ${r.revealed ? `<p class="hint" style="text-align:center;margin-top:10px">Робот: ${r.botPick === q.answer ? "зөв" : "буруу"} хариулсан. Дараагийн асуулт руу шилжиж байна…</p>` : ""}
@@ -1009,8 +1084,7 @@
       r.myTime = (Date.now() - r.startedAt) / 1000;
       btn.classList.add("picked");
       view.querySelectorAll(".opt").forEach((o) => { o.disabled = true; });
-      document.getElementById("me-status").textContent = "Хариулсан";
-      check();
+      finishRound(); // роботыг хүлээлгэхгүй
     }));
 
     const finishRound = () => {
@@ -1018,9 +1092,9 @@
       r.revealed = true;
       if (cleanup) { cleanup(); cleanup = null; }
       b.picks[b.i] = r.myPick;
-      const left = (t) => Math.max(0, r.limit - t);
-      if (r.myPick === q.answer) { b.me += 100 + Math.round(left(r.myTime) * 3); b.myCorrect += 1; }
-      if (r.botDone && r.botPick === q.answer) { b.botScore += 100 + Math.round(left(r.botAt / 1000) * 3); b.botCorrect += 1; }
+      r.botDone = true;
+      if (r.myPick === q.answer) { b.me += battlePoints(q, r.myPick, r.myTime * 1000); b.myCorrect += 1; }
+      if (r.botPick === q.answer) { b.botScore += battlePoints(q, r.botPick, r.botAt); b.botCorrect += 1; }
       renderBattleRound(st, b);
       const h = setTimeout(() => {
         b.i += 1;
@@ -1030,12 +1104,8 @@
           finishBattle(st, b);
         }
         renderBattle();
-      }, 1800);
+      }, r.myPick === q.answer ? 1000 : 2200);
       cleanup = () => clearTimeout(h);
-    };
-
-    const check = () => {
-      if (r.myPick != null && r.botDone) finishRound();
     };
 
     const el = document.getElementById("btimer");
@@ -1043,12 +1113,11 @@
       const elapsed = Date.now() - r.startedAt;
       const left = r.limit - elapsed / 1000;
       el.textContent = Math.max(0, Math.ceil(left));
-      el.classList.toggle("low", left < 6);
+      el.classList.toggle("low", left < 4);
       if (!r.botDone && elapsed >= r.botAt) {
         r.botDone = true;
         const s = document.getElementById("bot-status");
         if (s) s.textContent = "Хариулсан";
-        check();
       }
       if (left <= 0) finishRound();
     };
@@ -1074,7 +1143,7 @@
       <div class="card"><div class="card-head">Асуултын тойм</div><div class="card-body">${b.questions.map((q, i) => Q.questionCard(q, i, { picked: b.picks[i] ?? null, reveal: true, total: b.questions.length })).join("")}</div></div>`;
     renderChrome(S.load(), me());
     document.getElementById("rematch").addEventListener("click", () => {
-      ui.battle = { ...b, phase: "round", questions: B.buildQuestions({ grade: st.grade, topicKey: b.topicKey, count: 7 }), i: 0, picks: [], me: 0, botScore: 0, myCorrect: 0, botCorrect: 0, round: null, result: null };
+      ui.battle = { ...b, phase: "round", questions: B.buildQuestions({ grade: st.grade, topicKey: b.topicKey, count: BATTLE_COUNT }), i: 0, picks: [], me: 0, botScore: 0, myCorrect: 0, botCorrect: 0, round: null, result: null };
       renderBattle();
     });
     document.getElementById("setup").addEventListener("click", () => { ui.battle = null; renderBattle(); });
@@ -1497,7 +1566,7 @@
   }
 
   function busy() {
-    return (ui.task && currentView() === "tasks") || (ui.battle && ui.battle.phase === "round") || (ui.assess && !ui.assess.done);
+    return (ui.task && currentView() === "tasks") || (ui.battle && (ui.battle.phase === "round" || (ui.battle.phase === "duel" && !ui.battle.over))) || (ui.assess && !ui.assess.done);
   }
 
   function logout() {
