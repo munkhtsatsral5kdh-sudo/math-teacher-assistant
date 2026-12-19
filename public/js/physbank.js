@@ -537,7 +537,20 @@
     return out.sort(() => Math.random() - 0.5);
   }
 
+  // Анги нэмэх: physbank7.js зэрэг файлууд үүнийг дуудна.
+  function addGrade(grade, d) {
+    TOPICS[grade] = d.topics;
+    CONTENT_UNITS[grade] = d.units;
+    Object.assign(THEORY, d.theory);
+    Object.assign(LESSON, d.lesson);
+    Object.assign(GLOSS, d.gloss);
+    Object.assign(RAW, d.raw);
+    Object.assign(GEN, d.gen);
+  }
+
   window.PhysBank = {
+    addGrade,
+    helpers: { Q, mcq, ri, pick, fmt },
     GRADES,
     LEVEL_NAMES,
     SUBJECT: "phys",

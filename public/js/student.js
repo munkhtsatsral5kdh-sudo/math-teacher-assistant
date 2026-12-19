@@ -1258,7 +1258,7 @@
   });
 
   function renderPhysSoon(st) {
-    view.innerHTML = `<div class="card"><div class="card-body">${emptyBox(`${st.grade}-р ангийн физикийн хичээл удахгүй нэмэгдэнэ`, "Одоогоор 6-р ангийн физик бэлэн байна. Энэ хооронд физикийн лабораторид туршилт хийгээрэй.", '<a class="btn btn-grad" href="/fizlab">🔬 Физик лаборатори нээх</a>')}</div></div>`;
+    view.innerHTML = `<div class="card"><div class="card-body">${emptyBox(`${st.grade}-р ангийн физикийн хичээл удахгүй нэмэгдэнэ`, "Одоогоор 6, 7-р ангийн физик бэлэн байна. Энэ хооронд физикийн лабораторид туршилт хийгээрэй.", '<a class="btn btn-grad" href="/fizlab">🔬 Физик лаборатори нээх</a>')}</div></div>`;
   }
 
   function busy() {
