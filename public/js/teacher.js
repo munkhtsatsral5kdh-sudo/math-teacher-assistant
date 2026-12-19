@@ -10,6 +10,7 @@
     content: "Нийтлэл оруулах",
     assistant: "Туслах",
     grades: "Дүн",
+    battle: "Ангийн тулаан",
   };
 
   const MODE_META = {
@@ -39,6 +40,7 @@
     content: "/teacher/content",
     assistant: "/teacher/assistant",
     grades: "/teacher/grades",
+    battle: "/teacher/battle",
   };
 
   function currentView() {
@@ -749,7 +751,13 @@
   }
 
   /* ---------------- Router ---------------- */
-  const RENDER = { dashboard: renderDashboard, classes: renderClasses, content: renderContent, assistant: renderAssistant, grades: renderGrades };
+  const RENDER = { dashboard: renderDashboard, classes: renderClasses, content: renderContent, assistant: renderAssistant, grades: renderGrades, battle: renderBoard };
+
+  // Тулаан явж байхад дэлгэцийг дахин зурахгүй
+  function renderBoard() {
+    if (ui.board) return;
+    ui.board = window.Board.mount(view);
+  }
 
   function render() {
     renderChrome();
@@ -775,6 +783,7 @@
 
   function showLogin(message = "") {
     shell.hidden = true;
+    if (ui.board) { ui.board(); ui.board = null; }
     view.innerHTML = "";
     loginBox.hidden = false;
     loginBox.innerHTML = `

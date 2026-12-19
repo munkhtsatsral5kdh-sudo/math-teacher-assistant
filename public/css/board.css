@@ -1,0 +1,31 @@
+/* Ангийн тулаан: самбарын дэлгэц. Ангийн хойд эгнээнээс харагдах том үсэгтэй. */
+.bd { --u: clamp(14px, min(1.5vw, 2.5vh), 30px); display: flex; flex-direction: column; min-height: calc(100vh - 120px); padding: calc(var(--u) * 1.2); border-radius: 24px; background: #123a5c; color: #fff; font-size: var(--u); }
+:fullscreen > .bd { min-height: 100vh; border-radius: 0; }
+:fullscreen { overflow: auto; background: #123a5c; }
+.bd h2 { margin: 0 0 .5em; font-size: 1.5em; color: #fff; }
+.bd p { margin: .4em 0; line-height: 1.45; }
+.bd-top { display: flex; align-items: center; gap: 1em; font-size: 1.1em; } .bd-top span { flex: 1; color: #ffd15c; font-size: .8em; }
+.bd-main { flex: 1; display: grid; align-items: center; padding: 1em 0; }
+.bd-foot { display: flex; gap: .8em; justify-content: center; flex-wrap: wrap; }
+.bd-btn { padding: .65em 1.4em; border: 0; border-radius: 999px; background: #ffd15c; color: #33230a; font: inherit; font-weight: 800; cursor: pointer; } .bd-btn.ghost { background: rgba(255, 255, 255, .16); color: #fff; } .bd-btn:disabled { opacity: .45; cursor: default; } .bd-top .bd-btn { font-size: .7em; }
+.bd-join { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2em; align-items: center; text-align: center; }
+.bd-code { font-size: 8em; line-height: 1.1; font-weight: 900; letter-spacing: .06em; text-indent: .06em; color: #ffd15c; } .bd-site { color: #cfe3f5; }
+.bd-names { display: flex; flex-wrap: wrap; gap: .5em; justify-content: center; } .bd-names span { padding: .35em .8em; border-radius: 999px; background: #1c62c4; font-weight: 700; }
+.bd-names.many { gap: .35em; font-size: .82em; }
+body:has(.bd) .part-switch { display: none; }
+.bd-count { text-align: center; font-size: 14em; line-height: 1; font-weight: 900; color: #ffd15c; }
+.bd-live { display: grid; grid-template-columns: 1fr 15em; gap: 2em; } .bd-live aside { text-align: center; align-self: center; } .bd-live aside p { margin: 0 0 1em; color: #cfe3f5; }
+.bd-big { font-size: 3em; font-weight: 900; line-height: 1.1; font-variant-numeric: tabular-nums; } .bd-late b { color: #ffd15c; font-size: 1.3em; }
+.bd-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .35em; align-content: start; }
+.bd-list li { display: grid; grid-template-columns: 1.8em minmax(0, 1fr) 24% 3.4em; gap: .7em; align-items: center; padding: .35em .8em; border-radius: .7em; background: rgba(255, 255, 255, .1); } .bd-list li:nth-child(-n+3) { background: #1c62c4; }
+.bd-list i { font-style: normal; font-weight: 900; color: #ffd15c; text-align: center; } .bd-list span, .bd-podium span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; } .bd-list b { text-align: right; font-variant-numeric: tabular-nums; }
+.bd-list em { height: .5em; border-radius: 9px; background: rgba(0, 0, 0, .3); overflow: hidden; } .bd-list u { display: block; height: 100%; background: #7ddb9a; }
+.bd-end { display: grid; grid-template-columns: 1fr 1.15fr; gap: 2em; align-items: start; }
+.bd-podium { list-style: none; margin: 0 0 1em; padding: 0; display: grid; gap: .5em; } .bd-podium li { display: grid; grid-template-columns: 1.6em minmax(0, 1fr) auto; gap: .6em; align-items: center; padding: .5em .9em; border-radius: .8em; background: #1c62c4; font-size: 1.15em; } .bd-podium li.r1 { background: #ffd15c; color: #33230a; font-size: 1.5em; } .bd-podium i { font-style: normal; }
+.bd-q { margin-bottom: .6em; padding: .7em 1em; border-radius: .8em; background: #fff; color: #17293a; } .bd-q summary { display: flex; gap: 1em; justify-content: space-between; align-items: center; cursor: pointer; font-weight: 700; list-style: none; } .bd-q summary::-webkit-details-marker { display: none; } .bd-q summary b { flex: 0 0 auto; color: #a8321a; } .bd-tip { color: #cfe3f5; font-size: .85em; }
+@media (max-width: 800px) { .bd-join, .bd-live, .bd-end { grid-template-columns: 1fr; } .bd-code { font-size: 5em; } .bd-count { font-size: 8em; } .bd-list li { grid-template-columns: 1.6em minmax(0, 1fr) 18% 3.2em; } }
+/* Бутархай, язгуур (look.css-тэй ижил) */
+.mf-frac { display: inline-flex; flex-direction: column; align-items: stretch; vertical-align: middle; text-align: center; margin: 1px .16em; line-height: 1.22; font-size: .94em; white-space: nowrap; }
+.mf-n { padding: 0 .22em .06em; border-bottom: .085em solid currentColor; } .mf-d { padding: .08em .22em 0; }
+.mf-root { display: inline-block; position: relative; padding-left: .56em; margin: 0 .1em; white-space: nowrap; line-height: 1.2; } .mf-root > svg { position: absolute; left: 0; top: 0; width: .58em; height: 100%; overflow: visible; } .mf-root > svg path { fill: none; stroke: currentColor; stroke-width: 1.6px; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
+.mf-in { display: inline-block; border-top: 1.6px solid currentColor; padding: .1em .14em 0 .1em; }

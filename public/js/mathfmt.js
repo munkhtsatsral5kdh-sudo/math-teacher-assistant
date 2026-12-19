@@ -174,6 +174,7 @@
 
   if (typeof document !== "undefined") {
     const go = () => {
+      if (document.body.hasAttribute("data-mathmanual")) return; // багшийн хуудас: зөвхөн дуудсан хэсгийг
       format(document.body);
       new MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach((n) => { if (n.isConnected) format(n); })))
         .observe(document.body, { childList: true, subtree: true });

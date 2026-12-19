@@ -498,7 +498,7 @@
       ${heroHtml(data, st)}
       <nav class="tiles" aria-label="Юу хийх вэ">
         <a class="t1" href="/student/lesson"><b>Хичээл</b><small>Онол, жишээ, бодлого</small>${window.Art.icon.book}</a>
-        <a class="t2" href="/student/battle"><b>Battle</b><small>Найзтайгаа өрсөлд</small>${window.Art.icon.battle}</a>
+        <a class="t2" href="/student/battle"><b>Battle</b><small>Найзуудтайгаа өрсөлд</small>${window.Art.icon.battle}</a>
         <a class="t3" href="/student/assessment"><b>Түвшин</b><small>Өөрийгөө шалга</small>${window.Art.icon.target}</a>
         ${subj() === "phys" ? `<a class="t4" href="/fizlab"><b>Лаборатори</b><small>Туршилт хий</small>${window.Art.icon.flask}</a>` : `<a class="t4" href="/student/game"><b>Тоглоом</b><small>Мазаалайн аян</small>${window.Art.icon.game}</a>`}
       </nav>
@@ -924,11 +924,11 @@
     const inClass = st.id !== GUEST && window.Sync.signedIn() && Boolean(st.classId);
     view.innerHTML = `
       <div class="duel-setup">
-        <div class="card"><div class="card-head">👥 Найзтайгаа</div><div class="card-body">
-          <p style="margin-top:0">Хоёр төхөөрөмж дээр ижил ${BATTLE_COUNT} асуултад зэрэг хариулна. Зөв, хурдан хариулсан нь ялна.</p>
+        <div class="card"><div class="card-head">👥 Найзуудтайгаа</div><div class="card-body">
+          <p style="margin-top:0">Хүүхэд бүр өөрийн төхөөрөмж дээр ижил асуултад зэрэг хариулна. Зөв, хурдан хариулсан нь ялна.</p>
           <div id="duel-rooms"></div>
-          <form id="duel-join" class="form duel-join" novalidate><label class="field">Найз чинь код хэлсэн үү?<input name="code" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="4 оронтой код"></label><button class="btn btn-grad" type="submit">Нэгдэх</button></form>
-          <form id="duel-new" class="form" novalidate><label class="field">Эсвэл өөрөө үүсгэ<select name="topicKey">${Q.topicOptions(st.grade, "", true, B)}</select></label><button class="btn btn-grad" type="submit">⚔️ Тулаан үүсгэх</button></form>
+          <form id="duel-join" class="form duel-join" novalidate><label class="field">Найз эсвэл багшийн код<input name="code" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="4 оронтой код"></label><button class="btn btn-grad" type="submit">Нэгдэх</button></form>
+          <form id="duel-new" class="form" novalidate><fieldset class="duel-size"><legend>Эсвэл өөрөө үүсгэ. Хэдүүлээ тулалдах вэ?</legend>${[2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => `<label><input type="radio" name="size" value="${n}" ${n === 2 ? "checked" : ""}><span>${n}</span></label>`).join("")}</fieldset><label class="field">Сэдэв<select name="topicKey">${Q.topicOptions(st.grade, "", true, B)}</select></label><button class="btn btn-grad" type="submit">⚔️ Тулаан үүсгэх</button></form>
           <p class="duel-err" id="duel-err" role="alert"></p>
         </div></div>
         <div class="card"><div class="card-head">🤖 Роботтой</div><div class="card-body">
@@ -984,8 +984,9 @@
     };
     document.getElementById("duel-new").addEventListener("submit", (e) => {
       e.preventDefault();
-      const topicKey = String(new FormData(e.currentTarget).get("topicKey") || "") || null;
-      enterRoom({ do: "create", subject: subj(), grade: st.grade, topicKey, questions: duelQuestions(B, { grade: st.grade, topicKey }) });
+      const form = new FormData(e.currentTarget);
+      const topicKey = String(form.get("topicKey") || "") || null;
+      enterRoom({ do: "create", size: Number(form.get("size")), subject: subj(), grade: st.grade, topicKey, questions: duelQuestions(B, { grade: st.grade, topicKey }) });
     });
     document.getElementById("duel-join").addEventListener("submit", (e) => {
       e.preventDefault();
@@ -998,7 +999,7 @@
         const r = await window.Duel.call({ do: "list" });
         if (gone) return;
         const box = document.getElementById("duel-rooms");
-        const html = r.ok && r.body.rooms.length ? `<b>Ангийнхан чинь хүлээж байна:</b>${r.body.rooms.map((x) => `<button type="button" class="duel-room" data-code="${esc(x.code)}"><span><b>${esc(x.name)}</b><small>${x.subject === "phys" ? "Физик" : "Математик"}, ${Number(x.grade)}-р анги</small></span><em>Нэгдэх</em></button>`).join("")}` : "";
+        const html = r.ok && r.body.rooms.length ? `<b>Ангийнхан чинь хүлээж байна:</b>${r.body.rooms.map((x) => `<button type="button" class="duel-room${x.whole ? " whole" : ""}" data-code="${esc(x.code)}"><span><b>${esc(x.name)}</b><small>${x.subject === "phys" ? "Физик" : "Математик"}, ${Number(x.grade)}-р анги${x.whole ? "" : ` · ${Number(x.size) || 2} хүүхэд`}</small></span><em>Нэгдэх</em></button>`).join("")}` : "";
         if (list.html !== html) {
           list.html = html;
           box.innerHTML = html;
