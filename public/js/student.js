@@ -503,11 +503,11 @@
 
     view.innerHTML = `
       ${heroHtml(data, st)}
-      <nav class="tiles" aria-label="Юу хийх вэ">
+      <nav class="tiles${subj() === "phys" ? " five" : ""}" aria-label="Юу хийх вэ">
         <a class="t1" href="/student/lesson"><b>Хичээл</b><small>Онол, жишээ, бодлого</small>${window.Art.icon.book}</a>
         <a class="t2" href="/student/battle"><b>Battle</b><small>Найзуудтайгаа өрсөлд</small>${window.Art.icon.battle}</a>
         <a class="t3" href="/student/assessment"><b>Түвшин</b><small>Өөрийгөө шалга</small>${window.Art.icon.target}</a>
-        ${subj() === "phys" ? `<a class="t4" href="/fizlab"><b>Лаборатори</b><small>Туршилт хий</small>${window.Art.icon.flask}</a>` : `<a class="t4" href="/student/game"><b>Тоглоом</b><small>Сур харваа, аян</small>${window.Art.icon.game}</a>`}
+        ${subj() === "phys" ? `<a class="t4" href="/fizlab"><b>Лаборатори</b><small>Туршилт хий</small>${window.Art.icon.flask}</a><a class="t5" href="/student/game"><b>Тоглоом</b><small>Баавгай инженер</small>${window.Art.icon.gear}</a>` : `<a class="t4" href="/student/game"><b>Тоглоом</b><small>Сур харваа, аян</small>${window.Art.icon.game}</a>`}
       </nav>
       ${topicsHtml(st, byTopic)}
       ${dailyHtml(data, st)}
@@ -1530,22 +1530,23 @@
 
   // Тоглоом нь математикийнх: Физик рүү сольвол нүүр хуудас руу буцна
   function renderGame() {
-    if (subj() === "phys") { location.replace("/student/dashboard"); return; }
+    const phys = subj() === "phys";
     const st = me();
     const opts = { id: st.id, grade: st.grade, onXp: (n) => { addXp(n); renderChrome(S.load(), me()); } };
-    const games = { sur: window.Sur, ayan: window.Game };
+    const games = phys ? { eng: window.Eng } : { sur: window.Sur, ayan: window.Game };
     const pick = () => {
       if (cleanup) cleanup();
       cleanup = null;
       ui.game = null;
       const A = window.GameArt;
       const sum = (g) => `★ ${Object.values(g.stars(st.id, st.grade)).reduce((a, b) => a + b, 0)} / ${g.count(st.grade) * 3}`;
-      view.innerHTML = `<section class="gh-hero">${A.banner()}<div><h1 aria-label="Сур харваа">${A.logo(["Сур", "харваа"])}</h1><button type="button" class="gh-go" data-game="sur">Тоглох</button></div></section>
-        <h2 class="gh-title">Бүх тоглоом</h2><div class="gh-list">
-          <button type="button" class="gh" data-game="sur" aria-label="Сур харваа">${A.covers.sur()}<i>${sum(games.sur)}</i></button>
-          <button type="button" class="gh" data-game="ayan" aria-label="Мазаалайн аян">${A.covers.ayan()}<i>${sum(games.ayan)}</i></button>
-          <a class="gh" href="/student/battle" aria-label="Battle">${A.covers.battle()}<i>Найзтайгаа</i></a>
-          <a class="gh" href="/student/dashboard#daily" aria-label="Өнөөдрийн сорил">${A.covers.daily()}<i>Өдөр бүр</i></a></div>`;
+      const hero = phys ? ["eng", "Баавгай инженер", ["Баавгай", "инженер"], A.engBanner()] : ["sur", "Сур харваа", ["Сур", "харваа"], A.banner()];
+      const card = (k, name) => `<button type="button" class="gh" data-game="${k}" aria-label="${name}">${A.covers[k]()}<i>${sum(games[k])}</i></button>`;
+      const link = (k, name, href, note) => `<a class="gh" href="${href}" aria-label="${name}">${A.covers[k]()}<i>${note}</i></a>`;
+      view.innerHTML = `<section class="gh-hero">${hero[3]}<div><h1 aria-label="${hero[1]}">${A.logo(hero[2])}</h1><button type="button" class="gh-go" data-game="${hero[0]}">Тоглох</button></div></section>
+        <h2 class="gh-title">Бүх тоглоом</h2><div class="gh-list">${phys
+          ? card("eng", "Баавгай инженер") + link("lab", "Физикийн лаборатори", "/fizlab", "Туршилт хий") + (B.topicsOf(st.grade).length ? link("battle", "Battle", "/student/battle", "Найзтайгаа") : "")
+          : card("sur", "Сур харваа") + card("ayan", "Мазаалайн аян") + link("battle", "Battle", "/student/battle", "Найзтайгаа") + link("daily", "Өнөөдрийн сорил", "/student/dashboard#daily", "Өдөр бүр")}</div>`;
       view.querySelectorAll("[data-game]").forEach((b) => b.addEventListener("click", () => open(b.dataset.game)));
     };
     const open = (k) => {

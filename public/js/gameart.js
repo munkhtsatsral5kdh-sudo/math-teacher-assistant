@@ -4,8 +4,10 @@
   const starSvg = (n) => `<span class="su-stars" role="img" aria-label="${n} од">${[1, 2, 3].map((k) => `<svg viewBox="-11 -11 22 22" class="${k <= n ? "on" : ""}"><path d="${STAR}"/></svg>`).join("")}</span>`;
   const LOCK = '<svg viewBox="0 0 24 24" class="su-lock" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2.600"/><rect x="4.500" y="10.500" width="15" height="11" rx="3" fill="currentColor"/></svg>';
   const BACK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5L8 12L15 19" fill="none" stroke="currentColor" stroke-width="3.200" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const INK = "#1d1048";
   const THEME = {
     day: { sky: ["#3fb4ea", "#a6e3f2", "#fff0b5"], hill: ["#8fa8e0", "#62b59a"], land: ["#b9dc5c", "#5fae4a"], road: "#ffe9a8", edge: "#4c9440" },
+    aqua: { sky: ["#15377f", "#2390b8", "#b9f5d0"], hill: ["#3f78c4", "#2fa79c"], land: ["#37c5a2", "#12788a"], road: "#e9ffd8", edge: "#0d5f74" },
     dusk: { sky: ["#3a1f86", "#d8487f", "#ffb45e"], hill: ["#7a3a97", "#b4447c"], land: ["#f2a04c", "#b5512f"], road: "#ffe0a0", edge: "#a0482b" },
   };
   // Зүүн, баруун тийш үргэлжилсэн уулын хормой
@@ -32,6 +34,10 @@
   const bowArt = '<path d="M-5-36Q4-34 8-24Q20 0 8 24Q4 34-5 36" fill="none" stroke="#6d3314" stroke-width="7" stroke-linecap="round"/><path d="M9-20Q17 0 9 20" fill="none" stroke="#e8a24a" stroke-width="3" stroke-linecap="round"/><path d="M-5-36L-12 0L-5 36" fill="none" stroke="#fff" stroke-width="2"/>';
   const arrowArt = '<path d="M-28 0H12" stroke="#5a2f12" stroke-width="4.500" stroke-linecap="round"/><path d="M8-8L25 0L8 8L12 0Z" fill="#17324d"/><path d="M-34-7L-26 0L-34 7M-27-7L-19 0L-27 7" fill="none" stroke="#e0502c" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/>';
 
+  // Хамгаалалтын малгайтай инженер баавгай
+  const helmet = `<path d="M46 58Q44 4 110 2T174 58Z" fill="#ffc21f" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><path d="M92 4Q88 30 90 56H130Q132 30 128 4Q110-2 92 4Z" fill="#ffe27a" stroke="${INK}" stroke-width="4"/><rect x="32" y="50" width="156" height="17" rx="8.500" fill="#ff9f1c" stroke="${INK}" stroke-width="5"/>`;
+  const engBear = (mood, x = 0, y = 0, w = 220) => bearAt(mood, x, y, w).replace('viewBox="0 0 220 260"', 'viewBox="0 -8 220 268"').replace(/<\/svg>$/, `${helmet}</svg>`);
+
   /* ---------- Чимэг үсэг ---------- */
   // Үсэг бүр бага зэрэг хазайж, бараан хүрээ, зузаан ёроолтой гарна
   function letters(text, x, y, size, fill) {
@@ -43,7 +49,6 @@
     const edge = (w, c) => `fill="${c}" stroke="${c}" stroke-width="${(size * w).toFixed(1)}"`;
     return `<g class="ga-l" font-size="${size}" text-anchor="middle" stroke-linejoin="round">${t(y + size * 0.1, edge(0.3, INK))}${t(y, edge(0.3, INK))}${t(y, edge(0.1, "#fff"))}${t(y, `fill="${fill}"`)}</g>`;
   }
-  const INK = "#1d1048";
   const grad = (id, a, b) => `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset=".15" stop-color="${a}"/><stop offset=".85" stop-color="${b}"/></linearGradient>`;
   let uid = 0;
   function logo(lines) {
@@ -85,6 +90,18 @@
       ${letters("Өнөөдрийн", 200, 308, 62, "url(#cd)")}${letters("сорил", 200, 382, 88, "url(#cd)")}`),
   };
 
+  const gear = (x, y, r, c) => `<g transform="translate(${x} ${y})"><g class="ga-gear">${Array.from({ length: 8 }, (_, i) => `<rect x="${-r * 0.19}" y="${-r * 1.28}" width="${r * 0.38}" height="${r * 0.5}" rx="${r * 0.08}" transform="rotate(${i * 45})" fill="${c}" stroke="${INK}" stroke-width="6"/>`).join("")}<circle r="${r}" fill="${c}" stroke="${INK}" stroke-width="7"/><circle r="${r * 0.42}" fill="#17477e" stroke="${INK}" stroke-width="6"/></g></g>`;
+  const bulb = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><circle r="62" fill="#fff27a" opacity=".35"/><path d="M-17 40Q-18 28-28 18A38 38 0 1 1 28 18Q18 28 17 40Z" fill="#ffe14a" stroke="${INK}" stroke-width="6"/><path d="M-10 36V8L0 16L10 8V36" fill="none" stroke="#e8862a" stroke-width="4" stroke-linejoin="round"/><rect x="-17" y="40" width="34" height="21" rx="6" fill="#b9c6de" stroke="${INK}" stroke-width="6"/><path d="M-22-22Q-14-34 0-35" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/></g>`;
+  const flask = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-17-70V-22L-54 44Q-62 66-38 66H38Q62 66 54 44L17-22V-70Z" fill="#eafcff" stroke="${INK}" stroke-width="8" stroke-linejoin="round"/><path d="M-31 14H31L47 45Q52 58 38 58H-38Q-52 58-47 45Z" fill="#ff4fa0"/><circle cx="-12" cy="38" r="8" fill="#ffc1df"/><circle cx="14" cy="28" r="6" fill="#ffc1df"/><rect x="-25" y="-80" width="50" height="16" rx="7" fill="#ffc21f" stroke="${INK}" stroke-width="7"/></g>`;
+  covers.eng = () => square(grad("ce", "#fff27a", "#ffb01f") + grad("ces", "#0c4f9e", "#27d0b4"), `<rect width="400" height="400" fill="url(#ces)"/>${rays(200, 150, "#fff", 0.16)}
+      ${gear(66, 92, 46, "#ff7a45")}${gear(346, 206, 38, "#9b4dff")}${bulb(338, 78, 1)}<path d="M0 300Q130 246 270 286T400 270V400H0Z" fill="#0f6f80"/>
+      ${out(engBear("yay", 92, 22, 208))}
+      ${letters("Баавгай", 200, 312, 74, "url(#ce)")}${letters("инженер", 200, 384, 72, "url(#ce)")}`);
+  covers.lab = () => square(grad("cf", "#fff27a", "#ffb01f") + grad("cfs", "#6a2be0", "#ff5f9e"), `<rect width="400" height="400" fill="url(#cfs)"/>${rays(130, 160, "#fff", 0.18)}
+      ${flask(112, 168, 1.55)}<circle cx="96" cy="26" r="13" fill="#ffc1df" stroke="${INK}" stroke-width="5"/><circle cx="142" cy="18" r="8" fill="#ffc1df" stroke="${INK}" stroke-width="5"/>
+      ${out(bearAt("hi", 178, 40, 214))}
+      ${letters("Лаборатори", 200, 362, 60, "url(#cf)")}`);
+
   /* Тоглоомын хуудасны том зураг. Баруун тал нь үргэлж харагдана. */
   const banner = () => `<svg class="ga-scene tall" viewBox="0 0 400 480" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${steppe("bt", 340, 480)}${rays(300, 220, "#fff", 0.16)}${cloud(52, 190, 0.42)}<path d="M0 410Q150 360 400 396V480H0Z" fill="#48993f"/>
     ${stand(316, 276, 1.05)}${shot(312, 280, -8, 1.7)}${out(bearAt("aim", 22, 186, 170))}<g transform="translate(181 316) rotate(-14) scale(1.400)">${out(bowArt)}</g></svg>
@@ -93,6 +110,9 @@
     <path d="M846 268Q930 70 1120 118" fill="none" stroke="#fff" stroke-width="6" stroke-dasharray="1 15" stroke-linecap="round"/>
     ${stand(1004, 280, 0.85)}${stand(1120, 128, 0.95)}${shot(1116, 130, 14, 1.5)}
     ${out(bearAt("aim", 664, 136, 214))}<g transform="translate(864 300) rotate(-48) scale(1.750)">${out(bowArt)}</g></svg>`;
+
+  const engBanner = () => `<svg class="ga-scene tall" viewBox="0 0 400 480" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${steppe("et", 350, 480, "aqua")}${rays(200, 260, "#fff", 0.13)}${gear(66, 262, 38, "#ff7a45")}${bulb(336, 244, 0.95)}<path d="M0 410Q150 360 400 396V480H0Z" fill="#0f6f80"/>${out(engBear("yay", 112, 178, 180))}</svg>
+    <svg class="ga-scene wide" viewBox="0 0 1200 430" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">${steppe("ew", 310, 430, "aqua")}${rays(890, 190, "#fff", 0.13)}${gear(726, 92, 46, "#ff7a45")}${gear(1124, 290, 46, "#9b4dff")}${bulb(1080, 106, 1.25)}<path d="M0 376Q300 326 700 370T1200 344V430H0Z" fill="#0f6f80"/>${flask(716, 322, 0.9)}${out(engBear("yay", 762, 60, 264))}</svg>`;
 
   /* ---------- Үеийн зам ---------- */
   /* o: { title: [мөр], about, got: { үе: од }, count, theme, play(i) } */
@@ -129,5 +149,5 @@
     box.querySelectorAll("[data-lv]").forEach((b) => b.addEventListener("click", () => o.play(Number(b.dataset.lv))));
   }
 
-  window.GameArt = { STAR, starSvg, BACK, steppe, cloud, bearAt, face, bowArt, arrowArt, logo, covers, banner, menu };
+  window.GameArt = { STAR, INK, engBear, engBanner, starSvg, BACK, steppe, cloud, bearAt, face, bowArt, arrowArt, logo, covers, banner, menu };
 })();
