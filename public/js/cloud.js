@@ -1,38 +1,25 @@
+// Сайтын сервертэй ярих хэсэг. Өгөгдлийн санд хөтчөөс шууд хандахгүй.
 (function () {
-  let client = null;
-  let ready = null;
-
-  async function config() {
-    if (ready) return ready;
-    ready = fetch("/api/public-config")
-      .then((res) => res.json())
-      .catch(() => ({ configured: false }));
-    return ready;
-  }
-
-  async function db() {
-    const cfg = await config();
-    if (!cfg || !cfg.configured || !window.supabase) return null;
-    if (!client) client = window.supabase.createClient(cfg.url, cfg.anonKey);
-    return client;
-  }
-
   window.Cloud = {
-    async push(data) {
-      const supabase = await db();
-      if (!supabase) return;
-      await supabase.from("app_state").upsert({
-        id: "main",
-        data,
-        updated_at: new Date().toISOString(),
-      });
-    },
-    async pull() {
-      const supabase = await db();
-      if (!supabase) return null;
-      const { data, error } = await supabase.from("app_state").select("data").eq("id", "main").maybeSingle();
-      if (error || !data) return null;
-      return data.data;
+    // { ok, status, body }. status 0 бол интернэт алга.
+    async call(path, body, token) {
+      const ctl = new AbortController();
+      const timer = setTimeout(() => ctl.abort(), 45000);
+      try {
+        const res = await fetch(path, {
+          method: "POST",
+          headers: { "content-type": "application/json", ...(token ? { authorization: `Bearer ${token}` } : {}) },
+          body: JSON.stringify(body || {}),
+          signal: ctl.signal,
+        });
+        let data = null;
+        try { data = await res.json(); } catch { /* хоосон */ }
+        return { ok: res.ok && Boolean(data), status: res.status, body: data || {} };
+      } catch {
+        return { ok: false, status: 0, body: {} };
+      } finally {
+        clearTimeout(timer);
+      }
     },
   };
 })();

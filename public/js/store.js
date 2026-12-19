@@ -1,5 +1,6 @@
 (function () {
-  const KEY = "mba-data-v1";
+  // Багшийн бүтэн өгөгдөл сурагчийн хуудасны хуулбартай холилдохгүй.
+  const KEY = location.pathname.startsWith("/teacher") ? "mba-teacher-v1" : "mba-data-v1";
 
   const empty = () => ({
     teacherName: "Математикийн багш",

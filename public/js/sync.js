@@ -1,121 +1,163 @@
-// Сурагчийн хуудсыг үүлэн санг хүлээлгүй нээх.
-// Эхлээд төхөөрөмжийн хуулбар харагдана. Үүлнээс өгөгдөл ирэх хүртэл юу ч илгээхгүй (хуучин хуулбар шинийг дарахаас сэргийлнэ).
-// Энэ хооронд хийсэн ажлыг (дүн, XP, анги) тэмдэглэж аваад, үүлний шинэ өгөгдөл дээр нэмж илгээнэ.
+// Төхөөрөмж ба серверийн өгөгдлийг тулгах хэсэг (сурагч, багшийн хуудас хоёуланд).
+// 1) Төхөөрөмжийн хуулбар шууд харагдана, серверийнх ардаа орж ирнэ.
+// 2) Зөвхөн ӨӨРЧЛӨЛТӨӨ илгээнэ. Илгээгдээгүй нь дараалалд хадгалагдаж, интернэт ирэхэд явна.
+// 3) Зочны (id = "guest") дүн хаашаа ч явахгүй.
 (function () {
-  const BASE_KEY = "mta_unsynced"; // илгээгээгүй ажил эхлэхийн өмнөх байдал
-  const GRADE_KEY = "mta_grade"; // энэ төхөөрөмж дээр сонгосон анги
+  const TEACHER = location.pathname.startsWith("/teacher");
+  const TOKEN_KEY = TEACHER ? "mta_teacher" : "mta_token";
+  const BASE_KEY = TEACHER ? "mta_tbase" : "mta_base"; // серверээс хамгийн сүүлд ирсэн хувилбар
+  const QUEUE_KEY = "mta_queue"; // илгээх өөрчлөлтүүд: { op, who, token, diff }
+  const GUEST = "guest";
   const S = window.Store;
   const Cloud = window.Cloud;
+  const { LISTS, diff, apply } = window.MBAMerge;
   let synced = false;
 
   const get = (k) => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch { return null; } };
-  const set = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* сан дүүрсэн */ } };
-  const del = (k) => { try { localStorage.removeItem(k); } catch { /* ignore */ } };
+  const set = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+  const del = (k) => localStorage.removeItem(k);
 
-  if (Cloud && typeof Cloud.push === "function") {
-    const push = Cloud.push.bind(Cloud);
-    let last = 0;
-    Cloud.push = async (data) => {
-      if (!synced) return;
-      const n = (last += 1);
-      // Илгээж дуустал тэмдэглэгээг хадгална: хуудас солигдож тасалдвал дараа нь дахин илгээнэ.
-      try { await push(data); if (n === last) del(BASE_KEY); } catch { /* интернэтгүй */ }
-    };
+  const token = () => get(TOKEN_KEY);
+  const who = () => (TEACHER ? "teacher" : localStorage.getItem("mta_student"));
+  function device() {
+    let id = get("mta_device");
+    if (!id) { id = S.uid("d"); set("mta_device", id); }
+    return id;
   }
 
-  const snapshot = (d) => ({
-    attempts: (d.attempts || []).map((x) => x.id),
-    submissions: (d.submissions || []).map((x) => x.id),
-    students: Object.fromEntries((d.students || []).map((x) => [x.id, { xp: x.xp || 0, grade: x.grade, classId: x.classId || null }])),
-  });
+  const isGuestRow = (k, x) => (k === "students" ? x.id === GUEST : x.studentId === GUEST);
+  const part = (d, guest) => {
+    const out = { ...d };
+    LISTS.forEach((k) => { out[k] = (Array.isArray(d[k]) ? d[k] : []).filter((x) => isGuestRow(k, x) === guest); });
+    return out;
+  };
+  const shared = (d) => part(d, false);
+  const withGuest = (d, local) => {
+    const g = part(local, true);
+    const out = { ...d };
+    LISTS.forEach((k) => { out[k] = [...(d[k] || []), ...g[k]]; });
+    return out;
+  };
+  const nothing = () => shared({});
+  const pending = () => (token() && get(BASE_KEY) ? diff(get(BASE_KEY), shared(S.load())) : null);
 
-  // Store.update-ийн оронд: өөрчлөлтийн өмнөх байдлыг илгээж дуустал тэмдэглэж авна.
-  function update(fn) {
-    if (!get(BASE_KEY)) set(BASE_KEY, snapshot(S.load()));
-    return S.update(fn);
+  // Нэвтрээгүй төхөөрөмж дээр хэний ч мэдээлэл үлдэхгүй.
+  function forget() {
+    del(TOKEN_KEY);
+    del(BASE_KEY);
+    S.replace(withGuest(nothing(), S.load()));
   }
+  if (!token()) forget();
+  del("mta_unsynced");
+  del("mta_sent");
 
-  // Үүлний өгөгдөл дээр илгээгээгүй ажлыг нэмнэ. Буцаах утга: { data, changed }
-  function merge(remote, local, base, pickedGrade) {
-    const data = { ...remote };
-    ["classes", "students", "materials", "assignments", "submissions", "attempts"].forEach((k) => { data[k] = Array.isArray(remote[k]) ? [...remote[k]] : []; });
-    data.students = data.students.map((s) => ({ ...s }));
-    const byId = (id) => data.students.find((s) => s.id === id);
-    const mine = local.students.find((s) => s.id === local.currentStudentId) || null;
-    const fallback = byId(remote.currentStudentId) || data.students.find((s) => s.grade >= 6 && s.grade <= 9) || null;
-    let changed = false;
-    let added = null; // үүлэнд шинээр нэмсэн сурагч (XP нь аль хэдийн орсон)
-
-    // Төхөөрөмжийн сурагч үүлэнд байхгүй бол (анх нээсэн үеийн түр сурагч) байгаа сурагчтай нь нэгтгэнэ.
-    const target = (id) => byId(id) || fallback;
-    if (mine) {
-      if (!target(mine.id)) { data.students.push({ ...mine }); added = mine.id; changed = true; }
-      data.currentStudentId = target(mine.id) ? target(mine.id).id : mine.id;
-    }
-
-    if (base) {
-      ["attempts", "submissions"].forEach((k) => {
-        const old = new Set(base[k] || []);
-        const have = new Set(data[k].map((x) => x.id));
-        local[k].forEach((x) => {
-          if (old.has(x.id) || have.has(x.id)) return;
-          const t = target(x.studentId);
-          data[k].push(t ? { ...x, studentId: t.id } : x);
-          changed = true;
-        });
-      });
-      local.students.forEach((s) => {
-        const was = (base.students || {})[s.id];
-        const t = target(s.id);
-        if (!t || (!byId(s.id) && s !== mine)) return;
-        // XP ижил бол өмнөх илгээлт амжилттай очсон гэсэн үг, дахин нэмэхгүй.
-        const sent = added === s.id || (was && (t.xp || 0) === (s.xp || 0));
-        const gained = sent ? 0 : (s.xp || 0) - (was ? was.xp : 0);
-        if (gained > 0) { t.xp = (t.xp || 0) + gained; changed = true; }
-        if (was && s.grade !== was.grade && t.grade !== s.grade) { t.grade = s.grade; changed = true; }
-        if (was && (s.classId || null) !== was.classId) { t.classId = s.classId; changed = true; }
-      });
-    }
-
-    // Өөр төхөөрөмж дээр анги солиход энэ дэлгэцийн анги гэнэт солигдохгүй.
-    const cur = byId(data.currentStudentId);
-    if (cur && pickedGrade >= 6 && pickedGrade <= 9) cur.grade = pickedGrade;
-    return { data, changed };
+  // Шинэ өөрчлөлтийг дараалалд оруулна.
+  function enqueue() {
+    const d = pending();
+    if (!d) return;
+    const now = shared(S.load());
+    set(QUEUE_KEY, [...(get(QUEUE_KEY) || []), { op: S.uid("o"), who: who(), token: token(), diff: d }]);
+    set(BASE_KEY, now);
   }
+  const editQueue = (fn) => set(QUEUE_KEY, fn(get(QUEUE_KEY) || []));
 
-  // Supabase-ийн код хуудсыг саатуулахгүй, ардаа татагдана. Үүлтэй холбогдохын өмнө түүнийг хүлээнэ.
-  function libReady() {
-    const tag = typeof document !== "undefined" && document.getElementById && document.getElementById("sb-lib");
-    if (!tag || window.supabase) return Promise.resolve();
-    return new Promise((done) => {
-      tag.addEventListener("load", done);
-      tag.addEventListener("error", done);
-      setTimeout(done, 60000);
-    });
-  }
-
-  async function pullOnce() {
-    let remote = null;
-    await libReady();
-    try { remote = await Cloud.pull(); } catch { remote = null; }
-    if (!remote || typeof remote !== "object") return false;
-    const { data, changed } = merge(remote, S.load(), get(BASE_KEY), Number(get(GRADE_KEY)));
-    S.replace(data);
+  function accept(body) {
+    const extra = get(BASE_KEY) ? pending() : null;
+    const local = S.load();
+    S.replace(withGuest(extra ? apply(body.state, extra) : body.state, local));
+    set(BASE_KEY, shared(body.state));
+    if (body.pins) window.Sync.pins = body.pins;
+    if (body.codes) window.Sync.codes = body.codes;
     synced = true;
-    if (changed) { set(BASE_KEY, snapshot(remote)); S.save(S.load()); } else del(BASE_KEY);
+    if (window.Sync.onData) window.Sync.onData();
+    return Boolean(extra);
+  }
+
+  // Амжилттай бол true
+  async function syncOnce() {
+    for (let round = 0; round < 5; round += 1) {
+      enqueue();
+      const mine = token();
+      let last = null;
+      for (const item of get(QUEUE_KEY) || []) {
+        if (!item.token) continue; // эзэн нь дахин нэвтрэхийг хүлээнэ
+        const r = await Cloud.call("/api/sync", { op: item.op, device: device(), diff: item.diff }, item.token);
+        if (r.ok || r.status === 400) editQueue((q) => q.filter((x) => x.op !== item.op));
+        else if (r.status === 401) editQueue((q) => q.map((x) => (x.op === item.op ? { ...x, token: null } : x)));
+        else return false;
+        if (r.ok && item.token === mine) last = r;
+      }
+      if (!last) last = await Cloud.call("/api/sync", {}, mine);
+      if (token() !== mine) continue; // энэ хооронд өөр хүн нэвтэрсэн
+      if (last.status === 401 && mine) {
+        enqueue();
+        forget();
+        if (window.Sync.onSignedOut) window.Sync.onSignedOut();
+        return true;
+      }
+      if (!last.ok) return false;
+      if (!accept(last.body)) return true;
+    }
     return true;
   }
 
+  // Нэг төхөөрөмж дээр нэг л тулгалт зэрэг явна (олон цонх нээсэн ч).
+  let chain = Promise.resolve();
+  function sync() {
+    const run = async () => { try { return await syncOnce(); } catch { return false; } };
+    const locks = typeof navigator !== "undefined" && navigator.locks;
+    chain = chain.then(() => (locks ? navigator.locks.request("mta-sync", run) : run()));
+    return chain;
+  }
+  let timer = null;
+  function later(ms) {
+    if (timer) return;
+    timer = setTimeout(async () => {
+      timer = null;
+      if (!(await sync())) later(20000);
+    }, ms);
+  }
+  Cloud.push = () => { if (pending()) later(800); }; // Store.save бүрийн дараа дуудагдана
+  window.addEventListener("online", () => later(500));
+
   window.Sync = {
-    update,
-    merge,
+    GUEST,
+    pins: {},
+    codes: {},
+    onData: null,
+    onSignedOut: null,
+    now: sync,
+    signedIn: () => Boolean(token()),
     isSynced: () => synced,
-    pickGrade: (g) => set(GRADE_KEY, Number(g)),
-    // Амжилттай болтол дахин оролдоно. onDone нь үүлний өгөгдөл орсны дараа нэг удаа дуудагдана.
+    waiting: () => Boolean(pending()) || (get(QUEUE_KEY) || []).some((x) => x.token),
+    call: (path, body) => Cloud.call(path, body, token()),
+    // Амжилттай бол null, үгүй бол алдааны тайлбар
+    async login(body) {
+      const r = await Cloud.call("/api/login", { role: TEACHER ? "teacher" : "student", ...body });
+      if (!r.ok) {
+        if (r.status === 403) return TEACHER ? "Нууц үг буруу байна." : "Код буруу байна. Дахин оролдоорой.";
+        if (r.status === 429) return "Олон удаа буруу оруулсан байна. 15 минутын дараа дахин оролдоорой.";
+        if (r.status === 503 && r.body.error === "setup") return "Сайтын тохиргоо дуусаагүй байна.";
+        return "Интернэт холбогдохгүй байна. Дахин оролдоорой.";
+      }
+      const name = TEACHER ? "teacher" : body.id;
+      forget();
+      set(TOKEN_KEY, r.body.token);
+      if (!TEACHER) localStorage.setItem("mta_student", name);
+      editQueue((q) => q.map((x) => (x.who === name ? { ...x, token: r.body.token } : x)));
+      accept(r.body);
+      later(100);
+      return null;
+    },
+    // Илгээгдээгүй дүн дараалалд үлдэж, дараа нь өөрөө явна.
+    logout() {
+      enqueue();
+      forget();
+      if (!TEACHER) localStorage.removeItem("mta_student");
+    },
     start(onDone) {
-      if (!Cloud || typeof Cloud.pull !== "function") return;
       const attempt = async () => {
-        if (await pullOnce()) onDone();
+        if (await sync()) onDone();
         else setTimeout(attempt, 20000);
       };
       attempt();

@@ -26,6 +26,7 @@
     gradeClassId: null,
     classDetailId: null,
     dashClassId: "",
+    printClassId: null,
     contentGrade: 6,
     planGrade: 6,
   };
@@ -163,7 +164,7 @@
         const cls = classById(data, s.classId);
         return `<tr><td><div class="who"><span class="avatar sm purple">${esc(S.initials(s.name))}</span>${esc(s.name)}</div></td><td>${cls ? esc(cls.name) : `${s.grade}-р анги`}</td><td><span class="pill ${S.scoreClass(a)}">${a == null ? "—" : `${a}%`}</span></td><td><span class="pill ${st.cls}">${st.label}</span></td></tr>`;
       }).join("")}</tbody></table></div>`
-      : emptyBox("Сурагч бүртгэгдээгүй", "Сурагчид «Сурагч» хуудсаар нэвтэрч ангиа сонгоход энд харагдана.");
+      : emptyBox("Сурагч бүртгэгдээгүй", "«Ангиуд» хэсэгт анги үүсгээд сурагчдын нэрийг нэмнэ үү.");
 
     const acts = [
       ...data.submissions.map((s) => {
@@ -223,7 +224,7 @@
     const list = data.classes.length
       ? data.classes.map((c) => {
         const n = studentsOfClass(data, c.id).length;
-        return `<button type="button" class="item ${c.id === ui.classDetailId ? "active" : ""}" data-pick="${c.id}" style="${c.id === ui.classDetailId ? "border-color:var(--primary);background:var(--primary-soft)" : ""}"><div class="item-icon">🏫</div><div class="item-main"><div class="item-title">${esc(c.name)}</div><div class="item-sub">${c.grade}-р анги · ${n} сурагч</div></div></button>`;
+        return `<button type="button" class="item ${c.id === ui.classDetailId ? "active" : ""}" data-pick="${c.id}" style="${c.id === ui.classDetailId ? "border-color:var(--primary);background:var(--primary-soft)" : ""}"><div class="item-icon">🏫</div><div class="item-main"><div class="item-title">${esc(c.name)}</div><div class="item-sub">${c.grade}-р анги · ${n} сурагч</div><div style="font-weight:800;color:var(--primary);margin-top:2px">Ангийн код: <span data-class-code="${c.id}">${window.Sync.codes[c.id] || "…"}</span></div></div></button>`;
       }).join("")
       : emptyBox("Анги алга", "Зүүн талын маягтаар эхний ангиа үүсгэнэ үү.");
 
@@ -235,17 +236,18 @@
         const st = statusOf(data, s);
         const diag = data.attempts.filter((x) => x.studentId === s.id && x.kind === "assessment").sort((x, y) => new Date(y.at) - new Date(x.at))[0];
         const wins = data.attempts.filter((x) => x.studentId === s.id && x.kind === "battle" && x.win).length;
-        return `<tr><td><div class="who"><span class="avatar sm purple">${esc(S.initials(s.name))}</span>${esc(s.name)}</div></td><td class="num"><span class="pill ${S.scoreClass(a)}">${a == null ? "—" : `${a}%`}</span></td><td class="num">${diag ? `${diag.percent}% · ${diag.placement}-р анги` : "—"}</td><td class="num">${wins}</td><td class="num">${s.xp || 0}</td><td><span class="pill ${st.cls}">${st.label}</span></td><td class="num"><button type="button" class="btn btn-danger btn-sm" data-remove-student="${s.id}">Хасах</button></td></tr>`;
+        return `<tr><td><div class="who"><span class="avatar sm purple">${esc(S.initials(s.name))}</span>${esc(s.name)}</div></td><td class="num"><span class="pill ${S.scoreClass(a)}">${a == null ? "—" : `${a}%`}</span></td><td class="num">${diag ? `${diag.percent}% · ${diag.placement}-р анги` : "—"}</td><td class="num">${wins}</td><td class="num">${s.xp || 0}</td><td style="white-space:nowrap"><b data-pin="${esc(s.id)}">${esc(window.Sync.pins[s.id] || "…")}</b> <button type="button" class="btn btn-ghost btn-sm" data-new-pin="${esc(s.id)}">Солих</button></td><td><span class="pill ${st.cls}">${st.label}</span></td><td class="num"><button type="button" class="btn btn-danger btn-sm" data-remove-student="${s.id}">Хасах</button></td></tr>`;
       }).join("");
       detail = `
         <div class="card-head"><span>${esc(cls.name)} · ${cls.grade}-р анги</span><button type="button" class="btn btn-danger btn-sm" id="delete-class">Анги устгах</button></div>
         <div class="card-body">
           <form id="add-student" class="actions" style="margin-bottom:14px" novalidate>
-            <label class="field" style="flex:1;min-width:200px"><span class="sr-only">Сурагчийн нэр</span><input name="name" maxlength="40" placeholder="Сурагчийн нэр (жишээ: Бат-Эрдэнэ Г.)"></label>
+            <label class="field" style="flex:1;min-width:200px"><span class="sr-only">Сурагчийн нэр</span><textarea name="name" rows="3" placeholder="Сурагчийн нэр (жишээ: Бат-Эрдэнэ Г.)&#10;Олон сурагч бол нэг мөрөнд нэг нэр"></textarea></label>
             <button class="btn" type="submit">Сурагч нэмэх</button>
           </form>
           <p class="error" id="student-error" role="alert"></p>
-          ${studs.length ? `<div class="table-wrap"><table class="table"><thead><tr><th>Сурагч</th><th class="num">Дундаж</th><th class="num">Оношлогоо</th><th class="num">Battle ялалт</th><th class="num">XP</th><th>Статус</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>` : emptyBox("Энэ ангид сурагч алга", "Дээрээс нэр нэмэх эсвэл сурагч «Сурагч» хуудсаар нэвтрэхдээ энэ ангийг сонгоно.")}
+          ${studs.length ? `<div class="actions" style="margin-bottom:12px"><button type="button" class="btn btn-ghost btn-sm" id="print-codes">🖨️ Нууц кодыг хэвлэх</button></div>` : ""}
+          ${studs.length ? `<div class="table-wrap"><table class="table"><thead><tr><th>Сурагч</th><th class="num">Дундаж</th><th class="num">Оношлогоо</th><th class="num">Battle ялалт</th><th class="num">XP</th><th>Нууц код</th><th>Статус</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>` : emptyBox("Энэ ангид сурагч алга", "Дээрээс нэр нэмэх эсвэл сурагч «Сурагч» хуудсаар нэвтрэхдээ энэ ангийг сонгоно.")}
         </div>`;
     }
 
@@ -285,13 +287,18 @@
     if (addForm) {
       addForm.addEventListener("submit", (e) => {
         e.preventDefault();
-        const name = String(new FormData(e.currentTarget).get("name") || "").trim();
         const err = document.getElementById("student-error");
-        if (!name) { err.textContent = "Сурагчийн нэрээ оруулна уу."; return; }
-        const d0 = S.load();
-        if (studentsOfClass(d0, cls.id).some((s) => s.name.toLocaleLowerCase("mn") === name.toLocaleLowerCase("mn"))) { err.textContent = "Энэ нэртэй сурагч ангид байна."; return; }
-        S.update((d) => d.students.push({ id: S.uid("s"), name, grade: cls.grade, classId: cls.id, xp: 0, createdAt: new Date().toISOString() }));
-        S.toast(`${name} нэмэгдлээ`);
+        const low = (x) => x.toLocaleLowerCase("mn");
+        const taken = new Set(studentsOfClass(S.load(), cls.id).map((s) => low(s.name)));
+        const names = [];
+        const repeated = [];
+        String(new FormData(e.currentTarget).get("name") || "").split(/\n/).map((x) => x.trim().replace(/\s+/g, " ").slice(0, 40)).filter(Boolean).forEach((x) => {
+          if (taken.has(low(x))) repeated.push(x);
+          else { taken.add(low(x)); names.push(x); }
+        });
+        if (!names.length) { err.textContent = repeated.length ? "Энэ нэртэй сурагч ангид байна." : "Сурагчийн нэрээ оруулна уу."; return; }
+        S.update((d) => names.forEach((name) => d.students.push({ id: S.uid("s"), name, grade: cls.grade, classId: cls.id, xp: 0, createdAt: new Date().toISOString() })));
+        S.toast(`${names.length === 1 ? names[0] : `${names.length} сурагч`} нэмэгдлээ${repeated.length ? `. Давхардсан: ${repeated.join(", ")}` : ""}`);
         renderClasses();
       });
     }
@@ -312,6 +319,19 @@
         renderClasses();
       });
     }
+    const printBtn = document.getElementById("print-codes");
+    if (printBtn) printBtn.addEventListener("click", () => { ui.printClassId = cls.id; renderCodeCards(); });
+    view.querySelectorAll("[data-new-pin]").forEach((b) => b.addEventListener("click", async () => {
+      const st = S.load().students.find((s) => s.id === b.dataset.newPin);
+      if (!st || !confirm(`${st.name}: шинэ нууц код өгөх үү? Хуучин код нь ажиллахаа болино.`)) return;
+      b.disabled = true;
+      const r = await window.Sync.call("/api/pin", { id: st.id });
+      b.disabled = false;
+      if (!r.ok) { S.toast("Солигдсонгүй. Интернэтээ шалгаад дахин оролдоно уу.", "error"); return; }
+      window.Sync.pins[st.id] = r.body.pin;
+      fillCodes();
+      S.toast(`${st.name}: шинэ код ${r.body.pin}`);
+    }));
     view.querySelectorAll("[data-remove-student]").forEach((b) => b.addEventListener("click", () => {
       const d0 = S.load();
       const st = d0.students.find((s) => s.id === b.dataset.removeStudent);
@@ -374,6 +394,26 @@
       S.update((d) => { d.materials = d.materials.filter((m) => m.id !== b.dataset.delMaterial); });
       renderContent();
     }));
+  }
+
+  // Хүүхэд бүрт хайчилж өгөх карт
+  function renderCodeCards() {
+    const data = S.load();
+    const cls = classById(data, ui.printClassId);
+    if (!cls) { ui.printClassId = null; renderClasses(); return; }
+    const studs = studentsOfClass(data, cls.id).sort((x, y) => x.name.localeCompare(y.name, "mn"));
+    view.innerHTML = `
+      <div class="actions no-print" style="margin-bottom:14px"><button type="button" class="btn btn-ghost" id="cards-back">← Буцах</button><button type="button" class="btn" id="cards-print">🖨️ Хэвлэх</button></div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px">${studs.map((s) => `
+        <div style="border:1px dashed #94a3b8;border-radius:8px;padding:12px;break-inside:avoid;background:#fff;color:#111">
+          <div style="font-weight:800;font-size:16px">${esc(s.name)}</div>
+          <div style="font-size:12px;margin:4px 0 8px">${esc(location.host)}</div>
+          <div>Ангийн код: <b data-class-code="${esc(cls.id)}">${esc(window.Sync.codes[cls.id] || "…")}</b></div>
+          <div>Миний нууц код: <b style="font-size:18px" data-pin="${esc(s.id)}">${esc(window.Sync.pins[s.id] || "…")}</b></div>
+          <div style="font-size:12px;margin-top:6px">Кодоо бусдад бүү хэлээрэй.</div>
+        </div>`).join("")}</div>`;
+    document.getElementById("cards-back").addEventListener("click", () => { ui.printClassId = null; renderClasses(); });
+    document.getElementById("cards-print").addEventListener("click", () => window.print());
   }
 
   /* ---------------- Assistant ---------------- */
@@ -628,20 +668,74 @@
     S.update((d) => { d.teacherName = trimmed.slice(0, 40); });
     renderChrome();
   });
-  S.onExternalChange(() => { if (currentView() !== "assistant") render(); });
+  S.onExternalChange(() => { if (window.Sync.signedIn() && !shell.hidden && !ui.printClassId && currentView() !== "assistant") render(); });
 
-  async function boot() {
+  /* ---------------- Нэвтрэх ---------------- */
+  const shell = document.getElementById("shell");
+  const loginBox = document.getElementById("login");
+
+  function showLogin(message = "") {
+    shell.hidden = true;
+    view.innerHTML = "";
+    loginBox.hidden = false;
+    loginBox.innerHTML = `
+      <div class="login-card">
+        <div class="card"><div class="card-head">👩‍🏫 Багш нэвтрэх</div><div class="card-body">
+          <form id="teacher-login" class="form" novalidate>
+            <label class="field">Нууц үг<input name="password" type="password" autocomplete="current-password"></label>
+            <button class="btn btn-grad" type="submit">Нэвтрэх</button>
+            <p class="error" role="alert">${esc(message)}</p>
+          </form>
+        </div></div>
+        <p style="text-align:center;margin-top:14px"><a href="/">← Нүүр хуудас</a></p>
+      </div>`;
+    const form = document.getElementById("teacher-login");
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const err = form.querySelector(".error");
+      const btn = form.querySelector("button");
+      const password = form.elements.password.value;
+      if (!password) { err.textContent = "Нууц үгээ оруулна уу."; return; }
+      btn.disabled = true;
+      err.textContent = "Шалгаж байна…";
+      const bad = await window.Sync.login({ password });
+      btn.disabled = false;
+      if (bad) { err.textContent = bad; return; }
+      open();
+    });
+  }
+
+  function open() {
+    loginBox.hidden = true;
+    loginBox.innerHTML = "";
+    shell.hidden = false;
+    render();
+  }
+
+  // Сервер шинэ сурагчийн кодыг үүсгэмэгц хүснэгтэд нөхнө.
+  function fillCodes() {
+    view.querySelectorAll("[data-pin]").forEach((el) => { el.textContent = window.Sync.pins[el.dataset.pin] || "…"; });
+    view.querySelectorAll("[data-class-code]").forEach((el) => { el.textContent = window.Sync.codes[el.dataset.classCode] || "…"; });
+  }
+
+  document.getElementById("teacher-logout").addEventListener("click", () => {
+    window.Sync.logout();
+    location.assign("/");
+  });
+
+  function boot() {
     if (leaveHash()) return;
     applyPageQuery();
-    if (window.Cloud && typeof window.Cloud.pull === "function") {
-      try {
-        const remote = await window.Cloud.pull();
-        if (remote && typeof remote === "object") S.replace(remote);
-      } catch {
-        /* local copy stays */
-      }
-    }
-    render();
+    window.Sync.onData = fillCodes;
+    window.Sync.onSignedOut = () => showLogin("Нэвтрэх хугацаа дууссан. Дахин нэвтэрнэ үү.");
+    if (!window.Sync.signedIn()) { showLogin(); return; }
+    const before = JSON.stringify(S.load());
+    open();
+    window.Sync.start(() => {
+      if (!window.Sync.signedIn() || JSON.stringify(S.load()) === before) return;
+      const typing = view.contains(document.activeElement) && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
+      if (!typing && !ui.draft && !ui.printClassId) render();
+    });
   }
 
   boot();
