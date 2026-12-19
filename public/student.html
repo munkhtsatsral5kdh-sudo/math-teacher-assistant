@@ -13,9 +13,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/app.css?v=lines1">
   <link rel="stylesheet" href="/css/look.css?v=6">
-  <link rel="stylesheet" href="/css/sur.css?v=4">
+  <link rel="stylesheet" href="/css/sur.css?v=6">
   <link rel="stylesheet" href="/css/reading.css?v=1">
   <style>
+    .brand-img { border-radius: 11px; background: #fff; }
     .subj-switch { display: inline-flex; gap: 4px; padding: 3px; margin-left: 10px; border-radius: 999px; background: var(--primary-soft, #ede9fe); }
     .subj-switch button { border: 0; background: transparent; padding: 6px 12px; border-radius: 999px; font: inherit; font-size: 13px; font-weight: 800; color: var(--muted, #64748b); cursor: pointer; white-space: nowrap; }
     .subj-switch i { font-style: normal; }
@@ -28,9 +29,7 @@
   <div class="shell" id="shell" hidden>
     <aside class="sidebar" id="sidebar">
       <a class="brand" href="/">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 32 32" width="20" height="20"><path d="M6 25 L16 7 L26 25" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M10.5 18.5 H21.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
-        </span>
+        <img class="brand-img" src="/logo-small.png" alt="" width="38" height="38">
         Багшийн туслах
       </a>
       <div class="me">
@@ -90,11 +89,12 @@
   <script src="/js/curriculum.js"></script>
   <script src="/js/glossary-math.js?v=9"></script>
   <script src="/js/bank.js?v=phys1"></script>
-  <script src="/js/physbank.js?v=2"></script>
+  <script src="/js/physbank.js?v=3"></script>
   <script src="/js/physbank7.js?v=1"></script>
   <script src="/js/physbank8.js?v=1"></script>
   <script src="/js/physbank9.js?v=1"></script>
-  <script src="/js/store.js?v=4"></script>
+  <script src="/js/physmore.js?v=1"></script>
+  <script src="/js/store.js?v=date1"></script>
   <script src="/js/merge.js?v=1"></script>
   <script src="/js/sync.js?v=3"></script>
   <script src="/js/quiz.js?v=phys1"></script>
@@ -103,11 +103,11 @@
   <script src="/js/stbank.js?v=4"></script>
   <script src="/js/geval.js?v=2"></script>
   <script src="/js/nunit.js?v=3"></script>
-  <script src="/js/daily.js?v=1"></script>
+  <script src="/js/daily.js?v=2"></script>
   <script src="/js/offline.js?v=1"></script>
   <script src="/js/mathfmt.js?v=2"></script>
   <script src="/js/art.js?v=11"></script>
-  <script src="/js/gameart.js?v=3"></script>
+  <script src="/js/gameart.js?v=4"></script>
   <script src="/js/gamecore.js?v=1"></script>
   <script src="/js/gamelevels.js?v=1"></script>
   <script src="/js/game.js?v=2"></script>
@@ -121,7 +121,7 @@
   <script src="/js/duel.js?v=2"></script>
   <script src="/js/readbank.js?v=1"></script>
   <script src="/js/reading.js?v=1"></script>
-  <script src="/js/student.js?v=home5"></script>
+  <script src="/js/student.js?v=split3"></script>
   <script>
     document.querySelectorAll(".part-switch a").forEach((a) => {
       if (a.getAttribute("href") === location.pathname) a.classList.add("active");

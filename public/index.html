@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/app.css?v=lines1">
   <link rel="stylesheet" href="/css/look.css?v=6">
-  <link rel="stylesheet" href="/css/sur.css?v=4">
+  <link rel="stylesheet" href="/css/sur.css?v=6">
   <link rel="stylesheet" href="/css/home.css?v=1">
 </head>
 <body class="hm">
@@ -29,9 +29,9 @@
         <a class="hm-pic" href="/student/dashboard?subject=math" aria-label="Математик"><span data-subj="math"></span></a>
         <ul>
           <li><a href="/student/lesson?subject=math"><svg data-i="book" viewBox="0 0 24 24" aria-hidden="true"></svg>Хичээл, бодлого</a></li>
-          <li><a href="/student/game?subject=math&amp;play=sur"><svg data-i="game" viewBox="0 0 24 24" aria-hidden="true"></svg>Сур харваа</a></li>
-          <li><a href="/student/game?subject=math&amp;play=ayan"><svg data-i="game" viewBox="0 0 24 24" aria-hidden="true"></svg>Мазаалайн аян</a></li>
+          <li><a href="/student/game?subject=math"><svg data-i="game" viewBox="0 0 24 24" aria-hidden="true"></svg>Тоглоом</a></li>
           <li><a href="/student/battle?subject=math"><svg data-i="bolt" viewBox="0 0 24 24" aria-hidden="true"></svg>Найзтайгаа Battle</a></li>
+          <li><a href="/student/assessment?subject=math"><svg data-i="target" viewBox="0 0 24 24" aria-hidden="true"></svg>Түвшнээ шалгах</a></li>
         </ul>
         <a class="gh-go" href="/student/dashboard?subject=math" aria-label="Математик рүү орох">Орох</a>
       </section>
@@ -39,8 +39,8 @@
         <a class="hm-pic" href="/student/dashboard?subject=phys" aria-label="Физик"><span data-subj="phys"></span></a>
         <ul>
           <li><a href="/student/lesson?subject=phys"><svg data-i="book" viewBox="0 0 24 24" aria-hidden="true"></svg>Хичээл, бодлого</a></li>
+          <li><a href="/student/game?subject=phys"><svg data-i="game" viewBox="0 0 24 24" aria-hidden="true"></svg>Тоглоом</a></li>
           <li><a href="/fizlab"><svg data-i="flask" viewBox="0 0 24 24" aria-hidden="true"></svg>Лабораторийн туршилт</a></li>
-          <li><a href="/student/game?subject=phys&amp;play=eng"><svg data-i="game" viewBox="0 0 24 24" aria-hidden="true"></svg>Баавгай инженер</a></li>
           <li><a href="/student/battle?subject=phys"><svg data-i="bolt" viewBox="0 0 24 24" aria-hidden="true"></svg>Найзтайгаа Battle</a></li>
         </ul>
         <a class="gh-go" href="/student/dashboard?subject=phys" aria-label="Физик рүү орох">Орох</a>
@@ -76,7 +76,7 @@
   <footer class="hm-foot">Мөнгөнморьт сумын ЕБС</footer>
 
   <script src="/js/art.js?v=11"></script>
-  <script src="/js/gameart.js?v=3"></script>
+  <script src="/js/gameart.js?v=4"></script>
   <script>
     (function () {
       var A = window.GameArt;
@@ -89,6 +89,7 @@
         bolt: "M13 2L4 14H11L10 22L20 9H13Z",
         flask: "M9 3H15M10 3V9L4.500 18A2 2 0 0 0 6 21H18A2 2 0 0 0 19.500 18L14 9V3M7.500 14H16.500",
         check: "M4 12.500L9.500 18L20 6.500",
+        target: "M12 4A8 8 0 1 0 12 20A8 8 0 1 0 12 4ZM12 9A3 3 0 1 0 12 15A3 3 0 1 0 12 9Z",
         star: "M12 3L14.700 8.800L21 9.600L16.400 14L17.600 20.300L12 17.200L6.400 20.300L7.600 14L3 9.600L9.300 8.800Z"
       };
       document.querySelectorAll("[data-i]").forEach(function (e) { e.innerHTML = '<path d="' + I[e.getAttribute("data-i")] + '"/>'; });

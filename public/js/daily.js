@@ -1,4 +1,4 @@
-// «Өнөөдрийн сорил»: өдөр бүр 1 математик, 1 физикийн бодлого, 1 баримт.
+// «Өнөөдрийн сорил»: хичээл тус бүрд өдөр бүр 2 бодлого, 1 баримт.
 // Бодлого: [асуулт, [зөв хариу, буруу, буруу, буруу], тайлбар]. Зөв хариу үргэлж эхэнд, харуулахдаа холино.
 // Шинэ бодлогыг жагсаалтын ард нэмнэ. ALL: бүх анги, UP: зөвхөн 8, 9-р анги.
 (function () {
@@ -160,11 +160,12 @@
     today: () => dayKey(dayNo()),
     dayNo,
     dayKey,
-    forDay(grade, n = dayNo()) {
+    forDay(grade, phys, n = dayNo()) {
       const pool = (all, up) => (Number(grade) >= 8 ? [...up, ...all] : all);
       const at = (list, shift) => list[(n + shift) % list.length];
       const [icon, text] = at(FACTS, 0);
-      return { questions: [mixed(at(pool(MATH_ALL, MATH_UP), 0), n), mixed(at(pool(PHYS_ALL, PHYS_UP), 0), n)], fact: { icon, text } };
+      const list = phys ? pool(PHYS_ALL, PHYS_UP) : pool(MATH_ALL, MATH_UP);
+      return { questions: [0, Math.floor(list.length / 2)].map((shift) => mixed(at(list, shift), n)), fact: { icon, text } };
     },
     // done: бодсон өдрүүд ("2026-12-19"). Өнөөдөр хараахан бодоогүй бол өчигдрөөс тоолно.
     streak(done, n = dayNo()) {

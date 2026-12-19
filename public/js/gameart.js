@@ -102,6 +102,10 @@
       ${out(bearAt("hi", 178, 40, 214))}
       ${letters("Лаборатори", 200, 362, 60, "url(#cf)")}`);
 
+  covers.games = (phys) => square(grad("cg", "#fff27a", "#ffb01f") + grad("cgs", "#7a1fd0", "#ff5f7e"), `<rect width="400" height="400" fill="url(#cgs)"/>${rays(200, 160, "#fff", 0.18)}
+      ${phys ? `${gear(70, 96, 46, "#ffb01f")}${bulb(336, 84, 1)}${gear(340, 214, 36, "#27d0b4")}${out(engBear("yay", 94, 34, 212))}` : `${cube(66, 108, 1.12, -12, "+7", "#22b35e", "#12743b")}${cube(338, 92, 1.12, 11, "×2", "#2f7ff0", "#1440a8")}${cube(340, 214, 0.95, -7, "√9", "#ff8a1f", "#b8520a")}${out(bearAt("yay", 94, 34, 212))}`}
+      ${letters("Тоглоом", 200, 358, 80, "url(#cg)")}`);
+
   /* Тоглоомын хуудасны том зураг. Баруун тал нь үргэлж харагдана. */
   const banner = () => `<svg class="ga-scene tall" viewBox="0 0 400 480" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${steppe("bt", 340, 480)}${rays(300, 220, "#fff", 0.16)}${cloud(52, 190, 0.42)}<path d="M0 410Q150 360 400 396V480H0Z" fill="#48993f"/>
     ${stand(316, 276, 1.05)}${shot(312, 280, -8, 1.7)}${out(bearAt("aim", 22, 186, 170))}<g transform="translate(181 316) rotate(-14) scale(1.400)">${out(bowArt)}</g></svg>

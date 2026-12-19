@@ -526,7 +526,7 @@
     const seen = new Set();
     const push = (p, k, src) => { if (out.length < count && !seen.has(p.text)) { seen.add(p.text); out.push(instantiate(p, grade, k, src)); } };
     // Сангаас ихэнхийг, тоон үүсгэгчээс заримыг авна.
-    const fromBank = genKeys.length ? Math.ceil(count * 0.6) : count;
+    const fromBank = genKeys.length ? Math.ceil(count * (topicKey && VARIED.has(topicKey) ? 0.4 : 0.6)) : count;
     bank.slice(0, fromBank).forEach(({ p, k }) => push(p, k, "bank"));
     for (let guard = 0; out.length < count && genKeys.length && guard < count * 30; guard += 1) {
       const k = pick(genKeys);
@@ -535,6 +535,12 @@
     }
     bank.slice(fromBank).forEach(({ p, k }) => push(p, k, "bank"));
     return out.sort(() => Math.random() - 0.5);
+  }
+
+  // physmore.js: оролдлого бүрд солигддог асуулттай сэдвүүд. Тэднээс тогтмол асуултыг цөөн авна.
+  const VARIED = new Set();
+  function addVaried(gen) {
+    Object.keys(gen).forEach((k) => { if (!GEN[k]) { GEN[k] = gen[k]; VARIED.add(k); } });
   }
 
   // Анги нэмэх: physbank7.js зэрэг файлууд үүнийг дуудна.
@@ -550,6 +556,7 @@
 
   window.PhysBank = {
     addGrade,
+    addVaried,
     helpers: { Q, mcq, ri, pick, fmt },
     GRADES,
     LEVEL_NAMES,

@@ -480,7 +480,7 @@
             <div class="form-row">
               <label class="field">Асуултын тоо<select name="count">${(isExam ? [10, 15, 20] : [5, 10, 15]).map((n) => `<option ${n === (isExam ? 15 : 10) ? "selected" : ""}>${n}</option>`).join("")}</select></label>
               ${isExam ? `<label class="field">Хугацаа<select name="minutes">${[20, 30, 40, 45].map((n) => `<option value="${n}" ${n === 40 ? "selected" : ""}>${n} минут</option>`).join("")}</select></label>` : ""}
-              <label class="field">Дуусах огноо<input type="date" name="due" value="${todayIso(isExam ? 1 : 3)}" min="${todayIso(0)}"></label>
+              <label class="field">Дуусах огноо<input type="date" name="due" value="${todayIso(isExam ? 1 : 3)}" min="${todayIso(0)}"><span class="hint" style="font-weight:500">Зөв хариу сурагчдад энэ өдрийн маргааш нээгдэнэ.</span></label>
             </div>
             <label class="field">Гарчиг <span class="hint">хоосон бол сэдвээр нэрлэнэ</span><input name="title" maxlength="80" placeholder="${isExam ? "Жишээ: I улирлын шалгалт" : "Жишээ: Гэрийн даалгавар №3"}"></label>
             <button class="btn ${meta.btn}" type="submit">${meta.action}</button>

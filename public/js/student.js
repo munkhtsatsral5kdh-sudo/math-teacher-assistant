@@ -33,7 +33,7 @@
     assessment: "Оношлогоо",
     stats: "Дүн & Статистик",
     game: "Тоглоом",
-    read: "Монгол хэл",
+    read: "Уншаад ойлгоё",
   };
 
   const ASSESS_LEVELS = [
@@ -139,13 +139,34 @@
     return data.assignments.filter((a) => a.classId === st.classId).sort((x, y) => new Date(y.createdAt) - new Date(x.createdAt));
   }
 
+  const subjOfTask = (a) => (isPhysKey(a.topicKey || ((a.questions || [])[0] || {}).topicKey) ? "phys" : "math");
+  const mySubjTasks = (data, st) => myAssignments(data, st).filter((a) => subjOfTask(a) === subj());
+  // Нөгөө хичээлийн хийгээгүй даалгаврыг хүүхэд алдахгүй
+  function otherTasksHtml(data, st) {
+    const n = myAssignments(data, st).filter((a) => subjOfTask(a) !== subj() && !mySubmission(data, st, a.id)).length;
+    const o = subj() === "phys" ? ["math", "Математикийн"] : ["phys", "Физикийн"];
+    return n ? `<a class="other-tasks" href="/student/assignments?subject=${o[0]}"><b>${o[1]} ${n} даалгавар хүлээж байна</b><span>Үзэх →</span></a>` : "";
+  }
+
   function mySubmission(data, st, assignmentId) {
     return data.submissions.find((s) => s.studentId === st.id && s.assignmentId === assignmentId) || null;
   }
 
+  // Одоо сонгосон хичээлийн ажлууд. Устгагдсан даалгаврын хичээл мэдэгдэхгүй тул хоёуланд нь харагдана
+  function myWork(data, st) {
+    const daily = new Set(myDaily(data, st.id));
+    const mine = data.attempts.filter((a) => a.studentId === st.id && (a.kind === "daily" ? daily.has(a) : (a.subject || (isPhysKey(a.topicKey) ? "phys" : "math")) === subj()));
+    const subs = data.submissions.filter((s) => {
+      const a = s.studentId === st.id && data.assignments.find((x) => x.id === s.assignmentId);
+      return s.studentId === st.id && (!a || subjOfTask(a) === subj());
+    });
+    const avg = S.avg([...subs, ...mine.filter((a) => !["battle", "daily"].includes(a.kind))].map((x) => x.percent));
+    return { mine, subs, avg };
+  }
+
   function myMaterials(data, st, topicKey = null) {
     return data.materials
-      .filter((m) => Number(m.grade) === Number(st.grade) && (!st.classId || !m.classId || m.classId === st.classId) && (!topicKey || m.topicKey === topicKey))
+      .filter((m) => Number(m.grade) === Number(st.grade) && (!st.classId || !m.classId || m.classId === st.classId) && (topicKey ? m.topicKey === topicKey : isPhysKey(m.topicKey) === (subj() === "phys")))
       .sort((x, y) => new Date(y.createdAt) - new Date(x.createdAt));
   }
 
@@ -204,6 +225,14 @@
     if (loginShown() && !me()) renderLogin();
   }
 
+  // Нэвтрэх дэлгэцийн хүрээ: талын зураг, лого, мазаалай
+  const loginFrame = (inner, title = "Сайн уу!") => `<div class="lg-sky">${window.GameArt.homeSky()}</div>
+      <div class="lg">
+        <a class="lg-logo" href="/"><img src="/logo-small.png" alt="" width="48" height="48">Багшийн туслах</a>
+        <div class="lg-top"><h1 aria-label="${title}">${window.GameArt.logo([title])}</h1>${window.Art.bear("hi")}</div>
+        ${inner}
+      </div>`;
+
   function renderLogin() {
     document.getElementById("shell").hidden = true;
     const box = document.getElementById("login");
@@ -240,20 +269,12 @@
         </form>`;
     }
 
-    box.innerHTML = `
-      <div class="login-card">
-        <a class="brand" href="/" style="color:var(--ink);border:0;padding:0 0 16px;justify-content:center">
-          <span class="brand-mark" aria-hidden="true" style="color:var(--primary)"><svg viewBox="0 0 32 32" width="20" height="20"><path d="M6 25 L16 7 L26 25" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M10.5 18.5 H21.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span>
-          Багшийн туслах
-        </a>
-        <div class="card"><div class="card-head">Багшийн сурагч</div><div class="card-body">${body}</div></div>
-        ${pick ? "" : `<div class="card" style="margin-top:14px"><div class="card-head">Зочин</div><div class="card-body">
-          <p class="hint" style="margin-top:0">Кодгүй бол зочноор бүгдийг ашиглаж болно. Дүн чинь зөвхөн энэ төхөөрөмжид үлдэнэ, багшид очихгүй.</p>
-          <div class="hint" style="font-weight:800;margin-bottom:8px">Ангиа сонго:</div>
-          <div class="actions">${[6, 7, 8, 9].map((g) => `<button type="button" class="btn btn-ghost" data-guest="${g}">${g}-р анги</button>`).join("")}</div>
-        </div></div>`}
-        <p style="text-align:center;margin-top:14px"><a href="/">← Нүүр хуудас</a></p>
-      </div>`;
+    box.innerHTML = loginFrame(`<div class="lg-cards${pick ? " one" : ""}">
+        <section class="lg-card"><h2>${pick || cls ? "Нэвтрэх" : "Ангийн кодтой"}</h2>${pick || cls ? "" : "<p>Дүн чинь багшид чинь харагдана.</p>"}${body}</section>
+        ${pick ? "" : `<section class="lg-card"><h2>Зочноор</h2><p>Кодгүй бол ангиа сонгоод шууд ор. Дүн чинь зөвхөн энэ төхөөрөмжид үлдэнэ.</p>
+          <div class="lg-grades">${[6, 7, 8, 9].map((g) => `<button type="button" data-guest="${g}" aria-label="${g}-р анги"><b>${g}</b>-р анги</button>`).join("")}</div></section>`}
+      </div>
+      <a class="lg-home" href="/">← Нүүр хуудас</a>`);
 
     const on = (id, fn) => { const el = document.getElementById(id); if (el) el.addEventListener("click", fn); };
     on("l-no", () => { login.pick = null; login.error = ""; renderLogin(); });
@@ -304,12 +325,10 @@
     document.getElementById("shell").hidden = true;
     const box = document.getElementById("login");
     box.hidden = false;
-    box.innerHTML = `
-      <div class="login-card"><div class="card"><div class="card-body">
-        <p style="font-size:18px;font-weight:800;text-align:center;margin:4px 0 16px">Чи ${esc(st.name)} мөн үү?</p>
+    box.innerHTML = loginFrame(`<div class="lg-cards one"><section class="lg-card">
+        <h2>Чи ${esc(st.name)} мөн үү?</h2>
         <div class="form"><button type="button" class="btn btn-grad" id="l-yes">Тийм, үргэлжлүүлье</button>
-        <button type="button" class="btn btn-ghost" id="l-no">Үгүй, би өөр хүүхэд</button></div>
-      </div></div></div>`;
+        <button type="button" class="btn btn-ghost" id="l-no">Үгүй, би өөр хүүхэд</button></div></section></div>`);
     document.getElementById("l-yes").addEventListener("click", () => { touch(); onYes(); });
     document.getElementById("l-no").addEventListener("click", () => { window.Sync.logout(); mem.set("mta_grade", null); onYes(); });
   }
@@ -346,7 +365,8 @@
         if (b.dataset.subj === "mon") { location.assign(PAGES.read); return; }
         setSubj(b.dataset.subj);
         if (currentView() === "read") { location.assign(PAGES.home); return; }
-        Object.assign(ui, { topicKey: null, practice: null, example: null, battle: null, assess: null, geval: null, nunit: null, lessonPart: "theory" });
+        history.replaceState(null, "", location.pathname); // хаяг дахь хуучин ?subject= шинэчлэхэд буцааж солихоос сэргийлнэ
+        Object.assign(ui, { game: null, task: null, topicKey: null, practice: null, example: null, battle: null, assess: null, geval: null, nunit: null, lessonPart: "theory" });
         render();
       });
     });
@@ -357,7 +377,7 @@
     document.getElementById("topbar-title").textContent = TITLES[v];
     document.title = `${TITLES[v]} · Багшийн туслах`;
     document.querySelectorAll(".nav a[data-view]").forEach((a) => a.classList.toggle("active", a.dataset.view === v));
-    const pending = myAssignments(data, st).filter((a) => !mySubmission(data, st, a.id)).length;
+    const pending = mySubjTasks(data, st).filter((a) => !mySubmission(data, st, a.id)).length;
     const badge = document.getElementById("task-badge");
     badge.hidden = pending === 0;
     badge.textContent = pending;
@@ -365,11 +385,15 @@
 
   /* ---------------- Home ---------------- */
   /* ---------------- Өнөөдрийн сорил ---------------- */
-  // Хариулт нь mta_daily-д хадгалагдана: { id, day, grade, a: [0-р хариулт, 1-р хариулт] }. Хоёуланг бодоход дүн нэг удаа бичигдэнэ.
-  const dailyDays = (data, id) => data.attempts.filter((a) => a.studentId === id && a.kind === "daily").map((a) => a.variant);
+  // Хариулт нь mta_daily_math, mta_daily_phys-д хадгалагдана: { id, day, grade, a: [0-р хариулт, 1-р хариулт] }. Хоёуланг бодоход дүн нэг удаа бичигдэнэ.
+  // Хичээл тус бүр өөрийн сорилтой. 2026.12.19-өөс өмнөх бүртгэл хоёр хичээлийнх байсан тул хоёуланд нь тооцно.
+  const OLD_DAILY = /^daily-.*-\d{4}-\d\d-\d\d$/;
+  const myDaily = (data, id) => data.attempts.filter((a) => a.studentId === id && a.kind === "daily" && (OLD_DAILY.test(a.id) || (a.subject || "math") === subj()));
+  const dailyDays = (data, id) => myDaily(data, id).map((a) => a.variant);
+  const dailyKey = () => `mta_daily_${subj()}`;
   function dailyState(st) {
     let v = null;
-    try { v = JSON.parse(mem.get("mta_daily") || "null"); } catch { /* ignore */ }
+    try { v = JSON.parse(mem.get(dailyKey()) || "null"); } catch { /* ignore */ }
     const day = window.Daily.today();
     return v && v.id === st.id && v.day === day && v.grade === st.grade && Array.isArray(v.a) ? v : { id: st.id, day, grade: st.grade, a: [], step: 0 };
   }
@@ -377,7 +401,7 @@
   function dailyHtml(data, st) {
     const D = window.Daily;
     const days = dailyDays(data, st.id);
-    const { questions, fact } = D.forDay(st.grade);
+    const { questions, fact } = D.forDay(st.grade, subj() === "phys");
     const v = dailyState(st);
     const done = days.includes(v.day);
     const streak = D.streak(days);
@@ -385,17 +409,16 @@
     const week = Array.from({ length: 7 }, (_, i) => D.dayKey(n - 6 + i));
     const dots = week.map((k, i) => `<span title="${k}" style="width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;${days.includes(k) ? "background:var(--green);color:#fff" : `border:2px ${i === 6 ? "solid var(--primary)" : "dashed var(--line)"}`}">${days.includes(k) ? "✓" : ""}</span>`).join("");
     const head = `<div class="actions" style="gap:6px;margin-bottom:12px" aria-label="Сүүлийн 7 хоног">${dots}<span class="hint">${streak > 1 ? `🔥 ${streak} өдөр дараалан` : days.length ? `Нийт ${days.length} өдөр бодсон` : "Сүүлийн 7 хоног"}</span></div>`;
-    const name = (i) => (i === 0 ? "📐 Математик" : "🔭 Физик");
-    const card = (i, reveal) => `<div class="hint" style="font-weight:800;margin-bottom:6px">${name(i)}</div>${window.Quiz.questionCard({ ...questions[i], topicKey: "" }, i, { picked: v.a[i] ?? null, reveal, showMeta: false })}`;
+    const card = (i, reveal) => `${window.Quiz.questionCard({ ...questions[i], topicKey: "" }, i, { picked: v.a[i] ?? null, reveal, showMeta: false })}`;
     const factBox = `<div class="solution" style="font-size:15px"><b>${fact.icon} Чи мэдэх үү?</b><br>${esc(fact.text)}</div>`;
     let body;
     if (done) {
-      const mine = data.attempts.find((a) => a.studentId === st.id && a.kind === "daily" && a.variant === v.day);
+      const mine = myDaily(data, st.id).find((a) => a.variant === v.day);
       body = `<p style="font-weight:800;margin:0 0 10px">${mine.correct === 2 ? "🎉 Хоёуланг нь зөв бодлоо!" : mine.correct === 1 ? "👏 Нэгийг нь зөв бодлоо!" : "💪 Оролдсон чинь сайн хэрэг!"} Маргааш шинэ сорил гарна.</p>${factBox}${v.a.length === 2 ? `<details style="margin-top:12px"><summary>Бодлого, тайлбарыг дахин харах</summary><div style="margin-top:10px">${card(0, true)}${card(1, true)}</div></details>` : ""}`;
     } else {
       const i = v.step ? 1 : 0;
       const answered = v.a[i] != null;
-      body = `${card(i, answered)}${answered ? `<button type="button" class="btn btn-grad" id="daily-next" style="margin-top:10px">${i === 0 ? "Дараагийнх: физик →" : "Дуусгах: сонирхолтой баримт →"}</button>` : ""}`;
+      body = `${card(i, answered)}${answered ? `<button type="button" class="btn btn-grad" id="daily-next" style="margin-top:10px">${i === 0 ? "Дараагийн бодлого →" : "Дуусгах: сонирхолтой баримт →"}</button>` : ""}`;
     }
     return `<div class="card mb" id="daily"><div class="card-head"><span>🌟 Өнөөдрийн сорил</span><span class="pill pill-blue">${done ? "Дууссан ✓" : `${v.step ? 2 : 1} / 2`}</span></div><div class="card-body">${head}${body}</div></div>`;
   }
@@ -408,17 +431,17 @@
       const i = Number(b.dataset.q);
       if (v.a[i] != null || i !== (v.step ? 1 : 0)) { redraw(); return; }
       v.a[i] = Number(b.dataset.opt);
-      mem.set("mta_daily", JSON.stringify(v));
+      mem.set(dailyKey(), JSON.stringify(v));
       redraw();
     }));
     const next = document.getElementById("daily-next");
     if (next) next.addEventListener("click", () => {
       const v = dailyState(st);
-      if (!v.step) { v.step = 1; mem.set("mta_daily", JSON.stringify(v)); redraw(); return; }
+      if (!v.step) { v.step = 1; mem.set(dailyKey(), JSON.stringify(v)); redraw(); return; }
       if (v.a.length === 2 && !dailyDays(S.load(), st.id).includes(v.day)) {
-        const { questions } = window.Daily.forDay(st.grade);
+        const { questions } = window.Daily.forDay(st.grade, subj() === "phys");
         const correct = questions.filter((q, i) => v.a[i] === q.answer).length;
-        S.update((d) => d.attempts.push({ id: `daily-${st.id}-${v.day}`, studentId: st.id, grade: st.grade, at: new Date().toISOString(), kind: "daily", variant: v.day, correct, total: 2, percent: correct * 50 }));
+        S.update((d) => d.attempts.push({ id: `daily-${st.id}-${v.day}-${subj()}`, ...(subj() === "phys" ? { subject: "phys" } : {}), studentId: st.id, grade: st.grade, at: new Date().toISOString(), kind: "daily", variant: v.day, correct, total: 2, percent: correct * 50 }));
         addXp(5 + correct * 10);
         S.toast(`+${5 + correct * 10} XP`);
         renderChrome(S.load(), me());
@@ -444,18 +467,16 @@
     </section>`;
   }
 
-  // Нүүрний зурагтай товчнууд. Математик, физик тус бүр өөрийн тоглоомтой
+  // Нүүрний зурагтай 4 товч. Тоглоом нэмэгдэхэд энд өөрчлөхгүй: шинэ тоглоом renderGame-д орно
   function homeCards(st) {
     const A = window.GameArt;
     const card = (k, name, href, note) => `<a class="gh" href="${href}" aria-label="${name}">${A.covers[k](subj() === "phys")}<i>${note}</i></a>`;
-    const game = (k, name, g) => card(k, name, `/student/game?play=${k}`, `★ ${Object.values(g.stars(st.id, st.grade)).reduce((a, b) => a + b, 0)} / ${g.count(st.grade) * 3}`);
     const lesson = card("lesson", "Хичээл", "/student/lesson", "Онол, бодлого");
+    const games = card("games", "Тоглоом", "/student/game", "Бүх тоглоом");
     const battle = card("battle", "Battle", "/student/battle", "Найзтайгаа");
-    const level = card("level", "Түвшин", "/student/assessment", "Өөрийгөө шалга");
-    const daily = card("daily", "Өнөөдрийн сорил", "#daily", "Өдөр бүр");
     return subj() === "phys"
-      ? lesson + game("eng", "Баавгай инженер", window.Eng) + card("lab", "Физикийн лаборатори", "/fizlab", "Туршилт хий") + battle + level + daily
-      : lesson + game("sur", "Сур харваа", window.Sur) + game("ayan", "Мазаалайн аян", window.Game) + battle + level + daily;
+      ? lesson + games + card("lab", "Физикийн лаборатори", "/fizlab", "Туршилт хий") + battle
+      : lesson + games + battle + card("level", "Түвшин", "/student/assessment", "Өөрийгөө шалга");
   }
 
   // Тухайн ангийн сэдвүүд: хараахан бодоогүй эхний сэдвээс эхлэн 8 хүртэлх карт
@@ -474,12 +495,11 @@
   function renderHome() {
     const data = S.load();
     const st = me(data);
-    const subs = data.submissions.filter((s) => s.studentId === st.id);
-    const avg = S.avg(S.studentScores(data, st.id));
-    const wins = data.attempts.filter((a) => a.studentId === st.id && a.kind === "battle" && a.win).length;
+    const { mine, subs, avg } = myWork(data, st);
+    const wins = mine.filter((a) => a.kind === "battle" && a.win).length;
     const diag = data.attempts.filter((a) => a.studentId === st.id && a.kind === "assessment" && (a.subject || "math") === subj()).sort((x, y) => new Date(y.at) - new Date(x.at))[0];
 
-    const pending = myAssignments(data, st).filter((a) => !mySubmission(data, st, a.id));
+    const pending = mySubjTasks(data, st).filter((a) => !mySubmission(data, st, a.id));
     const pendingHtml = !st.classId
       ? emptyBox("Зочноор үзэж байна", "Дүн чинь зөвхөн энэ төхөөрөмжид үлдэнэ. Багшийн сурагч бол «Гарах» дараад кодоороо ороорой.")
       : pending.length
@@ -518,7 +538,8 @@
 
     view.innerHTML = `
       ${heroHtml(data, st)}
-      <nav class="gh-list six" aria-label="Юу хийх вэ">${homeCards(st)}</nav>
+      ${otherTasksHtml(data, st)}
+      <nav class="gh-list four" aria-label="Юу хийх вэ">${homeCards(st)}</nav>
       ${topicsHtml(st, byTopic)}
       ${dailyHtml(data, st)}
       ${st.classId ? `<div class="grid grid-3 mb">
@@ -849,7 +870,7 @@
         <div class="card"><div class="card-body list">${B.contentUnits(st.grade).map((unit) => `<div class="list-group">${esc(unit.name)}</div>${unit.topics.map((t, i) => `<a class="item" href="/student/lesson?topic=${encodeURIComponent(t.key)}&tab=task"><div class="item-icon">${i + 1}</div><div class="item-main"><div class="item-title">${esc(B.niceTitle(t.title))}</div><div class="item-sub">${(stCount(t.key) || mpCount(t.key)) ? `${stCount(t.key) || mpCount(t.key)} даалгавар · ` : ""}${esc(t.level)}</div></div></a>`).join("")}`).join("")}</div></div>`;
       return;
     }
-    const all = myAssignments(data, st);
+    const all = mySubjTasks(data, st);
     const pending = all.filter((a) => !mySubmission(data, st, a.id));
     const done = all.filter((a) => mySubmission(data, st, a.id));
     const row = (a) => {
@@ -858,7 +879,7 @@
       return `<a class="item" href="/student/assignments?task=${encodeURIComponent(a.id)}"><div class="item-icon">${a.kind === "exam" ? "🧪" : "📝"}</div><div class="item-main"><div class="item-title">${esc(a.title)}</div><div class="item-sub">${a.kind === "exam" ? "Шалгалт" : "Даалгавар"} · ${a.questions.length} асуулт${a.minutes ? ` · ${a.minutes} минут` : ""}${a.topicKey ? ` · ${esc(B.topicTitle(a.topicKey))}` : ""}</div></div>${sub ? `<span class="pill ${S.scoreClass(sub.percent)}">${sub.percent}%</span>` : `<span class="pill ${due.urgent ? "pill-red" : "pill-blue"}">${due.label}</span>`}</a>`;
     };
     view.innerHTML = `
-      ${matsCard}
+      ${otherTasksHtml(data, st)}${matsCard}
       <div class="grid grid-2">
         <div class="card"><div class="card-head">Хийх (${pending.length})</div><div class="card-body list">${pending.length ? pending.map(row).join("") : emptyBox("Хийх даалгавар алга", "Багш шинэ даалгавар илгээхэд энд гарна.")}</div></div>
         <div class="card"><div class="card-head">Илгээсэн (${done.length})</div><div class="card-body list">${done.length ? done.map(row).join("") : emptyBox("Илгээсэн даалгавар алга", "Даалгавраа хийж илгээхэд дүн нь энд гарна.")}</div></div>
@@ -869,10 +890,13 @@
     const sub = mySubmission(data, st, task.id);
     const back = `<a class="btn btn-ghost btn-sm" id="back" href="/student/assignments">← Жагсаалт</a>`;
     if (sub) {
+      // Түрүүлж дуусгасан хүүхэд хариуг дамжуулахгүйн тулд тоймыг дуусах өдөр өнгөрсний дараа л нээнэ.
+      const open = !task.due || S.dueLabel(task.due).overdue;
+      const [, dm, dd] = String(task.due || "").split("-").map(Number);
       view.innerHTML = `
         <div class="actions mb">${back}</div>
         <div class="card mb"><div class="result-hero"><div class="result-emoji">${sub.percent >= 80 ? "🏆" : sub.percent >= 50 ? "📈" : "💪"}</div><div class="result-score">${sub.percent}%</div><p><b>${esc(task.title)}</b> · ${sub.correct}/${sub.total} зөв · ${S.shortDate(sub.at)}${sub.timedOut ? " · Хугацаа дууссан" : ""}</p></div></div>
-        <div class="card"><div class="card-head">Хариултын тойм</div><div class="card-body">${task.questions.map((q, i) => Q.questionCard(q, i, { picked: sub.answers[i] ?? null, reveal: true, total: task.questions.length })).join("")}</div></div>`;
+        ${open ? `<div class="card"><div class="card-head">Хариултын тойм</div><div class="card-body">${task.questions.map((q, i) => Q.questionCard(q, i, { picked: sub.answers[i] ?? null, reveal: true, total: task.questions.length })).join("")}</div></div>` : `<div class="card"><div class="card-head">Зөв хариу, бодолт</div><div class="card-body"><p>Дуусах өдөр: ${dm}-р сарын ${dd}. Дараагийн өдрөөс нь зөв хариу, бодолт энд нээгдэнэ.</p></div></div>`}`;
       return;
     }
     const t = ui.task;
@@ -1482,8 +1506,7 @@
   function renderStats() {
     const data = S.load();
     const st = me(data);
-    const mine = data.attempts.filter((a) => a.studentId === st.id);
-    const subs = data.submissions.filter((s) => s.studentId === st.id);
+    const { mine, subs, avg } = myWork(data, st);
     const battles = mine.filter((a) => a.kind === "battle");
     const topics = B.topicsOf(st.grade);
     const topicRows = topics.map((t) => {
@@ -1498,18 +1521,18 @@
       ...mine.map((a) => ({
         at: a.at,
         type: { practice: "Дасгал", battle: "Battle", assessment: "Оношлогоо", geval: "Жишиг тест", nunit: "Нэгжийн үнэлгээ", read: "Уншаад ойлгоё", daily: "Өнөөдрийн сорил" }[a.kind] || a.kind,
-        title: a.kind === "read" ? (window.ReadBank.byId(a.topicKey) || {}).title || "Эх" : a.kind === "daily" ? "Математик, физик" : a.kind === "nunit" ? `Нэгж ${a.unit} · Хувилбар ${a.variant}` : a.kind === "geval" ? `Хувилбар ${a.variant}` : a.kind === "assessment" ? `${a.placement}-р ангийн түвшин` : a.topicKey ? B.topicTitle(a.topicKey) : "Холимог сэдэв",
-        score: a.kind === "battle" ? `${a.win ? "Ялалт" : "Ялагдал"} · ${a.correct}/${a.total}` : `${a.percent}%`,
+        title: a.kind === "read" ? (window.ReadBank.byId(a.topicKey) || {}).title || "Эх" : a.kind === "daily" ? "2 бодлого" : a.kind === "nunit" ? `Нэгж ${a.unit} · Хувилбар ${a.variant}` : a.kind === "geval" ? `Хувилбар ${a.variant}` : a.kind === "assessment" ? `${a.placement}-р ангийн түвшин` : a.topicKey ? B.topicTitle(a.topicKey) : "Холимог сэдэв",
+        score: a.kind === "battle" ? `${a.win ? "Ялалт" : "Ялагдал"} · ${a.correct} / ${a.total}` : `${a.percent}%`,
         cls: a.kind === "battle" ? (a.win ? "pill-green" : "pill-muted") : S.scoreClass(a.percent),
       })),
     ].sort((x, y) => new Date(y.at) - new Date(x.at));
 
     view.innerHTML = `
       <div class="grid grid-4 mb">
-        <div class="card metric"><div class="metric-icon bg-blue">📈</div><div class="metric-value">${S.avg(S.studentScores(data, st.id)) ?? "—"}${S.avg(S.studentScores(data, st.id)) == null ? "" : "%"}</div><div class="metric-label">Нийт дундаж</div></div>
+        <div class="card metric"><div class="metric-icon bg-blue">📈</div><div class="metric-value">${avg ?? "—"}${avg == null ? "" : "%"}</div><div class="metric-label">Дундаж дүн</div></div>
         <div class="card metric"><div class="metric-icon bg-green">📝</div><div class="metric-value">${subs.length}</div><div class="metric-label">Даалгавар, шалгалт</div></div>
         <div class="card metric"><div class="metric-icon bg-amber">✏️</div><div class="metric-value">${mine.filter((a) => a.kind === "practice").length}</div><div class="metric-label">Дасгал</div></div>
-        <div class="card metric"><div class="metric-icon bg-purple">⚡</div><div class="metric-value">${battles.filter((b) => b.win).length}/${battles.length}</div><div class="metric-label">Battle ялалт / тоглолт</div></div>
+        <div class="card metric"><div class="metric-icon bg-purple">⚡</div><div class="metric-value">${battles.filter((b) => b.win).length} / ${battles.length}</div><div class="metric-label">Battle ялалт / тоглолт</div></div>
       </div>
       <div class="grid grid-1-2">
         <div class="card" style="align-self:start"><div class="card-head">Сэдвээр (дасгал)</div><div class="card-body">${topicRows.map((r) => `<div style="margin-bottom:12px"><div class="actions" style="justify-content:space-between;font-size:13px;font-weight:700"><span>${esc(B.niceTitle(r.t.title))}</span><span>${r.avg == null ? "—" : `${r.avg}%`}</span></div><div class="meter"><span style="width:${r.avg || 0}%"></span></div></div>`).join("")}</div></div>
@@ -1555,7 +1578,7 @@
       view.innerHTML = `<section class="gh-hero">${hero[3]}<div><h1 aria-label="${hero[1]}">${A.logo(hero[2])}</h1><button type="button" class="gh-go" data-game="${hero[0]}">Тоглох</button></div></section>
         <h2 class="gh-title">Бүх тоглоом</h2><div class="gh-list">${phys
           ? card("eng", "Баавгай инженер") + link("lab", "Физикийн лаборатори", "/fizlab", "Туршилт хий") + (B.topicsOf(st.grade).length ? link("battle", "Battle", "/student/battle", "Найзтайгаа") : "")
-          : card("sur", "Сур харваа") + card("ayan", "Мазаалайн аян") + link("battle", "Battle", "/student/battle", "Найзтайгаа") + link("daily", "Өнөөдрийн сорил", "/student/dashboard#daily", "Өдөр бүр")}</div>`;
+          : card("sur", "Сур харваа") + card("ayan", "Мазаалайн аян") + link("battle", "Battle", "/student/battle", "Найзтайгаа")}</div>`;
       view.querySelectorAll("[data-game]").forEach((b) => b.addEventListener("click", () => open(b.dataset.game)));
     };
     const open = (k) => {
@@ -1674,7 +1697,7 @@
     }
     if (!st0 || hasTask()) { show(); return; }
     document.getElementById("login").hidden = false;
-    document.getElementById("login").innerHTML = '<p class="hint" style="font-size:16px;font-weight:800">⏳ Хичээлийг ачаалж байна…</p>';
+    document.getElementById("login").innerHTML = loginFrame('<p class="lg-wait">Хичээлийг ачаалж байна…</p>');
     setTimeout(show, 4000);
   }
 
