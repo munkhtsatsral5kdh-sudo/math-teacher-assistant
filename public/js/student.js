@@ -30,6 +30,7 @@
     battle: "Battle Mode",
     assessment: "Оношлогоо",
     stats: "Дүн & Статистик",
+    game: "Тоглоом",
   };
 
   const ASSESS_LEVELS = [
@@ -79,6 +80,7 @@
     battle: "/student/battle",
     assessment: "/student/assessment",
     stats: "/student/stats",
+    game: "/student/game",
   };
 
   function currentView() {
@@ -92,6 +94,7 @@
       battle: "battle",
       assessment: "assessment",
       stats: "stats",
+      game: "game",
     };
     return fromPath[last] || "home";
   }
@@ -493,11 +496,11 @@
 
     view.innerHTML = `
       ${heroHtml(data, st)}
-      <nav class="tiles${subj() === "phys" ? "" : " three"}" aria-label="Юу хийх вэ">
+      <nav class="tiles" aria-label="Юу хийх вэ">
         <a class="t1" href="/student/lesson"><b>Хичээл</b><small>Онол, жишээ, бодлого</small>${window.Art.icon.book}</a>
         <a class="t2" href="/student/battle"><b>Battle</b><small>Роботтой өрсөлд</small>${window.Art.icon.battle}</a>
         <a class="t3" href="/student/assessment"><b>Түвшин</b><small>Өөрийгөө шалга</small>${window.Art.icon.target}</a>
-        ${subj() === "phys" ? `<a class="t4" href="/fizlab"><b>Лаборатори</b><small>Туршилт хий</small>${window.Art.icon.flask}</a>` : ""}
+        ${subj() === "phys" ? `<a class="t4" href="/fizlab"><b>Лаборатори</b><small>Туршилт хий</small>${window.Art.icon.flask}</a>` : `<a class="t4" href="/student/game"><b>Тоглоом</b><small>Мазаалайн аян</small>${window.Art.icon.game}</a>`}
       </nav>
       ${topicsHtml(st, byTopic)}
       ${dailyHtml(data, st)}
@@ -1429,7 +1432,18 @@
   }
 
   /* ---------------- Router ---------------- */
-  const RENDER = { home: renderHome, lesson: renderLesson, tasks: renderTasks, battle: renderBattle, assessment: renderAssessment, stats: renderStats };
+  const RENDER = { home: renderHome, lesson: renderLesson, tasks: renderTasks, battle: renderBattle, assessment: renderAssessment, stats: renderStats, game: renderGame };
+
+  // Тоглоом нь математикийнх: Физик рүү сольвол нүүр хуудас руу буцна
+  function renderGame() {
+    if (subj() === "phys") { location.replace("/student/dashboard"); return; }
+    const st = me();
+    cleanup = window.Game.mount(view, {
+      id: st.id,
+      grade: st.grade,
+      onXp: (n) => { addXp(n); renderChrome(S.load(), me()); },
+    });
+  }
 
   function render() {
     if (cleanup) { cleanup(); cleanup = null; }

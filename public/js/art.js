@@ -31,24 +31,26 @@
     </svg>`;
   }
 
+  // Монгол гэр: намхан дугуй хана, налуу дээвэр, тооно, өрх, яндан, бүслүүр, улбар шар модон хаалга
+  const gerArt = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})" stroke-linecap="round" stroke-linejoin="round">
+    <path class="smoke" d="M72 -22q-9-9 2-17t0-18" fill="none" stroke="#fff" stroke-width="6" opacity=".45"/>
+    <path d="M2 36Q60 46 118 36V74Q60 86 2 74Z" fill="#fbf6ea"/><path d="M84 41Q104 39 118 36V74Q104 78 84 80Z" fill="#e3d8c4"/>
+    <path d="M2 49Q60 59 118 49M2 63Q60 74 118 63" fill="none" stroke="#a9875c" stroke-width="2"/>
+    <rect x="69" y="-20" width="6" height="28" fill="#6b7078"/><path d="M67 -20H77" stroke="#50555c" stroke-width="3"/>
+    <path d="M0 37L44 9Q60 5 76 9L120 37Q60 48 0 37Z" fill="#fffaf0"/><path d="M76 9L120 37Q106 40.500 88 42L68 8Z" fill="#eadfcb"/>
+    <path d="M46 10L22 40M74 10L98 40M52 9L42 43M68 9L78 43" fill="none" stroke="#b99a70" stroke-width="1.5"/>
+    <path d="M0 37Q60 48 120 37" fill="none" stroke="#2c62ac" stroke-width="3.4"/>
+    <path d="M44 9Q46 2 60 1T76 9Q60 13 44 9Z" fill="#d9632b"/><path d="M60 1V11M52 2.500L50 10.500M68 2.500L70 10.500" stroke="#7d3015" stroke-width="1.8"/><path d="M44 9Q46 2 59 1L57 11Q50 11 44 9Z" fill="#fffaf0" stroke="#cdbb9b" stroke-width="1"/>
+    <rect x="46" y="43" width="28" height="39" rx="1.500" fill="#8f3a17"/><rect x="49" y="46" width="22" height="34" fill="#e0702c"/><path d="M60 46V80" stroke="#8f3a17" stroke-width="1.8"/>
+    <path d="M54.500 52l3.200 4-3.200 4-3.200-4ZM65.500 52l3.200 4-3.200 4-3.200-4ZM54.500 66l3.200 4-3.200 4-3.200-4ZM65.500 66l3.200 4-3.200 4-3.200-4Z" fill="#ffd15c"/></g>`;
+  function ger() { return `<svg viewBox="-4 -24 128 110" aria-hidden="true">${gerArt(0, 0, 1)}</svg>`; }
+
   function scene() {
     const tuft = (x, y, s = 1) => `<path transform="translate(${x} ${y}) scale(${s})" d="M0 0Q-2-12-9-18M0 0Q0-14 1-24M0 0Q3-12 11-17" fill="none" stroke="var(--s-tuft)" stroke-width="3" stroke-linecap="round"/>`;
     // Хоёр бөхт тэмээ
     const camel = (x, y, s) => `<path transform="translate(${x} ${y}) scale(${s})" fill="var(--s-horse)" d="M4 26Q4 18 12 17Q16 2 22 4Q28 6 30 16Q34 18 37 16Q40 1 46 3Q52 5 53 17Q60 22 64 15L66 3Q66-5 72-7L75-11L77-7Q85-6 87-1L85 3L76 4L74 18Q72 31 59 33L59 58H54L52 36H48L49 58H44L42 36Q32 39 22 35L20 46L22 58H17L14 46L12 58H7L9 42Q4 36 4 30L1 38L0 37Z"/>`;
     // Заг
     const saxaul = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0Q-4-16-2-26Q-10-34-20-38M-2-24Q6-38 4-52M0-18Q14-26 24-40M-12-34Q-16-44-14-52M14-28Q24-28 32-34" fill="none" stroke="#5b3a26" stroke-width="5" stroke-linecap="round"/><g fill="var(--s-tuft)"><ellipse cx="-22" cy="-44" rx="15" ry="10"/><ellipse cx="4" cy="-58" rx="18" ry="12"/><ellipse cx="28" cy="-46" rx="16" ry="10"/><ellipse cx="-10" cy="-54" rx="12" ry="9"/></g></g>`;
-    // Монгол гэр: намхан дугуй хана, налуу дээвэр, тооно, өрх, яндан, бүслүүр, улбар шар модон хаалга
-    const ger = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})" stroke-linecap="round" stroke-linejoin="round">
-      <path class="smoke" d="M72 -22q-9-9 2-17t0-18" fill="none" stroke="#fff" stroke-width="6" opacity=".45"/>
-      <path d="M2 36Q60 46 118 36V74Q60 86 2 74Z" fill="#fbf6ea"/><path d="M84 41Q104 39 118 36V74Q104 78 84 80Z" fill="#e3d8c4"/>
-      <path d="M2 49Q60 59 118 49M2 63Q60 74 118 63" fill="none" stroke="#a9875c" stroke-width="2"/>
-      <rect x="69" y="-20" width="6" height="28" fill="#6b7078"/><path d="M67 -20H77" stroke="#50555c" stroke-width="3"/>
-      <path d="M0 37L44 9Q60 5 76 9L120 37Q60 48 0 37Z" fill="#fffaf0"/><path d="M76 9L120 37Q106 40.500 88 42L68 8Z" fill="#eadfcb"/>
-      <path d="M46 10L22 40M74 10L98 40M52 9L42 43M68 9L78 43" fill="none" stroke="#b99a70" stroke-width="1.5"/>
-      <path d="M0 37Q60 48 120 37" fill="none" stroke="#2c62ac" stroke-width="3.4"/>
-      <path d="M44 9Q46 2 60 1T76 9Q60 13 44 9Z" fill="#d9632b"/><path d="M60 1V11M52 2.500L50 10.500M68 2.500L70 10.500" stroke="#7d3015" stroke-width="1.8"/><path d="M44 9Q46 2 59 1L57 11Q50 11 44 9Z" fill="#fffaf0" stroke="#cdbb9b" stroke-width="1"/>
-      <rect x="46" y="43" width="28" height="39" rx="1.500" fill="#8f3a17"/><rect x="49" y="46" width="22" height="34" fill="#e0702c"/><path d="M60 46V80" stroke="#8f3a17" stroke-width="1.8"/>
-      <path d="M54.500 52l3.200 4-3.200 4-3.200-4ZM65.500 52l3.200 4-3.200 4-3.200-4ZM54.500 66l3.200 4-3.200 4-3.200-4ZM65.500 66l3.200 4-3.200 4-3.200-4Z" fill="#ffd15c"/></g>`;
     return `<svg class="scene" viewBox="0 0 1200 440" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
       <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--s1)"/><stop offset=".45" stop-color="var(--s2)"/><stop offset=".78" stop-color="var(--s3)"/></linearGradient></defs>
       <rect width="1200" height="440" fill="url(#sky)"/>
@@ -59,7 +61,7 @@
       <path d="M0 316Q150 250 330 296T640 288T930 290T1200 268V440H0Z" fill="var(--m2)"/>
       ${camel(752, 250, .85)}${camel(838, 262, .62)}${camel(430, 268, .55)}
       <path d="M0 360Q210 290 470 340T880 330T1200 318V440H0Z" fill="var(--m3)"/>
-      ${ger(548, 258, 1.12)}
+      ${gerArt(548, 258, 1.12)}
       <path d="M0 402Q260 340 560 388T1200 366V440H0Z" fill="var(--m4)"/>
       ${tuft(90, 402)}${tuft(505, 412, 1.1)}${tuft(790, 410)}${tuft(1120, 404, 1.2)}
       ${saxaul(300, 400, 1.05)}${saxaul(700, 404, .8)}
@@ -70,8 +72,9 @@
     book: '<svg viewBox="0 0 120 96" aria-hidden="true"><path d="M60 22Q36 8 10 16V78Q36 70 60 84Q84 70 110 78V16Q84 8 60 22Z" fill="#fff"/><path d="M60 22V84" stroke="#c9d6e6" stroke-width="3"/><path d="M22 32Q36 28 48 34M22 46Q36 42 48 48M22 60Q36 56 48 62" fill="none" stroke="#9db4d0" stroke-width="4" stroke-linecap="round"/><path d="M74 60L86 34L99 60Z" fill="none" stroke="#e6492d" stroke-width="5" stroke-linejoin="round"/><path d="M88 6V30L94 25L100 30V6Z" fill="#ffd15c"/></svg>',
     battle: '<svg viewBox="0 0 120 96" aria-hidden="true"><g stroke-linecap="round"><path d="M28 78L88 16" stroke="#fff" stroke-width="10"/><path d="M92 78L32 16" stroke="#ffe3a3" stroke-width="10"/><path d="M24 62L44 82M96 62L76 82" stroke="#3b1a12" stroke-width="8"/><path d="M28 78L18 88M92 78L102 88" stroke="#3b1a12" stroke-width="8"/></g><path d="M60 2L65 13L77 14L68 22L71 34L60 27L49 34L52 22L43 14L55 13Z" fill="#ffd15c"/></svg>',
     target: '<svg viewBox="0 0 120 96" aria-hidden="true"><circle cx="56" cy="52" r="42" fill="#fff"/><circle cx="56" cy="52" r="30" fill="#e6492d"/><circle cx="56" cy="52" r="18" fill="#fff"/><circle cx="56" cy="52" r="8" fill="#e6492d"/><path d="M56 52L98 14" stroke="#2c2340" stroke-width="5" stroke-linecap="round"/><path d="M92 8L94 19L106 20L114 8L103 8L101 0Z" fill="#ffd15c"/></svg>',
+    game: '<svg viewBox="0 0 120 96" aria-hidden="true"><path d="M4 92V66H40V48H76V66H116V92Z" fill="#fff"/><path d="M4 66H40V74H4ZM40 48H76V56H40ZM76 66H116V74H76Z" fill="#ffd15c"/><circle cx="22" cy="46" r="14" fill="#1c62c4"/><path d="M22 39V53M15 46H29" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="58" cy="26" r="14" fill="#cf4426"/><path d="M53 21L63 31M63 21L53 31" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M98 64V26L116 35L98 44" fill="#ffd15c" stroke="#33230a" stroke-width="3" stroke-linejoin="round"/></svg>',
     flask: '<svg viewBox="0 0 120 96" aria-hidden="true"><path d="M46 8H74V36L98 80Q102 92 88 92H32Q18 92 22 80L46 36Z" fill="#fff" opacity=".95"/><path d="M37 54H83L96 79Q99 88 88 88H32Q21 88 24 79Z" fill="#ffd15c"/><circle class="bub" cx="50" cy="72" r="6" fill="#fff"/><circle class="bub b2" cx="70" cy="66" r="4" fill="#fff"/><circle class="bub b3" cx="64" cy="80" r="5" fill="#fff"/><rect x="40" y="3" width="40" height="9" rx="4.5" fill="#2c4a52"/></svg>',
   };
 
-  window.Art = { bear, scene, icon };
+  window.Art = { bear, ger, scene, icon };
 })();
