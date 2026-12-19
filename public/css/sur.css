@@ -69,8 +69,13 @@ body.arcade .sidebar { background: #1a0e4d; } body.arcade .topbar { background: 
 @media (prefers-reduced-motion: reduce) { #su-bear, #su-bow, #su-arrow.rest, .su-node, .gh > svg { transition: none; } #su-party { display: none; } .su-win .su-stars .on { animation: none; } }
 @media (max-width: 620px) { .gh-hero { height: 420px; border-radius: 24px; } .ga-scene.tall { display: block; } .ga-scene.wide { display: none; } .su-menu header { flex-direction: column-reverse; gap: 6px; padding: 12px 16px; } .su-menu header .su-total { align-self: flex-end; padding: 5px 12px; font-size: 16px; } .su-menu header h1 { width: 250px; } .su-menu header p { margin-top: 2px; } .gh-hero > div { left: 0; width: 100%; justify-content: space-between; padding: 16px 0 20px; } .gh-hero h1 { width: 66%; } .gh-list { gap: 12px; } .gh > svg { border-width: 4px; border-radius: 22px; } .gh i { margin-top: 14px; font-size: 15px; } }
 
+/* Сурагчийн нүүр */
+.gh-list.six { grid-template-columns: repeat(6, 1fr); gap: 18px; margin-bottom: 28px; } .six .gh > svg { border-width: 4px; border-radius: 24px; } .six .gh i { margin-top: 15px; font-size: 15px; }
+.arcade .hero { border-radius: 30px; } .arcade .hero h1 { font-weight: 800; } .arcade .hero-go { border: 5px solid #1d1048; border-radius: 999px; background: linear-gradient(#ff6b4a, #e8321f); box-shadow: inset 0 5px 0 rgba(255, 255, 255, .35), 0 6px 0 #1d1048; color: #fff; font-weight: 800; }
+.arcade .home-head h2 { color: #fff; font-weight: 800; } .arcade .home-head a, .arcade #view > .hint a { color: #ffe14a; } .arcade #view > .hint { color: #dcd5fa; } .arcade .topic-card { border: 0; box-shadow: 0 6px 0 #1a0e4d; } .arcade .topic-no { color: #fff; }
+@media (max-width: 1340px) { .gh-list.six { grid-template-columns: repeat(3, 1fr); } } @media (max-width: 620px) { .gh-list.six { grid-template-columns: 1fr 1fr; gap: 14px; } }
+
 /* Баавгай инженер */
-.tiles.five { grid-template-columns: repeat(5, 1fr); } .tiles .t5 { background: #a13a73; }
 .su-menu.aqua { background: #12788a; } .su-menu.aqua header p { color: #fff; } .su-menu.aqua .su-node:disabled { background: #0e6577; color: #a9ecdc; }
 .en-svg text { font-family: Rubik, system-ui, sans-serif; font-weight: 700; } .en-svg .mm, .en-svg .mm * { animation: none; }
 .en-lab { fill: #fff; paint-order: stroke; stroke: #1d1048; stroke-width: 5px; stroke-linejoin: round; } .en-ink { fill: #1d1048; }
@@ -83,7 +88,6 @@ body.arcade .sidebar { background: #1a0e4d; } body.arcade .topbar { background: 
 .en-play .su-step sub { margin-left: -9px; font-size: 14px; color: #bcb0ee; } .en-play .su-step b small { font-size: .62em; font-weight: 500; color: #dcd5fa; } .en-play .su-board { position: relative; }
 .en-party { position: absolute; inset: 0; overflow: hidden; pointer-events: none; } .en-party i { position: absolute; top: -20px; width: 11px; height: 18px; border-radius: 3px; animation: en-fall 1.7s ease-in forwards; } @keyframes en-fall { to { transform: translateY(820px) rotate(620deg); opacity: .2; } }
 .ga-gear { animation: en-spin 14s linear infinite; } @keyframes en-spin { to { transform: rotate(360deg); } } .gh .ga-gear { animation: none; }
-@media (max-width: 1180px) { .tiles.five { grid-template-columns: 1fr 1fr; } .tiles.five .t5 { grid-column: 1 / -1; } }
 @media (max-width: 900px) { .en-play .su-board > svg { height: auto; min-height: 0; max-height: 56vh; } }
 @media (max-width: 620px) { .en-play .su-step sub { margin-left: -4px; font-size: 12px; } .en-play .su-step b { font-size: 18px; } .en-play .su-pads { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .en-ray { animation: none; stroke-dashoffset: 0; } .en-box.in, #en-beam2, .en-mir .turn { transition: none; } .ga-gear, .en-svg.on .en-flow { animation: none; } .en-party { display: none; } }

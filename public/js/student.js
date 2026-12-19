@@ -122,6 +122,7 @@
     if (topic) { ui.topicKey = topic; setSubj(isPhysKey(topic) ? "phys" : "math"); }
     const task = q.get("task");
     if (task) ui.task = { id: task, answers: {}, started: Date.now() };
+    if (q.get("play")) ui.game = q.get("play"); // нүүр хуудасны зургаас шууд тоглоом руу
     const tab = q.get("tab");
     if (tab === "theory" || tab === "example" || tab === "task") ui.lessonPart = tab;
     const nu = Number(q.get("nu"));
@@ -170,7 +171,7 @@
     touch();
     login.pick = null;
     login.error = "";
-    if (location.pathname === "/student/dashboard" || currentView() === "read" || ui.task) render();
+    if (location.pathname === "/student/dashboard" || currentView() === "read" || ui.task || ui.game) render();
     else location.assign("/student/dashboard");
   }
 
@@ -443,6 +444,20 @@
     </section>`;
   }
 
+  // Нүүрний зурагтай товчнууд. Математик, физик тус бүр өөрийн тоглоомтой
+  function homeCards(st) {
+    const A = window.GameArt;
+    const card = (k, name, href, note) => `<a class="gh" href="${href}" aria-label="${name}">${A.covers[k](subj() === "phys")}<i>${note}</i></a>`;
+    const game = (k, name, g) => card(k, name, `/student/game?play=${k}`, `★ ${Object.values(g.stars(st.id, st.grade)).reduce((a, b) => a + b, 0)} / ${g.count(st.grade) * 3}`);
+    const lesson = card("lesson", "Хичээл", "/student/lesson", "Онол, бодлого");
+    const battle = card("battle", "Battle", "/student/battle", "Найзтайгаа");
+    const level = card("level", "Түвшин", "/student/assessment", "Өөрийгөө шалга");
+    const daily = card("daily", "Өнөөдрийн сорил", "#daily", "Өдөр бүр");
+    return subj() === "phys"
+      ? lesson + game("eng", "Баавгай инженер", window.Eng) + card("lab", "Физикийн лаборатори", "/fizlab", "Туршилт хий") + battle + level + daily
+      : lesson + game("sur", "Сур харваа", window.Sur) + game("ayan", "Мазаалайн аян", window.Game) + battle + level + daily;
+  }
+
   // Тухайн ангийн сэдвүүд: хараахан бодоогүй эхний сэдвээс эхлэн 8 хүртэлх карт
   function topicsHtml(st, byTopic) {
     const all = B.topicsOf(st.grade);
@@ -503,12 +518,7 @@
 
     view.innerHTML = `
       ${heroHtml(data, st)}
-      <nav class="tiles${subj() === "phys" ? " five" : ""}" aria-label="Юу хийх вэ">
-        <a class="t1" href="/student/lesson"><b>Хичээл</b><small>Онол, жишээ, бодлого</small>${window.Art.icon.book}</a>
-        <a class="t2" href="/student/battle"><b>Battle</b><small>Найзуудтайгаа өрсөлд</small>${window.Art.icon.battle}</a>
-        <a class="t3" href="/student/assessment"><b>Түвшин</b><small>Өөрийгөө шалга</small>${window.Art.icon.target}</a>
-        ${subj() === "phys" ? `<a class="t4" href="/fizlab"><b>Лаборатори</b><small>Туршилт хий</small>${window.Art.icon.flask}</a><a class="t5" href="/student/game"><b>Тоглоом</b><small>Баавгай инженер</small>${window.Art.icon.gear}</a>` : `<a class="t4" href="/student/game"><b>Тоглоом</b><small>Сур харваа, аян</small>${window.Art.icon.game}</a>`}
-      </nav>
+      <nav class="gh-list six" aria-label="Юу хийх вэ">${homeCards(st)}</nav>
       ${topicsHtml(st, byTopic)}
       ${dailyHtml(data, st)}
       ${st.classId ? `<div class="grid grid-3 mb">
@@ -525,8 +535,7 @@
         <div class="card"><div class="card-head"><span>🏆 ${st.classId ? "Ангийн" : `${st.grade}-р ангийн`} лидерборд</span></div><div class="card-body">${lb}</div></div>
       </div>` : `<p class="hint">Зочноор үзэж байна: дүн чинь зөвхөн энэ төхөөрөмжид үлдэнэ. Багшийн сурагч бол «Гарах» дараад кодоороо ороорой.</p>`}
       <div id="offline-box" style="margin-top:20px"></div>`;
-    const go = view.querySelector('.hero-go[href="#daily"]');
-    if (go) go.addEventListener("click", (e) => { e.preventDefault(); document.getElementById("daily").scrollIntoView({ behavior: "smooth", block: "center" }); });
+    view.querySelectorAll('a[href="#daily"]').forEach((go) => go.addEventListener("click", (e) => { e.preventDefault(); document.getElementById("daily").scrollIntoView({ behavior: "smooth", block: "center" }); }));
     bindDaily(st);
     window.Offline.paint();
   }
@@ -1556,7 +1565,7 @@
       cleanup = games[k].mount(view.lastElementChild, opts);
       window.scrollTo(0, 0);
     };
-    if (ui.game) open(ui.game); else pick();
+    if (games[ui.game]) open(ui.game); else pick();
   }
 
   function render() {
@@ -1569,7 +1578,7 @@
     document.getElementById("shell").hidden = false;
     renderChrome(data, st);
     const v = currentView();
-    document.body.classList.toggle("arcade", v === "game");
+    document.body.classList.toggle("arcade", v === "game" || v === "home");
     if (subj() === "phys" && ["lesson", "battle", "assessment"].includes(v) && !B.topicsOf(st.grade).length) renderPhysSoon(st);
     else RENDER[v]();
     document.getElementById("shell").classList.remove("nav-open");

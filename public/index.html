@@ -4,88 +4,96 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Багшийн туслах · 6–9-р ангийн математик, физик, монгол хэл</title>
-  <meta name="description" content="6–9-р ангийн сурагчдад зориулсан математик, физикийн хичээл, сорил, виртуал лаборатори, монгол хэлний уншлага.">
+  <meta name="description" content="6–9-р ангийн сурагчдад зориулсан математик, физикийн хичээл, сорил, тоглоом, виртуал лаборатори, монгол хэлний уншлага.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/app.css?v=home4">
+  <link rel="stylesheet" href="/css/app.css?v=lines1">
   <link rel="stylesheet" href="/css/look.css?v=6">
+  <link rel="stylesheet" href="/css/sur.css?v=4">
+  <link rel="stylesheet" href="/css/home.css?v=1">
 </head>
-<body class="kh">
-  <header class="kh-bar">
-    <a class="kh-logo" href="/"><img src="/logo-small.png" alt="" width="40" height="40">Багшийн туслах</a>
-    <a class="kh-teacher" href="/teacher/dashboard">👩‍🏫 Багш</a>
+<body class="hm">
+  <header class="hm-bar">
+    <a class="hm-logo" href="/"><img src="/logo-small.png" alt="" width="40" height="40">Багшийн туслах</a>
+    <a class="hm-teacher" href="/teacher/dashboard">Багшийн хэсэг</a>
   </header>
 
-  <section class="hero kh-scene">
-    <div id="kh-art" aria-hidden="true"></div>
-    <div class="hero-text">
-      <h1>Сайн уу!</h1>
-      <p>Хамт сурцгаая. Доороос хичээлээ сонго.</p>
-    </div>
-    <div class="hero-mm"><span class="bubble">Аль нь вэ?</span><span id="kh-mm"></span></div>
-  </section>
+  <div class="hm-sky" id="hm-sky"></div>
+  <main class="hm-in">
+    <h1 id="hm-title" aria-label="Тоглонгоо сурцгаая"></h1>
+    <p class="hm-sub">6–9-р ангийн математик, физик, монгол хэл. Хаанаас эхлэх вэ?</p>
 
-  <main class="kh-choices">
-    <a class="kh-big math" href="/student/dashboard?subject=math">
-      <span class="kh-big-ico" data-art="book" aria-hidden="true"></span>
-      <span class="kh-big-title">МАТЕМАТИК</span>
-      <span class="kh-big-sub">Хичээл үзэж, бодлого бодно</span>
-      <span class="kh-go">Эхлэх →</span>
-    </a>
-    <a class="kh-big phys" href="/student/lesson?subject=phys">
-      <span class="kh-big-ico" data-art="flask" aria-hidden="true"></span>
-      <span class="kh-big-title">ФИЗИК</span>
-      <span class="kh-big-sub">Хичээл үзэж, туршилт хийнэ</span>
-      <span class="kh-go">Эхлэх →</span>
-    </a>
-    <a class="kh-big mon" href="/student/read">
-      <span class="kh-big-ico" data-art="read" aria-hidden="true"></span>
-      <span class="kh-big-title">МОНГОЛ ХЭЛ</span>
-      <span class="kh-big-sub">Эх уншиж, ойлгосноо шалгана</span>
-      <span class="kh-go">Эхлэх →</span>
-    </a>
+    <div class="hm-cards">
+      <section class="hm-card math">
+        <a class="hm-pic" href="/student/dashboard?subject=math" aria-label="Математик"><span data-subj="math"></span></a>
+        <ul>
+          <li><a href="/student/lesson?subject=math"><svg data-i="book" viewBox="0 0 24 24" aria-hidden="true"></svg>Хичээл, бодлого</a></li>
+          <li><a href="/student/game?subject=math&amp;play=sur"><svg data-i="game" viewBox="0 0 24 24" aria-hidden="true"></svg>Сур харваа</a></li>
+          <li><a href="/student/game?subject=math&amp;play=ayan"><svg data-i="game" viewBox="0 0 24 24" aria-hidden="true"></svg>Мазаалайн аян</a></li>
+          <li><a href="/student/battle?subject=math"><svg data-i="bolt" viewBox="0 0 24 24" aria-hidden="true"></svg>Найзтайгаа Battle</a></li>
+        </ul>
+        <a class="gh-go" href="/student/dashboard?subject=math" aria-label="Математик рүү орох">Орох</a>
+      </section>
+      <section class="hm-card phys">
+        <a class="hm-pic" href="/student/dashboard?subject=phys" aria-label="Физик"><span data-subj="phys"></span></a>
+        <ul>
+          <li><a href="/student/lesson?subject=phys"><svg data-i="book" viewBox="0 0 24 24" aria-hidden="true"></svg>Хичээл, бодлого</a></li>
+          <li><a href="/fizlab"><svg data-i="flask" viewBox="0 0 24 24" aria-hidden="true"></svg>Лабораторийн туршилт</a></li>
+          <li><a href="/student/game?subject=phys&amp;play=eng"><svg data-i="game" viewBox="0 0 24 24" aria-hidden="true"></svg>Баавгай инженер</a></li>
+          <li><a href="/student/battle?subject=phys"><svg data-i="bolt" viewBox="0 0 24 24" aria-hidden="true"></svg>Найзтайгаа Battle</a></li>
+        </ul>
+        <a class="gh-go" href="/student/dashboard?subject=phys" aria-label="Физик рүү орох">Орох</a>
+      </section>
+      <section class="hm-card mon">
+        <a class="hm-pic" href="/student/read" aria-label="Монгол хэл"><span data-subj="mon"></span></a>
+        <ul>
+          <li><span><svg data-i="book" viewBox="0 0 24 24" aria-hidden="true"></svg>Эх уншина</span></li>
+          <li><span><svg data-i="check" viewBox="0 0 24 24" aria-hidden="true"></svg>Ойлгосноо асуултаар шалгана</span></li>
+          <li><span><svg data-i="star" viewBox="0 0 24 24" aria-hidden="true"></svg>6-р ангид зориулсан</span></li>
+        </ul>
+        <a class="gh-go" href="/student/read" aria-label="Монгол хэл рүү орох">Орох</a>
+      </section>
+    </div>
+
+    <h2 class="gh-title">Яаж ажилладаг вэ?</h2>
+    <ol class="hm-steps">
+      <li><span data-step="0"></span><div><b>Сонго</b><p>Хичээлээ, дараа нь ангиа сонгоно. Зочноор бүртгэлгүй орж болно.</p></div></li>
+      <li><span data-step="1"></span><div><b>Тогло, туршиж үз</b><p>Тоглоом тоглож, туршилт хийж, бодлого бодно. Алдвал дахин оролдоно.</p></div></li>
+      <li><span data-step="2"></span><div><b>Од, XP цуглуул</b><p>Зөв бодох тусам XP нэмэгдэнэ. Цөөн алдвал олон од авна.</p></div></li>
+    </ol>
+
+    <section class="hm-info">
+      <h2>Багш, эцэг эхэд</h2>
+      <dl>
+        <div><dt>Зочноор орвол</dt><dd>Дүн нь зөвхөн тэр төхөөрөмж дээр хадгалагдана.</dd></div>
+        <div><dt>Ангийн кодоор орвол</dt><dd>Хүүхдийн дүн багшид нь харагдана. Кодыг багшаас нь авна.</dd></div>
+        <div><dt>Интернэт тасарвал</dt><dd>Өмнө нь нээж байсан төхөөрөмж дээр хичээл, тоглоом үргэлжлүүлэн ажиллана.</dd></div>
+      </dl>
+    </section>
   </main>
 
-  <section class="kh-quick">
-    <div class="kh-col">
-      <h2>➗ Математикт</h2>
-      <a href="/student/lesson?subject=math&amp;tab=theory"><span>📘</span>Хичээл үзэх</a>
-      <a href="/student/assessment?subject=math"><span>🎯</span>Түвшнээ шалгах</a>
-      <a href="/student/battle?subject=math"><span>⚔️</span>Battle тоглох</a>
-      <a href="/student/stats"><span>📊</span>Миний дүн</a>
-    </div>
-    <div class="kh-col">
-      <h2>🔬 Физикт</h2>
-      <a href="/student/lesson?subject=phys&amp;tab=theory"><span>📘</span>Хичээл үзэх</a>
-      <a href="/fizlab"><span>🧪</span>Лабораторид туршилт хийх</a>
-      <a href="/student/assessment?subject=phys"><span>🎯</span>Түвшнээ шалгах</a>
-      <a href="/student/battle?subject=phys"><span>⚔️</span>Battle тоглох</a>
-    </div>
-  </section>
+  <footer class="hm-foot">Мөнгөнморьт сумын ЕБС</footer>
 
-  <section class="kh-how">
-    <h2>Яаж эхлэх вэ?</h2>
-    <ol>
-      <li><b>1</b><span>Хичээлээ сонго</span></li>
-      <li><b>2</b><span>Нэрээ бичээд ангиа сонго</span></li>
-      <li><b>3</b><span>Эхэл! Алдвал дахиад оролдоорой 💪</span></li>
-    </ol>
-  </section>
-
-  <footer class="kh-foot">Мөнгөнморьт сумын ЕБС · 6–9-р анги · <a href="/teacher/dashboard">Багшийн хэсэг</a></footer>
-
-  <script src="/js/art.js?v=9"></script>
+  <script src="/js/art.js?v=11"></script>
+  <script src="/js/gameart.js?v=3"></script>
   <script>
-    document.getElementById("kh-art").innerHTML = Art.scene();
-    document.getElementById("kh-mm").innerHTML = Art.bear("hi");
-    document.querySelectorAll("[data-art]").forEach(function (e) { e.innerHTML = Art.icon[e.getAttribute("data-art")]; });
-    /* Физикийн анги сонгоход лабораторид тэр анги нь шууд нээгдэнэ */
-    document.querySelectorAll("[data-grade]").forEach(function (a) {
-      a.addEventListener("click", function () {
-        try { localStorage.setItem("fl_grade", a.getAttribute("data-grade")); } catch (e) {}
-      });
-    });
+    (function () {
+      var A = window.GameArt;
+      document.getElementById("hm-sky").innerHTML = A.homeSky();
+      document.getElementById("hm-title").innerHTML = A.logo(["Тоглонгоо сурцгаая"]) + A.logo(["Тоглонгоо", "сурцгаая"]);
+      document.querySelectorAll("[data-subj]").forEach(function (e) { e.outerHTML = A.subjects[e.getAttribute("data-subj")](); });
+      var I = {
+        book: "M12 6Q8 3 3 4V19Q8 18 12 21Q16 18 21 19V4Q16 3 12 6ZM12 6V21",
+        game: "M7 7H17A5 5 0 0 1 22 12V15A3 3 0 0 1 17 17L15 15H9L7 17A3 3 0 0 1 2 15V12A5 5 0 0 1 7 7ZM8 9V13M6 11H10M16 10V10.010M18 12V12.010",
+        bolt: "M13 2L4 14H11L10 22L20 9H13Z",
+        flask: "M9 3H15M10 3V9L4.500 18A2 2 0 0 0 6 21H18A2 2 0 0 0 19.500 18L14 9V3M7.500 14H16.500",
+        check: "M4 12.500L9.500 18L20 6.500",
+        star: "M12 3L14.700 8.800L21 9.600L16.400 14L17.600 20.300L12 17.200L6.400 20.300L7.600 14L3 9.600L9.300 8.800Z"
+      };
+      document.querySelectorAll("[data-i]").forEach(function (e) { e.innerHTML = '<path d="' + I[e.getAttribute("data-i")] + '"/>'; });
+      document.querySelectorAll("[data-step]").forEach(function (e) { e.outerHTML = A.steps[Number(e.getAttribute("data-step"))](); });
+    })();
   </script>
 </body>
 </html>

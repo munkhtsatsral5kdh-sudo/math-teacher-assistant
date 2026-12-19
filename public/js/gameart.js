@@ -111,6 +111,41 @@
     ${stand(1004, 280, 0.85)}${stand(1120, 128, 0.95)}${shot(1116, 130, 14, 1.5)}
     ${out(bearAt("aim", 664, 136, 214))}<g transform="translate(864 300) rotate(-48) scale(1.750)">${out(bowArt)}</g></svg>`;
 
+  const book = (x, y, s, a = "√9", b = "x²") => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0-34Q-44-60-92-44V50Q-44 36 0 62Q44 36 92 50V-44Q44-60 0-34Z" fill="#ff5a3c" stroke="${INK}" stroke-width="20" stroke-linejoin="round"/><path d="M0-34Q-44-60-92-44V50Q-44 36 0 62Q44 36 92 50V-44Q44-60 0-34Z" fill="#fff"/><path d="M0-34V62" stroke="#c8bfe8" stroke-width="5"/><path d="M-74 4Q-46-6-18 8M-74 24Q-46 14-18 28M18 8Q46-6 74 4M18 28Q46 14 74 24" fill="none" stroke="#b9aee0" stroke-width="6" stroke-linecap="round"/><g class="ga-l" font-size="30" text-anchor="middle"><text x="-46" y="-12" fill="#1f6fe0">${a}</text><text x="46" y="-12" fill="#e0399a">${b}</text></g></g>`;
+  covers.lesson = (phys) => square(grad("ch", "#fff27a", "#ffb01f") + grad("chs", "#1247c9", "#38b6ff"), `<rect width="400" height="400" fill="url(#chs)"/>${rays(200, 150, "#fff", 0.16)}
+      ${out(bearAt("yay", 108, 6, 184))}${phys ? book(200, 222, 1.35, "ρ", "F") : book(200, 222, 1.35)}
+      ${letters("Хичээл", 200, 372, 92, "url(#ch)")}`);
+  covers.level = () => square(grad("ci", "#fff27a", "#ffb01f") + grad("cis", "#7a1fd0", "#ff6f61"), `<rect width="400" height="400" fill="url(#cis)"/>${rays(140, 160, "#fff", 0.16)}
+      ${stand(128, 158, 1.75)}${shot(124, 158, 28, 2)}${out(bearAt("think", 196, 54, 200))}
+      ${letters("Түвшин", 200, 372, 92, "url(#ci)")}`);
+
+  /* ---------- Хичээлийн өргөн зураг (сайтын нүүр) ---------- */
+  const wide = (defs, body) => `<svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>${defs}</defs>${body}</svg>`;
+  const subjects = {
+    math: () => wide(grad("sa", "#fff27a", "#ffa51f") + grad("sas", "#1238b8", "#2fb4ff"), `<rect width="600" height="400" fill="url(#sas)"/>${rays(300, 160, "#fff", 0.16)}<path d="M0 300Q180 236 360 284T600 262V400H0Z" fill="#1440a8"/>
+      ${cube(96, 92, 1.35, -12, "+7", "#22b35e", "#12743b")}${cube(500, 84, 1.35, 11, "×2", "#ff7a45", "#b8431a")}${cube(70, 226, 1.05, 9, "√9", "#9b4dff", "#6523b8")}${cube(530, 222, 1.05, -9, "x²", "#ff4fa0", "#b3246b")}
+      ${out(bearAt("yay", 198, 16, 204))}${letters("Математик", 300, 366, 94, "url(#sa)")}`),
+    phys: () => wide(grad("sb", "#fff27a", "#ffa51f") + grad("sbs", "#075f78", "#2ee0ac"), `<rect width="600" height="400" fill="url(#sbs)"/>${rays(300, 160, "#fff", 0.16)}<path d="M0 300Q180 236 360 284T600 262V400H0Z" fill="#0a5a6b"/>
+      ${flask(96, 176, 1.35)}${bulb(498, 104, 1.35)}${gear(528, 236, 38, "#9b4dff")}${out(engBear("yay", 198, 14, 204))}${letters("Физик", 300, 366, 112, "url(#sb)")}`),
+    mon: () => wide(grad("sd", "#fff27a", "#ffa51f") + grad("sds", "#a81e5b", "#ff9a4a"), `<rect width="600" height="400" fill="url(#sds)"/>${rays(300, 160, "#ffe08a", 0.22)}<path d="M0 260L90 190L170 246L260 196L360 252L470 180L600 252V400H0Z" fill="#8c1f5e"/><path d="M0 300Q180 250 360 288T600 268V400H0Z" fill="#b23a2c"/>
+      ${out(window.Art.gerArt(58, 158, 1.5))}${out(red(bearAt("hi", 232, 10, 190)))}${book(478, 196, 1.02, "Аа", "Өө")}${letters("Монгол хэл", 300, 366, 90, "url(#sd)")}`),
+  };
+
+  /* Сайтын нүүрний дэвсгэр: нар жаргах үеийн тал. Доод тал нь хуудасны өнгөнд уусна (home.css) */
+  const homeSky = () => `<svg viewBox="0 0 1600 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${steppe("hs", 350, 560, "dusk")}<circle cx="800" cy="330" r="190" fill="#ffd98a" opacity=".28"/><circle cx="800" cy="330" r="128" fill="#ffe3a0" opacity=".75"/>${rays(800, 330, "#ffe08a", 0.1)}
+      <path d="M-200 350Q60 300 330 344T860 346T1400 338T1900 350V700H-200Z" fill="#a83d5c"/><path d="M-200 420Q200 366 640 412T1900 396V700H-200Z" fill="#6d2a78"/>
+      <g opacity=".9">${cloud(250, 110, 0.9)}${cloud(1370, 84, 1)}${cloud(1130, 190, 0.5)}${cloud(470, 214, 0.45)}</g>${window.Art.gerArt(70, 262, 1.1)}${window.Art.gerArt(206, 296, 0.72)}${window.Art.gerArt(1440, 264, 1.05)}
+      ${[[120, 40], [400, 34], [1240, 28], [1500, 190], [60, 176]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${i % 2 ? 3 : 4}" fill="#fff" opacity=".8"/>`).join("")}</svg>`;
+
+  /* «Яаж ажилладаг вэ» гурван алхмын зураг */
+  const step = (c, body) => `<svg viewBox="0 0 300 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="170" fill="${c}"/>${rays(150, 90, "#fff", 0.14)}${body}</svg>`;
+  const bigStar = (x, y, k, r) => `<path d="${STAR}" transform="translate(${x} ${y}) rotate(${r}) scale(${k})" fill="#ffd42e" stroke="${INK}" stroke-width="${12 / k}" stroke-linejoin="round" paint-order="stroke"/>`;
+  const steps = [
+    () => step("#1f6fe0", cube(66, 88, 1.05, -8, "×2", "#ff7a45", "#b8431a") + flask(152, 92, 0.82) + book(240, 88, 0.5, "Аа", "Өө")),
+    () => step("#14a37f", stand(226, 78, 0.95) + shot(222, 80, -12, 1.4) + out(bearAt("aim", 30, 24, 130)) + `<g transform="translate(152 118) rotate(-14) scale(1.1)">${out(bowArt)}</g>`),
+    () => step("#d63f8c", bigStar(58, 94, 3.6, -12) + bigStar(242, 94, 3.6, 12) + out(bearAt("yay", 92, 14, 118)) + bigStar(150, 142, 2.4, 0)),
+  ];
+
   const engBanner = () => `<svg class="ga-scene tall" viewBox="0 0 400 480" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${steppe("et", 350, 480, "aqua")}${rays(200, 260, "#fff", 0.13)}${gear(66, 262, 38, "#ff7a45")}${bulb(336, 244, 0.95)}<path d="M0 410Q150 360 400 396V480H0Z" fill="#0f6f80"/>${out(engBear("yay", 112, 178, 180))}</svg>
     <svg class="ga-scene wide" viewBox="0 0 1200 430" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">${steppe("ew", 310, 430, "aqua")}${rays(890, 190, "#fff", 0.13)}${gear(726, 92, 46, "#ff7a45")}${gear(1124, 290, 46, "#9b4dff")}${bulb(1080, 106, 1.25)}<path d="M0 376Q300 326 700 370T1200 344V430H0Z" fill="#0f6f80"/>${flask(716, 322, 0.9)}${out(engBear("yay", 762, 60, 264))}</svg>`;
 
@@ -149,5 +184,5 @@
     box.querySelectorAll("[data-lv]").forEach((b) => b.addEventListener("click", () => o.play(Number(b.dataset.lv))));
   }
 
-  window.GameArt = { STAR, INK, engBear, engBanner, starSvg, BACK, steppe, cloud, bearAt, face, bowArt, arrowArt, logo, covers, banner, menu };
+  window.GameArt = { subjects, homeSky, steps, STAR, INK, engBear, engBanner, starSvg, BACK, steppe, cloud, bearAt, face, bowArt, arrowArt, logo, covers, banner, menu };
 })();
