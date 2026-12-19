@@ -1,5 +1,6 @@
 (function () {
-  const S = window.Store;
+  // Өөрчлөлт бүр sync.js-ээр дамжина: үүлтэй тулгаагүй үед хийсэн ажил алдагдахгүй.
+  const S = { ...window.Store, update: window.Sync.update };
   const SUBJ_KEY = "mta_subject";
   const SUBJ_OF = { math: "Математикийн", phys: "Физикийн" };
   function subj() {
@@ -225,6 +226,7 @@
         gradeSwitch.addEventListener("change", () => {
           const grade = Number(gradeSwitch.value);
           if (![6, 7, 8, 9].includes(grade)) return;
+          window.Sync.pickGrade(grade);
           S.update((d) => {
             const cur = d.students.find((s) => s.id === d.currentStudentId);
             if (cur) cur.grade = grade;
@@ -1278,15 +1280,33 @@
   async function start() {
     if (leaveHash()) return;
     applyPageQuery();
-    if (window.Cloud && typeof window.Cloud.pull === "function") {
-      try {
-        const remote = await window.Cloud.pull();
-        if (remote && typeof remote === "object") S.replace(remote);
-      } catch {
-        /* local copy stays */
-      }
-    }
-    render();
+    const wantedTask = ui.task;
+    const hasTask = () => !wantedTask || S.load().assignments.some((a) => a.id === wantedTask.id);
+    let shown = false;
+    let before = "";
+    const show = () => { if (shown) return; shown = true; render(); before = JSON.stringify(S.load()); };
+
+    window.Sync.start(() => {
+      if (!shown) { show(); return; }
+      if (JSON.stringify(S.load()) === before) return;
+      const st = me();
+      if (!st) { render(); return; }
+      renderChrome(S.load(), st);
+      const v = currentView();
+      const openTask = wantedTask && !ui.task && v === "tasks" && hasTask();
+      // Хүүхэд дасгал, тулаан, шалгалт хийж байвал дэлгэцийг нь хөдөлгөхгүй.
+      if (!openTask && (busy() || ui.practice || ui.battle || ui.assess || ui.geval || ui.nunit)) return;
+      if (openTask) ui.task = wantedTask;
+      const y = window.scrollY;
+      render();
+      window.scrollTo(0, y);
+    });
+
+    // Төхөөрөмж дээр хуулбар байвал шууд, байхгүй бол (анх удаа) үүлийг 4 секунд хүлээгээд харуулна.
+    if (me() && hasTask()) { show(); return; }
+    document.getElementById("login").hidden = false;
+    document.getElementById("login").innerHTML = '<p class="hint" style="font-size:16px;font-weight:800">⏳ Хичээлийг ачаалж байна…</p>';
+    setTimeout(show, 4000);
   }
 
   document.getElementById("menu-btn").addEventListener("click", () => document.getElementById("shell").classList.toggle("nav-open"));
