@@ -507,7 +507,7 @@
         <a class="t1" href="/student/lesson"><b>Хичээл</b><small>Онол, жишээ, бодлого</small>${window.Art.icon.book}</a>
         <a class="t2" href="/student/battle"><b>Battle</b><small>Найзуудтайгаа өрсөлд</small>${window.Art.icon.battle}</a>
         <a class="t3" href="/student/assessment"><b>Түвшин</b><small>Өөрийгөө шалга</small>${window.Art.icon.target}</a>
-        ${subj() === "phys" ? `<a class="t4" href="/fizlab"><b>Лаборатори</b><small>Туршилт хий</small>${window.Art.icon.flask}</a>` : `<a class="t4" href="/student/game"><b>Тоглоом</b><small>Мазаалайн аян</small>${window.Art.icon.game}</a>`}
+        ${subj() === "phys" ? `<a class="t4" href="/fizlab"><b>Лаборатори</b><small>Туршилт хий</small>${window.Art.icon.flask}</a>` : `<a class="t4" href="/student/game"><b>Тоглоом</b><small>Сур харваа, аян</small>${window.Art.icon.game}</a>`}
       </nav>
       ${topicsHtml(st, byTopic)}
       ${dailyHtml(data, st)}
@@ -1532,11 +1532,29 @@
   function renderGame() {
     if (subj() === "phys") { location.replace("/student/dashboard"); return; }
     const st = me();
-    cleanup = window.Game.mount(view, {
-      id: st.id,
-      grade: st.grade,
-      onXp: (n) => { addXp(n); renderChrome(S.load(), me()); },
-    });
+    const opts = { id: st.id, grade: st.grade, onXp: (n) => { addXp(n); renderChrome(S.load(), me()); } };
+    const games = {
+      sur: { api: window.Sur, art: window.Sur.card, title: "Сур харваа", text: "Тэгшитгэлээ зөв тохируулж, сумаараа байг оно." },
+      ayan: { api: window.Game, art: window.Art.scene() + window.Art.bear("hi"), title: "Мазаалайн аян", text: "Замдаа тоо цуглуулж, гэрийн хаалгыг нээ." },
+    };
+    const pick = () => {
+      if (cleanup) cleanup();
+      cleanup = null;
+      ui.game = null;
+      view.innerHTML = `<h1 class="gp-title">Аль тоглоомыг тоглох вэ?</h1><div class="gp-list">${Object.entries(games).map(([k, g]) => {
+        const sum = Object.values(g.api.stars(st.id, st.grade)).reduce((a, b) => a + b, 0);
+        return `<button type="button" class="gp ${k}" data-game="${k}"><span><b>${g.title}</b><small>${g.text}</small><i>★ ${sum} / ${g.api.count(st.grade) * 3}</i></span><div class="gp-art">${g.art}</div></button>`;
+      }).join("")}</div>`;
+      view.querySelectorAll("[data-game]").forEach((b) => b.addEventListener("click", () => open(b.dataset.game)));
+    };
+    const open = (k) => {
+      ui.game = k;
+      view.innerHTML = '<button type="button" class="gp-back">← Бүх тоглоом</button><div></div>';
+      view.firstElementChild.addEventListener("click", pick);
+      cleanup = games[k].api.mount(view.lastElementChild, opts);
+      window.scrollTo(0, 0);
+    };
+    if (ui.game) open(ui.game); else pick();
   }
 
   function render() {
