@@ -124,9 +124,25 @@
 
   const el = (cls) => { const e = document.createElement("span"); e.className = cls; return e; };
 
+  // Векторын сум: олон фонтод ⃗ тэмдэгт байдаггүй тул сумыг өөрсдөө зурна
+  const VEC = /([A-Z]{1,2}|[a-z])\u20d7/;
+  function text(box, s) {
+    s.split(/((?:[A-Z]{1,2}|[a-z])\u20d7)/).forEach((part) => {
+      if (!part) return;
+      const m = part.match(VEC);
+      if (!m) { box.append(part); return; }
+      const v = el("mf-vec");
+      v.setAttribute("role", "math");
+      v.setAttribute("aria-label", `${m[1]} вектор`);
+      v.insertAdjacentHTML("beforeend", '<svg viewBox="0 0 20 6" aria-hidden="true"><path d="M1 3H18M14.5 0.8L18.5 3L14.5 5.2"/></svg>');
+      v.append(m[1]);
+      box.append(v);
+    });
+  }
+
   function fill(box, list) {
     list.forEach((p) => {
-      if (p.t === "txt") box.append(p.s + (p.tail || ""));
+      if (p.t === "txt") text(box, p.s + (p.tail || ""));
       else if (p.t === "group") { box.append("("); fill(box, parse(p.s)); box.append(")" + (p.tail || "")); }
       else if (p.t === "root") {
         const r = el("mf-root");
@@ -158,15 +174,15 @@
     if (root.nodeType !== 1) return;
     const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     const nodes = [];
-    while (w.nextNode()) if (/[\/√]/.test(w.currentNode.data)) nodes.push(w.currentNode);
+    while (w.nextNode()) if (/[\/√\u20d7]/.test(w.currentNode.data)) nodes.push(w.currentNode);
     nodes.forEach(one);
   }
 
   function one(t) {
-    if (!/[\/√]/.test(t.data) || !t.parentElement || t.parentElement.closest(SKIP)) return;
+    if (!/[\/√\u20d7]/.test(t.data) || !t.parentElement || t.parentElement.closest(SKIP)) return;
     const list = parse(t.data);
     const has = (l) => l.some((p) => p.t === "frac" || p.t === "root" || (p.t === "group" && has(parse(p.s))));
-    if (!has(list)) return;
+    if (!has(list) && !VEC.test(t.data)) return;
     const box = el("mf");
     fill(box, list);
     t.replaceWith(box);

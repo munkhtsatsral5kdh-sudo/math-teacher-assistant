@@ -1,4 +1,4 @@
-// Хандалтын тоолуур: нэг төхөөрөмж өдөрт нэг удаа. Багшийн хуудас, энэ компьютер дээрх туршилт тоологдохгүй.
+// Хандалтын тоолуур: нэг төхөөрөмж өдөрт нэг удаа (багшийн хуудас ч мөн). Зөвхөн энэ компьютер дээрх туршилт тоологдохгүй.
 (function () {
   var KEY = "mta_hit";
   var local = /^(localhost|127\.|192\.168\.|10\.|\[::1\])/.test(location.hostname);
@@ -12,7 +12,7 @@
   }
   function run() {
     var last = get(KEY);
-    var count = location.protocol !== "file:" && !/^\/teacher/.test(location.pathname) && !navigator.webdriver && last !== "off" && last !== "x" && last !== day() && (!local || get("mta_hit_test") === "1");
+    var count = location.protocol !== "file:" && !navigator.webdriver && last !== "off" && last !== "x" && last !== day() && (!local || get("mta_hit_test") === "1");
     if (!count) return null;
     set(KEY, day());
     return ask({ visit: true, first: !last }).catch(function (e) { set(KEY, last); throw e; });
@@ -30,8 +30,12 @@
   if (box) window.Hits.read().then(function (h) {
     if (!h.total) return;
     var one = function (n, t) { return "<div><b>" + nf(n) + "</b><span>" + t + "</span></div>"; };
-    box.innerHTML = one(h.today, "Өнөөдрийн хандалт") + one(h.total, "Нийт хандалт") + one(h.devices, "Төхөөрөмж") +
-      "<p>Тоолж эхэлсэн: " + window.Hits.since(h.since) + ". Нэг төхөөрөмжийг өдөрт нэг удаа тоолно.</p>";
+    var A = window.GameArt;
+    var art = A ? '<svg class="hm-hits-bg" viewBox="0 0 1200 300" preserveAspectRatio="xMinYMax slice" aria-hidden="true">' + A.steppe("ht", 196, 300, "day") +
+      A.cloud(420, 62, 0.62) + A.cloud(1090, 50, 0.5) + window.Art.gerArt(20, 128, 0.8) + '<path d="M-20 300V262Q160 222 420 262T1220 250V300Z" fill="#4c9440"/></svg>' +
+      '<div class="hm-hits-bear" aria-hidden="true">' + window.Art.bear("hi") + "</div>" : "";
+    box.innerHTML = art + '<div class="hm-hits-in"><h2>Бидэнтэй хамт байна</h2><div class="hm-hits-n">' + one(h.today, "Өнөөдрийн хандалт") + one(h.total, "Нийт хандалт") + one(h.devices, "Төхөөрөмж") + "</div>" +
+      "<p>Тоолж эхэлсэн: " + window.Hits.since(h.since) + ". Нэг төхөөрөмжийг өдөрт нэг удаа тоолно.</p></div>";
     box.hidden = false;
   }).catch(function () {});
 })();

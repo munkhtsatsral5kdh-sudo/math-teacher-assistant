@@ -11,6 +11,7 @@
 .mf-root > svg { position: absolute; left: 0; top: 0; width: .58em; height: 100%; overflow: visible; }
 .mf-root > svg path { fill: none; stroke: currentColor; stroke-width: 1.6px; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
 .mf-in { display: inline-block; border-top: 1.6px solid currentColor; padding: .1em .14em 0 .1em; }
+.mf-vec { display: inline-block; position: relative; line-height: 1.2; padding-top: .16em; } .mf-vec > svg { position: absolute; left: 50%; top: 0; width: 100%; min-width: .7em; height: .32em; transform: translateX(-50%); overflow: visible; } .mf-vec > svg path { fill: none; stroke: currentColor; stroke-width: 1.5px; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
 
 /* ---------- Өнгө, үсэг ---------- */
 :root {
