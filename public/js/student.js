@@ -478,8 +478,10 @@
       <div class="grid grid-2">
         <div class="card"><div class="card-head"><span>Багшийн шинэ материал</span><a href="/student/lesson">Хичээл →</a></div><div class="card-body">${matsHtml}</div></div>
         <div class="card"><div class="card-head"><span>🏆 ${st.classId ? "Ангийн" : `${st.grade}-р ангийн`} лидерборд</span></div><div class="card-body">${lb}</div></div>
-      </div>`;
+      </div>
+      <div id="offline-box" style="margin-top:20px"></div>`;
     bindDaily(st);
+    window.Offline.paint();
   }
 
   /* ---------------- Lesson ---------------- */
@@ -1508,5 +1510,6 @@
     if (!busy() && ["home", "tasks", "lesson", "stats"].includes(currentView()) && !ui.practice) render();
   });
 
+  window.Offline.wantImages = () => { const st = me(); return Boolean(st) && Number(st.grade) === 9; };
   start();
 })();
