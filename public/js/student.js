@@ -11,7 +11,9 @@
   const touch = () => mem.set("mta_seen", Date.now());
   const SUBJ_KEY = "mta_subject";
   const SUBJ_OF = { math: "Математикийн", phys: "Физикийн" };
+  // Монгол хэл нь тусдаа ганц хуудастай (/student/read) тул хаягаар нь танина, хадгалахгүй
   function subj() {
+    if (currentView() === "read") return "mon";
     try { return localStorage.getItem(SUBJ_KEY) === "phys" && window.PhysBank ? "phys" : "math"; } catch (e) { return "math"; }
   }
   function setSubj(v) {
@@ -31,6 +33,7 @@
     assessment: "Оношлогоо",
     stats: "Дүн & Статистик",
     game: "Тоглоом",
+    read: "Монгол хэл",
   };
 
   const ASSESS_LEVELS = [
@@ -81,6 +84,7 @@
     assessment: "/student/assessment",
     stats: "/student/stats",
     game: "/student/game",
+    read: "/student/read",
   };
 
   function currentView() {
@@ -95,6 +99,7 @@
       assessment: "assessment",
       stats: "stats",
       game: "game",
+      read: "read",
     };
     return fromPath[last] || "home";
   }
@@ -165,7 +170,7 @@
     touch();
     login.pick = null;
     login.error = "";
-    if (location.pathname === "/student/dashboard" || ui.task) render();
+    if (location.pathname === "/student/dashboard" || currentView() === "read" || ui.task) render();
     else location.assign("/student/dashboard");
   }
 
@@ -337,7 +342,9 @@
       b.addEventListener("click", () => {
         if (b.dataset.subj === subj()) return;
         if (busy() && !window.confirm("Эхэлсэн ажил чинь хадгалагдахгүй. Хичээл солих уу?")) return;
+        if (b.dataset.subj === "mon") { location.assign(PAGES.read); return; }
         setSubj(b.dataset.subj);
+        if (currentView() === "read") { location.assign(PAGES.home); return; }
         Object.assign(ui, { topicKey: null, practice: null, example: null, battle: null, assess: null, geval: null, nunit: null, lessonPart: "theory" });
         render();
       });
@@ -1481,8 +1488,8 @@
       }),
       ...mine.map((a) => ({
         at: a.at,
-        type: { practice: "Дасгал", battle: "Battle", assessment: "Оношлогоо", geval: "Жишиг тест", nunit: "Нэгжийн үнэлгээ", daily: "Өнөөдрийн сорил" }[a.kind] || a.kind,
-        title: a.kind === "daily" ? "Математик, физик" : a.kind === "nunit" ? `Нэгж ${a.unit} · Хувилбар ${a.variant}` : a.kind === "geval" ? `Хувилбар ${a.variant}` : a.kind === "assessment" ? `${a.placement}-р ангийн түвшин` : a.topicKey ? B.topicTitle(a.topicKey) : "Холимог сэдэв",
+        type: { practice: "Дасгал", battle: "Battle", assessment: "Оношлогоо", geval: "Жишиг тест", nunit: "Нэгжийн үнэлгээ", read: "Уншаад ойлгоё", daily: "Өнөөдрийн сорил" }[a.kind] || a.kind,
+        title: a.kind === "read" ? (window.ReadBank.byId(a.topicKey) || {}).title || "Эх" : a.kind === "daily" ? "Математик, физик" : a.kind === "nunit" ? `Нэгж ${a.unit} · Хувилбар ${a.variant}` : a.kind === "geval" ? `Хувилбар ${a.variant}` : a.kind === "assessment" ? `${a.placement}-р ангийн түвшин` : a.topicKey ? B.topicTitle(a.topicKey) : "Холимог сэдэв",
         score: a.kind === "battle" ? `${a.win ? "Ялалт" : "Ялагдал"} · ${a.correct}/${a.total}` : `${a.percent}%`,
         cls: a.kind === "battle" ? (a.win ? "pill-green" : "pill-muted") : S.scoreClass(a.percent),
       })),
@@ -1502,7 +1509,24 @@
   }
 
   /* ---------------- Router ---------------- */
-  const RENDER = { home: renderHome, lesson: renderLesson, tasks: renderTasks, battle: renderBattle, assessment: renderAssessment, stats: renderStats, game: renderGame };
+  const RENDER = { home: renderHome, lesson: renderLesson, tasks: renderTasks, battle: renderBattle, assessment: renderAssessment, stats: renderStats, game: renderGame, read: renderRead };
+
+  // Монгол хэл: уншаад ойлгоё. Эх бүрийг анх дуусгахад л XP өгнө.
+  function renderRead() {
+    const st = me();
+    const past = (id) => S.load().attempts.filter((a) => a.studentId === st.id && a.kind === "read" && a.topicKey === id);
+    cleanup = window.Reading.mount(view, {
+      grade: st.grade,
+      best: (id) => { const list = past(id); return list.length ? Math.max(...list.map((a) => a.percent)) : null; },
+      onDone: (r) => {
+        const xp = past(r.id).length ? 0 : r.correct * 5;
+        saveAttempt({ kind: "read", subject: "mon", topicKey: r.id, correct: r.correct, total: r.total, percent: r.percent, levelStats: r.by });
+        addXp(xp);
+        renderChrome(S.load(), me());
+        return xp;
+      },
+    });
+  }
 
   // Тоглоом нь математикийнх: Физик рүү сольвол нүүр хуудас руу буцна
   function renderGame() {
@@ -1567,7 +1591,7 @@
   }
 
   function busy() {
-    return (ui.task && currentView() === "tasks") || (ui.battle && (ui.battle.phase === "round" || (ui.battle.phase === "duel" && !ui.battle.over))) || (ui.assess && !ui.assess.done);
+    return window.Reading.busy() || (ui.task && currentView() === "tasks") || (ui.battle && (ui.battle.phase === "round" || (ui.battle.phase === "duel" && !ui.battle.over))) || (ui.assess && !ui.assess.done);
   }
 
   function logout() {
@@ -1602,7 +1626,7 @@
       const v = currentView();
       const openTask = wantedTask && !ui.task && v === "tasks" && hasTask();
       // Хүүхэд дасгал, тулаан, шалгалт хийж байвал дэлгэцийг нь хөдөлгөхгүй.
-      if (!openTask && (busy() || ui.practice || ui.battle || ui.assess || ui.geval || ui.nunit)) return;
+      if (!openTask && (v === "read" || busy() || ui.practice || ui.battle || ui.assess || ui.geval || ui.nunit)) return;
       if (openTask) ui.task = wantedTask;
       const y = window.scrollY;
       render();

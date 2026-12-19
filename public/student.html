@@ -12,10 +12,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/app.css?v=lines1">
-  <link rel="stylesheet" href="/css/look.css?v=5">
+  <link rel="stylesheet" href="/css/look.css?v=6">
+  <link rel="stylesheet" href="/css/reading.css?v=1">
   <style>
     .subj-switch { display: inline-flex; gap: 4px; padding: 3px; margin-left: 10px; border-radius: 999px; background: var(--primary-soft, #ede9fe); }
     .subj-switch button { border: 0; background: transparent; padding: 6px 12px; border-radius: 999px; font: inherit; font-size: 13px; font-weight: 800; color: var(--muted, #64748b); cursor: pointer; white-space: nowrap; }
+    .subj-switch i { font-style: normal; }
     .subj-switch button.active { background: var(--primary, #7c3aed); color: #fff; }
     @media (max-width: 520px) { .subj-switch { margin-left: 4px; } .subj-switch button { padding: 6px 8px; font-size: 12px; } }
   </style>
@@ -53,6 +55,7 @@
         <a class="only-math" href="/student/game" data-view="game"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10.5v4M5 12.500h4"/><circle cx="16" cy="11.500" r=".8"/><circle cx="18" cy="14" r=".8"/></svg>Тоглоом</a>
         <a href="/student/assessment" data-view="assessment"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>Оношлогоо</a>
         <a href="/student/stats" data-view="stats"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 16v-5"/><path d="M12 16V8"/><path d="M16 16v-3"/></svg>Дүн &amp; Статистик</a>
+        <a class="only-mon" href="/student/read" data-view="read"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2.500-1.800-5.500-2.200-9-1.500v13.500c3.500-.7 6.500-.3 9 1.500 2.500-1.800 5.500-2.200 9-1.500V4.500c-3.500-.7-6.500-.3-9 1.500z"/><path d="M12 6v13.500"/></svg>Уншаад ойлгоё</a>
         <div class="nav-group only-phys">Физик</div>
         <a class="only-phys" href="/fizlab"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7.5 15h9"/></svg>Физик лаборатори</a>
       </nav>
@@ -66,8 +69,9 @@
           <button class="menu-btn" type="button" id="menu-btn" aria-label="Цэс">☰</button>
           <div class="topbar-title" id="topbar-title">Нүүр</div>
           <div class="subj-switch" id="subject-switch" role="group" aria-label="Хичээл сонгох">
-            <button type="button" data-subj="math">📐 Математик</button>
-            <button type="button" data-subj="phys">🔭 Физик</button>
+            <button type="button" data-subj="math"><i aria-hidden="true">📐 </i>Математик</button>
+            <button type="button" data-subj="phys"><i aria-hidden="true">🔭 </i>Физик</button>
+            <button type="button" data-subj="mon"><i aria-hidden="true">📖 </i>Монгол хэл</button>
           </div>
         </div>
         <div class="topbar-right">
@@ -89,7 +93,7 @@
   <script src="/js/physbank7.js?v=1"></script>
   <script src="/js/physbank8.js?v=1"></script>
   <script src="/js/physbank9.js?v=1"></script>
-  <script src="/js/store.js?v=3"></script>
+  <script src="/js/store.js?v=4"></script>
   <script src="/js/merge.js?v=1"></script>
   <script src="/js/sync.js?v=3"></script>
   <script src="/js/quiz.js?v=phys1"></script>
@@ -101,13 +105,15 @@
   <script src="/js/daily.js?v=1"></script>
   <script src="/js/offline.js?v=1"></script>
   <script src="/js/mathfmt.js?v=2"></script>
-  <script src="/js/art.js?v=8"></script>
+  <script src="/js/art.js?v=9"></script>
   <script src="/js/gamecore.js?v=1"></script>
   <script src="/js/gamelevels.js?v=1"></script>
   <script src="/js/game.js?v=1"></script>
   <script src="/js/battlecore.js?v=1"></script>
   <script src="/js/duel.js?v=2"></script>
-  <script src="/js/student.js?v=duel2"></script>
+  <script src="/js/readbank.js?v=1"></script>
+  <script src="/js/reading.js?v=1"></script>
+  <script src="/js/student.js?v=read1"></script>
   <script>
     document.querySelectorAll(".part-switch a").forEach((a) => {
       if (a.getAttribute("href") === location.pathname) a.classList.add("active");

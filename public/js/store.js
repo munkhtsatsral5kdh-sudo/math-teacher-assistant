@@ -98,7 +98,7 @@
   function studentScores(data, studentId) {
     return [
       ...data.submissions.filter((s) => s.studentId === studentId).map((s) => s.percent),
-      ...data.attempts.filter((a) => a.studentId === studentId && a.kind !== "battle" && a.kind !== "daily").map((a) => a.percent),
+      ...data.attempts.filter((a) => a.studentId === studentId && !["battle", "daily", "read"].includes(a.kind)).map((a) => a.percent),
     ];
   }
 

@@ -167,7 +167,8 @@ body[data-subj="phys"] .hero { --s1: #07444f; --s2: #2f9aa0; --s3: #d9f0c8; --su
 .kh-big { position: relative; overflow: hidden; align-items: flex-start; text-align: left; min-height: 210px; padding: 26px; border-radius: 26px; box-shadow: inset 0 -8px 0 rgba(0, 0, 0, .2); }
 .kh-big:hover, .kh-big:focus-visible { box-shadow: inset 0 -8px 0 rgba(0, 0, 0, .2); transform: translateY(-5px); }
 .kh-big:active { transform: translateY(2px); }
-.kh-big.math { background: #1c62c4; } .kh-big.phys { background: #0c7a68; }
+.kh-big.math { background: #1c62c4; } .kh-big.phys { background: #0c7a68; } .kh-big.mon { background: #a8401f; }
+.kh-choices { grid-template-columns: repeat(3, 1fr); } @media (min-width: 1001px) { .kh-big { min-height: 250px; } .kh-big-ico { width: 124px; } .kh-big-sub { max-width: 100%; } } @media (max-width: 1000px) { .kh-choices { grid-template-columns: 1fr; } }
 .kh-big-title { font-weight: 800; font-size: 30px; letter-spacing: 0; }
 .kh-big-sub { max-width: 62%; opacity: 1; }
 .kh-big .kh-go { margin-top: auto; border-radius: 14px; background: #ffd15c; color: #33230a !important; }
@@ -181,7 +182,7 @@ body[data-subj="phys"] .hero { --s1: #07444f; --s2: #2f9aa0; --s3: #d9f0c8; --su
 .hero-xp b { white-space: nowrap; }
 
 /* ---------- Сурагчийн нүүр: хичээлд тохирсон товч, сэдвийн картууд ---------- */
-body:not([data-subj="phys"]) .only-phys, body[data-subj="phys"] .only-math { display: none !important; }
+body:not([data-subj="phys"]) .only-phys, body:not([data-subj="math"]) .only-math, body:not([data-subj="mon"]) .only-mon, body[data-subj="mon"] .nav a:not(.only-mon) { display: none !important; }
 .tiles.three { grid-template-columns: repeat(3, 1fr); }
 .home-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 4px 2px 12px; }
 .home-head h2 { margin: 0; font-size: 22px; color: var(--primary-dark); } .home-head a { font-weight: 700; white-space: nowrap; }
@@ -242,3 +243,5 @@ body:not([data-subj="phys"]) .only-phys, body[data-subj="phys"] .only-math { dis
 @media (max-width: 620px) { .arena .avatar { width: 40px; height: 40px; font-size: 15px; margin-bottom: 4px; } .arena .fighter-score { font-size: 26px; } .arena .item-sub { font-size: 13px; } .arena .timer { font-size: 36px; } }
 .duel-size { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; border: 0; } .duel-size legend { margin-bottom: 8px; padding: 0; font-weight: 700; } .duel-size label { position: relative; } .duel-size input { position: absolute; opacity: 0; } .duel-size span { display: grid; place-items: center; width: 46px; height: 46px; border: 2px solid #cfdae6; border-radius: 14px; background: #fff; font-size: 19px; font-weight: 800; cursor: pointer; } .duel-size input:checked + span { background: #1c62c4; border-color: #1c62c4; color: #fff; } .duel-size input:focus-visible + span { outline: 3px solid #ffd15c; outline-offset: 2px; }
 .duel-names { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 10px 0; } .duel-names span { padding: 6px 14px; border-radius: 999px; background: #e7f0fb; font-weight: 700; }
+/* Гурван хичээлийн товч утсан дээр нэг мөрөнд багтана */
+@media (max-width: 520px) { #subject-switch { gap: 0; } #subject-switch button { padding: 7px 8px; font-size: 12px; } #subject-switch i { display: none; } }
