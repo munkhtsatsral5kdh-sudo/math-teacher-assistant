@@ -642,7 +642,7 @@
       panel = `
         <h3 style="font-size:14px;margin-bottom:6px">Суралцахуйн зорилт</h3>
         <ul class="objectives">${topic.objectives.map((o) => `<li>${esc(o)}</li>`).join("")}</ul>
-        ${units.length ? `<h3 style="font-size:14px;margin:16px 0 8px">Онол</h3>${units.map((u) => `<div class="theory"><strong>${esc(u.name)}</strong>${esc(u.theory)}</div>`).join("")}` : ""}
+        ${units.length ? `<h3 style="font-size:14px;margin:16px 0 8px">Онол</h3>${units.map((u) => `<div class="theory"><strong>${esc(u.name)}</strong>${esc(u.theory)}${u.art || ""}</div>`).join("")}` : ""}
         ${labs.length ? `<h3 style="font-size:14px;margin:16px 0 8px">🔬 Лабораторид туршиж үз</h3><div class="list">${labs.map((l) => `<a class="item" href="/fizlab" data-grade="${l.grade}"><div class="item-icon">№${l.n}</div><div class="item-main"><div class="item-title">${esc(l.title)}</div><div class="item-sub">Физик лаборатори · ${l.grade}-р анги · №${l.n}</div></div></a>`).join("")}</div>` : ""}
         <h3 style="font-size:14px;margin:16px 0 8px">Багшийн материал</h3>
         ${mats.length ? mats.map((m) => `<div class="material"><div class="item-title">${esc(m.title)}</div><div class="item-sub">${S.shortDate(m.createdAt)}</div><div class="material-body">${esc(m.body)}</div>${m.link ? `<div style="margin-top:6px"><a href="${esc(m.link)}" target="_blank" rel="noopener">Холбоос нээх</a></div>` : ""}</div>`).join("") : `<p class="hint">Багш материал нийтлэхэд энд гарна.</p>`}`;
