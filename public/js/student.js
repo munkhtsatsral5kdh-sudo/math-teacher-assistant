@@ -352,6 +352,69 @@
   }
 
   /* ---------------- Home ---------------- */
+  /* ---------------- Өнөөдрийн сорил ---------------- */
+  // Хариулт нь mta_daily-д хадгалагдана: { id, day, grade, a: [0-р хариулт, 1-р хариулт] }. Хоёуланг бодоход дүн нэг удаа бичигдэнэ.
+  const dailyDays = (data, id) => data.attempts.filter((a) => a.studentId === id && a.kind === "daily").map((a) => a.variant);
+  function dailyState(st) {
+    let v = null;
+    try { v = JSON.parse(mem.get("mta_daily") || "null"); } catch { /* ignore */ }
+    const day = window.Daily.today();
+    return v && v.id === st.id && v.day === day && v.grade === st.grade && Array.isArray(v.a) ? v : { id: st.id, day, grade: st.grade, a: [], step: 0 };
+  }
+
+  function dailyHtml(data, st) {
+    const D = window.Daily;
+    const days = dailyDays(data, st.id);
+    const { questions, fact } = D.forDay(st.grade);
+    const v = dailyState(st);
+    const done = days.includes(v.day);
+    const streak = D.streak(days);
+    const n = D.dayNo();
+    const week = Array.from({ length: 7 }, (_, i) => D.dayKey(n - 6 + i));
+    const dots = week.map((k, i) => `<span title="${k}" style="width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;${days.includes(k) ? "background:var(--green);color:#fff" : `border:2px ${i === 6 ? "solid var(--primary)" : "dashed var(--line)"}`}">${days.includes(k) ? "✓" : ""}</span>`).join("");
+    const head = `<div class="actions" style="gap:6px;margin-bottom:12px" aria-label="Сүүлийн 7 хоног">${dots}<span class="hint">${streak > 1 ? `🔥 ${streak} өдөр дараалан` : days.length ? `Нийт ${days.length} өдөр бодсон` : "Сүүлийн 7 хоног"}</span></div>`;
+    const name = (i) => (i === 0 ? "📐 Математик" : "🔭 Физик");
+    const card = (i, reveal) => `<div class="hint" style="font-weight:800;margin-bottom:6px">${name(i)}</div>${window.Quiz.questionCard({ ...questions[i], topicKey: "" }, i, { picked: v.a[i] ?? null, reveal, showMeta: false })}`;
+    const factBox = `<div class="solution" style="font-size:15px"><b>${fact.icon} Чи мэдэх үү?</b><br>${esc(fact.text)}</div>`;
+    let body;
+    if (done) {
+      const mine = data.attempts.find((a) => a.studentId === st.id && a.kind === "daily" && a.variant === v.day);
+      body = `<p style="font-weight:800;margin:0 0 10px">${mine.correct === 2 ? "🎉 Хоёуланг нь зөв бодлоо!" : mine.correct === 1 ? "👏 Нэгийг нь зөв бодлоо!" : "💪 Оролдсон чинь сайн хэрэг!"} Маргааш шинэ сорил гарна.</p>${factBox}${v.a.length === 2 ? `<details style="margin-top:12px"><summary>Бодлого, тайлбарыг дахин харах</summary><div style="margin-top:10px">${card(0, true)}${card(1, true)}</div></details>` : ""}`;
+    } else {
+      const i = v.step ? 1 : 0;
+      const answered = v.a[i] != null;
+      body = `${card(i, answered)}${answered ? `<button type="button" class="btn btn-grad" id="daily-next" style="margin-top:10px">${i === 0 ? "Дараагийнх: физик →" : "Дуусгах: сонирхолтой баримт →"}</button>` : ""}`;
+    }
+    return `<div class="card mb" id="daily"><div class="card-head"><span>🌟 Өнөөдрийн сорил</span><span class="pill pill-blue">${done ? "Дууссан ✓" : `${v.step ? 2 : 1} / 2`}</span></div><div class="card-body">${head}${body}</div></div>`;
+  }
+
+  function bindDaily(st) {
+    const box = document.getElementById("daily");
+    const redraw = () => { renderHome(); const el = document.getElementById("daily"); if (el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: "start" }); };
+    box.querySelectorAll(".opt:not([disabled])").forEach((b) => b.addEventListener("click", () => {
+      const v = dailyState(st);
+      const i = Number(b.dataset.q);
+      if (v.a[i] != null || i !== (v.step ? 1 : 0)) { redraw(); return; }
+      v.a[i] = Number(b.dataset.opt);
+      mem.set("mta_daily", JSON.stringify(v));
+      redraw();
+    }));
+    const next = document.getElementById("daily-next");
+    if (next) next.addEventListener("click", () => {
+      const v = dailyState(st);
+      if (!v.step) { v.step = 1; mem.set("mta_daily", JSON.stringify(v)); redraw(); return; }
+      if (v.a.length === 2 && !dailyDays(S.load(), st.id).includes(v.day)) {
+        const { questions } = window.Daily.forDay(st.grade);
+        const correct = questions.filter((q, i) => v.a[i] === q.answer).length;
+        S.update((d) => d.attempts.push({ id: `daily-${st.id}-${v.day}`, studentId: st.id, grade: st.grade, at: new Date().toISOString(), kind: "daily", variant: v.day, correct, total: 2, percent: correct * 50 }));
+        addXp(5 + correct * 10);
+        S.toast(`+${5 + correct * 10} XP`);
+        renderChrome(S.load(), me());
+      }
+      redraw();
+    });
+  }
+
   function renderHome() {
     const data = S.load();
     const st = me(data);
@@ -401,6 +464,7 @@
 
     view.innerHTML = `
       <div class="view-head"><h1>Сайн байна уу, ${esc(st.name)}! 👋</h1><p>${st.grade}-р ангийн ${subj() === "phys" ? "физик" : "математик"} · ${S.mnDate()}</p></div>
+      ${dailyHtml(data, st)}
       <div class="grid grid-4 mb">
         <div class="card metric rank-card"><div class="metric-icon" style="background:rgba(255,255,255,0.2)">${r.icon}</div><div class="metric-value">${esc(r.name)}</div><div class="metric-label">${st.xp || 0} XP${r.next ? ` · ${r.next} хүртэл ${r.nextXP - (st.xp || 0)}` : ""}</div><div class="meter" style="margin-top:10px"><span style="width:${pct}%"></span></div></div>
         <div class="card metric"><div class="metric-icon bg-green">📝</div><div class="metric-value">${subs.length}</div><div class="metric-label">Илгээсэн даалгавар</div></div>
@@ -415,6 +479,7 @@
         <div class="card"><div class="card-head"><span>Багшийн шинэ материал</span><a href="/student/lesson">Хичээл →</a></div><div class="card-body">${matsHtml}</div></div>
         <div class="card"><div class="card-head"><span>🏆 ${st.classId ? "Ангийн" : `${st.grade}-р ангийн`} лидерборд</span></div><div class="card-body">${lb}</div></div>
       </div>`;
+    bindDaily(st);
   }
 
   /* ---------------- Lesson ---------------- */
@@ -1304,8 +1369,8 @@
       }),
       ...mine.map((a) => ({
         at: a.at,
-        type: { practice: "Дасгал", battle: "Battle", assessment: "Оношлогоо", geval: "Жишиг тест", nunit: "Нэгжийн үнэлгээ" }[a.kind] || a.kind,
-        title: a.kind === "nunit" ? `Нэгж ${a.unit} · Хувилбар ${a.variant}` : a.kind === "geval" ? `Хувилбар ${a.variant}` : a.kind === "assessment" ? `${a.placement}-р ангийн түвшин` : a.topicKey ? B.topicTitle(a.topicKey) : "Холимог сэдэв",
+        type: { practice: "Дасгал", battle: "Battle", assessment: "Оношлогоо", geval: "Жишиг тест", nunit: "Нэгжийн үнэлгээ", daily: "Өнөөдрийн сорил" }[a.kind] || a.kind,
+        title: a.kind === "daily" ? "Математик, физик" : a.kind === "nunit" ? `Нэгж ${a.unit} · Хувилбар ${a.variant}` : a.kind === "geval" ? `Хувилбар ${a.variant}` : a.kind === "assessment" ? `${a.placement}-р ангийн түвшин` : a.topicKey ? B.topicTitle(a.topicKey) : "Холимог сэдэв",
         score: a.kind === "battle" ? `${a.win ? "Ялалт" : "Ялагдал"} · ${a.correct}/${a.total}` : `${a.percent}%`,
         cls: a.kind === "battle" ? (a.win ? "pill-green" : "pill-muted") : S.scoreClass(a.percent),
       })),

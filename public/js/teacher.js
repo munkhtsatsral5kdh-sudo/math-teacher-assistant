@@ -113,7 +113,7 @@
     const ids = classId ? new Set(studentsOfClass(data, classId).map((s) => s.id)) : null;
     const rows = [
       ...data.submissions.map((s) => ({ studentId: s.studentId, at: s.at, percent: s.percent })),
-      ...data.attempts.filter((a) => a.kind !== "battle").map((a) => ({ studentId: a.studentId, at: a.at, percent: a.percent })),
+      ...data.attempts.filter((a) => a.kind !== "battle" && a.kind !== "daily").map((a) => ({ studentId: a.studentId, at: a.at, percent: a.percent })),
     ].filter((r) => !ids || ids.has(r.studentId));
     const days = ["Ня", "Да", "Мя", "Лх", "Пү", "Ба", "Бя"];
     const out = [];
@@ -133,7 +133,7 @@
 
   function renderDashboard() {
     const data = S.load();
-    const allScores = [...data.submissions.map((s) => s.percent), ...data.attempts.filter((a) => a.kind !== "battle").map((a) => a.percent)];
+    const allScores = [...data.submissions.map((s) => s.percent), ...data.attempts.filter((a) => a.kind !== "battle" && a.kind !== "daily").map((a) => a.percent)];
     const activeAssign = data.assignments.filter((a) => !S.dueLabel(a.due).overdue).length;
     const metrics = [
       { icon: "🏫", bg: "bg-blue", value: data.classes.length, label: "Анги" },
@@ -174,7 +174,7 @@
       }),
       ...data.attempts.map((a) => {
         const st = data.students.find((x) => x.id === a.studentId);
-        const kinds = { practice: "дасгал хийлээ", assessment: "оношлогоо өглөө", battle: a.win ? "Battle-д яллаа" : "Battle тоглолоо" };
+        const kinds = { daily: "өнөөдрийн сорилыг бодлоо", practice: "дасгал хийлээ", assessment: "оношлогоо өглөө", battle: a.win ? "Battle-д яллаа" : "Battle тоглолоо" };
         return { at: a.at, icon: a.kind === "battle" ? "⚡" : a.kind === "assessment" ? "🎯" : "📚", text: `${st ? st.name : "Сурагч"} ${kinds[a.kind] || "идэвхтэй байлаа"}${a.kind === "battle" ? "" : ` · ${a.percent}%`}` };
       }),
     ].sort((x, y) => new Date(y.at) - new Date(x.at)).slice(0, 6);
