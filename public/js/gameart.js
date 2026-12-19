@@ -8,6 +8,7 @@
   const THEME = {
     day: { sky: ["#3fb4ea", "#a6e3f2", "#fff0b5"], hill: ["#8fa8e0", "#62b59a"], land: ["#b9dc5c", "#5fae4a"], road: "#ffe9a8", edge: "#4c9440" },
     aqua: { sky: ["#15377f", "#2390b8", "#b9f5d0"], hill: ["#3f78c4", "#2fa79c"], land: ["#37c5a2", "#12788a"], road: "#e9ffd8", edge: "#0d5f74" },
+    dawn: { sky: ["#7f6ae6", "#c08be8", "#ffc7a6"], hill: ["#7a3a97", "#b4447c"], land: ["#f2a04c", "#b5512f"], road: "#ffe0a0", edge: "#a0482b" },
     dusk: { sky: ["#3a1f86", "#d8487f", "#ffb45e"], hill: ["#7a3a97", "#b4447c"], land: ["#f2a04c", "#b5512f"], road: "#ffe0a0", edge: "#a0482b" },
   };
   // Зүүн, баруун тийш үргэлжилсэн уулын хормой
@@ -136,8 +137,8 @@
   };
 
   /* Сайтын нүүрний дэвсгэр: нар жаргах үеийн тал. Доод тал нь хуудасны өнгөнд уусна (home.css) */
-  const homeSky = () => `<svg viewBox="0 0 1600 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${steppe("hs", 350, 560, "dusk")}<circle cx="800" cy="330" r="190" fill="#ffd98a" opacity=".28"/><circle cx="800" cy="330" r="128" fill="#ffe3a0" opacity=".75"/>${rays(800, 330, "#ffe08a", 0.1)}
-      <path d="M-200 350Q60 300 330 344T860 346T1400 338T1900 350V700H-200Z" fill="#a83d5c"/><path d="M-200 420Q200 366 640 412T1900 396V700H-200Z" fill="#6d2a78"/>
+  const homeSky = () => `<svg viewBox="0 0 1600 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${steppe("hs", 350, 560, "dawn")}<circle cx="800" cy="330" r="190" fill="#ffd98a" opacity=".28"/><circle cx="800" cy="330" r="128" fill="#ffe3a0" opacity=".75"/>${rays(800, 330, "#ffe08a", 0.1)}
+      <path d="M-200 350Q60 300 330 344T860 346T1400 338T1900 350V700H-200Z" fill="#d9789a"/><path d="M-200 420Q200 366 640 412T1900 396V700H-200Z" fill="#9a62c8"/>
       <g opacity=".9">${cloud(250, 110, 0.9)}${cloud(1370, 84, 1)}${cloud(1130, 190, 0.5)}${cloud(470, 214, 0.45)}</g>${window.Art.gerArt(70, 262, 1.1)}${window.Art.gerArt(206, 296, 0.72)}${window.Art.gerArt(1440, 264, 1.05)}
       ${[[120, 40], [400, 34], [1240, 28], [1500, 190], [60, 176]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${i % 2 ? 3 : 4}" fill="#fff" opacity=".8"/>`).join("")}</svg>`;
 

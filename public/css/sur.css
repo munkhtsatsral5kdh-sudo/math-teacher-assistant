@@ -99,7 +99,7 @@ body.arcade[data-subj="phys"] .main { background-color: #0a5263; } body.arcade[d
 .other-tasks { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; margin: 0 0 20px; padding: 0 20px; border-radius: 16px; background: #ffe14a; color: #1d1048; text-decoration: none; } .other-tasks span { font-weight: 700; white-space: nowrap; }
 
 /* Сурагч нэвтрэх дэлгэц */
-#login { position: relative; align-items: flex-start; min-height: 100vh; padding: 0; background: #32197f; color: #fff; overflow: hidden; } #login[hidden] { display: none; }
+#login { position: relative; align-items: flex-start; min-height: 100vh; padding: 0; background: #6a4fd0; color: #fff; overflow: hidden; } #login[hidden] { display: none; }
 .lg-sky { position: absolute; inset: 0 0 auto; height: 600px; -webkit-mask-image: linear-gradient(#000 62%, transparent); mask-image: linear-gradient(#000 62%, transparent); } .lg-sky svg { display: block; width: 100%; height: 100%; }
 .lg { position: relative; width: min(860px, 100%); margin: 0 auto; padding: 20px 20px 36px; box-sizing: border-box; }
 .lg-logo { display: flex; align-items: center; justify-content: center; gap: 12px; color: #fff; font-size: 21px; font-weight: 700; text-decoration: none; } .lg-logo img { border-radius: 13px; background: #fff; }
