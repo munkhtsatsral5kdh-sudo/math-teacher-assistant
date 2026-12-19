@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/app.css?v=lines1">
-  <link rel="stylesheet" href="/css/look.css?v=1">
+  <link rel="stylesheet" href="/css/look.css?v=2">
   <style>
     .subj-switch { display: inline-flex; gap: 4px; padding: 3px; margin-left: 10px; border-radius: 999px; background: var(--primary-soft, #ede9fe); }
     .subj-switch button { border: 0; background: transparent; padding: 6px 12px; border-radius: 999px; font: inherit; font-size: 13px; font-weight: 800; color: var(--muted, #64748b); cursor: pointer; white-space: nowrap; }
@@ -52,8 +52,8 @@
         <a href="/student/battle" data-view="battle"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 3 14h8l-1 8 10-12h-8l1-8z"/></svg>Battle Mode</a>
         <a href="/student/assessment" data-view="assessment"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>Оношлогоо</a>
         <a href="/student/stats" data-view="stats"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 16v-5"/><path d="M12 16V8"/><path d="M16 16v-3"/></svg>Дүн &amp; Статистик</a>
-        <div class="nav-group">Физик</div>
-        <a href="/fizlab"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7.5 15h9"/></svg>Физик лаборатори</a>
+        <div class="nav-group only-phys">Физик</div>
+        <a class="only-phys" href="/fizlab"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7.5 15h9"/></svg>Физик лаборатори</a>
       </nav>
       <div class="side-foot">
         <button type="button" id="logout"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg> Гарах</button>
@@ -100,8 +100,8 @@
   <script src="/js/daily.js?v=1"></script>
   <script src="/js/offline.js?v=1"></script>
   <script src="/js/mathfmt.js?v=1"></script>
-  <script src="/js/art.js?v=1"></script>
-  <script src="/js/student.js?v=look1"></script>
+  <script src="/js/art.js?v=7"></script>
+  <script src="/js/student.js?v=look2"></script>
   <script>
     document.querySelectorAll(".part-switch a").forEach((a) => {
       if (a.getAttribute("href") === location.pathname) a.classList.add("active");

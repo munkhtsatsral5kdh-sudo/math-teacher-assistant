@@ -1,58 +1,68 @@
-/* Сайтын зургууд (SVG): тарвага баатар, талын зураг, товчны зургууд. Гаднаас зураг татахгүй тул интернэтгүй ч гарна. */
+/* Сайтын зургууд (SVG): мазаалай баатар, говийн зураг, товчны зургууд. Гаднаас зураг татахгүй тул интернэтгүй ч гарна. */
 (function () {
-  /* mood: "hi" даллана, "yay" баярлана, "think" бодно */
-  function marmot(mood = "hi") {
+  /* Мазаалай (говийн баавгай): энгийн, цөөн өнгөтэй. mood: "hi" даллана, "yay" баярлана, "think" бодно */
+  function bear(mood = "hi") {
     const yay = mood === "yay";
     const think = mood === "think";
+    const F = "#c98f56", D = "#b07a44", L = "#f6dfba", K = "#3b241a";
+    const line = (d, w, c = K) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
     const eyes = yay
-      ? '<path d="M84 80q7-9 14 0M122 80q7-9 14 0" fill="none" stroke="#2b1a12" stroke-width="5" stroke-linecap="round"/>'
-      : `<g class="mm-eyes"><ellipse cx="91" cy="79" rx="7.5" ry="9" fill="#2b1a12"/><ellipse cx="129" cy="79" rx="7.5" ry="9" fill="#2b1a12"/><circle cx="${think ? 94 : 93.5}" cy="${think ? 74 : 76}" r="2.8" fill="#fff"/><circle cx="${think ? 132 : 131.5}" cy="${think ? 74 : 76}" r="2.8" fill="#fff"/></g>`;
-    const armL = yay
-      ? '<path d="M62 152Q34 128 34 98" class="mm-arm"/><circle cx="34" cy="95" r="11" fill="#8a5a36"/>'
-      : '<path d="M62 154Q50 178 72 190" class="mm-arm"/>';
-    const armR = think
-      ? '<path d="M158 156Q172 132 140 116" class="mm-arm"/><circle cx="138" cy="114" r="10" fill="#8a5a36"/>'
-      : `<g class="mm-wave"><path d="M158 152Q188 130 186 98" class="mm-arm"/><circle cx="186" cy="94" r="11" fill="#8a5a36"/></g>`;
+      ? line("M62 98Q71 87 80 98M140 98Q149 87 158 98", 5.5)
+      : `<g class="mm-eyes"><circle cx="72" cy="96" r="8" fill="${K}"/><circle cx="148" cy="96" r="8" fill="${K}"/><circle cx="${think ? 74 : 75}" cy="${think ? 92 : 93}" r="2.8" fill="#fff"/><circle cx="${think ? 150 : 151}" cy="${think ? 92 : 93}" r="2.8" fill="#fff"/></g>`;
+    const mouth = yay
+      ? `<path d="M99 117Q110 121 121 117Q120 131 110 131T99 117Z" fill="#8f3527"/><path d="M104 127Q110 122 116 127Q114 131 110 131T104 127Z" fill="#f5917c"/>`
+      : think ? line("M105 121Q110 118 116 120", 3.6) : line("M101 116Q105.500 123 110 116Q114.500 123 119 116", 3.6);
+    const armL = yay ? line("M72 172Q46 160 36 138", 25, D) : line("M70 176Q52 190 56 206", 25, D);
+    const armR = think ? line("M150 176Q170 166 150 146", 23, D) : `<g class="mm-wave">${line("M148 172Q174 160 184 138", 25, D)}</g>`;
     return `<svg class="mm mm-${mood}" viewBox="0 0 220 260" aria-hidden="true">
-      <ellipse cx="110" cy="248" rx="72" ry="9" fill="rgba(8,30,30,.28)"/>
-      <path d="M160 226Q206 232 202 196Q198 184 188 194Q184 212 156 208Z" fill="#6f4527"/>
-      <path d="M110 108C64 108 48 160 50 204C52 240 78 246 110 246S168 240 170 204C172 160 156 108 110 108Z" fill="#a8703f"/>
-      <path d="M110 134C82 134 74 170 75 202C76 232 92 240 110 240S144 232 145 202C146 170 138 134 110 134Z" fill="#f4d9ac"/>
-      <ellipse cx="82" cy="243" rx="22" ry="9" fill="#6f4527"/><ellipse cx="138" cy="243" rx="22" ry="9" fill="#6f4527"/>
-      <circle cx="64" cy="46" r="14" fill="#8a5a36"/><circle cx="156" cy="46" r="14" fill="#8a5a36"/><circle cx="64" cy="47" r="7" fill="#e7a98a"/><circle cx="156" cy="47" r="7" fill="#e7a98a"/>
-      <path d="M110 24C68 24 50 52 50 82C50 116 78 128 110 128S170 116 170 82C170 52 152 24 110 24Z" fill="#b87d48"/>
-      <path d="M110 24C92 24 80 30 72 37Q92 52 110 50Q128 52 148 37C140 30 128 24 110 24Z" fill="#7c4e2d"/>
-      <ellipse cx="72" cy="99" rx="17" ry="14" fill="#f0c48f"/><ellipse cx="148" cy="99" rx="17" ry="14" fill="#f0c48f"/>
-      <ellipse cx="68" cy="97" rx="7" ry="4.5" fill="#ee8c70" opacity=".75"/><ellipse cx="152" cy="97" rx="7" ry="4.5" fill="#ee8c70" opacity=".75"/>
-      <ellipse cx="110" cy="101" rx="26" ry="19" fill="#fbe9cb"/>
-      <rect x="102" y="106" width="8" height="13" rx="2" fill="#fff" stroke="#d8bd92"/><rect x="110" y="106" width="8" height="13" rx="2" fill="#fff" stroke="#d8bd92"/>
-      <path d="M96 103Q103 112 110 104Q117 112 124 103" fill="none" stroke="#5b371f" stroke-width="3.5" stroke-linecap="round"/>
-      <path d="M100 90Q110 84 120 90Q118 99 110 100Q102 99 100 90Z" fill="#3a2217"/>
-      ${eyes}
-      <path d="M66 130Q110 152 154 130L157 143Q110 168 63 143Z" fill="#e6492d"/><path d="M128 146L150 184L136 188L122 151Z" fill="#c93a20"/>
+      <ellipse cx="110" cy="250" rx="60" ry="7" fill="rgba(40,20,10,.26)"/>
+      <ellipse cx="82" cy="240" rx="22" ry="12" fill="${D}"/><ellipse cx="138" cy="240" rx="22" ry="12" fill="${D}"/>
+      <path d="M110 138C72 138 56 174 56 206C56 234 80 244 110 244S164 234 164 206C164 174 148 138 110 138Z" fill="${F}"/>
+      <ellipse cx="110" cy="208" rx="33" ry="31" fill="${L}"/>
+      <circle cx="48" cy="40" r="23" fill="${F}"/><circle cx="172" cy="40" r="23" fill="${F}"/><circle cx="50" cy="42" r="12" fill="#eeb08c"/><circle cx="170" cy="42" r="12" fill="#eeb08c"/>
+      <path d="M110 20C58 20 28 50 28 90C28 128 62 148 110 148S192 128 192 90C192 50 162 20 110 20Z" fill="${F}"/>
+      <ellipse cx="50" cy="114" rx="12" ry="8" fill="#f08a6c" opacity=".6"/><ellipse cx="170" cy="114" rx="12" ry="8" fill="#f08a6c" opacity=".6"/>
+      <ellipse cx="110" cy="113" rx="28" ry="21" fill="${L}"/>
+      ${mouth}
+      <ellipse cx="110" cy="105" rx="9.500" ry="7" fill="${K}"/><ellipse cx="107" cy="103" rx="2.800" ry="1.600" fill="#fff" opacity=".7"/>
+      ${eyes}${think ? line("M64 78Q72 74 80 77M140 73Q149 69 157 75", 4, D) : ""}
       ${armL}${armR}
+      <path d="M64 139Q110 166 156 139Q165 150 154 158Q110 180 66 158Q55 150 64 139Z" fill="#2f7be0"/><path d="M122 162Q136 180 133 200Q124 205 114 201Q116 182 106 168Z" fill="#2262bd"/>
     </svg>`;
   }
 
   function scene() {
     const tuft = (x, y, s = 1) => `<path transform="translate(${x} ${y}) scale(${s})" d="M0 0Q-2-12-9-18M0 0Q0-14 1-24M0 0Q3-12 11-17" fill="none" stroke="var(--s-tuft)" stroke-width="3" stroke-linecap="round"/>`;
-    const flower = (x, y, c) => `<g transform="translate(${x} ${y})"><path d="M0 0V16" stroke="var(--s-tuft)" stroke-width="2.5"/><circle cx="-4" r="4" fill="${c}"/><circle cx="4" r="4" fill="${c}"/><circle cy="-4" r="4" fill="${c}"/><circle cy="4" r="4" fill="${c}"/><circle r="3" fill="#fff3c4"/></g>`;
-    const horse = (x, y, s) => `<path transform="translate(${x} ${y}) scale(${s})" fill="var(--s-horse)" d="M0 18Q2 8 14 9L34 10Q42 8 46 0L49-5L52-1Q59 3 62 9L58 13L52 10Q50 20 46 24L47 44H43L41 28Q30 30 18 27L12 34L13 44H9L7 33L9 25Q5 22 5 17Q-1 22-2 33Q-6 24 0 18Z"/>`;
-    const ger = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><path class="smoke" d="M62 -6q-10-12 2-22t0-24" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".45"/><path d="M8 34Q60 26 112 34V74Q60 84 8 74Z" fill="#fff6e6"/><path d="M0 36Q36 8 52 4H68Q84 8 120 36Q60 25 0 36Z" fill="#f2dfc0"/><path d="M52 4Q60-2 68 4L70 9Q60 5 50 9Z" fill="#c63d25"/><path d="M0 36Q60 25 120 36V43Q60 32 0 43Z" fill="#c63d25"/><rect x="49" y="42" width="22" height="37" rx="2" fill="#1c6a74"/><path d="M60 43V78" stroke="#8fd0cf" stroke-width="1.5"/></g>`;
+    // Хоёр бөхт тэмээ
+    const camel = (x, y, s) => `<path transform="translate(${x} ${y}) scale(${s})" fill="var(--s-horse)" d="M4 26Q4 18 12 17Q16 2 22 4Q28 6 30 16Q34 18 37 16Q40 1 46 3Q52 5 53 17Q60 22 64 15L66 3Q66-5 72-7L75-11L77-7Q85-6 87-1L85 3L76 4L74 18Q72 31 59 33L59 58H54L52 36H48L49 58H44L42 36Q32 39 22 35L20 46L22 58H17L14 46L12 58H7L9 42Q4 36 4 30L1 38L0 37Z"/>`;
+    // Заг
+    const saxaul = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0Q-4-16-2-26Q-10-34-20-38M-2-24Q6-38 4-52M0-18Q14-26 24-40M-12-34Q-16-44-14-52M14-28Q24-28 32-34" fill="none" stroke="#5b3a26" stroke-width="5" stroke-linecap="round"/><g fill="var(--s-tuft)"><ellipse cx="-22" cy="-44" rx="15" ry="10"/><ellipse cx="4" cy="-58" rx="18" ry="12"/><ellipse cx="28" cy="-46" rx="16" ry="10"/><ellipse cx="-10" cy="-54" rx="12" ry="9"/></g></g>`;
+    // Монгол гэр: намхан дугуй хана, налуу дээвэр, тооно, өрх, яндан, бүслүүр, улбар шар модон хаалга
+    const ger = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})" stroke-linecap="round" stroke-linejoin="round">
+      <path class="smoke" d="M72 -22q-9-9 2-17t0-18" fill="none" stroke="#fff" stroke-width="6" opacity=".45"/>
+      <path d="M2 36Q60 46 118 36V74Q60 86 2 74Z" fill="#fbf6ea"/><path d="M84 41Q104 39 118 36V74Q104 78 84 80Z" fill="#e3d8c4"/>
+      <path d="M2 49Q60 59 118 49M2 63Q60 74 118 63" fill="none" stroke="#a9875c" stroke-width="2"/>
+      <rect x="69" y="-20" width="6" height="28" fill="#6b7078"/><path d="M67 -20H77" stroke="#50555c" stroke-width="3"/>
+      <path d="M0 37L44 9Q60 5 76 9L120 37Q60 48 0 37Z" fill="#fffaf0"/><path d="M76 9L120 37Q106 40.500 88 42L68 8Z" fill="#eadfcb"/>
+      <path d="M46 10L22 40M74 10L98 40M52 9L42 43M68 9L78 43" fill="none" stroke="#b99a70" stroke-width="1.5"/>
+      <path d="M0 37Q60 48 120 37" fill="none" stroke="#2c62ac" stroke-width="3.4"/>
+      <path d="M44 9Q46 2 60 1T76 9Q60 13 44 9Z" fill="#d9632b"/><path d="M60 1V11M52 2.500L50 10.500M68 2.500L70 10.500" stroke="#7d3015" stroke-width="1.8"/><path d="M44 9Q46 2 59 1L57 11Q50 11 44 9Z" fill="#fffaf0" stroke="#cdbb9b" stroke-width="1"/>
+      <rect x="46" y="43" width="28" height="39" rx="1.500" fill="#8f3a17"/><rect x="49" y="46" width="22" height="34" fill="#e0702c"/><path d="M60 46V80" stroke="#8f3a17" stroke-width="1.8"/>
+      <path d="M54.500 52l3.200 4-3.200 4-3.200-4ZM65.500 52l3.200 4-3.200 4-3.200-4ZM54.500 66l3.200 4-3.200 4-3.200-4ZM65.500 66l3.200 4-3.200 4-3.200-4Z" fill="#ffd15c"/></g>`;
     return `<svg class="scene" viewBox="0 0 1200 440" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
       <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--s1)"/><stop offset=".45" stop-color="var(--s2)"/><stop offset=".78" stop-color="var(--s3)"/></linearGradient></defs>
       <rect width="1200" height="440" fill="url(#sky)"/>
       <circle cx="690" cy="232" r="92" fill="var(--sun)" opacity=".25"/><circle cx="690" cy="232" r="58" fill="var(--sun)"/>
-      <g class="cloud" fill="#fff" opacity=".5"><path transform="translate(430 -6) scale(.9)" d="M120 120h150a20 20 0 0 0-8-38a34 34 0 0 0-62-12a26 26 0 0 0-44 12a20 20 0 0 0-36 38Z"/></g>
-      <g class="cloud slow" fill="#fff" opacity=".38"><path transform="translate(720 -14) scale(.85)" d="M120 120h150a20 20 0 0 0-8-38a34 34 0 0 0-62-12a26 26 0 0 0-44 12a20 20 0 0 0-36 38Z"/></g>
+      <g class="cloud" fill="#fff" opacity=".5"><path transform="translate(430 46) scale(.8)" d="M120 120h150a20 20 0 0 0-8-38a34 34 0 0 0-62-12a26 26 0 0 0-44 12a20 20 0 0 0-36 38Z"/></g>
+      <g class="cloud slow" fill="#fff" opacity=".38"><path transform="translate(690 40) scale(.6)" d="M120 120h150a20 20 0 0 0-8-38a34 34 0 0 0-62-12a26 26 0 0 0-44 12a20 20 0 0 0-36 38Z"/></g>
       <path d="M0 270L110 196L190 244L300 170L430 262L520 222L640 280L770 206L860 252L985 168L1090 240L1200 190V440H0Z" fill="var(--m1)"/>
       <path d="M0 316Q150 250 330 296T640 288T930 290T1200 268V440H0Z" fill="var(--m2)"/>
-      ${horse(752, 262, .8)}${horse(822, 270, .62)}${horse(452, 276, .55)}
+      ${camel(752, 250, .85)}${camel(838, 262, .62)}${camel(430, 268, .55)}
       <path d="M0 360Q210 290 470 340T880 330T1200 318V440H0Z" fill="var(--m3)"/>
-      ${ger(560, 264, .95)}
+      ${ger(548, 258, 1.12)}
       <path d="M0 402Q260 340 560 388T1200 366V440H0Z" fill="var(--m4)"/>
-      ${tuft(90, 402)}${tuft(330, 396, .9)}${tuft(505, 412, 1.1)}${tuft(700, 416)}${tuft(1120, 404, 1.2)}
-      ${flower(150, 404, "#ff8a6b")}${flower(455, 398, "#ffd15c")}${flower(640, 408, "#ff8a6b")}${flower(760, 404, "#b9dcff")}
+      ${tuft(90, 402)}${tuft(505, 412, 1.1)}${tuft(790, 410)}${tuft(1120, 404, 1.2)}
+      ${saxaul(300, 400, 1.05)}${saxaul(700, 404, .8)}
     </svg>`;
   }
 
@@ -63,5 +73,5 @@
     flask: '<svg viewBox="0 0 120 96" aria-hidden="true"><path d="M46 8H74V36L98 80Q102 92 88 92H32Q18 92 22 80L46 36Z" fill="#fff" opacity=".95"/><path d="M37 54H83L96 79Q99 88 88 88H32Q21 88 24 79Z" fill="#ffd15c"/><circle class="bub" cx="50" cy="72" r="6" fill="#fff"/><circle class="bub b2" cx="70" cy="66" r="4" fill="#fff"/><circle class="bub b3" cx="64" cy="80" r="5" fill="#fff"/><rect x="40" y="3" width="40" height="9" rx="4.5" fill="#2c4a52"/></svg>',
   };
 
-  window.Art = { marmot, scene, icon };
+  window.Art = { bear, scene, icon };
 })();

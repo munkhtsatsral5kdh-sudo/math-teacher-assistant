@@ -416,7 +416,7 @@
     });
   }
 
-  /* ---------------- Нүүрний зураг, тарвага ---------------- */
+  /* ---------------- Нүүрний зураг, мазаалай ---------------- */
   function heroHtml(data, st) {
     const done = dailyDays(data, st.id).includes(window.Daily.today());
     const r = getRank(st.xp || 0);
@@ -429,15 +429,26 @@
         <div class="hero-xp"><b>${r.icon} ${esc(r.name)}</b><span class="meter"><span style="width:${pct}%"></span></span><b>${st.xp || 0} XP</b></div>
       </div>
       <a class="btn hero-go" href="${done ? "/student/lesson" : "#daily"}">${done ? "Хичээлээ үзэх" : "Өнөөдрийн сорилыг бодох"}</a>
-      <div class="hero-mm"><span class="bubble">${done ? "Өнөөдрийн сорил дууссан, сайн байна!" : "Надтай хамт бодох уу?"}</span>${window.Art.marmot(done ? "yay" : "hi")}</div>
+      <div class="hero-mm"><span class="bubble">${done ? "Өнөөдрийн сорил дууссан, сайн байна!" : "Надтай хамт бодох уу?"}</span>${window.Art.bear(done ? "yay" : "hi")}</div>
     </section>`;
+  }
+
+  // Тухайн ангийн сэдвүүд: хараахан бодоогүй эхний сэдвээс эхлэн 8 хүртэлх карт
+  function topicsHtml(st, byTopic) {
+    const all = B.topicsOf(st.grade);
+    if (!all.length) return "";
+    const first = all.findIndex((t) => !byTopic[t.key]);
+    const from = Math.max(0, Math.min(first < 0 ? 0 : first, all.length - 8));
+    return `<section class="mb"><div class="home-head"><h2>Сэдвээ сонго</h2><a href="/student/lesson">Бүх ${all.length} сэдэв →</a></div>
+      <div class="topic-grid">${all.slice(from, from + 8).map((t, i) => {
+        const p = byTopic[t.key] ? S.avg(byTopic[t.key]) : null;
+        return `<a class="topic-card" href="/student/lesson?topic=${encodeURIComponent(t.key)}"><span class="topic-no">${from + i + 1}</span><b>${esc(B.niceTitle(t.title))}</b><span class="topic-state">${p == null ? "Эхлэх" : `<span class="meter"><span style="width:${p}%"></span></span>${p}%`}</span></a>`;
+      }).join("")}</div></section>`;
   }
 
   function renderHome() {
     const data = S.load();
     const st = me(data);
-    const r = getRank(st.xp || 0);
-    const pct = r.nextXP ? Math.round(((st.xp - r.base) / (r.nextXP - r.base)) * 100) : 100;
     const subs = data.submissions.filter((s) => s.studentId === st.id);
     const avg = S.avg(S.studentScores(data, st.id));
     const wins = data.attempts.filter((a) => a.studentId === st.id && a.kind === "battle" && a.win).length;
@@ -482,19 +493,19 @@
 
     view.innerHTML = `
       ${heroHtml(data, st)}
-      <nav class="tiles" aria-label="Юу хийх вэ">
+      <nav class="tiles${subj() === "phys" ? "" : " three"}" aria-label="Юу хийх вэ">
         <a class="t1" href="/student/lesson"><b>Хичээл</b><small>Онол, жишээ, бодлого</small>${window.Art.icon.book}</a>
         <a class="t2" href="/student/battle"><b>Battle</b><small>Роботтой өрсөлд</small>${window.Art.icon.battle}</a>
         <a class="t3" href="/student/assessment"><b>Түвшин</b><small>Өөрийгөө шалга</small>${window.Art.icon.target}</a>
-        <a class="t4" href="/fizlab"><b>Лаборатори</b><small>Туршилт хий</small>${window.Art.icon.flask}</a>
+        ${subj() === "phys" ? `<a class="t4" href="/fizlab"><b>Лаборатори</b><small>Туршилт хий</small>${window.Art.icon.flask}</a>` : ""}
       </nav>
+      ${topicsHtml(st, byTopic)}
       ${dailyHtml(data, st)}
-      <div class="grid ${st.classId ? "grid-4" : "grid-2"} mb">
-        <div class="card metric rank-card"><div class="metric-icon" style="background:rgba(255,255,255,0.2)">${r.icon}</div><div class="metric-value">${esc(r.name)}</div><div class="metric-label">${st.xp || 0} XP${r.next ? ` · ${r.next} хүртэл ${r.nextXP - (st.xp || 0)}` : ""}</div><div class="meter" style="margin-top:10px"><span style="width:${pct}%"></span></div></div>
-        ${st.classId ? `<div class="card metric"><div class="metric-icon bg-green">📝</div><div class="metric-value">${subs.length}</div><div class="metric-label">Илгээсэн даалгавар</div></div>
-        <div class="card metric"><div class="metric-icon bg-blue">📈</div><div class="metric-value">${avg == null ? "—" : `${avg}%`}</div><div class="metric-label">Дундаж дүн</div></div>` : ""}
+      ${st.classId ? `<div class="grid grid-3 mb">
+        <div class="card metric"><div class="metric-icon bg-green">📝</div><div class="metric-value">${subs.length}</div><div class="metric-label">Илгээсэн даалгавар</div></div>
+        <div class="card metric"><div class="metric-icon bg-blue">📈</div><div class="metric-value">${avg == null ? "—" : `${avg}%`}</div><div class="metric-label">Дундаж дүн</div></div>
         <div class="card metric"><div class="metric-icon bg-purple">⚡</div><div class="metric-value">${wins}</div><div class="metric-label">Battle ялалт</div></div>
-      </div>
+      </div>` : ""}
       <div class="grid ${st.classId ? "grid-2-1" : ""} mb">
         ${st.classId ? `<div class="card"><div class="card-head"><span>Хүлээгдэж буй даалгавар</span><a href="/student/assignments">Бүгд →</a></div><div class="card-body">${pendingHtml}</div></div>` : ""}
         <div class="card"><div class="card-head"><span>Санал болгох</span></div><div class="card-body">${suggest}${diag ? `<p class="hint" style="margin:10px 0 0">Сүүлийн оношлогоо: ${diag.percent}% · ${diag.placement}-р ангийн түвшин</p>` : ""}</div></div>
@@ -546,7 +557,7 @@
       practiceHtml = `
         <div class="actions" style="justify-content:space-between;margin-bottom:10px"><span class="hint" style="font-weight:800">${answered} / ${practice.questions.length} хариулсан</span>${done ? `<span class="pill ${S.scoreClass(sc.percent)}">${sc.correct}/${sc.total} · ${sc.percent}%</span>` : ""}</div>
         ${practice.questions.map((q, i) => Q.questionCard(q, i, { picked: practice.answers[i] ?? null, reveal: practice.answers[i] != null, total: practice.questions.length })).join("")}
-        ${done ? `<div class="mm-result">${window.Art.marmot(sc.percent >= 80 ? "yay" : "think")}<div><b>${sc.percent >= 80 ? "Мундаг байна!" : sc.percent >= 50 ? "Сайн байна, дахиад нэг оролдъё!" : "Зүгээр ээ, бодолтыг нь хараад дахин оролдоорой."}</b><br>${sc.total}-аас ${sc.correct} зөв</div></div><div class="actions" style="margin-top:14px"><button type="button" class="btn" id="again">🔄 Дахин дасгал хийх</button><a class="btn btn-ghost" href="/student/battle">⚡ Battle-д шалгах</a></div>` : ""}`;
+        ${done ? `<div class="mm-result">${window.Art.bear(sc.percent >= 80 ? "yay" : "think")}<div><b>${sc.percent >= 80 ? "Мундаг байна!" : sc.percent >= 50 ? "Сайн байна, дахиад нэг оролдъё!" : "Зүгээр ээ, бодолтыг нь хараад дахин оролдоорой."}</b><br>${sc.total}-аас ${sc.correct} зөв</div></div><div class="actions" style="margin-top:14px"><button type="button" class="btn" id="again">🔄 Дахин дасгал хийх</button><a class="btn btn-ghost" href="/student/battle">⚡ Battle-д шалгах</a></div>` : ""}`;
     }
 
     const part = ui.lessonPart || "theory";

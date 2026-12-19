@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/app.css?v=home4">
-  <link rel="stylesheet" href="/css/look.css?v=1">
+  <link rel="stylesheet" href="/css/look.css?v=2">
 </head>
 <body class="kh">
   <header class="kh-bar">
@@ -69,10 +69,10 @@
 
   <footer class="kh-foot">Мөнгөнморьт сумын ЕБС · 6–9-р анги · <a href="/teacher/dashboard">Багшийн хэсэг</a></footer>
 
-  <script src="/js/art.js?v=1"></script>
+  <script src="/js/art.js?v=7"></script>
   <script>
     document.getElementById("kh-art").innerHTML = Art.scene();
-    document.getElementById("kh-mm").innerHTML = Art.marmot("hi");
+    document.getElementById("kh-mm").innerHTML = Art.bear("hi");
     document.querySelectorAll("[data-art]").forEach(function (e) { e.innerHTML = Art.icon[e.getAttribute("data-art")]; });
     /* Физикийн анги сонгоход лабораторид тэр анги нь шууд нээгдэнэ */
     document.querySelectorAll("[data-grade]").forEach(function (a) {
