@@ -19,7 +19,7 @@
     try { localStorage.setItem(KEY, JSON.stringify(all)); } catch { /* ignore */ }
     return first;
   }
-  const starRow = (n) => `<span class="gm-stars" aria-label="${n} од">${[1, 2, 3].map((k) => `<i class="${k <= n ? "on" : ""}">★</i>`).join("")}</span>`;
+  const starRow = window.GameArt.starSvg;
 
   /* opts: { id, grade, onXp(n) }. Буцаах функц нь цэвэрлэнэ. */
   function mount(box, opts) {
@@ -28,17 +28,7 @@
 
     function menu() {
       stop();
-      const got = stars(opts.id, opts.grade);
-      const top = Math.max(-1, ...Object.keys(got).map(Number));
-      const sum = Object.values(got).reduce((a, b) => a + b, 0);
-      box.innerHTML = `<section class="gm-head"><div class="gm-face">${window.Art.bear("hi")}</div><div><h1>Мазаалайн аян</h1>
-          <p>Замдаа тоо цуглуулж, гэрийн хаалган дээрх тоог яг гарга.</p><p class="gm-about"><b>${opts.grade}-р анги:</b> ${ABOUT[opts.grade]}</p></div>
-          <div class="gm-sum">★ ${sum} / ${levels.length * 3}</div></section>
-        <div class="gm-levels">${levels.map((_, i) => {
-          const open = i <= top + 2;
-          return `<button type="button" data-lv="${i}" ${open ? "" : "disabled"} class="${got[i] ? "done" : ""}"><b>${open ? i + 1 : "🔒"}</b>${open ? starRow(got[i] || 0) : "<small>Түгжээтэй</small>"}</button>`;
-        }).join("")}</div>`;
-      box.querySelectorAll("[data-lv]").forEach((b) => b.addEventListener("click", () => play(Number(b.dataset.lv))));
+      window.GameArt.menu(box, { title: ["Мазаалайн аян"], about: `${opts.grade}-р анги: ${ABOUT[opts.grade]}`, got: stars(opts.id, opts.grade), count: levels.length, theme: "dusk", play });
     }
 
     function play(i) {
@@ -61,24 +51,24 @@
       for (let y = 0; y < b.h; y += 1) for (let x = 0; x < b.w; x += 1) {
         if (b.rows[y][x] !== "#") continue;
         const top = y > 0 && b.rows[y - 1][x] !== "#";
-        ground.push(`<rect x="${x * 100 - 0.5}" y="${y * 100}" width="101" height="101" fill="${(x + y) % 2 ? "#a4623c" : "#9c5b37"}"/>${top ? `<path d="M${x * 100 - 1} ${y * 100}h102v20q-25 16-51 2t-51 4Z" fill="#e9b872"/>` : `<circle cx="${x * 100 + 22 + ((x * 37 + y * 53) % 50)}" cy="${y * 100 + 34 + ((x * 29 + y * 17) % 40)}" r="7" fill="#85482b"/>`}`);
+        ground.push(`<rect x="${x * 100 - 0.5}" y="${y * 100}" width="101" height="101" fill="${(x + y) % 2 ? "#a3432f" : "#983b2b"}"/>${top ? `<path d="M${x * 100 - 1} ${y * 100}h102v20q-25 16-51 2t-51 4Z" fill="#ffc658"/>` : `<circle cx="${x * 100 + 22 + ((x * 37 + y * 53) % 50)}" cy="${y * 100 + 34 + ((x * 29 + y * 17) % 40)}" r="7" fill="#7d2d24"/>`}`);
       }
       const holes = [...b.rows[b.h - 1]].map((c, x) => (c === "#" ? "" : `<rect x="${x * 100}" y="${(b.h - 1) * 100}" width="100" height="100" fill="#4a2417"/><path d="M${x * 100} ${(b.h - 1) * 100}h100l-14 100h-72Z" fill="#2c130c"/>`)).join("");
       const at = (x, y) => `left:${pct(x, b.w)};top:${pct(y, b.h)}`;
 
-      box.innerHTML = `<div class="gm-bar"><button type="button" class="btn btn-ghost btn-sm" data-a="menu">← Үеүд</button><b>${i + 1}-р үе</b><span class="gm-count" id="gm-count">0 нүүдэл</span></div>
+      box.innerHTML = `<div class="gm-play"><div class="su-hud"><button type="button" data-a="menu" aria-label="Үеүд рүү буцах">${window.GameArt.BACK}</button><b>${i + 1}-р үе</b><span class="gm-count" id="gm-count">0 нүүдэл</span></div>
         <div class="gm-task"><span>Чамд <b id="gm-now">${G.num(s.v)}</b></span><span class="gm-arrow">→</span><span>Хэрэгтэй <b class="goal">${G.num(level.goal)}</b></span></div>
         <div class="gm-board" id="gm-board" style="aspect-ratio:${b.w}/${b.h}">
-          <svg viewBox="0 0 ${b.w * 100} ${b.h * 100}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="gm-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f8fc4"/><stop offset="1" stop-color="#ffe2ae"/></linearGradient></defs>
-            <rect width="100%" height="100%" fill="url(#gm-sky)"/><path d="M0 ${b.h * 55}Q180 ${b.h * 40} 380 ${b.h * 56}T760 ${b.h * 50}T1000 ${b.h * 54}V${b.h * 100}H0Z" fill="#e2a874" opacity=".6"/>${holes}${ground.join("")}</svg>
+          <svg viewBox="0 0 ${b.w * 100} ${b.h * 100}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="gm-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b27a0"/><stop offset=".55" stop-color="#e2507f"/><stop offset="1" stop-color="#ffc06a"/></linearGradient></defs>
+            <rect width="100%" height="100%" fill="url(#gm-sky)"/><path d="M0 ${b.h * 55}Q180 ${b.h * 40} 380 ${b.h * 56}T760 ${b.h * 50}T1000 ${b.h * 54}V${b.h * 100}H0Z" fill="#8a2f86" opacity=".7"/>${holes}${ground.join("")}</svg>
           <div class="gm-ger${b.goal[0] === 0 ? " at-l" : b.goal[0] === b.w - 1 ? " at-r" : ""}" style="${at(b.goal[0], b.goal[1])}">${window.Art.ger()}<b>${G.num(level.goal)}</b></div>
           ${b.items.map((t) => `<div class="gm-item ${COLOR(t.op)}" data-i="${t.i}" style="${at(t.x, t.y)}"><b>${G.label(t.op)}</b></div>`).join("")}
           <div class="gm-bear" id="gm-bear" style="${at(s.x, s.y)}"><span id="gm-val">${G.num(s.v)}</span>${window.Art.bear("hi")}</div>
         </div>
         <div class="gm-log" id="gm-log" aria-live="polite">${i === 0 ? "Тоо дээгүүр <b>алхвал</b> авна, <b>үсэрвэл</b> алгасна. Аль тоог авах, ямар дарааллаар авахаа бод." : "Аль тоог авах, алийг нь алгасах вэ?"}</div>
         <div class="gm-pad"><button type="button" data-m="-1,1" aria-label="Зүүн тийш үсрэх"><svg viewBox="0 0 48 30"><path d="M42 26Q24-10 8 20M8 8V21H21"/></svg><small>Үсрэх</small></button><button type="button" data-m="-1,0" aria-label="Зүүн тийш алхах"><svg viewBox="0 0 48 30"><path d="M42 15H8M19 4L8 15L19 26"/></svg><small>Алхах</small></button><button type="button" data-m="1,0" aria-label="Баруун тийш алхах"><svg viewBox="0 0 48 30"><path d="M6 15H40M29 4L40 15L29 26"/></svg><small>Алхах</small></button><button type="button" data-m="1,1" aria-label="Баруун тийш үсрэх"><svg viewBox="0 0 48 30"><path d="M6 26Q24-10 40 20M40 8V21H27"/></svg><small>Үсрэх</small></button></div>
-        <div class="gm-tools"><button type="button" class="btn btn-ghost btn-sm" data-a="undo">↩ Буцаах</button><button type="button" class="btn btn-ghost btn-sm" data-a="reset">⟲ Эхнээс</button><button type="button" class="btn btn-ghost btn-sm" data-a="hint">💡 Санаа</button></div>
-        <p class="hint gm-keys">Гараар: ← → алхах, ↑ харж буй зүг рүүгээ үсрэх, Z буцаах.</p>`;
+        <div class="gm-tools"><button type="button" class="su-hint" data-a="undo">Буцаах</button><button type="button" class="su-hint" data-a="reset">Эхнээс</button><button type="button" class="su-hint" data-a="hint">Санаа авах</button></div>
+        <p class="gm-keys">Гараар: ← → алхах, ↑ харж буй зүг рүүгээ үсрэх, Z буцаах.</p></div>`;
       const $ = (q) => box.querySelector(q);
       const bear = $("#gm-bear");
       const boardEl = $("#gm-board");
@@ -142,7 +132,7 @@
         const d = document.createElement("div");
         d.className = "gm-win";
         d.innerHTML = `<div role="dialog" aria-label="Үе дууслаа"><h2>${n === 3 ? "Мундаг!" : "Хаалга нээгдлээ!"}</h2>${starRow(n)}<p>${count} нүүдэл${n < 3 ? `. Хамгийн цөөн нь ${level.best}` : ""}${first ? " · +10 XP" : ""}</p>${hinted ? "<p>Санаа ашиглаагүй бол илүү од авна.</p>" : ""}
-          <button type="button" class="btn btn-grad" data-w="next">${last ? "Үеүд рүү буцах" : "Дараагийн үе →"}</button><button type="button" class="btn btn-ghost" data-w="again">Дахин тоглох</button></div>`;
+          <button type="button" class="su-fire" data-w="next">${last ? "Үеүд рүү буцах" : "Дараагийн үе"}</button><button type="button" class="su-hint" data-w="again">Дахин тоглох</button></div>`;
         boardEl.append(d);
         d.querySelector('[data-w="next"]').addEventListener("click", () => (last ? menu() : play(i + 1)));
         d.querySelector('[data-w="again"]').addEventListener("click", () => play(i));

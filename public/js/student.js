@@ -1533,25 +1533,26 @@
     if (subj() === "phys") { location.replace("/student/dashboard"); return; }
     const st = me();
     const opts = { id: st.id, grade: st.grade, onXp: (n) => { addXp(n); renderChrome(S.load(), me()); } };
-    const games = {
-      sur: { api: window.Sur, art: window.Sur.card, title: "Сур харваа", text: "Тэгшитгэлээ зөв тохируулж, сумаараа байг оно." },
-      ayan: { api: window.Game, art: window.Art.scene() + window.Art.bear("hi"), title: "Мазаалайн аян", text: "Замдаа тоо цуглуулж, гэрийн хаалгыг нээ." },
-    };
+    const games = { sur: window.Sur, ayan: window.Game };
     const pick = () => {
       if (cleanup) cleanup();
       cleanup = null;
       ui.game = null;
-      view.innerHTML = `<h1 class="gp-title">Аль тоглоомыг тоглох вэ?</h1><div class="gp-list">${Object.entries(games).map(([k, g]) => {
-        const sum = Object.values(g.api.stars(st.id, st.grade)).reduce((a, b) => a + b, 0);
-        return `<button type="button" class="gp ${k}" data-game="${k}"><span><b>${g.title}</b><small>${g.text}</small><i>★ ${sum} / ${g.api.count(st.grade) * 3}</i></span><div class="gp-art">${g.art}</div></button>`;
-      }).join("")}</div>`;
+      const A = window.GameArt;
+      const sum = (g) => `★ ${Object.values(g.stars(st.id, st.grade)).reduce((a, b) => a + b, 0)} / ${g.count(st.grade) * 3}`;
+      view.innerHTML = `<section class="gh-hero">${A.banner()}<div><h1 aria-label="Сур харваа">${A.logo(["Сур", "харваа"])}</h1><button type="button" class="gh-go" data-game="sur">Тоглох</button></div></section>
+        <h2 class="gh-title">Бүх тоглоом</h2><div class="gh-list">
+          <button type="button" class="gh" data-game="sur" aria-label="Сур харваа">${A.covers.sur()}<i>${sum(games.sur)}</i></button>
+          <button type="button" class="gh" data-game="ayan" aria-label="Мазаалайн аян">${A.covers.ayan()}<i>${sum(games.ayan)}</i></button>
+          <a class="gh" href="/student/battle" aria-label="Battle">${A.covers.battle()}<i>Найзтайгаа</i></a>
+          <a class="gh" href="/student/dashboard#daily" aria-label="Өнөөдрийн сорил">${A.covers.daily()}<i>Өдөр бүр</i></a></div>`;
       view.querySelectorAll("[data-game]").forEach((b) => b.addEventListener("click", () => open(b.dataset.game)));
     };
     const open = (k) => {
       ui.game = k;
       view.innerHTML = '<button type="button" class="gp-back">← Бүх тоглоом</button><div></div>';
       view.firstElementChild.addEventListener("click", pick);
-      cleanup = games[k].api.mount(view.lastElementChild, opts);
+      cleanup = games[k].mount(view.lastElementChild, opts);
       window.scrollTo(0, 0);
     };
     if (ui.game) open(ui.game); else pick();
@@ -1567,9 +1568,12 @@
     document.getElementById("shell").hidden = false;
     renderChrome(data, st);
     const v = currentView();
+    document.body.classList.toggle("arcade", v === "game");
     if (subj() === "phys" && ["lesson", "battle", "assessment"].includes(v) && !B.topicsOf(st.grade).length) renderPhysSoon(st);
     else RENDER[v]();
     document.getElementById("shell").classList.remove("nav-open");
+    // Тоглоомын хэсгээс «Өнөөдрийн сорил» руу ирвэл шууд түүн дээр зогсоно
+    if (v === "home" && location.hash === "#daily" && !ui.toDaily) { ui.toDaily = true; document.getElementById("daily")?.scrollIntoView({ block: "center" }); }
   }
 
   // Физикийн лаборатори руу ороход сурагчийн анги шууд нээгдэж (fl_grade), нэр нь бичигдсэн байна (fl_name).

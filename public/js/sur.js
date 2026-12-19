@@ -51,38 +51,8 @@
   }
 
   /* ---------- Зураг ---------- */
-  const STAR = "M0-10L2.900-3.500 10-2.800 4.700 2 6.200 9 0 5.400-6.200 9-4.700 2-10-2.800-2.900-3.500Z";
-  const starSvg = (n) => `<span class="su-stars" role="img" aria-label="${n} од">${[1, 2, 3].map((k) => `<svg viewBox="-11 -11 22 22" class="${k <= n ? "on" : ""}"><path d="${STAR}"/></svg>`).join("")}</span>`;
-  const LOCK = '<svg viewBox="0 0 24 24" class="su-lock" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2.600"/><rect x="4.500" y="10.500" width="15" height="11" rx="3" fill="currentColor"/></svg>';
-  const BACK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5L8 12L15 19" fill="none" stroke="currentColor" stroke-width="3.200" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const { starSvg, BACK, steppe, cloud, bearAt, face, bowArt, arrowArt } = window.GameArt;
   const ARROW = '<svg viewBox="0 0 64 24" aria-hidden="true"><path d="M12 12H48" stroke="currentColor" stroke-width="3.500" stroke-linecap="round"/><path d="M44 4L61 12L44 20L48 12Z" fill="currentColor"/><path d="M4 4L12 12L4 20M12 4L20 12L12 20" fill="none" stroke="#ffcf5a" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  // Зүүн, баруун тийш үргэлжилсэн уулын хормой
-  function ridge(y, h, step, seed, floor) {
-    let d = `M-1600 ${floor}L-1600 ${y}`;
-    for (let x = -1600, k = 0; x <= 2600; x += step, k += 1) {
-      const a = Math.abs(Math.sin(k * 1.7 + seed)) * h;
-      d += `Q${x + step * 0.25} ${y - a * 0.55} ${x + step * 0.5} ${y - a}T${x + step} ${y - a * 0.15}`;
-    }
-    return `${d}L2600 ${floor}Z`;
-  }
-  const cloud = (x, y, s) => `<path transform="translate(${x} ${y}) scale(${s})" d="M-70 20Q-92 18-90 2Q-86-14-66-11Q-58-38-28-32Q-8-56 20-36Q50-40 54-14Q84-16 86 4Q86 20 66 20Z" fill="#fff"/>`;
-  // Өглөөний тал: y0 нь тэнгэрийн хаяа
-  function steppe(id, y0, bottom) {
-    return `<defs><linearGradient id="${id}s" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="${y0}"><stop offset="0" stop-color="#86c5e6"/><stop offset=".6" stop-color="#c9e7ef"/><stop offset="1" stop-color="#fdeccb"/></linearGradient>
-        <linearGradient id="${id}g" gradientUnits="userSpaceOnUse" x1="0" y1="${y0}" x2="0" y2="${bottom}"><stop offset="0" stop-color="#bcd47c"/><stop offset="1" stop-color="#86b356"/></linearGradient></defs>
-      <rect x="-1600" y="-900" width="4200" height="${y0 + 900}" fill="url(#${id}s)"/>
-      <path d="${ridge(y0, 92, 300, 0.6, y0 + 4)}" fill="#a9bfdb" opacity=".75"/><path d="${ridge(y0, 48, 210, 2.1, y0 + 4)}" fill="#93b8a8" opacity=".8"/>
-      <rect x="-1600" y="${y0}" width="4200" height="${bottom - y0 + 900}" fill="url(#${id}g)"/>`;
-  }
-  const bearAt = (mood, x, y, w) => window.Art.bear(mood).replace("<svg ", `<svg x="${x}" y="${y}" width="${w}" height="${(w * 260) / 220}" `);
-  const face = (r) => `<circle r="${r}" fill="#fff"/><circle r="${r * 0.8}" fill="#2a6fc9"/><circle r="${r * 0.6}" fill="#fff"/><circle r="${r * 0.42}" fill="#e0502c"/><circle r="${r * 0.16}" fill="#ffcf5a"/>`;
-  const bowArt = '<path d="M-5-36Q4-34 8-24Q20 0 8 24Q4 34-5 36" fill="none" stroke="#6d3314" stroke-width="7" stroke-linecap="round"/><path d="M9-20Q17 0 9 20" fill="none" stroke="#e8a24a" stroke-width="3" stroke-linecap="round"/><path d="M-5-36L-12 0L-5 36" fill="none" stroke="#fff" stroke-width="2"/>';
-  const arrowArt = '<path d="M-28 0H12" stroke="#5a2f12" stroke-width="4.500" stroke-linecap="round"/><path d="M8-8L25 0L8 8L12 0Z" fill="#17324d"/><path d="M-34-7L-26 0L-34 7M-27-7L-19 0L-27 7" fill="none" stroke="#e0502c" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/>';
-  // Тоглоом сонгох картын зураг
-  const card = `<svg viewBox="0 0 520 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${steppe("sc", 212, 300)}${cloud(330, 60, 0.6)}${window.Art.gerArt(268, 168, 0.5)}
-      <path d="M204 206Q330 96 434 196" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="2 11" stroke-linecap="round"/>
-      ${bearAt("aim", 92, 140, 118)}<g transform="translate(204 230) rotate(-38)">${bowArt}${arrowArt}</g>
-      <path d="M440 218L424 280M440 218L456 280" stroke="#6d3314" stroke-width="6" stroke-linecap="round"/><g transform="translate(440 208)">${face(40)}</g></svg>`;
 
   /* opts: { id, grade, onXp(n) }. Буцаах функц нь цэвэрлэнэ. */
   function mount(box, opts) {
@@ -91,36 +61,7 @@
 
     function menu() {
       stop();
-      const got = stars(opts.id, opts.grade);
-      const top = Math.max(-1, ...Object.keys(got).map(Number));
-      const total = Object.values(got).reduce((a, b) => a + b, 0);
-      const here = levels.findIndex((_, i) => !got[i]); // одоо харвах үе
-      // Хоёр хэмжээний зам: өргөн дэлгэцэд 6 × 2, утсанд 3 × 4
-      const map = (cols, W, H, y0, first, gap, cls) => {
-        const at = (i) => {
-          const r = Math.floor(i / cols), c = i % cols;
-          const q = r % 2 ? cols - 1 - c : c;
-          return [W * ((q + 0.5) / cols) * 0.94 + W * 0.03, first + r * gap + (q % 2 ? -1 : 1) * gap * 0.11];
-        };
-        const pts = levels.map((_, i) => at(i));
-        const road = pts.map(([x, y], i) => {
-          if (!i) return `M${x} ${y}`;
-          const [px, py] = pts[i - 1];
-          if (Math.abs(px - x) > 1) return `C${(px + x) / 2} ${py} ${(px + x) / 2} ${y} ${x} ${y}`;
-          const out = (x > W / 2 ? 1 : -1) * W * 0.07;
-          return `C${px + out} ${py + gap * 0.2} ${x + out} ${y - gap * 0.2} ${x} ${y}`;
-        }).join("");
-        return `<div class="su-map ${cls}" style="aspect-ratio:${W}/${H}"><svg class="su-land" viewBox="0 0 ${W} ${H}" aria-hidden="true">${steppe(cls, y0, H)}${cols > 3 ? cloud(W * 0.56, y0 * 0.42, 0.75) : ""}${cloud(W * 0.9, y0 * 0.62, 0.5)}${window.Art.gerArt(W * 0.7, y0 - 44, 0.7)}
-            <path d="${road}" fill="none" stroke="#6f9a43" stroke-width="30" stroke-linecap="round" opacity=".5"/><path d="${road}" fill="none" stroke="#f3e3b4" stroke-width="20" stroke-linecap="round"/></svg>
-          ${levels.map((_, i) => {
-            const open = i <= top + 2;
-            const [x, y] = pts[i];
-            return `<button type="button" data-lv="${i}" ${open ? "" : "disabled"} class="su-node${got[i] ? " done" : ""}${i === here ? " here" : ""}" style="left:${(x / W) * 100}%;top:${(y / H) * 100}%" aria-label="${i + 1}-р үе${open ? "" : ", түгжээтэй"}"><b>${open ? i + 1 : LOCK}</b>${got[i] ? starSvg(got[i]) : ""}${i === here ? `<i class="${x > W / 2 ? "l" : "r"}">${window.Art.bear("hi")}</i>` : ""}</button>`;
-          }).join("")}</div>`;
-      };
-      box.innerHTML = `<section class="su-menu"><header><div><h1>Сур харваа</h1><p>${opts.grade}-р анги: ${ABOUT[opts.grade].replace(/ ([=+]) /g, "\u00a0$1\u00a0")}</p></div><span class="su-total"><svg viewBox="-11 -11 22 22" aria-hidden="true"><path d="${STAR}"/></svg>${total} / ${levels.length * 3}</span></header>
-        ${map(6, 1200, 640, 236, 350, 180, "wide")}${map(3, 400, 760, 190, 270, 130, "tall")}</section>`;
-      box.querySelectorAll("[data-lv]").forEach((b) => b.addEventListener("click", () => play(Number(b.dataset.lv))));
+      window.GameArt.menu(box, { title: ["Сур харваа"], about: `${opts.grade}-р анги: ${ABOUT[opts.grade]}`, got: stars(opts.id, opts.grade), count: levels.length, theme: "day", play });
     }
 
     function play(i) {
@@ -325,5 +266,5 @@
     return () => stop();
   }
 
-  window.Sur = { card, mount, stars, count: (g) => window.SurLevels[g].length };
+  window.Sur = { mount, stars, count: (g) => window.SurLevels[g].length };
 })();
